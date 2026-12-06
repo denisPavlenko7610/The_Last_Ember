@@ -1,0 +1,147 @@
+.ember-ui {
+    flex-grow: 1;
+    background-color: rgba(9, 16, 26, 0.12);
+}
+
+.ember-ui .rd-screen {
+    --rd-bg: rgba(9, 16, 26, 0.80);
+    --rd-surface: rgb(26, 40, 53);
+    --rd-surface-hover: rgb(46, 64, 77);
+    --rd-surface-disabled: rgb(19, 29, 39);
+    --rd-accent: rgb(242, 176, 99);
+    --rd-accent-text: rgb(26, 19, 15);
+    --rd-text: rgb(238, 242, 245);
+    --rd-muted: rgb(167, 186, 201);
+}
+
+.ember-ui .ember-home {
+    right: auto;
+    width: 46%;
+    min-width: 490px;
+    max-width: 100%;
+    align-items: flex-start;
+    padding-left: 6%;
+    padding-right: 3%;
+    border-right-width: 1px;
+    border-right-color: rgba(172, 196, 214, 0.16);
+}
+
+.ember-ui .ember-home .rd-screen__content {
+    width: 100%;
+    padding: 0;
+}
+
+.ember-ui .rd-screen .rd-screen__title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+    -unity-font-style: normal;
+    letter-spacing: 1px;
+}
+
+.ember-ui .ember-home .rd-screen__title {
+    font-size: 76px;
+    -unity-text-align: middle-left;
+    white-space: normal;
+    margin: 8px 0 2px;
+}
+
+.ember-rule {
+    width: 58px;
+    height: 3px;
+    background-color: rgb(242, 176, 99);
+}
+
+.ember-subtitle {
+    font-size: 23px;
+    color: rgb(184, 203, 215);
+    margin: 0 0 40px;
+    white-space: normal;
+}
+
+.ember-home .rd-menu__entries {
+    width: 360px;
+    max-width: 100%;
+}
+
+.ember-ui .rd-screen .rd-menu__entry,
+.ember-ui .rd-screen .rd-button,
+.ember-ui .rd-screen .rd-settings__tab {
+    border-radius: 4px;
+    border-width: 2px;
+    border-color: rgba(172, 196, 214, 0.20);
+}
+
+.ember-ui .ember-home .rd-menu__entry {
+    min-height: 54px;
+    font-size: 22px;
+    -unity-text-align: middle-left;
+    margin-bottom: 12px;
+}
+
+.ember-ui .rd-screen #entry-play {
+    color: rgb(26, 19, 15);
+    background-color: rgb(224, 153, 77);
+    -unity-font-style: bold;
+}
+
+.ember-ui .rd-screen #entry-play:hover,
+.ember-ui .rd-screen #entry-play:focus {
+    background-color: rgb(250, 191, 119);
+}
+
+.ember-ui .rd-screen .rd-menu__entry:focus,
+.ember-ui .rd-screen .rd-button:focus,
+.ember-ui .rd-screen .rd-settings__tab:focus {
+    border-color: rgb(255, 216, 161);
+}
+
+.ember-ui .rd-screen .rd-menu__entry:active,
+.ember-ui .rd-screen .rd-button:active,
+.ember-ui .rd-screen #entry-play:active {
+    background-color: rgb(173, 108, 51);
+}
+
+.ember-ui .ember-settings .rd-screen__content {
+    background-color: rgb(13, 23, 34);
+    border-width: 1px;
+    border-color: rgb(67, 88, 107);
+    border-radius: 8px;
+    width: 690px;
+    max-width: 96%;
+}
+
+.ember-ui .ember-settings .rd-screen__title {
+    -unity-text-align: middle-left;
+}
+
+.settings-section {
+    font-size: 16px;
+    color: rgb(242, 176, 99);
+    -unity-font-style: bold;
+    margin-top: 14px;
+    margin-bottom: 5px;
+}
+
+.settings-field {
+    min-height: 40px;
+    margin: 3px 0;
+    flex-grow: 1;
+    font-size: 18px;
+    color: rgb(238, 242, 245);
+}
+
+.settings-field .unity-base-field__label {
+    width: 43%;
+    min-width: 0;
+}
+
+.volume-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.volume-value {
+    width: 58px;
+    color: rgb(167, 186, 201);
+    font-size: 16px;
+    -unity-text-align: middle-right;
+}

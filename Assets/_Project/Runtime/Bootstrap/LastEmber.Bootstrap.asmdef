@@ -1,0 +1,14 @@
+{
+  "name": "LastEmber.Bootstrap",
+  "rootNamespace": "LastEmber.Bootstrap",
+  "references": [
+    "LastEmber.Core",
+    "LastEmber.Gameplay",
+    "RD.Audio",
+    "RD.Foundation",
+    "RD.Menus",
+    "VContainer",
+    "RD.SceneFlow"
+  ],
+  "autoReferenced": true
+}

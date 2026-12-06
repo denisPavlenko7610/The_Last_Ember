@@ -6,7 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/_Project/Scenes/Boot.unity
+    guid: 728f7668b2698d84a9f8ebc6675c5bd6
+  - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 892e5df571aebc34fa1031801346b462
+  - enabled: 1
+    path: Assets/_Project/Scenes/Valley_P0.unity
+    guid: dff565a2e29dcb2409a643ee7bea069b
+  - enabled: 1
+    path: Assets/_Project/Scenes/Roads_P0.unity
+    guid: fb0e11b113425884b82771a34149cb79
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

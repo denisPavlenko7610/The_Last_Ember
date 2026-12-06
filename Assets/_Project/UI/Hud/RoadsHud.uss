@@ -1,0 +1,61 @@
+/* The Forgotten Roads additions on top of GameHud.uss: the current form reads as a title above health. */
+.form-label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_TitleBold.asset");
+    font-size: 22px;
+    color: var(--ember);
+    margin-bottom: 4px;
+}
+
+.form-label--spirit {
+    color: var(--ice);
+}
+
+/* Clock phase and shelter state, top right; dusk turns amber, night cold blue. */
+.phase-card {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    align-items: flex-end;
+}
+
+.phase {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+    font-size: 24px;
+}
+
+.phase--dusk {
+    color: var(--ember);
+}
+
+.phase--night {
+    color: var(--ice);
+}
+
+.shelter {
+    margin-top: 2px;
+}
+
+.shelter--safe {
+    color: var(--ember);
+}
+
+/* Exposure warning: immediate, centred above the player, readable without colour (text + timer). */
+.exposure {
+    position: absolute;
+    top: 28%;
+    left: 0;
+    right: 0;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyBold.asset");
+    font-size: 24px;
+    color: var(--ice);
+}
+
+/* Atmospheric line (Narrative 01 §2): lower centre, never blocks input, yields to warnings. */
+.story-line {
+    top: 22%;
+    left: 22%;
+    right: 22%;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}

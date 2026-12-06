@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aeb7c46ae7790642bd16d4885542e6b, type: 3}
+  m_Name: Buildable_Lantern
+  m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.BuildableDefinition
+  Id: lantern
+  DisplayName: Lantern
+  Cost:
+  - Id: wood
+    Count: 2
+  - Id: stone
+    Count: 1
+  - Id: resin
+    Count: 1
+  Footprint: {x: 1, y: 1}
+  Prefab: {fileID: 6227663897209693033, guid: ace7fea84578cf548ae715b5d0fe1af8, type: 3}

@@ -1,0 +1,39 @@
+# The Forgotten Roads (Unity project: The Last Ember)
+
+- Use [Docs/Design/GDD.md](Docs/Design/GDD.md) for design rules, implementation status (§19) and the current task (§20).
+  Record design decisions in §18 and verified results in §19, including commands, evidence and open issues.
+  Check Git status, preserve existing changes and apply the closest nested `AGENTS.md`.
+- Use the installed Unity version and Unity CLI with Pipeline from this project root. Add another Unity integration only
+  for a demonstrated gap.
+- Use the installed VContainer for dependency injection. Put composition in `Assets/_Project/Runtime/Bootstrap`; keep
+  rules and data usable outside the container. Follow the LifetimeScope wiring in the sibling `Planet_IO` as a reference
+  for application-wide and scene-specific lifetimes.
+- Before implementing a reusable feature, check the sibling `../UnityTemplates`. If it has a suitable module or kit, use
+  that source via the Windows junction workflow used by `Planet_IO` under `Assets/TemplateSources`. Read its README and
+  dependencies, select only the units the current task uses, preserve `.meta` files, and record a reproducible source
+  revision. Keep game-specific wiring and variants in this project. Treat linked folders as shared source.
+- Put new game-owned assets under `Assets/_Project` following its folder guide. Keep existing third-party source
+  material under `Assets/ThirdPartyAssets`.
+- Author asset references in Unity and save them with the scene, prefab, or `.asset` that owns them. Use typed
+  serialized fields for local dependencies and typed `ScriptableObject` profiles or catalogs for shared sets or
+  lookup by stable gameplay ID. Pass shared catalogs through the relevant `LifetimeScope` when services need them.
+  Validate required references and unique IDs during authoring. Reuse `RD.Foundation.Catalog.BuildUniqueDictionary`
+  when building a runtime index. Use Localization Asset Tables for assets that vary by locale when Unity Localization
+  is in use. For deferred or remote loading, use serialized Addressables `AssetReference` fields and check
+  `Modules/Framework/Addressables` in `UnityTemplates` before adding loading code.
+- Do not hard-code asset paths, names, GUIDs, or Addressables keys in runtime C# to locate content. This includes
+  string-based `Resources.Load` and `Shader.Find` lookups for project assets. Stable gameplay IDs may select entries
+  in an authored catalog. Editor import and generation tools may use paths required for their workflow and must
+  persist the resulting references in editable Unity assets.
+- Use assets already in the project first. Only when nothing there fits, look for free assets with a confirmed license
+  that match the game's visual style, and download those that fit well. Register every added pack in
+  the [GDD asset registry](Docs/Design/GDD.md#21-реестр-сторонних-ассетов) with its source, version and license.
+- Build all UI (HUD, menus, prompts, debug overlays) with UI Toolkit (UXML/USS, `UIDocument`). Do not use uGUI or IMGUI.
+- Author UI layouts in UXML/USS and assemble GameObject hierarchies in Unity scenes and prefabs ahead of time.
+  Save the authored assets and their references in version control. Runtime code binds data and actions, switches
+  authored UI states, and instantiates existing UXML templates or prefabs. Do not construct UI or prefab hierarchies
+  in runtime code. Editor tools may assist authoring and must save their output as editable Unity assets.
+- Use `Awaitable` for asynchronous code. Do not add coroutines, `Task`-based Unity flows or UniTask.
+- Target Unity 7 APIs: prefer current replacements over obsolete or deprecated ones and keep new code free of
+  obsolete-API warnings.
+- Use a concise English Git commit title only. Leave out the body, trailers, signatures and attribution.

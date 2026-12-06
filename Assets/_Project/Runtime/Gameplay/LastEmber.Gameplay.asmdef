@@ -1,0 +1,19 @@
+{
+  "name": "LastEmber.Gameplay",
+  "rootNamespace": "LastEmber.Gameplay",
+  "references": [
+    "LastEmber.Core",
+    "VContainer",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "RD.Audio",
+    "RD.Save",
+    "RD.Localization",
+    "RD.Foundation",
+    "RD.TopDownCharacter",
+    "RD.MapCamera",
+    "RD.TopDown.Starter",
+    "RD.SceneFlow"
+  ],
+  "autoReferenced": true
+}

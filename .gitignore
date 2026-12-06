@@ -154,6 +154,8 @@ x86/
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
 *.nuget.props
 *.nuget.targets
 
@@ -173,3 +175,14 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
+# Live UnityTemplates sources; folder metadata stays versioned.
+/Assets/TemplateSources/Foundation/Runtime/
+/Assets/TemplateSources/Modules/Core/Audio/Runtime/
+/Assets/TemplateSources/Kits/TopDown/Starter/Runtime/
+/Assets/TemplateSources/Modules/Movement/TopDownCharacter/Runtime/
+/Assets/TemplateSources/Modules/Presentation/Menus/Runtime/
+/Assets/TemplateSources/Modules/Strategy/MapCamera/Runtime/
+/Assets/TemplateSources/Modules/Core/Save/Runtime/
+/Assets/TemplateSources/Modules/Framework/Localization/Runtime/
+/Assets/TemplateSources/Modules/Core/SceneFlow/Runtime/
+/Assets/TemplateSources/Modules/Core/SceneFlow/Editor/
