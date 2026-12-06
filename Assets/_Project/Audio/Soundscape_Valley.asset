@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60c3848b5975ca449cb828e593ce2da, type: 3}
+  m_Name: Soundscape_Valley
+  m_EditorClassIdentifier: LastEmber.Gameplay::LastEmber.Gameplay.SoundscapeProfile
+  _coldWind: {fileID: 11400000, guid: 68210b68ed6a98f46b38913762699625, type: 2}
+  _storm: {fileID: 11400000, guid: 5eccd6c2a64c9c94bae3ab0b13d2b77e, type: 2}
+  _snowfall: {fileID: 11400000, guid: 87854880589bfa947b8a5f1c3c941b5f, type: 2}
+  _warmth: {fileID: 11400000, guid: d96ad55d1c0296c468fccd98137dd95e, type: 2}
+  _life: {fileID: 11400000, guid: 987be1cc0cde0574f9e25e0d83c2100f, type: 2}
+  _creak: {fileID: 11400000, guid: 5cf30d016cd848f46803627faa02eccb, type: 2}
+  _creakIntervalSeconds: {x: 25, y: 60}
+  _firstFireTheme: {fileID: 11400000, guid: 43a678206519f8f4a9e5b75e7e1426e1, type: 2}
+  _dawnTheme: {fileID: 11400000, guid: 658215fbdfce89f4fa2a786f9d39cc5d, type: 2}
+  _hearthTheme: {fileID: 11400000, guid: bde7255228228064f9a791bc064e3785, type: 2}
+  _calm: {fileID: 11400000, guid: 10c3e6ddc4882804e97848c75809d2b2, type: 2}
+  _calmVolume: 0.4
+  _themeFadeOutSeconds: 4
+  _calmFadeOutSeconds: 10
+  _music:
+    InitialSilenceSeconds: 120
+    SilenceGapSeconds: {x: 180, y: 360}
+    CalmMaxSeconds: 180
+    PendingEventSeconds: 20

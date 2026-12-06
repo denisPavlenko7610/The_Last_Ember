@@ -1,0 +1,3 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Label class="bag__slot" picking-mode="Ignore" />
+</ui:UXML>

@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acaf57522b39e13449abfabb3a392f00, type: 3}
+  m_Name: EmberTuning_P0
+  m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.EmberTuning
+  TuningVersion: p0-08-v1
+  WorldSeed: 42
+  WorldSize: {x: 64, y: 64}
+  ActiveProfile: 1
+  ProfileA:
+    ColdRate: 1
+    StormRate: 1.8
+    WarmRecovery: 5
+  ProfileB:
+    ColdRate: 4
+    StormRate: 6
+    WarmRecovery: 8
+  Player:
+    SpeedMps: 4
+    MaxWarmth: 100
+    MaxHp: 100
+    ColdDamagePerSecond: 3
+    HealPerSecondAtPermanentHearth: 5
+    HealDelaySeconds: 3
+    ImpulseCostWarmth: 12
+    ImpulseCooldownSeconds: 8
+    ImpulseDurationSeconds: 4
+    ImpulseRadiusMeters: 2.5
+    AttackDamage: 10
+    AttackRangeMeters: 1.5
+    AttackCooldownSeconds: 0.55
+    AttackConeDegrees: 90
+    InteractionDistanceMeters: 1.8
+    GatherSeconds: 0.6
+  Heat:
+    TickSeconds: 0.5
+    EnterWarmAt: 0.55
+    ExitWarmAt: 0.45
+    ThawSeconds: 4
+    RefreezeSeconds: 12
+    ResinMinThaw: 0.75
+    GateStationaryWarmSeconds: 6
+  Weather:
+    DaySeconds: 360
+    NightSeconds: 240
+    StormWarningSeconds: 20
+    StormSeconds: 60
+    EarliestStormSeconds: 180
+    StormRepeatSeconds: 300
+  Sources:
+    IgniteWarmthCost: 10
+    MinIgniteWarmth: 15
+    StarterRadius: 4
+    CampfireRadius: 5
+    CampfireWoodFuelSeconds: 90
+    CampfireMaxFuelSeconds: 360
+    LanternRadius: 3
+    LanternWoodFuelSeconds: 120
+    LanternMaxFuelSeconds: 480
+    AncientHearthRadius: 10
+    LowFuelWarningSeconds: 15
+  Enemy:
+    Hp: 30
+    SpeedMps: 2.5
+    DetectionMeters: 7
+    TelegraphSeconds: 0.65
+    Damage: 10
+    HitRangeMeters: 1.3
+    RecoverySeconds: 1.5
+    MaxActiveAttackers: 3
+    MinSpawnDistance: 8
+    RetreatSeconds: 3
+  InventorySlots: 16
+  MaxStack: 99
+  DeathDropFraction: 0.25
+  PlacementMaxDistance: 3

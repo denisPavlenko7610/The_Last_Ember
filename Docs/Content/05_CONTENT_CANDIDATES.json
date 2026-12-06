@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "designVersion": "0.6.2",
+  "status": "proposal_not_runtime",
+  "units": {
+    "position": "metres XZ, illustrative only",
+    "duration": "world seconds"
+  },
+  "sourceOfTruth": "GDD 0.6 and Narrative 0.6.1; map IDs to existing definitions",
+  "pois": [
+    {
+      "id": "forest_cart",
+      "stage": "P0",
+      "questId": null,
+      "exampleXZ": [
+        15,
+        15
+      ]
+    },
+    {
+      "id": "forest_house",
+      "stage": "P0",
+      "questId": null,
+      "exampleXZ": [
+        25,
+        60
+      ]
+    },
+    {
+      "id": "forest_fork",
+      "stage": "P0",
+      "questId": null,
+      "exampleXZ": [
+        28,
+        35
+      ]
+    },
+    {
+      "id": "forest_bridge",
+      "stage": "P0",
+      "questId": "Q01",
+      "exampleXZ": [
+        65,
+        60
+      ]
+    },
+    {
+      "id": "forest_slab",
+      "stage": "P0",
+      "questId": "Q01",
+      "exampleXZ": [
+        53,
+        58
+      ]
+    },
+    {
+      "id": "forest_far_bank",
+      "stage": "P0",
+      "questId": "Q01",
+      "exampleXZ": [
+        82,
+        60
+      ]
+    },
+    {
+      "id": "forest_moon_garden",
+      "stage": "Demo",
+      "questId": "Q02",
+      "exampleXZ": null
+    },
+    {
+      "id": "forest_cellar",
+      "stage": "Demo",
+      "questId": "Q04",
+      "exampleXZ": null
+    },
+    {
+      "id": "forest_waystone",
+      "stage": "Demo",
+      "questId": "Q03",
+      "exampleXZ": null
+    },
+    {
+      "id": "forest_berry_glade",
+      "stage": "Demo",
+      "questId": null,
+      "exampleXZ": null
+    },
+    {
+      "id": "valley_fork",
+      "stage": "Full",
+      "questId": "Q05",
+      "exampleXZ": null
+    },
+    {
+      "id": "valley_mill",
+      "stage": "Full",
+      "questId": "Q06",
+      "exampleXZ": null
+    },
+    {
+      "id": "valley_orchard",
+      "stage": "Full",
+      "questId": "Q07",
+      "exampleXZ": null
+    },
+    {
+      "id": "valley_seal",
+      "stage": "Full",
+      "questId": "Q08",
+      "exampleXZ": null
+    },
+    {
+      "id": "valley_camp",
+      "stage": "Full",
+      "questId": "Q09",
+      "exampleXZ": null
+    },
+    {
+      "id": "north_first_post",
+      "stage": "Full",
+      "questId": "Q10",
+      "exampleXZ": null
+    },
+    {
+      "id": "north_middle_post",
+      "stage": "Full",
+      "questId": "Q11",
+      "exampleXZ": null
+    },
+    {
+      "id": "north_last_waystone",
+      "stage": "Full",
+      "questId": "Q12",
+      "exampleXZ": null
+    }
+  ],
+  "events": [
+    {
+      "id": "E01",
+      "stage": "P0",
+      "poiId": "forest_bridge",
+      "nightProfile": "echo",
+      "questId": "Q01",
+      "repeatRule": "until_remembered"
+    },
+    {
+      "id": "E02",
+      "stage": "Demo",
+      "poiId": "forest_moon_garden",
+      "nightProfile": "moon",
+      "questId": "Q02",
+      "repeatRule": "guaranteed_window_until_mature"
+    },
+    {
+      "id": "E03",
+      "stage": "Demo",
+      "poiId": "forest_cellar",
+      "nightProfile": "echo",
+      "questId": "Q04",
+      "repeatRule": "until_claimed"
+    },
+    {
+      "id": "E04",
+      "stage": "Demo",
+      "poiId": "forest_waystone",
+      "nightProfile": "echo",
+      "questId": "Q03",
+      "repeatRule": "until_remembered"
+    },
+    {
+      "id": "E05",
+      "stage": "Demo",
+      "poiId": "forest_fork",
+      "nightProfile": "ordinary",
+      "questId": null,
+      "repeatRule": "patrol"
+    },
+    {
+      "id": "E06",
+      "stage": "Demo",
+      "poiId": "forest_fork",
+      "nightProfile": "ordinary",
+      "questId": null,
+      "repeatRule": "optional_3_day_cooldown"
+    },
+    {
+      "id": "E07",
+      "stage": "Full",
+      "poiId": "valley_fork",
+      "nightProfile": "echo",
+      "questId": "Q05",
+      "repeatRule": "until_marks"
+    },
+    {
+      "id": "E08",
+      "stage": "Full",
+      "poiId": "valley_mill",
+      "nightProfile": "echo",
+      "questId": "Q06",
+      "repeatRule": "until_remembered"
+    },
+    {
+      "id": "E09",
+      "stage": "Full",
+      "poiId": "valley_orchard",
+      "nightProfile": "echo",
+      "questId": "Q07",
+      "repeatRule": "until_remembered"
+    },
+    {
+      "id": "E10",
+      "stage": "Full",
+      "poiId": "valley_seal",
+      "nightProfile": "echo",
+      "questId": "Q08",
+      "repeatRule": "until_activated"
+    },
+    {
+      "id": "E11",
+      "stage": "Full",
+      "poiId": null,
+      "nightProfile": "star",
+      "questId": null,
+      "repeatRule": "once_per_event"
+    },
+    {
+      "id": "E12",
+      "stage": "Full",
+      "poiId": "north_middle_post",
+      "nightProfile": "fog",
+      "questId": null,
+      "repeatRule": "optional_repeat"
+    },
+    {
+      "id": "E13",
+      "stage": "Full",
+      "poiId": null,
+      "nightProfile": "restless",
+      "questId": null,
+      "repeatRule": "optional_repeat"
+    },
+    {
+      "id": "E14",
+      "stage": "Full",
+      "poiId": "north_middle_post",
+      "nightProfile": "echo",
+      "questId": "Q11",
+      "repeatRule": "until_marks"
+    },
+    {
+      "id": "E15",
+      "stage": "Full",
+      "poiId": "north_last_waystone",
+      "nightProfile": "echo",
+      "questId": "Q12",
+      "repeatRule": "once"
+    },
+    {
+      "id": "E16",
+      "stage": "Full",
+      "poiId": null,
+      "nightProfile": "echo",
+      "questId": null,
+      "repeatRule": "post_final_optional"
+    }
+  ],
+  "p0": {
+    "exampleMapSize": [
+      96,
+      96
+    ],
+    "ghostWaypointsXZ": [
+      [
+        29,
+        44
+      ],
+      [
+        38,
+        49
+      ],
+      [
+        48,
+        54
+      ],
+      [
+        53,
+        58
+      ]
+    ],
+    "minimumAvailableResources": {
+      "wood": 6,
+      "stone": 4
+    },
+    "bridgeCostCandidate": {
+      "wood": 3,
+      "stone": 2,
+      "bridge_part": 1
+    }
+  },
+  "notes": [
+    "Only E01 for R04. Null POI requires authored eligible location, not random global spawn.",
+    "All unique rewards require successful transaction.",
+    "No new settings or localization system."
+  ]
+}

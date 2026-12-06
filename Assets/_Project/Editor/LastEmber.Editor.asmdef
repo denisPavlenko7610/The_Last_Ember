@@ -1,0 +1,20 @@
+{
+  "name": "LastEmber.Editor",
+  "rootNamespace": "LastEmber.Editor",
+  "references": [
+    "LastEmber.Core",
+    "LastEmber.Gameplay",
+    "LastEmber.Bootstrap",
+    "LastEmber.ArtLab",
+    "VContainer",
+    "RD.Audio",
+    "RD.TopDownCharacter",
+    "RD.MapCamera",
+    "RD.TopDown.Starter",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "RD.SceneFlow"
+  ],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

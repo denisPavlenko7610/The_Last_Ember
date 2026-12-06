@@ -1,0 +1,10 @@
+{
+  "name": "LastEmber.ArtLab",
+  "rootNamespace": "LastEmber.ArtLab",
+  "references": [
+    "LastEmber.Gameplay",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "autoReferenced": false
+}

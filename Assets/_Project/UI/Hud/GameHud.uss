@@ -1,0 +1,330 @@
+/* The Last Ember HUD — "colour is warmth" (VISUAL_DIRECTION): frosted ink panels, cold text, amber only for heat. */
+.hud-root {
+    --ink: rgba(9, 15, 26, 0.62);
+    --ink-strong: rgba(9, 15, 26, 0.86);
+    --frost-line: rgba(186, 212, 236, 0.22);
+    --text: rgb(236, 240, 244);
+    --muted: rgb(166, 186, 204);
+    --ember: rgb(255, 176, 92);
+    --ember-deep: rgb(214, 104, 38);
+    --ice: rgb(126, 190, 255);
+    flex-grow: 1;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--text);
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Body.asset");
+}
+
+Label {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.title-face {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+}
+
+.small {
+    font-size: 16px;
+    color: var(--muted);
+}
+
+/* Vitals: one frosted card, label above a slim bar. */
+.vitals {
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    width: 300px;
+    padding: 14px 16px 12px;
+    background-color: var(--ink);
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+}
+
+.bar {
+    height: 30px;
+    margin-bottom: 8px;
+    justify-content: flex-end;
+}
+
+.bar__label {
+    position: absolute;
+    left: 0;
+    top: -2px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
+}
+
+.bar__fill {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 8px;
+    width: 50%;
+    border-radius: 4px;
+}
+
+.bar__track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.bar__fill--warm {
+    background-color: var(--ember);
+    border-color: rgba(255, 226, 170, 0.9);
+    border-top-width: 1px;
+}
+
+.bar__fill--cold {
+    background-color: var(--ice);
+}
+
+.bar__fill--health {
+    background-color: rgb(222, 86, 92);
+}
+
+#pulse-label {
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+/* Objective and weather read as chapter titles. */
+.objective {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22px;
+    font-size: 30px;
+    letter-spacing: 1px;
+    color: rgb(244, 236, 222);
+    -unity-text-align: upper-center;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+    text-shadow: 0 2px 10px rgba(4, 8, 16, 0.9);
+}
+
+.weather {
+    position: absolute;
+    right: 28px;
+    top: 22px;
+    font-size: 26px;
+    -unity-text-align: upper-right;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+}
+
+/* Victory. */
+.center {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20%;
+    align-items: center;
+    display: none;
+}
+
+.victory-title {
+    font-size: 64px;
+    color: rgb(255, 214, 160);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_TitleBold.asset");
+    text-shadow: 0 0 24px rgba(255, 140, 40, 0.65);
+}
+
+.victory-sub {
+    font-size: 22px;
+    color: var(--muted);
+    -unity-font-style: italic;
+}
+
+/* Context prompt under the hero. */
+.bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 66%;
+    align-items: center;
+}
+
+.prompt {
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
+    text-shadow: 0 2px 8px rgba(4, 8, 16, 0.95);
+}
+
+.progress {
+    width: 200px;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 3px;
+    background-color: var(--ink-strong);
+    display: none;
+}
+
+.progress__fill {
+    height: 100%;
+    width: 0;
+    border-radius: 3px;
+    background-color: var(--ember);
+}
+
+.build {
+    margin-top: 8px;
+    font-size: 18px;
+    -unity-text-align: upper-center;
+}
+
+.messages {
+    margin-top: 10px;
+    align-items: center;
+}
+
+.message {
+    font-size: 17px;
+    color: rgb(255, 224, 184);
+}
+
+/* Footer: resources as a frosted strip, controls as a quiet hint. */
+.footer {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 20px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.resources {
+    padding: 8px 16px;
+    font-size: 19px;
+    letter-spacing: 1px;
+    background-color: var(--ink);
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
+}
+
+.controls {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+/* Bag. */
+.bag {
+    position: absolute;
+    left: 28px;
+    bottom: 72px;
+    width: 360px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 6px;
+    background-color: var(--ink-strong);
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+    display: none;
+}
+
+.bag__slot {
+    width: 80px;
+    height: 44px;
+    margin: 4px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(186, 212, 236, 0.12);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+/* Pause: a dark frosted card with an ember rule. */
+.pause {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(4, 8, 16, 0.66);
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+.pause__card {
+    align-items: center;
+    padding: 32px 44px 28px;
+    background-color: rgba(12, 20, 32, 0.94);
+    border-width: 1px;
+    border-color: rgba(186, 212, 236, 0.2);
+    border-top-width: 3px;
+    border-top-color: var(--ember);
+    border-radius: 12px;
+}
+
+.pause__title {
+    font-size: 48px;
+    margin-bottom: 18px;
+    color: rgb(244, 236, 222);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+}
+
+.pause__message {
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.pause__button {
+    width: 320px;
+    height: 46px;
+    margin: 5px;
+    font-size: 19px;
+    color: var(--text);
+    background-color: rgba(30, 44, 60, 0.9);
+    border-width: 1px;
+    border-color: rgba(186, 212, 236, 0.18);
+    border-radius: 8px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.12s;
+}
+
+.pause__button:hover {
+    background-color: rgba(52, 70, 88, 0.95);
+    border-color: rgba(255, 196, 132, 0.6);
+}
+
+.pause__button:focus {
+    border-color: var(--ember);
+}
+
+.pause__button:active {
+    background-color: rgb(110, 62, 30);
+    scale: 0.98 0.98;
+}
+
+.pause__button:disabled {
+    color: rgb(115, 137, 154);
+}
+
+.story-caption {
+    display: none;
+    position: absolute;
+    top: 14%;
+    left: 23%;
+    right: 23%;
+    color: var(--text);
+    font-size: 22px;
+    padding: 9px 16px;
+    background-color: rgba(20, 29, 44, 0.68);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}

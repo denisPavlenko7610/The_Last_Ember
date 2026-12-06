@@ -1,0 +1,7 @@
+@import url("unity-theme://default");
+VisualElement {}
+
+/* Game typefaces: Alegreya Sans for text, Cormorant SC for titles (UI/Fonts, built by Last Ember/Build UI Font Assets). */
+:root {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Body.asset");
+}

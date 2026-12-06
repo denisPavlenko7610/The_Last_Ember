@@ -1,0 +1,48 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/TemplateSources/Modules/Presentation/Menus/Runtime/UI/Menus.uss"/>
+    <Style src="MainMenu.uss"/>
+    <ui:VisualElement class="ember-ui">
+        <ui:VisualElement name="menu" class="rd-screen rd-profile--desktop ember-home">
+            <ui:VisualElement class="rd-screen__content">
+                <ui:VisualElement class="ember-rule" picking-mode="Ignore"/>
+                <ui:Label text="The Last Ember" class="rd-screen__title"/>
+                <ui:Label name="menu-subtitle" text="Keep the fire alive. Wake the valley." class="ember-subtitle"/>
+                <ui:VisualElement class="rd-menu__entries">
+                    <ui:Button name="entry-roads-continue" text="Continue the road" class="rd-menu__entry"/>
+                    <ui:Button name="entry-roads-play" text="The Forgotten Roads" class="rd-menu__entry"/>
+                    <ui:Button name="entry-continue" text="Continue" class="rd-menu__entry"/>
+                    <ui:Button name="entry-play" text="New game" class="rd-menu__entry"/>
+                    <ui:Button name="entry-settings" text="Settings" class="rd-menu__entry"/>
+                    <ui:Button name="entry-quit" text="Quit to desktop" class="rd-menu__entry"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="settings" class="rd-screen rd-profile--desktop ember-settings" style="display: none;">
+            <ui:VisualElement class="rd-screen__content">
+                <ui:Label name="settings-title" text="Settings" class="rd-screen__title"/>
+                <ui:ScrollView class="rd-settings__rows">
+                    <ui:DropdownField name="locale" label="Language" class="settings-field"/>
+                    <ui:Toggle name="story-captions" label="Story captions" class="settings-field"/>
+                    <ui:Label name="display-title" text="Display" class="settings-section"/>
+                    <ui:DropdownField name="graphics.display-mode" label="Window mode" class="settings-field"/>
+                    <ui:DropdownField name="graphics.resolution" label="Resolution" class="settings-field"/>
+                    <ui:Toggle name="graphics.vsync" label="VSync" class="settings-field"/>
+                    <ui:DropdownField name="graphics.frame-rate" label="Frame rate limit" class="settings-field"/>
+                    <ui:Label name="audio-title" text="Audio" class="settings-section"/>
+                    <ui:VisualElement class="volume-row">
+                        <ui:Slider name="audio.master-volume" label="Master volume" low-value="0" high-value="1"
+                                   class="settings-field"/>
+                        <ui:Label name="audio.master-volume-value" class="volume-value"/>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:Label name="settings-status" class="rd-settings__status"/>
+                <ui:VisualElement class="rd-settings__footer">
+                    <ui:Button name="settings-back" text="Back" class="rd-button"/>
+                    <ui:Button name="settings-defaults" text="Defaults" class="rd-button"/>
+                    <ui:Button name="settings-revert" text="Revert" class="rd-button"/>
+                    <ui:Button name="settings-apply" text="Apply" class="rd-button rd-button--primary"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

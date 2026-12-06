@@ -1,0 +1,1612 @@
+{
+  "version": "0.3",
+  "languages": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "fallback": "en",
+  "note": "Game text. Story and demo keys remain available for authored content.",
+  "strings": [
+    {
+      "id": "story.a.wake",
+      "stage": "P0",
+      "kind": "story",
+      "ru": "Ты мал. Но в тебе ещё живёт тепло.",
+      "en": "You are small. But warmth still lives within you.",
+      "uk": "Ти малий. Та в тобі ще живе тепло."
+    },
+    {
+      "id": "story.c.life",
+      "stage": "P0",
+      "kind": "story",
+      "ru": "Под инеем спит жизнь.",
+      "en": "Life sleeps beneath the frost.",
+      "uk": "Під інеєм спить життя."
+    },
+    {
+      "id": "story.l.paths",
+      "stage": "Demo",
+      "kind": "story",
+      "ru": "Когда-то каждый путь вёл к очагу.",
+      "en": "Once, every path led to a hearth.",
+      "uk": "Колись кожна стежка вела до вогнища."
+    },
+    {
+      "id": "story.r3.empty",
+      "stage": "Demo",
+      "kind": "story",
+      "ru": "Мы унесли семена. Дороги остались без света.",
+      "en": "We took the seeds away. The roads went dark.",
+      "uk": "Ми забрали насіння. Дороги залишилися без світла."
+    },
+    {
+      "id": "story.h.first",
+      "stage": "Demo",
+      "kind": "story",
+      "ru": "Три очага хранили тепло этих земель. Один снова горит.",
+      "en": "Three hearths kept these lands warm. One burns again.",
+      "uk": "Три вогнища берегли тепло цих земель. Одне знову горить."
+    },
+    {
+      "id": "story.lake.seal",
+      "stage": "Full",
+      "kind": "story",
+      "ru": "Когда пришёл холод, мы закрыли пути, чтобы сберечь свой огонь.",
+      "en": "When the cold came, we sealed the roads to keep our fire.",
+      "uk": "Коли прийшов холод, ми закрили шляхи, щоб зберегти свій вогонь."
+    },
+    {
+      "id": "story.lake.failed",
+      "stage": "Full",
+      "kind": "story",
+      "ru": "Но огонь угас даже там, где мы его спрятали.",
+      "en": "Yet the fire faded, even where we hid it.",
+      "uk": "Та вогонь згас навіть там, де ми його сховали."
+    },
+    {
+      "id": "story.heights.return",
+      "stage": "Full",
+      "kind": "story",
+      "ru": "Мы оставили семена. Пусть тот, кто придёт после нас, вернёт их очагам.",
+      "en": "We left the seeds behind. May whoever comes after us return them to the hearths.",
+      "uk": "Ми залишили насіння. Нехай той, хто прийде після нас, поверне його до вогнищ."
+    },
+    {
+      "id": "story.heights.heart",
+      "stage": "Full",
+      "kind": "story",
+      "ru": "Здесь билось сердце нашего мира. Теперь оно спит подо льдом.",
+      "en": "Here beat the heart of our world. Now it sleeps beneath the ice.",
+      "uk": "Тут билося серце нашого світу. Тепер воно спить під кригою."
+    },
+    {
+      "id": "result.valley",
+      "stage": "P0",
+      "kind": "result",
+      "ru": "Долина проснулась.",
+      "en": "The valley has awakened.",
+      "uk": "Долина прокинулася."
+    },
+    {
+      "id": "result.lake",
+      "stage": "Full",
+      "kind": "result",
+      "ru": "Второй очаг горит. Путь к высотам открыт.",
+      "en": "The second hearth burns. The path to the heights is open.",
+      "uk": "Друге вогнище горить. Шлях до висот відкрито."
+    },
+    {
+      "id": "result.final",
+      "stage": "Full",
+      "kind": "result",
+      "ru": "Первый луч за долгую зиму. Мир снова дышит.",
+      "en": "The first ray of light in a long winter. The world breathes again.",
+      "uk": "Перший промінь за довгу зиму. Світ знову дихає."
+    },
+    {
+      "id": "objective.gather",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Соберите древесину и камень.",
+      "en": "Gather wood and stone.",
+      "uk": "Зберіть деревину й камінь."
+    },
+    {
+      "id": "objective.campfire",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Постройте костёр.",
+      "en": "Build a campfire.",
+      "uk": "Збудуйте багаття."
+    },
+    {
+      "id": "objective.fuel",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Добавьте древесину в костёр.",
+      "en": "Add wood to the campfire.",
+      "uk": "Додайте деревину до багаття."
+    },
+    {
+      "id": "objective.resin",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Согрейте кусты и соберите смолу.",
+      "en": "Warm the bushes and gather resin.",
+      "uk": "Зігрійте кущі та зберіть смолу."
+    },
+    {
+      "id": "objective.gate",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Растопите лёд в проходе.",
+      "en": "Melt the ice blocking the passage.",
+      "uk": "Розтопіть кригу в проході."
+    },
+    {
+      "id": "objective.seed",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Найдите семя искры.",
+      "en": "Find the Ember Seed.",
+      "uk": "Знайдіть насінину іскри."
+    },
+    {
+      "id": "objective.hearth",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Восстановите древний очаг.",
+      "en": "Restore the ancient hearth.",
+      "uk": "Відновіть давнє вогнище."
+    },
+    {
+      "id": "gameplay.cold",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "В холоде тепло убывает.",
+      "en": "Your warmth fades in the cold.",
+      "uk": "На холоді тепло зменшується."
+    },
+    {
+      "id": "gameplay.frozen",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Нужен источник тепла.",
+      "en": "A heat source is needed.",
+      "uk": "Потрібне джерело тепла."
+    },
+    {
+      "id": "gameplay.gate.open",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Проход открыт. Он больше не замёрзнет.",
+      "en": "The passage is open. It will not freeze shut again.",
+      "uk": "Прохід відкрито. Він більше не замерзне."
+    },
+    {
+      "id": "gameplay.lowheat",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Мало тепла. Найдите огонь.",
+      "en": "Low warmth. Find a fire.",
+      "uk": "Мало тепла. Знайдіть вогонь."
+    },
+    {
+      "id": "gameplay.storm",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Приближается метель. Найдите укрытие.",
+      "en": "A blizzard is approaching. Find shelter.",
+      "uk": "Наближається хуртовина. Знайдіть укриття."
+    },
+    {
+      "id": "gameplay.seed.safe",
+      "stage": "P0",
+      "kind": "gameplay",
+      "ru": "Семя искры останется с вами даже после гибели.",
+      "en": "You keep the Ember Seed even if you perish.",
+      "uk": "Насінина іскри залишиться з вами навіть після загибелі."
+    },
+    {
+      "id": "ui.inspect",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Осмотреть след прошлого",
+      "en": "Examine a trace of the past",
+      "uk": "Оглянути слід минулого"
+    },
+    {
+      "id": "ui.story.auto",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Автоматические сюжетные надписи",
+      "en": "Automatic story captions",
+      "uk": "Автоматичні сюжетні написи"
+    },
+    {
+      "id": "ui.continue",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Продолжить исследование",
+      "en": "Keep exploring",
+      "uk": "Продовжити дослідження"
+    },
+    {
+      "id": "ui.close",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Закрыть",
+      "en": "Close",
+      "uk": "Закрити"
+    },
+    {
+      "id": "ui.wishlist",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Добавить в список желаемого в Steam",
+      "en": "Wishlist on Steam",
+      "uk": "Додати до списку бажаного в Steam"
+    },
+    {
+      "id": "ui.demo.title",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Демо завершено",
+      "en": "Demo complete",
+      "uk": "Демо завершено"
+    },
+    {
+      "id": "ui.demo.body",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Первый очаг восстановлен. Вы можете остаться в долине или продолжить путешествие в полной игре.",
+      "en": "The first hearth is restored. Stay in the valley, or continue your journey in the full game.",
+      "uk": "Перше вогнище відновлено. Ви можете залишитися в долині або продовжити подорож у повній грі."
+    },
+    {
+      "id": "ui.demo.save.notice",
+      "stage": "Demo",
+      "kind": "ui",
+      "ru": "Сохранения этой демоверсии не переносятся в полную игру.",
+      "en": "Saves from this demo do not carry over to the full game.",
+      "uk": "Збереження цієї демоверсії не переносяться до повної гри."
+    },
+    {
+      "id": "ui.credits",
+      "stage": "Full",
+      "kind": "ui",
+      "ru": "Титры",
+      "en": "Credits",
+      "uk": "Титри"
+    },
+    {
+      "id": "ui.skip",
+      "stage": "Full",
+      "kind": "ui",
+      "ru": "Пропустить",
+      "en": "Skip",
+      "uk": "Пропустити"
+    },
+    {
+      "id": "ui.final.title",
+      "stage": "Full",
+      "kind": "ui",
+      "ru": "Первый рассвет",
+      "en": "The First Dawn",
+      "uk": "Перший світанок"
+    },
+    {
+      "id": "ui.final.body",
+      "stage": "Full",
+      "kind": "ui",
+      "ru": "Три очага восстановлены. Вы можете продолжить исследование мира.",
+      "en": "All three hearths are restored. You can keep exploring the world.",
+      "uk": "Усі три вогнища відновлено. Ви можете продовжити дослідження світу."
+    },
+    {
+      "id": "region.valley",
+      "stage": "P0",
+      "kind": "name",
+      "ru": "Долина спящих",
+      "en": "Valley of Sleepers",
+      "uk": "Долина сплячих"
+    },
+    {
+      "id": "region.lake",
+      "stage": "Full",
+      "kind": "name",
+      "ru": "Ледяное озеро",
+      "en": "Frozen Lake",
+      "uk": "Крижане озеро"
+    },
+    {
+      "id": "region.heights",
+      "stage": "Full",
+      "kind": "name",
+      "ru": "Каменные высоты",
+      "en": "Stone Heights",
+      "uk": "Кам’яні висоти"
+    },
+    {
+      "id": "poi.heart",
+      "stage": "Full",
+      "kind": "name",
+      "ru": "Сердце зимы",
+      "en": "Heart of Winter",
+      "uk": "Серце зими"
+    },
+    {
+      "id": "chapter.valley",
+      "stage": "Demo",
+      "kind": "name",
+      "ru": "Под снегом",
+      "en": "Beneath the Snow",
+      "uk": "Під снігом"
+    },
+    {
+      "id": "chapter.lake",
+      "stage": "Full",
+      "kind": "name",
+      "ru": "Запертый огонь",
+      "en": "The Hidden Fire",
+      "uk": "Замкнений вогонь"
+    },
+    {
+      "id": "chapter.heights",
+      "stage": "Full",
+      "kind": "name",
+      "ru": "Первый рассвет",
+      "en": "The First Dawn",
+      "uk": "Перший світанок"
+    },
+    {
+      "id": "objective.lake",
+      "stage": "Full",
+      "kind": "gameplay",
+      "ru": "Восстановите очаг у озера.",
+      "en": "Restore the hearth by the lake.",
+      "uk": "Відновіть вогнище біля озера."
+    },
+    {
+      "id": "objective.final",
+      "stage": "Full",
+      "kind": "gameplay",
+      "ru": "Восстановите Сердце зимы.",
+      "en": "Restore the Heart of Winter.",
+      "uk": "Відновіть Серце зими."
+    },
+    {
+      "id": "menu.roads.continue",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Continue the road",
+      "ru": "Продолжить путь",
+      "uk": "Продовжити шлях"
+    },
+    {
+      "id": "menu.roads.play",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The Forgotten Roads",
+      "ru": "Забытые дороги",
+      "uk": "Забуті дороги"
+    },
+    {
+      "id": "menu.continue",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Continue",
+      "ru": "Продолжить",
+      "uk": "Продовжити"
+    },
+    {
+      "id": "menu.play",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "New game",
+      "ru": "Новая игра",
+      "uk": "Нова гра"
+    },
+    {
+      "id": "menu.settings",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Settings",
+      "ru": "Настройки",
+      "uk": "Налаштування"
+    },
+    {
+      "id": "menu.quit",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Quit to desktop",
+      "ru": "Выйти из игры",
+      "uk": "Вийти з гри"
+    },
+    {
+      "id": "menu.subtitle",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Keep the fire alive. Wake the valley.",
+      "ru": "Сохрани огонь. Разбуди долину.",
+      "uk": "Збережи вогонь. Розбуди долину."
+    },
+    {
+      "id": "menu.language",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Language",
+      "ru": "Язык",
+      "uk": "Мова"
+    },
+    {
+      "id": "language.en",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "English",
+      "ru": "English",
+      "uk": "English"
+    },
+    {
+      "id": "language.ru",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Русский",
+      "ru": "Русский",
+      "uk": "Русский"
+    },
+    {
+      "id": "language.uk",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Українська",
+      "ru": "Українська",
+      "uk": "Українська"
+    },
+    {
+      "id": "settings.display",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Display",
+      "ru": "Экран",
+      "uk": "Екран"
+    },
+    {
+      "id": "settings.mode",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Window mode",
+      "ru": "Режим окна",
+      "uk": "Режим вікна"
+    },
+    {
+      "id": "settings.resolution",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Resolution",
+      "ru": "Разрешение",
+      "uk": "Роздільна здатність"
+    },
+    {
+      "id": "settings.fps",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Frame rate limit",
+      "ru": "Лимит кадров",
+      "uk": "Обмеження частоти кадрів"
+    },
+    {
+      "id": "settings.audio",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Audio",
+      "ru": "Звук",
+      "uk": "Звук"
+    },
+    {
+      "id": "settings.volume",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Master volume",
+      "ru": "Общая громкость",
+      "uk": "Загальна гучність"
+    },
+    {
+      "id": "settings.back",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Back",
+      "ru": "Назад",
+      "uk": "Назад"
+    },
+    {
+      "id": "settings.defaults",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Defaults",
+      "ru": "По умолчанию",
+      "uk": "Типові"
+    },
+    {
+      "id": "settings.revert",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Revert",
+      "ru": "Отменить",
+      "uk": "Скасувати"
+    },
+    {
+      "id": "settings.apply",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Apply",
+      "ru": "Применить",
+      "uk": "Застосувати"
+    },
+    {
+      "id": "pause.title",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Paused",
+      "ru": "Пауза",
+      "uk": "Пауза"
+    },
+    {
+      "id": "pause.resume",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Resume",
+      "ru": "Продолжить",
+      "uk": "Продовжити"
+    },
+    {
+      "id": "pause.profile",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Cold tuning: {0}",
+      "ru": "Профиль холода: {0}",
+      "uk": "Профіль холоду: {0}"
+    },
+    {
+      "id": "pause.save",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Save game",
+      "ru": "Сохранить игру",
+      "uk": "Зберегти гру"
+    },
+    {
+      "id": "pause.load",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Load save",
+      "ru": "Загрузить игру",
+      "uk": "Завантажити гру"
+    },
+    {
+      "id": "pause.restart",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Restart valley",
+      "ru": "Начать долину заново",
+      "uk": "Почати долину спочатку"
+    },
+    {
+      "id": "pause.menu",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Main menu",
+      "ru": "Главное меню",
+      "uk": "Головне меню"
+    },
+    {
+      "id": "pause.leave",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Leave the valley?",
+      "ru": "Покинуть долину?",
+      "uk": "Покинути долину?"
+    },
+    {
+      "id": "pause.unsaved",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Unsaved progress will be lost.",
+      "ru": "Несохранённый прогресс пропадёт.",
+      "uk": "Незбережений прогрес буде втрачено."
+    },
+    {
+      "id": "pause.stay",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Stay in the valley",
+      "ru": "Остаться в долине",
+      "uk": "Залишитися в долині"
+    },
+    {
+      "id": "pause.return",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Return to main menu",
+      "ru": "Выйти в главное меню",
+      "uk": "Вийти до головного меню"
+    },
+    {
+      "id": "save.loading",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Loading…",
+      "ru": "Загрузка…",
+      "uk": "Завантаження…"
+    },
+    {
+      "id": "save.saving",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Saving…",
+      "ru": "Сохранение…",
+      "uk": "Збереження…"
+    },
+    {
+      "id": "save.loaded",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Game loaded.",
+      "ru": "Игра загружена.",
+      "uk": "Гру завантажено."
+    },
+    {
+      "id": "save.saved",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Game saved.",
+      "ru": "Игра сохранена.",
+      "uk": "Гру збережено."
+    },
+    {
+      "id": "save.missing",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "No saved game.",
+      "ru": "Сохранение не найдено.",
+      "uk": "Збереження не знайдено."
+    },
+    {
+      "id": "save.load.failure",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Could not load the save.",
+      "ru": "Не удалось загрузить сохранение.",
+      "uk": "Не вдалося завантажити збереження."
+    },
+    {
+      "id": "save.write.failure",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Could not save. Existing files were kept.",
+      "ru": "Не удалось сохранить. Старые файлы сохранены.",
+      "uk": "Не вдалося зберегти гру. Попередні файли збережено."
+    },
+    {
+      "id": "hud.health",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Health {0}{1}",
+      "ru": "Здоровье {0}{1}",
+      "uk": "Здоров’я {0}{1}"
+    },
+    {
+      "id": "hud.warmth",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Warmth {0} · {1}",
+      "ru": "Тепло {0} · {1}",
+      "uk": "Тепло {0} · {1}"
+    },
+    {
+      "id": "hud.warm",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "warm",
+      "ru": "тепло",
+      "uk": "тепло"
+    },
+    {
+      "id": "hud.cold",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "cold",
+      "ru": "холодно",
+      "uk": "холодно"
+    },
+    {
+      "id": "hud.freezing",
+      "stage": "P0",
+      "kind": "interface",
+      "en": " · freezing",
+      "ru": " · замерзание",
+      "uk": " · замерзання"
+    },
+    {
+      "id": "hud.pulse.cooldown",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Pulse [Space]: {0:0.0}s",
+      "ru": "Импульс [Пробел]: {0:0.0} с",
+      "uk": "Імпульс [Пробіл]: {0:0.0} с"
+    },
+    {
+      "id": "hud.pulse.ready",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Pulse [Space]: ready ({0} warmth)",
+      "ru": "Импульс [Пробел]: готов ({0} тепла)",
+      "uk": "Імпульс [Пробіл]: готовий ({0} тепла)"
+    },
+    {
+      "id": "hud.stock",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Wood {0}   Stone {1}   Resin {2}",
+      "ru": "Дерево {0}   Камень {1}   Смола {2}",
+      "uk": "Деревина {0}   Камінь {1}   Смола {2}"
+    },
+    {
+      "id": "hud.day",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Day",
+      "ru": "День",
+      "uk": "День"
+    },
+    {
+      "id": "hud.night",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Night",
+      "ru": "Ночь",
+      "uk": "Ніч"
+    },
+    {
+      "id": "hud.calm",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Calm",
+      "ru": "Ясно",
+      "uk": "Ясно"
+    },
+    {
+      "id": "hud.warning",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Blizzard in {0}s",
+      "ru": "Метель через {0} с",
+      "uk": "Хуртовина за {0} с"
+    },
+    {
+      "id": "hud.storm",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Blizzard {0}s",
+      "ru": "Метель {0} с",
+      "uk": "Хуртовина {0} с"
+    },
+    {
+      "id": "hud.profile",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "tuning {0}",
+      "ru": "профиль {0}",
+      "uk": "профіль {0}"
+    },
+    {
+      "id": "hud.start",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Gather wood and stone near the spark. Press B to build a campfire.",
+      "ru": "Собери дерево и камень у искры. Нажми B, чтобы построить костёр.",
+      "uk": "Збери деревину й камінь біля іскри. Натисни B, щоб збудувати багаття."
+    },
+    {
+      "id": "hud.controls",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[B] build  [E] interact  [LMB] attack  [Space] pulse  [Tab] bag  [Esc] pause",
+      "ru": "[B] строить  [E] действие  [ЛКМ] удар  [Пробел] импульс  [Tab] сумка  [Esc] пауза",
+      "uk": "[B] будувати  [E] дія  [ЛКМ] удар  [Пробіл] імпульс  [Tab] торба  [Esc] пауза"
+    },
+    {
+      "id": "hud.explore",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Keep exploring the valley.",
+      "ru": "Продолжай исследовать долину.",
+      "uk": "Продовжуй досліджувати долину."
+    },
+    {
+      "id": "hud.place",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "place with LMB",
+      "ru": "поставить ЛКМ",
+      "uk": "поставити ЛКМ"
+    },
+    {
+      "id": "hud.build",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Build: {0} ({1}) — {2}",
+      "ru": "Строительство: {0} ({1}) — {2}",
+      "uk": "Будівництво: {0} ({1}) — {2}"
+    },
+    {
+      "id": "hud.build.keys",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[1] Campfire  [2] Lantern  [R] rotate  [RMB/B] cancel",
+      "ru": "[1] Костёр  [2] Фонарь  [R] поворот  [ПКМ/B] отменить",
+      "uk": "[1] Багаття  [2] Ліхтар  [R] обертати  [ПКМ/B] скасувати"
+    },
+    {
+      "id": "item.wood",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Wood",
+      "ru": "Дерево",
+      "uk": "Деревина"
+    },
+    {
+      "id": "item.stone",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Stone",
+      "ru": "Камень",
+      "uk": "Камінь"
+    },
+    {
+      "id": "item.resin",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Resin",
+      "ru": "Смола",
+      "uk": "Смола"
+    },
+    {
+      "id": "item.ember_seed",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Ember Seed",
+      "ru": "Семя Искры",
+      "uk": "Насінина Іскри"
+    },
+    {
+      "id": "building.campfire",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Campfire",
+      "ru": "Костёр",
+      "uk": "Багаття"
+    },
+    {
+      "id": "building.lantern",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Lantern",
+      "ru": "Фонарь",
+      "uk": "Ліхтар"
+    },
+    {
+      "id": "build.outside",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Outside the valley",
+      "ru": "Вне долины",
+      "uk": "За межами долини"
+    },
+    {
+      "id": "build.distance",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Too far",
+      "ru": "Слишком далеко",
+      "uk": "Надто далеко"
+    },
+    {
+      "id": "build.player",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Step aside",
+      "ru": "Отойди в сторону",
+      "uk": "Відійди вбік"
+    },
+    {
+      "id": "build.blocked",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Blocked",
+      "ru": "Место занято",
+      "uk": "Місце зайняте"
+    },
+    {
+      "id": "build.need",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Need {0}",
+      "ru": "Нужно: {0}",
+      "uk": "Потрібно: {0}"
+    },
+    {
+      "id": "build.failure",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Cannot build {0}: {1}.",
+      "ru": "Не удаётся построить {0}: {1}.",
+      "uk": "Не вдалося збудувати {0}: {1}."
+    },
+    {
+      "id": "build.success",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Built: {0}. Press E to light it.",
+      "ru": "Построено: {0}. Нажми E, чтобы разжечь.",
+      "uk": "Збудовано: {0}. Натисни E, щоб розпалити."
+    },
+    {
+      "id": "interaction.gather",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Gather {0} ×{1}",
+      "ru": "[E] Собрать {0} ×{1}",
+      "uk": "[E] Зібрати {0} ×{1}"
+    },
+    {
+      "id": "interaction.frozen",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Frozen: {0}. Warm this spot with a fire.",
+      "ru": "Замёрзший ресурс: {0}. Согрей это место огнём.",
+      "uk": "Замерзлий ресурс: {0}. Зігрій це місце вогнем."
+    },
+    {
+      "id": "interaction.full",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Inventory full.",
+      "ru": "Сумка полна.",
+      "uk": "Торба повна."
+    },
+    {
+      "id": "interaction.pickup",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Pick up {0}",
+      "ru": "[E] Подобрать {0}",
+      "uk": "[E] Підібрати {0}"
+    },
+    {
+      "id": "interaction.seed",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Take the Ember Seed",
+      "ru": "[E] Взять Семя Искры",
+      "uk": "[E] Взяти Насінину Іскри"
+    },
+    {
+      "id": "interaction.seed.taken",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Take the Ember Seed to the Ancient Hearth.",
+      "ru": "Отнеси Семя Искры к Древнему очагу.",
+      "uk": "Віднеси Насінину Іскри до Стародавнього вогнища."
+    },
+    {
+      "id": "interaction.hearth",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Restore the Ancient Hearth (5 stone, 3 resin, seed)",
+      "ru": "[E] Пробудить Древний очаг (5 камней, 3 смолы, семя)",
+      "uk": "[E] Пробудити Стародавнє вогнище (5 каменів, 3 смоли, насінина)"
+    },
+    {
+      "id": "interaction.hearth.need",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Ancient Hearth needs: {0}",
+      "ru": "Древнему очагу нужно: {0}",
+      "uk": "Стародавньому вогнищу потрібно: {0}"
+    },
+    {
+      "id": "interaction.hearth.awake",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The Ancient Hearth awakens.",
+      "ru": "Древний очаг пробуждается.",
+      "uk": "Стародавнє вогнище прокидається."
+    },
+    {
+      "id": "interaction.ignite",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Light {0} (1 wood + {1:0} warmth)",
+      "ru": "[E] Розжиг: {0} (1 дерево + {1:0} тепла)",
+      "uk": "[E] Розпалити: {0} (1 деревина + {1:0} тепла)"
+    },
+    {
+      "id": "interaction.ignite.cold",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Too cold to light {0}. Need {1:0} warmth.",
+      "ru": "Холодно для розжига: {0}. Нужно {1:0} тепла.",
+      "uk": "Холодно для розпалювання: {0}. Потрібно {1:0} тепла."
+    },
+    {
+      "id": "interaction.fuel",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Add wood to {0} (+{1:0}s) — {2}",
+      "ru": "[E] Подложить дерево: {0} (+{1:0} с) — {2}",
+      "uk": "[E] Додати деревину: {0} (+{1:0} с) — {2}"
+    },
+    {
+      "id": "interaction.fuel.time",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "{0}s of fuel",
+      "ru": "Топливо: {0} с",
+      "uk": "Паливо: {0} с"
+    },
+    {
+      "id": "interaction.fuel.unlit",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "unlit",
+      "ru": "погас",
+      "uk": "згасло"
+    },
+    {
+      "id": "interaction.fuel.full",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "{0}: fuel full ({1}s)",
+      "ru": "{0}: топливо полное ({1} с)",
+      "uk": "{0}: повний запас палива ({1} с)"
+    },
+    {
+      "id": "interaction.wood.need",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Need 1 wood.",
+      "ru": "Нужно 1 дерево.",
+      "uk": "Потрібна 1 деревина."
+    },
+    {
+      "id": "interaction.pulse.cold",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Too cold to pulse.",
+      "ru": "Слишком холодно для импульса.",
+      "uk": "Надто холодно для імпульсу."
+    },
+    {
+      "id": "event.death.drop",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Your flame faded. You left {0} where you fell.",
+      "ru": "Искра угасла. На месте гибели осталось: {0}.",
+      "uk": "Іскра згасла. На місці загибелі залишилося: {0}."
+    },
+    {
+      "id": "event.death",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Your flame rekindled at the checkpoint.",
+      "ru": "Искра вновь зажглась у очага.",
+      "uk": "Іскра знову запалилася біля вогнища."
+    },
+    {
+      "id": "event.storm",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The blizzard is here. Stay near fire.",
+      "ru": "Началась метель. Держись ближе к огню.",
+      "uk": "Почалася хуртовина. Тримайся ближче до вогню."
+    },
+    {
+      "id": "event.storm.end",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The storm has passed.",
+      "ru": "Метель миновала.",
+      "uk": "Хуртовина вщухла."
+    },
+    {
+      "id": "event.mote",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "A snow spirit breaks free.",
+      "ru": "Снежный дух освободился.",
+      "uk": "Сніговий дух звільнився."
+    },
+    {
+      "id": "settings.story",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Story captions",
+      "ru": "Сюжетные подписи",
+      "uk": "Сюжетні підписи"
+    },
+    {
+      "id": "form.denied.human",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Human hands are needed. Wait for dawn or take human form at the hearth.",
+      "ru": "Нужны человеческие руки. Дождись рассвета или прими человеческий облик у очага.",
+      "uk": "Потрібні людські руки. Дочекайся світанку або прийми людську подобу біля вогнища."
+    },
+    {
+      "id": "form.denied.spirit",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Only the spirit can do this. Night will show the way.",
+      "ru": "Это под силу только духу. Ночь покажет путь.",
+      "uk": "Це до снаги лише духові. Ніч покаже шлях."
+    },
+    {
+      "id": "form.denied.transforming",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Wait: the shape is still changing.",
+      "ru": "Подожди: облик ещё меняется.",
+      "uk": "Зачекай: подоба ще змінюється."
+    },
+    {
+      "id": "form.prompt.human",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "{0} (human hands)",
+      "ru": "{0} (нужны руки человека)",
+      "uk": "{0} (потрібні людські руки)"
+    },
+    {
+      "id": "hud.roads.stock",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Wood {0}   Stone {1}",
+      "ru": "Дерево {0}   Камень {1}",
+      "uk": "Дерево {0}   Камінь {1}"
+    },
+    {
+      "id": "hud.roads.controls",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] interact  [F] hearth choice  [LMB] tool / attack  [Space] spirit pulse  [Tab] bag  [Esc] pause",
+      "ru": "[E] действие  [F] выбор у очага  [ЛКМ] инструмент / удар  [Пробел] импульс духа  [Tab] сумка  [Esc] пауза",
+      "uk": "[E] дія  [F] вибір біля вогнища  [ЛКМ] інструмент / удар  [Пробіл] імпульс духа  [Tab] торба  [Esc] пауза"
+    },
+    {
+      "id": "hud.pulse.free",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Pulse [Space]: ready",
+      "ru": "Импульс [Пробел]: готов",
+      "uk": "Імпульс [Пробіл]: готовий"
+    },
+    {
+      "id": "story.first_shift",
+      "stage": "P0",
+      "kind": "story",
+      "ru": "Фонарь погас. Но свет остался в тебе.",
+      "en": "The lantern went out. Its light stayed with you.",
+      "uk": "Ліхтар згас. Та світло залишилося в тобі."
+    },
+    {
+      "id": "event.hearth.lit",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The hearth catches. Inside the house you stay human through the night.",
+      "ru": "Очаг разгорелся. В доме ты останешься человеком всю ночь.",
+      "uk": "Вогнище розгорілося. У домі ти лишишся людиною всю ніч."
+    },
+    {
+      "id": "hud.shelter",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Shelter · hearth {0}s",
+      "ru": "Убежище · очаг {0} с",
+      "uk": "Притулок · вогнище {0} с"
+    },
+    {
+      "id": "hud.shelter.out",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Shelter · the hearth is out",
+      "ru": "Убежище · очаг погас",
+      "uk": "Притулок · вогнище згасло"
+    },
+    {
+      "id": "interaction.hearth.fuel",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Add wood to the hearth (+{0}s, {1}s left)",
+      "ru": "[E] Подбросить дрова (+{0} с, осталось {1} с)",
+      "uk": "[E] Підкинути дрова (+{0} с, лишилося {1} с)"
+    },
+    {
+      "id": "interaction.hearth.relight",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "[E] Relight the hearth with wood (+{0}s)",
+      "ru": "[E] Снова разжечь очаг дровами (+{0} с)",
+      "uk": "[E] Знову розпалити вогнище дровами (+{0} с)"
+    },
+    {
+      "id": "interaction.hearth.full",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The hearth is full ({0}s)",
+      "ru": "Очаг полон ({0} с)",
+      "uk": "Вогнище повне ({0} с)"
+    },
+    {
+      "id": "interaction.hearth.out",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The hearth is out: light it to take human form.",
+      "ru": "Очаг погас: разожги его, чтобы принять человеческий облик.",
+      "uk": "Вогнище згасло: розпали його, щоб прийняти людську подобу."
+    },
+    {
+      "id": "interaction.hearth.day",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "By day the sun holds your human shape.",
+      "ru": "Днём солнце удерживает человеческий облик.",
+      "uk": "Удень сонце тримає людську подобу."
+    },
+    {
+      "id": "story.awake",
+      "stage": "P0",
+      "kind": "story",
+      "ru": "Кажется, здесь когда-то проходила дорога.",
+      "en": "A road once ran through here.",
+      "uk": "Здається, тут колись пролягала дорога."
+    },
+    {
+      "id": "story.bridge.echo",
+      "stage": "P0",
+      "kind": "story",
+      "ru": "Он всё ещё пытается перейти на другой берег.",
+      "en": "He is still trying to reach the other side.",
+      "uk": "Він досі намагається дістатися іншого берега."
+    },
+    {
+      "id": "story.bridge.done",
+      "stage": "P0",
+      "kind": "story",
+      "ru": "Сегодня дорога ведёт дальше.",
+      "en": "Today, the road leads onward.",
+      "uk": "Сьогодні дорога веде далі."
+    },
+    {
+      "id": "ui.form.human",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Человек",
+      "en": "Human",
+      "uk": "Людина"
+    },
+    {
+      "id": "ui.form.spirit",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Дух",
+      "en": "Spirit",
+      "uk": "Дух"
+    },
+    {
+      "id": "ui.phase.day",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "День",
+      "en": "Day",
+      "uk": "День"
+    },
+    {
+      "id": "ui.phase.dusk",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Сумерки",
+      "en": "Dusk",
+      "uk": "Сутінки"
+    },
+    {
+      "id": "ui.phase.night",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Ночь",
+      "en": "Night",
+      "uk": "Ніч"
+    },
+    {
+      "id": "ui.warn.dusk",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Сумерки. Вне укрытия облик изменится.",
+      "en": "Dusk. Your form will change outside shelter.",
+      "uk": "Сутінки. Поза укриттям подоба зміниться."
+    },
+    {
+      "id": "ui.warn.unprotected",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "В темноте человеческий облик исчезнет.",
+      "en": "In the dark, your human form will fade.",
+      "uk": "У темряві людська подоба зникне."
+    },
+    {
+      "id": "ui.warn.hearth_out",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Очаг погас. Человеческий облик больше не защищён.",
+      "en": "The hearth has gone out. Your human form is no longer protected.",
+      "uk": "Вогнище згасло. Людська подоба більше не захищена."
+    },
+    {
+      "id": "ui.info.sanctuary",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Очаг удерживает твой облик.",
+      "en": "The hearth sustains your form.",
+      "uk": "Вогнище утримує твою подобу."
+    },
+    {
+      "id": "ui.info.spirit",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Ты видишь следы, которых не видел днём.",
+      "en": "You can see trails hidden by daylight.",
+      "uk": "Ти бачиш сліди, приховані денним світлом."
+    },
+    {
+      "id": "ui.action.ignite",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Разжечь очаг",
+      "en": "Light hearth",
+      "uk": "Розпалити вогнище"
+    },
+    {
+      "id": "ui.action.human",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Принять человеческий облик",
+      "en": "Take human form",
+      "uk": "Прийняти людську подобу"
+    },
+    {
+      "id": "ui.action.spirit",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Принять облик духа",
+      "en": "Take spirit form",
+      "uk": "Прийняти подобу духа"
+    },
+    {
+      "id": "ui.error.sanctuary_required",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Нужен действующий очаг в укрытии.",
+      "en": "You need a lit hearth inside a shelter.",
+      "uk": "Потрібне запалене вогнище в укритті."
+    },
+    {
+      "id": "quest.q01.title",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "Потерянная переправа",
+      "en": "The Lost Crossing",
+      "uk": "Втрачена переправа"
+    },
+    {
+      "id": "quest.q01.start",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "Старая переправа разрушена. Кто-то разобрал её механизм.",
+      "en": "The old crossing is broken. Someone removed its mechanism.",
+      "uk": "Стара переправа зруйнована. Хтось розібрав її механізм."
+    },
+    {
+      "id": "quest.q01.obj_echo",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "Ночью осмотри след у каменной плиты возле моста в облике духа.",
+      "en": "At night, inspect the trail by the stone slab near the bridge in spirit form.",
+      "uk": "Уночі оглянь слід біля кам’яної плити коло мосту в подобі духа."
+    },
+    {
+      "id": "quest.q01.obj_cache",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "Вернись к плите в человеческом облике и достань деталь моста.",
+      "en": "Return to the slab in human form and retrieve the bridge part.",
+      "uk": "Повернися до плити в людській подобі та дістань деталь мосту."
+    },
+    {
+      "id": "quest.q01.obj_repair",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "Почини мост у старого механизма.",
+      "en": "Repair the bridge at its old mechanism.",
+      "uk": "Полагодь міст біля старого механізму."
+    },
+    {
+      "id": "quest.q01.blocked",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "Плита сдвигается, но непонятно, с какой стороны её поддеть.",
+      "en": "The slab shifts, but it is unclear where to lever it up.",
+      "uk": "Плита хитається, та незрозуміло, з якого боку її підважити."
+    },
+    {
+      "id": "quest.q01.repeat",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "След можно будет увидеть следующей ночью.",
+      "en": "The trail will be visible again next night.",
+      "uk": "Слід можна буде побачити наступної ночі."
+    },
+    {
+      "id": "quest.q01.done",
+      "stage": "P0",
+      "kind": "quest",
+      "ru": "Переправа восстановлена. Другой берег теперь доступен.",
+      "en": "The crossing is restored. The far bank is now open.",
+      "uk": "Переправу відновлено. Інший берег тепер доступний."
+    },
+    {
+      "id": "ui.action.remember",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Запомнить след",
+      "en": "Remember trail",
+      "uk": "Запам’ятати слід"
+    },
+    {
+      "id": "ui.action.inspect",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Осмотреть",
+      "en": "Inspect",
+      "uk": "Оглянути"
+    },
+    {
+      "id": "ui.action.open",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Открыть",
+      "en": "Open",
+      "uk": "Відкрити"
+    },
+    {
+      "id": "ui.action.restore",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Восстановить",
+      "en": "Restore",
+      "uk": "Відновити"
+    },
+    {
+      "id": "ui.info.remembered",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Место запомнено.",
+      "en": "Place remembered.",
+      "uk": "Місце запам’ятовано."
+    },
+    {
+      "id": "ui.info.dawn_marked",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Отметка осталась. Вернись сюда человеком.",
+      "en": "The mark remains. Return here in human form.",
+      "uk": "Позначка залишилася. Повернися сюди людиною."
+    },
+    {
+      "id": "ui.error.spirit_required",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Этот след виден только духу.",
+      "en": "Only a spirit can read this trail.",
+      "uk": "Цей слід бачить лише дух."
+    },
+    {
+      "id": "ui.error.materials",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Не хватает материалов.",
+      "en": "Not enough materials.",
+      "uk": "Бракує матеріалів."
+    },
+    {
+      "id": "ui.error.already_taken",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Здесь больше ничего нет.",
+      "en": "There is nothing else here.",
+      "uk": "Тут більше нічого немає."
+    },
+    {
+      "id": "ui.quest.new",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Новая запись: {0}",
+      "en": "New entry: {0}",
+      "uk": "Новий запис: {0}"
+    },
+    {
+      "id": "ui.quest.updated",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Цель обновлена",
+      "en": "Objective updated",
+      "uk": "Ціль оновлено"
+    },
+    {
+      "id": "ui.quest.completed",
+      "stage": "P0",
+      "kind": "ui",
+      "ru": "Завершено: {0}",
+      "en": "Completed: {0}",
+      "uk": "Завершено: {0}"
+    },
+    {
+      "id": "item.bridge_part",
+      "stage": "P0",
+      "kind": "item",
+      "ru": "Деталь моста",
+      "en": "Bridge Part",
+      "uk": "Деталь мосту"
+    },
+    {
+      "id": "hud.prompt.e",
+      "stage": "P0",
+      "kind": "interface",
+      "ru": "[E] {0}",
+      "en": "[E] {0}",
+      "uk": "[E] {0}"
+    },
+    {
+      "id": "hud.prompt.f",
+      "stage": "P0",
+      "kind": "interface",
+      "ru": "[F] {0}",
+      "en": "[F] {0}",
+      "uk": "[F] {0}"
+    },
+    {
+      "id": "hud.prompt.cost",
+      "stage": "P0",
+      "kind": "interface",
+      "ru": "{0} · {1}",
+      "en": "{0} · {1}",
+      "uk": "{0} · {1}"
+    },
+    {
+      "id": "form.prompt.spirit",
+      "stage": "P0",
+      "kind": "interface",
+      "ru": "{0} (только дух)",
+      "en": "{0} (spirit only)",
+      "uk": "{0} (лише дух)"
+    },
+    {
+      "id": "event.item.got",
+      "stage": "P0",
+      "kind": "interface",
+      "ru": "Получено: {0}.",
+      "en": "Received: {0}.",
+      "uk": "Отримано: {0}."
+    }
+  ]
+}
