@@ -27,7 +27,7 @@
   persist the resulting references in editable Unity assets.
 - Use assets already in the project first. Only when nothing there fits, look for free assets with a confirmed license
   that match the game's visual style, and download those that fit well. Register every added pack in
-  the [GDD asset registry](Docs/Design/GDD.md#21-реестр-сторонних-ассетов) with its source, version and license.
+  the [GDD asset registry](Docs/Design/GDD.md#21-third-party-asset-registry) with its source, version and license.
 - Build all UI (HUD, menus, prompts, debug overlays) with UI Toolkit (UXML/USS, `UIDocument`). Do not use uGUI or IMGUI.
 - Author UI layouts in UXML/USS and assemble GameObject hierarchies in Unity scenes and prefabs ahead of time.
   Save the authored assets and their references in version control. Runtime code binds data and actions, switches

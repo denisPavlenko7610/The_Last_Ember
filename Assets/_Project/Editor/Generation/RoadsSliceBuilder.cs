@@ -31,6 +31,7 @@ namespace LastEmber.Editor.Generation
 		private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Characters/Player_Roads.prefab";
 		private const string CameraPrefabPath = "Assets/_Project/Prefabs/Gameplay/RoadsCamera.prefab";
 		private const string HudPrefabPath = "Assets/_Project/Prefabs/UI/Hud_Roads.prefab";
+		private const string LootBagPrefabPath = "Assets/_Project/Prefabs/Gameplay/LootBag.prefab";
 
 		[MenuItem("Last Ember/Forgotten Roads/Build Roads P0 Slice")]
 		public static void BuildSlice()
@@ -183,6 +184,47 @@ namespace LastEmber.Editor.Generation
 					var capsule = trunk.AddComponent<CapsuleCollider>();
 					capsule.radius = 0.35f;
 					capsule.height = 2f;
+				}
+				// Rocks the character cannot step over; bushes and grass stay walkable.
+				foreach (Transform rock in forest.Cast<Transform>().Where(t => t.name.StartsWith("Rock_")))
+				{
+					Renderer shape = rock.GetComponentInChildren<Renderer>();
+					if (shape != null && shape.bounds.size.y >= 0.6f)
+					{
+						Solidify(rock);
+					}
+				}
+			}
+
+			// Ruins, the lone pillar and the cabin yard props are solid; the broken floor tiles stay walkable.
+			Transform ruins = world.Find("Ruins");
+			foreach (Transform part in ruins.Cast<Transform>().Where(t => !t.name.StartsWith("floor_tile")))
+			{
+				Solidify(part);
+			}
+			Solidify(world.Find("pillar_decorated"));
+			Transform cabinProps = world.Find("Cabin");
+			foreach (Transform prop in cabinProps.Cast<Transform>().Where(t => t.name is "wheelbarrow" or "Wood_Log_B"
+				         or "Wood_Log_Stack" or "barrel_large"))
+			{
+				Solidify(prop);
+			}
+
+			// The campfire ring is one round obstacle so the character walks around the flames, not through them.
+			GameObject fireRing = Child(blockers, "Campfire", world.Find("Campfire").position + Vector3.up);
+			var ring = fireRing.AddComponent<CapsuleCollider>();
+			ring.radius = 0.7f;
+			ring.height = 2f;
+		}
+
+		/// <summary>Fits a box collider to every mesh of a decorative prop in its own (rotated) frame.</summary>
+		private static void Solidify(Transform prop)
+		{
+			foreach (MeshFilter mesh in prop.GetComponentsInChildren<MeshFilter>(true))
+			{
+				if (mesh.sharedMesh != null && mesh.GetComponent<Collider>() == null)
+				{
+					mesh.gameObject.AddComponent<BoxCollider>();
 				}
 			}
 		}
@@ -375,6 +417,10 @@ namespace LastEmber.Editor.Generation
 			Set(player, "_visual", rig.SpiritVisual);
 			Set(player, "_forms", forms);
 			Set(player, "_pulseBurst", pulse);
+			// Death drops part of the bag (GDD §8.3); without the prefab the dropped items would be lost.
+			LootBag lootBag = AssetDatabase.LoadAssetAtPath<LootBag>(LootBagPrefabPath)
+				?? throw new System.InvalidOperationException($"Missing {LootBagPrefabPath}; run the valley asset build first.");
+			Set(player, "_lootBagPrefab", lootBag);
 			Set(player, "_zoomLimits", new Vector2(4.5f, 9f));
 			// The player and its camera are prefabs; the links between them are scene overrides of the two instances.
 			SaveAndConnect(cameraGo, CameraPrefabPath);

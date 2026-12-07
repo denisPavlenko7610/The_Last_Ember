@@ -607,6 +607,7 @@ namespace LastEmber.Editor.Generation
 			var cameraData = cameraGo.AddComponent<UniversalAdditionalCameraData>();
 			cameraData.renderPostProcessing = true;
 			cameraData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+			cameraGo.AddComponent<AudioListener>();
 			var rig = cameraGo.AddComponent<StrategyCamera>();
 			Vector3 focus = root.transform.position;
 			Set(rig, "_mapBounds", new Rect(0f, 0f, Size, Size));
