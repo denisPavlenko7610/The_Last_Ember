@@ -1,66 +1,66 @@
-# Codex — интеграция истории и текстов The Forgotten Roads
+# Codex — integrating the story and texts of The Forgotten Roads
 
-## Задание для текущего этапа
+## Assignment for the current stage
 
-Изучи GDD 0.6 и Docs/Narrative/00_README.md, 01–06. Не начинай отдельную сюжетную инфраструктуру. Аудит фактического состояния и существующей локализации обязателен. Сохрани R01–R06, рабочие сцены, stable ID, UI Toolkit, VContainer, PlayerRoot, сейвы и код The Long Night. Источник механик — GDD, источник новых формулировок — каталог. Не импортировать устаревший канон Last Ember. Не создавать диалоговый фреймворк, граф квестов, универсальный scripting language, озвучку, новую систему сейвов или отдельный сюжетный проект.
+Study GDD 0.6 and Docs/Narrative/00_README.md, 01–06. Do not start a separate story infrastructure. An audit of the actual state and the existing localization is mandatory. Keep R01–R06, the working scenes, stable IDs, UI Toolkit, VContainer, PlayerRoot, saves and The Long Night code. The source of mechanics is the GDD; the source of new wording is the catalog. Do not import the outdated Last Ember canon. Do not create a dialogue framework, a quest graph, a universal scripting language, voice-over, a new save system or a separate story project.
 
-### N00 — сверка локализации (в рамках ближайшей R-задачи)
+### N00 — localization reconciliation (within the nearest R task)
 
-1. Найди фактические таблицы локализации, механизмы уведомлений и journal/objective UI. Проверь текущий статус R01–R06. Если система уже работает, используй её. Не утверждай, что компоненты существуют только потому, что они названы в документации.
-2. Сопоставь восемь `story.*` ключей GDD §2.3, существующие функциональные строки и новые ключи. Составь mapping old/new → actual ID, не менять существующие ID молча.
-3. Прочитай каталог как UTF-8, проверь ключи, языки, наборы аргументов, стадии, контексты. Импортируй только P0-строки, реально используемые текущей задачей. Для первых проверок допустима небольшая таблица или существующий способ; не писать генератор/автоматический importer, пока нет повторяемой необходимости.
-4. Не клади весь JSON вместе с `context` и Full-спойлерами в публичную сборку. `Docs` — исходная документация, не runtime. Не использовать Resources как универсальный каталог.
-5. Запиши что сделано, какие строки уже есть, какие ещё не подключены. Продолжай текущую утверждённую R-задачу, не переписывай очередь.
+1. Find the actual localization tables, notification mechanisms and journal/objective UI. Check the current status of R01–R06. If a system already works, use it. Do not claim components exist just because they are named in the documentation.
+2. Map the eight `story.*` keys of GDD §2.3, the existing functional strings and the new keys. Build an old/new → actual ID mapping; do not change existing IDs silently.
+3. Read the catalog as UTF-8; check keys, languages, argument sets, stages, contexts. Import only the P0 strings actually used by the current task. For the first checks a small table or the existing method is acceptable; do not write a generator/automatic importer until there is a recurring need.
+4. Do not put the whole JSON with `context` and Full spoilers into a public build. `Docs` is source documentation, not runtime. Do not use Resources as a universal catalog.
+5. Record what was done, which strings already exist and which are not yet connected. Continue the current approved R task; do not rewrite the queue.
 
-### N01 — R02/R03: форма и ясные подсказки
+### N01 — R02/R03: form and clear hints
 
-Подключи только `story.awake`, `story.first_shift`, `ui.warn.dusk`, `ui.warn.unprotected`, `ui.warn.hearth_out`, `ui.info.sanctuary`, `ui.info.spirit`, подсказки Human/Spirit и причины отказов по готовности механик. Выбери одну атмосферную фразу при первом превращении, не накладывай все сразу. Погашенный огонь и выход из укрытия — одно авторитетное состояние grace period; при отмене скрыть устаревшее предупреждение. Открытая дверь влияет на врагов, не на формальное закрепление оболочки по GDD. Не менять правила ради текста.
+Connect only `story.awake`, `story.first_shift`, `ui.warn.dusk`, `ui.warn.unprotected`, `ui.warn.hearth_out`, `ui.info.sanctuary`, `ui.info.spirit`, the Human/Spirit hints and refusal reasons as the mechanics become ready. Choose one atmospheric line for the first transformation; do not stack them all at once. An extinguished fire and leaving the shelter are one authoritative grace-period state; on cancel, hide the outdated warning. An open door affects enemies, not the formal fixing of the shell per the GDD. Do not change rules for the sake of text.
 
-Приёмка: игрок различает день/ночь/облик, понимает как остаться человеком и как принять духа; запрещённое действие сообщает конкретную причину; изменение языка не сбрасывает форму, предметы или квесты. Не показывать `ui.form.verdant`/Stone как доступные до открытия.
+Acceptance: the player distinguishes day/night/shape, understands how to stay human and how to take the spirit form; a forbidden action reports a concrete reason; changing language does not reset the form, items or quests. Do not show `ui.form.verdant`/Stone as available before they are unlocked.
 
-### N02 — R04: Q01 полностью от следа до моста
+### N02 — R04: Q01 fully from the track to the bridge
 
-Реализуй только Q01 из 02_QUEST_BIBLE.md. Используй простые состояния available/remembered/part_obtained/restored и фактические IDs. Стабильный след существует после ухода призрака, повторяется при пропуске ночи. Отметка сохраняется на рассвете. Функциональная цель указывает место даже без чтения lore. Подсказка плиты до следа, получение детали и ремонт показываются по действительному состоянию. Мост становится проходимым лишь после успешного ремонта. Не показывай экран конца демо после тестового моста P0. Не реализовывай Q02–Q12 сейчас.
+Implement only Q01 from 02_QUEST_BIBLE.md. Use the simple states available/remembered/part_obtained/restored and the actual IDs. A stable track exists after the ghost leaves and repeats if the night is missed. The mark persists at dawn. The functional goal points to the place even without reading lore. The slab hint before the track, obtaining the part and the repair are shown according to the actual state. The bridge becomes passable only after a successful repair. Do not show a demo-end screen after the P0 test bridge. Do not implement Q02–Q12 now.
 
-Приёмка: полный цикл, пропущенная ночь, попытка взаимодействия в неверной форме, повторный тайник, нехватка материалов, полный инвентарь. Ни одна попытка не даёт лишней награды. Текст не открывает тайник заранее. Если человек находится ночью в допустимой зоне и может взаимодействовать — правила формы, а не принудительное ожидание дня, определяют результат.
+Acceptance: the full loop, a missed night, an interaction attempt in the wrong form, a repeat cache, insufficient materials, a full inventory. No attempt gives an extra reward. The text does not reveal the cache in advance. If the human is in a valid zone at night and can interact, the form rules, not a forced wait for day, determine the result.
 
-### N03 — R05/R06: сохранение и плейтест
+### N03 — R05/R06: saving and playtest
 
-Сохраняй уникальные факты/флаги first-time, discovered memory, текущие задачи, награды, а не готовые локализованные строки или очередь тостов. Не показывай повторно историю при загрузке. Использовать отдельный Roads слот согласно GDD; зимний слот не менять. При восстановлении состояния повторно построить UI из актуальных данных. Никакой повторной выдачи или открытия моста через воспроизведение презентации.
+Save unique facts/first-time flags, discovered memory, current tasks, rewards — not ready localized strings or the toast queue. Do not replay the story on load. Use a separate Roads slot per the GDD; do not change the winter slot. When restoring state, rebuild the UI from current data. No repeat grant or bridge opening by replaying the presentation.
 
-В плейтесте без объяснений спросить: зачем нужна ночная форма, где след, что делать утром, почему дом важен, что хочется сделать после моста. Записать ответы, сколько игроков нашли и использовали след без чтения lore, сколько хотели следующую ночь, сколько пропустили надписи. Не превращать малую выборку в статистику продаж. Не добавлять 30 записок, чтобы исправить непонятную цель — сначала ориентир, композиция и короткий текст.
+In the playtest, ask without explanations: why the night form is needed, where the track is, what to do in the morning, why the house matters, what the player wants to do after the bridge. Record the answers, how many players found and used the track without reading lore, how many wanted the next night, how many skipped the captions. Do not turn a small sample into sales statistics. Do not add 30 notes to fix an unclear goal — first a landmark, composition and short text.
 
-### N04 — только после R06, задачи D01–D04
+### N04 — only after R06, tasks D01–D04
 
-Подключить домашние наблюдения, фермерские строки, Q02 и предметные описания вместе с соответствующим геймплеем. Лунное цветение не исчезает к утру, есть гарантированные окна; Verdant-строки только после D04. Q03 и Q04 — по D08 после утверждения масштаба. Разместить несколько бытовых находок из главы I, используя готовые объекты, не добавляя отдельный UI ради одной записки. Сделать одну простую страницу журнала/существующую вкладку; перепроверить ночные события и повторяемость.
+Connect home observations, farm strings, Q02 and item descriptions together with the corresponding gameplay. The moon bloom does not vanish by morning, there are guaranteed windows; Verdant strings only after D04. Q03 and Q04 — in D08 after the scope is approved. Place a few everyday finds from chapter I using ready objects, without adding separate UI for one note. Make one simple journal page/an existing tab; recheck night events and repeatability.
 
-### N05 — D08–D11: демо и редактура
+### N05 — D08–D11: demo and editing
 
-Подключить выбранные Demo-ключи, проверять фактическое состояние окончания главы, CTA только с валидной ссылкой и доступным Steam контекстом. Игрок может остаться в лесу. Из демо исключить Full- и DLC-спойлеры, локализацию недоступных механик и тестовые записи; проверить build состав. Сверить UI с тремя языками и accessibility. Не считать переводы релизно вычитанными. Проверить ссылки на журнал, а также главы/указатели, которые реально существуют.
+Connect the selected Demo keys, check the actual chapter-end state, a CTA only with a valid link and an available Steam context. The player can stay in the forest. Exclude Full and DLC spoilers, localization of unavailable mechanics and test entries from the demo; check the build contents. Verify the UI in three languages and accessibility. Do not treat the translations as release-proofread. Check links to the journal, as well as chapters/signposts that actually exist.
 
-### N06 — F01/F02/F04: полная история
+### N06 — F01/F02/F04: the full story
 
-Q05–Q12, региональные находки, мини-истории, три поста и финальная сцена. Не создавать недоступную обязательную цепочку при выключенных врагах или случайной погоде. Запретить выдачу спойлера личности до Q12 remembered. После финала основная история завершена, герой всё ещё дух ночью, повторяемые события работают; конкретные освобождённые фигуры больше не повторяют свой прежний маршрут. Не писать DLC, пока L00 не одобрено.
+Q05–Q12, regional finds, mini-stories, three posts and the final scene. Do not create an unreachable mandatory chain with enemies or random weather disabled. Forbid revealing the identity spoiler before Q12 remembered. After the finale the main story is complete, the hero is still a spirit at night, repeatable events work; the specific freed figures no longer repeat their old route. Do not write DLC until L00 is approved.
 
-## Тесты / критерии приёмки
+## Tests / acceptance criteria
 
-| ID | Сценарий | Ожидание |
+| ID | Scenario | Expectation |
 |---|---|---|
-| NT01 | Смена RU/EN/UK на активной цели | Верный текст и аргументы, состояние не меняется |
-| NT02 | Повторный запуск/импорт каталога | Нет дублирующих ключей и потери ручных правок |
-| NT03 | Ночь пропущена | След Q01 гарантирован в следующем цикле, цель доступна |
-| NT04 | Рассвет до следа / после remembered | Верная цель, метка не теряется |
-| NT05 | Human пытается читать след, Spirit чинить мост | Ясная причина отказа; никаких мутаций состояния |
-| NT06 | Полный инвентарь при получении детали | Уникальный предмет сохраняется, нет ложного успеха |
-| NT07 | Сейв в каждой стадии Q01 | После reload нет повторных тостов, наград и дублирования предметов |
-| NT08 | Угасание очага, вход обратно, смена формы | Устаревшее предупреждение отменяется, нет спама |
-| NT09 | Опасность во время сюжетной фразы | Опасность приоритетна, управление не блокируется |
-| NT10 | Звук выключен, атмосферные надписи выключены | Основная цель понятна и выполнима визуально |
-| NT11 | 720p/1080p, крупный UI, RU/EN/UK | Текст не обрезан, fallback и токены корректны |
-| NT12 | RandomNightEvents Off + Q02 | Лунный сад доступен, урожай остаётся после рассвета |
-| NT13 | Enemies Off + Q08 | Испытание допускает небоевую активацию |
-| NT14 | Demo build | Нет Q05–Q12 и Full-спойлеров; CTA соответствует продукту |
-| NT15 | Финал при игроке в другом месте | Завершение сохраняется, доступна запись/повтор сцены без награды |
-| NT16 | После финала | Обе формы, дом, ферма и обычные ночи функционируют |
+| NT01 | Switching RU/EN/UK on an active goal | Correct text and arguments, the state does not change |
+| NT02 | Re-running/re-importing the catalog | No duplicate keys and no loss of manual edits |
+| NT03 | A night is skipped | The Q01 track is guaranteed in the next cycle, the goal is available |
+| NT04 | Dawn before the track / after remembered | The correct goal, the mark is not lost |
+| NT05 | Human tries to read the track, Spirit to repair the bridge | A clear refusal reason; no state mutations |
+| NT06 | Full inventory when receiving the part | The unique item is kept, no false success |
+| NT07 | Save at every Q01 stage | After reload no repeat toasts, rewards or duplicated items |
+| NT08 | Hearth dying, going back in, form change | The outdated warning is cancelled, no spam |
+| NT09 | Danger during a story line | Danger takes priority, control is not blocked |
+| NT10 | Sound off, atmospheric captions off | The main goal is clear and completable visually |
+| NT11 | 720p/1080p, large UI, RU/EN/UK | Text not truncated, fallback and tokens correct |
+| NT12 | RandomNightEvents Off + Q02 | The moon garden is available, the harvest remains after dawn |
+| NT13 | Enemies Off + Q08 | The challenge allows a non-combat activation |
+| NT14 | Demo build | No Q05–Q12 and no Full spoilers; the CTA matches the product |
+| NT15 | Finale while the player is elsewhere | Completion is saved, the entry/scene replay is available without a reward |
+| NT16 | After the finale | Both forms, the house, the farm and ordinary nights work |
 
-Не запускать тесты отсутствующих систем как фиктивные PASS. Результаты отмечать PASS/FAIL/BLOCKED/NOT TESTED/DEFERRED. По каждому этапу: actual files, commands, лог, скриншот/видео из Unity, сценарий, замечания, следующий шаг; обновить существующий статус GDD §19 или связанный status file. Сохранить исходные относительные ссылки GDD. Ручная вычитка языков, фактический UI fit и художественная проверка остаются отдельными критериями, не заменяются успешной компиляцией.
+Do not run tests of missing systems as fake PASS. Mark results PASS/FAIL/BLOCKED/NOT TESTED/DEFERRED. For each stage: actual files, commands, log, screenshot/video from Unity, scenario, remarks, next step; update the existing GDD §19 status or the related status file. Keep the original relative GDD links. Manual language proofreading, actual UI fit and the art review remain separate criteria and are not replaced by a successful compilation.

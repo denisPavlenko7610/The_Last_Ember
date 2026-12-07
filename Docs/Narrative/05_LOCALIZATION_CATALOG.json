@@ -14,7 +14,7 @@
       "key": "story.awake",
       "category": "story",
       "stage": "P0",
-      "context": "Первое управление у повозки; необязательная мысль",
+      "context": "First control at the cart; optional thought",
       "ru": "Кажется, здесь когда-то проходила дорога.",
       "en": "A road once ran through here.",
       "uk": "Здається, тут колись пролягала дорога."
@@ -23,7 +23,7 @@
       "key": "story.first_shift",
       "category": "story",
       "stage": "P0",
-      "context": "Первое фактическое превращение, один раз",
+      "context": "First actual transformation, once",
       "ru": "Фонарь погас. Но свет остался в тебе.",
       "en": "The lantern went out. Its light stayed with you.",
       "uk": "Ліхтар згас. Та світло залишилося в тобі."
@@ -32,7 +32,7 @@
       "key": "story.bridge.echo",
       "category": "story",
       "stage": "P0",
-      "context": "Q01: первая фиксация следа",
+      "context": "Q01: first track recording",
       "ru": "Он всё ещё пытается перейти на другой берег.",
       "en": "He is still trying to reach the other side.",
       "uk": "Він досі намагається дістатися іншого берега."
@@ -41,7 +41,7 @@
       "key": "story.bridge.done",
       "category": "story",
       "stage": "P0",
-      "context": "Q01: успешный ремонт",
+      "context": "Q01: successful repair",
       "ru": "Сегодня дорога ведёт дальше.",
       "en": "Today, the road leads onward.",
       "uk": "Сьогодні дорога веде далі."
@@ -50,7 +50,7 @@
       "key": "story.valley.memory",
       "category": "story",
       "stage": "Full",
-      "context": "Q05: память о закрытии ворот",
+      "context": "Q05: memory of closing the gates",
       "ru": "Мы закрыли ворота. Думали, что так спасём дома.",
       "en": "We shut the gates. We thought it would save our homes.",
       "uk": "Ми зачинили брами. Думали, що так врятуємо домівки."
@@ -59,7 +59,7 @@
       "key": "story.warden",
       "category": "story",
       "stage": "Full",
-      "context": "Q11: память хранителя",
+      "context": "Q11: the warden's memory",
       "ru": "Если кто-то найдёт этот свет, пусть не гасит его.",
       "en": "If someone finds this light, let them keep it burning.",
       "uk": "Якщо хтось знайде це світло, нехай не дає йому згаснути."
@@ -68,7 +68,7 @@
       "key": "story.identity",
       "category": "story",
       "stage": "Full",
-      "context": "Q12: после обнаружения памяти о передаче оболочки",
+      "context": "Q12: after discovering the memory of the shell being passed on",
       "ru": "Это не чужой облик. Это память, которую тебе доверили.",
       "en": "This is not a stolen shape. It is a memory entrusted to you.",
       "uk": "Це не чужа подоба. Це пам’ять, яку тобі довірили."
@@ -77,7 +77,7 @@
       "key": "story.ending",
       "category": "story",
       "stage": "Full",
-      "context": "Q12: после освобождения путников",
+      "context": "Q12: after the travelers are freed",
       "ru": "Они наконец нашли дорогу домой.",
       "en": "At last, they found their way home.",
       "uk": "Нарешті вони знайшли дорогу додому."
@@ -86,7 +86,7 @@
       "key": "quest.q01.title",
       "category": "quest",
       "stage": "P0",
-      "context": "Название записи",
+      "context": "Entry title",
       "ru": "Потерянная переправа",
       "en": "The Lost Crossing",
       "uk": "Втрачена переправа"
@@ -95,7 +95,7 @@
       "key": "quest.q01.start",
       "category": "quest",
       "stage": "P0",
-      "context": "Дневной осмотр моста",
+      "context": "Daytime bridge inspection",
       "ru": "Старая переправа разрушена. Кто-то разобрал её механизм.",
       "en": "The old crossing is broken. Someone removed its mechanism.",
       "uk": "Стара переправа зруйнована. Хтось розібрав її механізм."
@@ -104,7 +104,7 @@
       "key": "quest.q01.obj_echo",
       "category": "quest",
       "stage": "P0",
-      "context": "До фиксации следа; ориентир",
+      "context": "Before the track is recorded; landmark",
       "ru": "Ночью осмотри след у каменной плиты возле моста в облике духа.",
       "en": "At night, inspect the trail by the stone slab near the bridge in spirit form.",
       "uk": "Уночі оглянь слід біля кам’яної плити коло мосту в подобі духа."
@@ -131,7 +131,7 @@
       "key": "quest.q01.journal",
       "category": "quest",
       "stage": "P0",
-      "context": "Необязательная запись после следа",
+      "context": "Optional entry after the track",
       "ru": "Путник оставил деталь под плитой. Он возвращался к переправе даже тогда, когда её уже не было.",
       "en": "The traveler left a part beneath the slab. He kept returning to the crossing long after it was gone.",
       "uk": "Путник залишив деталь під плитою. Він повертався до переправи навіть тоді, коли її вже не було."
@@ -140,7 +140,7 @@
       "key": "quest.q01.blocked",
       "category": "quest",
       "stage": "P0",
-      "context": "Осмотр плиты до следа",
+      "context": "Inspecting the slab before the track",
       "ru": "Плита сдвигается, но непонятно, с какой стороны её поддеть.",
       "en": "The slab shifts, but it is unclear where to lever it up.",
       "uk": "Плита хитається, та незрозуміло, з якого боку її підважити."
@@ -149,7 +149,7 @@
       "key": "quest.q01.repeat",
       "category": "quest",
       "stage": "P0",
-      "context": "Рассвет до remembered",
+      "context": "Dawn before remembered",
       "ru": "След можно будет увидеть следующей ночью.",
       "en": "The trail will be visible again next night.",
       "uk": "Слід можна буде побачити наступної ночі."
@@ -158,7 +158,7 @@
       "key": "quest.q01.done",
       "category": "quest",
       "stage": "P0",
-      "context": "Завершение",
+      "context": "Completion",
       "ru": "Переправа восстановлена. Другой берег теперь доступен.",
       "en": "The crossing is restored. The far bank is now open.",
       "uk": "Переправу відновлено. Інший берег тепер доступний."
@@ -167,7 +167,7 @@
       "key": "quest.q02.title",
       "category": "quest",
       "stage": "Demo",
-      "context": "Название",
+      "context": "Title",
       "ru": "Лунный сад",
       "en": "The Moon Garden",
       "uk": "Місячний сад"
@@ -176,7 +176,7 @@
       "key": "quest.q02.start",
       "category": "quest",
       "stage": "Demo",
-      "context": "Осмотр бутона",
+      "context": "Inspecting the bud",
       "ru": "На этом участке всё растёт иначе. Бутоны закрыты даже на солнце.",
       "en": "Things grow differently here. The buds stay closed even in sunlight.",
       "uk": "Тут усе росте інакше. Бутони закриті навіть на сонці."
@@ -185,7 +185,7 @@
       "key": "quest.q02.obj_mark",
       "category": "quest",
       "stage": "Demo",
-      "context": "До отметки",
+      "context": "Before the mark",
       "ru": "Во время лунной ночи осмотри сад за мостом в облике духа.",
       "en": "During a moonlit night, inspect the garden beyond the bridge in spirit form.",
       "uk": "Під час місячної ночі оглянь сад за мостом у подобі духа."
@@ -194,7 +194,7 @@
       "key": "quest.q02.obj_seed",
       "category": "quest",
       "stage": "Demo",
-      "context": "После отметки",
+      "context": "After the mark",
       "ru": "Собери зрелые семена лунолиста в человеческом облике.",
       "en": "Gather ripe moonleaf seeds in human form.",
       "uk": "Збери достигле насіння місяцелисту в людській подобі."
@@ -203,7 +203,7 @@
       "key": "quest.q02.obj_plant",
       "category": "quest",
       "stage": "Demo",
-      "context": "После семян",
+      "context": "After the seeds",
       "ru": "Посади лунолист на грядке.",
       "en": "Plant moonleaf in a garden bed.",
       "uk": "Посади місяцелист на грядці."
@@ -212,7 +212,7 @@
       "key": "quest.q02.obj_harvest",
       "category": "quest",
       "stage": "Demo",
-      "context": "После посадки",
+      "context": "After planting",
       "ru": "Собери первый урожай лунолиста.",
       "en": "Harvest your first moonleaf crop.",
       "uk": "Збери перший урожай місяцелисту."
@@ -221,7 +221,7 @@
       "key": "quest.q02.journal",
       "category": "quest",
       "stage": "Demo",
-      "context": "Память сада",
+      "context": "The garden's memory",
       "ru": "Садовник оставлял одну грядку для тех, кто приходил после заката. Теперь она осталась без присмотра.",
       "en": "The gardener kept one bed for those who came after sunset. Now no one tends it.",
       "uk": "Садівник залишав одну грядку для тих, хто приходив після заходу сонця. Тепер її ніхто не доглядає."
@@ -230,7 +230,7 @@
       "key": "quest.q02.done",
       "category": "quest",
       "stage": "Demo",
-      "context": "Награда рецепт",
+      "context": "Recipe reward",
       "ru": "Первый урожай собран. Теперь можно приготовить лунный настой.",
       "en": "Your first crop is ready. You can now brew moonleaf infusion.",
       "uk": "Перший урожай зібрано. Тепер можна приготувати місячний настій."
@@ -239,7 +239,7 @@
       "key": "quest.q02.verdant",
       "category": "quest",
       "stage": "Demo",
-      "context": "Только при реально открытом Verdant",
+      "context": "Only when Verdant is actually unlocked",
       "ru": "Открыто состояние Смоляного духа.",
       "en": "Verdant Spirit unlocked.",
       "uk": "Відкрито стан Смоляного духа."
@@ -248,7 +248,7 @@
       "key": "quest.q03.title",
       "category": "quest",
       "stage": "Demo",
-      "context": "Название",
+      "context": "Title",
       "ru": "Знак у дороги",
       "en": "The Waystone",
       "uk": "Знак при дорозі"
@@ -257,7 +257,7 @@
       "key": "quest.q03.start",
       "category": "quest",
       "stage": "Demo",
-      "context": "Осмотр сломанной вехи",
+      "context": "Inspecting the broken waymarker",
       "ru": "Три штриха на камне. Точно такие же есть на твоём фонаре.",
       "en": "Three strokes on the stone. Your lantern bears the same mark.",
       "uk": "Три риски на камені. Такі самі є на твоєму ліхтарі."
@@ -266,7 +266,7 @@
       "key": "quest.q03.obj_mark",
       "category": "quest",
       "stage": "Demo",
-      "context": "До отметки",
+      "context": "Before the mark",
       "ru": "Ночью осмотри сломанную веху за мостом.",
       "en": "At night, inspect the broken waystone beyond the bridge.",
       "uk": "Уночі оглянь зламану віху за мостом."
@@ -275,7 +275,7 @@
       "key": "quest.q03.obj_restore",
       "category": "quest",
       "stage": "Demo",
-      "context": "После получения необходимого фрагмента",
+      "context": "After obtaining the required fragment",
       "ru": "Восстанови дорожную веху в человеческом облике.",
       "en": "Restore the waystone in human form.",
       "uk": "Віднови дорожню віху в людській подобі."
@@ -284,7 +284,7 @@
       "key": "quest.q03.journal",
       "category": "quest",
       "stage": "Demo",
-      "context": "После следа",
+      "context": "After the track",
       "ru": "Вехи не указывали путь в одиночку. Каждая была связана со следующей.",
       "en": "A waystone never guided the road alone. Each was linked to the next.",
       "uk": "Віха ніколи не вказувала шлях сама. Кожна була пов’язана з наступною."
@@ -293,7 +293,7 @@
       "key": "quest.q03.done",
       "category": "quest",
       "stage": "Demo",
-      "context": "Фактическое открытие отметки",
+      "context": "Actual unlock of the mark",
       "ru": "На карте отмечена дорога к Янтарной долине.",
       "en": "The road to Amber Valley is marked on your map.",
       "uk": "На мапі позначено дорогу до Бурштинової долини."
@@ -302,7 +302,7 @@
       "key": "quest.q04.title",
       "category": "quest",
       "stage": "Demo",
-      "context": "Название",
+      "context": "Title",
       "ru": "Пустой подвал",
       "en": "The Empty Cellar",
       "uk": "Порожній підвал"
@@ -311,7 +311,7 @@
       "key": "quest.q04.start",
       "category": "quest",
       "stage": "Demo",
-      "context": "Закрытая дверь",
+      "context": "Closed door",
       "ru": "Замок цел, но ключа рядом нет.",
       "en": "The lock is intact, but the key is missing.",
       "uk": "Замок цілий, але ключа поруч немає."
@@ -320,7 +320,7 @@
       "key": "quest.q04.obj_trace",
       "category": "quest",
       "stage": "Demo",
-      "context": "До отметки",
+      "context": "Before the mark",
       "ru": "Найди ночной след у заброшенного дома.",
       "en": "Find the night trail by the abandoned house.",
       "uk": "Знайди нічний слід біля покинутого будинку."
@@ -329,7 +329,7 @@
       "key": "quest.q04.obj_key",
       "category": "quest",
       "stage": "Demo",
-      "context": "После отметки",
+      "context": "After the mark",
       "ru": "Проверь тайник за ящиками в человеческом облике.",
       "en": "Search the cache behind the crates in human form.",
       "uk": "Перевір схованку за ящиками в людській подобі."
@@ -338,7 +338,7 @@
       "key": "quest.q04.obj_open",
       "category": "quest",
       "stage": "Demo",
-      "context": "После ключа",
+      "context": "After the key",
       "ru": "Открой дверь подвала.",
       "en": "Open the cellar door.",
       "uk": "Відчини двері підвалу."
@@ -347,7 +347,7 @@
       "key": "quest.q04.journal",
       "category": "quest",
       "stage": "Demo",
-      "context": "Находка в подвале",
+      "context": "Find in the cellar",
       "ru": "На полке два пустых места. На третьем кто-то оставил чертёж сундука, аккуратно свёрнутый и перевязанный.",
       "en": "Two spaces on the shelf are empty. In the third lies a chest plan, neatly rolled and tied.",
       "uk": "На полиці два порожні місця. На третьому хтось залишив креслення скрині, охайно згорнуте й перев’язане."
@@ -356,7 +356,7 @@
       "key": "quest.q04.done",
       "category": "quest",
       "stage": "Demo",
-      "context": "После получения рецепта",
+      "context": "After receiving the recipe",
       "ru": "Чертёж сундука добавлен к известным рецептам.",
       "en": "Chest plan added to your recipes.",
       "uk": "Креслення скрині додано до відомих рецептів."
@@ -365,7 +365,7 @@
       "key": "quest.q05.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Пропавший караван",
       "en": "The Missing Caravan",
       "uk": "Зниклий караван"
@@ -374,7 +374,7 @@
       "key": "quest.q05.start",
       "category": "quest",
       "stage": "Full",
-      "context": "На развилке",
+      "context": "At the fork",
       "ru": "Две дороги ведут к долине. На обеих остались следы колёс.",
       "en": "Two roads lead into the valley. Both bear wheel tracks.",
       "uk": "Дві дороги ведуть до долини. На обох лишилися сліди коліс."
@@ -383,7 +383,7 @@
       "key": "quest.q05.obj_marks",
       "category": "quest",
       "stage": "Full",
-      "context": "До обеих отметок",
+      "context": "Before both marks",
       "ru": "Ночью осмотри два следа каравана у развилки.",
       "en": "At night, inspect both caravan trails at the fork.",
       "uk": "Уночі оглянь обидва сліди каравану біля роздоріжжя."
@@ -392,7 +392,7 @@
       "key": "quest.q05.obj_choose",
       "category": "quest",
       "stage": "Full",
-      "context": "После отметок",
+      "context": "After the marks",
       "ru": "Выбери путь и восстанови хотя бы один проход.",
       "en": "Choose a route and restore at least one passage.",
       "uk": "Обери шлях і віднови хоча б один прохід."
@@ -401,7 +401,7 @@
       "key": "quest.q05.route_mill",
       "category": "quest",
       "stage": "Full",
-      "context": "Опция; только если реально доступна",
+      "context": "Option; only if actually available",
       "ru": "Короткий путь через мельницу",
       "en": "Short route via the mill",
       "uk": "Короткий шлях через млин"
@@ -410,7 +410,7 @@
       "key": "quest.q05.route_shelter",
       "category": "quest",
       "stage": "Full",
-      "context": "Опция",
+      "context": "Option",
       "ru": "Длинный тракт с укрытием",
       "en": "Longer road with shelter",
       "uk": "Довший тракт з укриттям"
@@ -419,7 +419,7 @@
       "key": "quest.q05.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "После второй отметки",
+      "context": "After the second mark",
       "ru": "Они не бежали от чего-то за воротами. Они пытались вернуться домой, когда дорогу закрыли изнутри.",
       "en": "They were not fleeing something beyond the gates. They were trying to get home when the road was sealed from within.",
       "uk": "Вони не тікали від чогось за брамою. Вони намагалися повернутися додому, коли шлях закрили зсередини."
@@ -428,7 +428,7 @@
       "key": "quest.q05.done",
       "category": "quest",
       "stage": "Full",
-      "context": "После первого ремонта",
+      "context": "After the first repair",
       "ru": "Один из трактов снова открыт. Второй можно восстановить позже.",
       "en": "One road is open again. The other can be restored later.",
       "uk": "Один із трактів знову відкрито. Другий можна відновити згодом."
@@ -437,7 +437,7 @@
       "key": "quest.q06.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Молчаливая мельница",
       "en": "The Silent Mill",
       "uk": "Мовчазний млин"
@@ -446,7 +446,7 @@
       "key": "quest.q06.start",
       "category": "quest",
       "stage": "Full",
-      "context": "У мельницы",
+      "context": "At the mill",
       "ru": "Вода всё ещё течёт. Колесо не вращается: не хватает крепления.",
       "en": "Water still flows. The wheel stands still: a fastening is missing.",
       "uk": "Вода досі тече. Колесо не крутиться: бракує кріплення."
@@ -455,7 +455,7 @@
       "key": "quest.q06.obj_mark",
       "category": "quest",
       "stage": "Full",
-      "context": "До следа",
+      "context": "Before the track",
       "ru": "Осмотри ночной след возле мастерской мельника.",
       "en": "Inspect the night trail by the miller's workshop.",
       "uk": "Оглянь нічний слід біля майстерні мірошника."
@@ -464,7 +464,7 @@
       "key": "quest.q06.obj_part",
       "category": "quest",
       "stage": "Full",
-      "context": "После отметки",
+      "context": "After the mark",
       "ru": "Найди крепление в отмеченном тайнике.",
       "en": "Retrieve the fastening from the marked cache.",
       "uk": "Знайди кріплення в позначеній схованці."
@@ -473,7 +473,7 @@
       "key": "quest.q06.obj_restore",
       "category": "quest",
       "stage": "Full",
-      "context": "После детали",
+      "context": "After the part",
       "ru": "Почини механизм мельницы.",
       "en": "Repair the mill mechanism.",
       "uk": "Полагодь механізм млина."
@@ -482,7 +482,7 @@
       "key": "quest.q06.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "После ремонта",
+      "context": "After the repair",
       "ru": "Мельник записал последние заказы мелом на двери. Большинство так и не забрали.",
       "en": "The miller chalked the last orders onto the door. Most were never collected.",
       "uk": "Мірошник записав останні замовлення крейдою на дверях. Більшість так і не забрали."
@@ -491,7 +491,7 @@
       "key": "quest.q06.done",
       "category": "quest",
       "stage": "Full",
-      "context": "После открытия переработки",
+      "context": "After processing unlocks",
       "ru": "Мельница работает. Доступны новые способы приготовления припасов.",
       "en": "The mill is working. New ways to prepare provisions are available.",
       "uk": "Млин працює. Доступні нові способи приготування припасів."
@@ -500,7 +500,7 @@
       "key": "quest.q07.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Старый сад",
       "en": "The Old Orchard",
       "uk": "Старий сад"
@@ -509,7 +509,7 @@
       "key": "quest.q07.start",
       "category": "quest",
       "stage": "Full",
-      "context": "В саду",
+      "context": "In the orchard",
       "ru": "Деревья посажены ровными рядами. Последний ряд так и не закончили.",
       "en": "The trees stand in neat rows. The last row was never finished.",
       "uk": "Дерева посаджені рівними рядами. Останній ряд так і не завершили."
@@ -518,7 +518,7 @@
       "key": "quest.q07.obj_mark",
       "category": "quest",
       "stage": "Full",
-      "context": "До отметки",
+      "context": "Before the mark",
       "ru": "Ночью найди след садовника между деревьями.",
       "en": "At night, find the gardener's trail among the trees.",
       "uk": "Уночі знайди слід садівника між деревами."
@@ -527,7 +527,7 @@
       "key": "quest.q07.obj_seed",
       "category": "quest",
       "stage": "Full",
-      "context": "После отметки",
+      "context": "After the mark",
       "ru": "Собери семена из отмеченного запаса.",
       "en": "Collect seeds from the marked stash.",
       "uk": "Збери насіння з позначеного запасу."
@@ -536,7 +536,7 @@
       "key": "quest.q07.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "После получения семян",
+      "context": "After receiving the seeds",
       "ru": "На мешочках подписаны не сорта, а имена тех, кому их обещали.",
       "en": "The seed bags bear names of people, not varieties.",
       "uk": "На мішечках написано не назви сортів, а імена тих, кому їх обіцяли."
@@ -545,7 +545,7 @@
       "key": "quest.q07.done",
       "category": "quest",
       "stage": "Full",
-      "context": "Награда",
+      "context": "Reward",
       "ru": "Семена солнцелиста найдены.",
       "en": "Sunleaf seeds found.",
       "uk": "Насіння сонцелисту знайдено."
@@ -554,7 +554,7 @@
       "key": "quest.q08.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Каменная печать",
       "en": "The Stone Seal",
       "uk": "Кам’яна печатка"
@@ -563,7 +563,7 @@
       "key": "quest.q08.start",
       "category": "quest",
       "stage": "Full",
-      "context": "Осмотр печати",
+      "context": "Inspecting the seal",
       "ru": "На камне видны три углубления. Одно из них ещё светится.",
       "en": "Three hollows mark the stone. One still glows.",
       "uk": "На камені видно три заглибини. Одне ще світиться."
@@ -572,7 +572,7 @@
       "key": "quest.q08.obj_marks",
       "category": "quest",
       "stage": "Full",
-      "context": "До знания",
+      "context": "Before knowing",
       "ru": "В облике духа осмотри отмеченные части печати.",
       "en": "In spirit form, inspect the marked parts of the seal.",
       "uk": "У подобі духа оглянь позначені частини печатки."
@@ -581,7 +581,7 @@
       "key": "quest.q08.obj_restore",
       "category": "quest",
       "stage": "Full",
-      "context": "После отметок",
+      "context": "After the marks",
       "ru": "Восстанови печать в человеческом облике.",
       "en": "Restore the seal in human form.",
       "uk": "Віднови печатку в людській подобі."
@@ -590,7 +590,7 @@
       "key": "quest.q08.obj_activate",
       "category": "quest",
       "stage": "Full",
-      "context": "После ремонта",
+      "context": "After the repair",
       "ru": "Ночью прикоснись к восстановленной печати в облике духа.",
       "en": "At night, touch the restored seal in spirit form.",
       "uk": "Уночі торкнися відновленої печатки в подобі духа."
@@ -599,7 +599,7 @@
       "key": "quest.q08.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "После активации",
+      "context": "After activation",
       "ru": "Камень помнит прикосновение тех, кто строил дороги. В нём нет враждебности.",
       "en": "The stone remembers the hands that built the roads. There is no hostility in it.",
       "uk": "Камінь пам’ятає дотик тих, хто будував дороги. У ньому немає ворожості."
@@ -608,7 +608,7 @@
       "key": "quest.q08.done",
       "category": "quest",
       "stage": "Full",
-      "context": "После фактического unlock",
+      "context": "After the actual unlock",
       "ru": "Открыто состояние Каменного духа.",
       "en": "Stone Spirit unlocked.",
       "uk": "Відкрито стан Кам’яного духа."
@@ -617,7 +617,7 @@
       "key": "quest.q09.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Последний привал",
       "en": "The Abandoned Camp",
       "uk": "Останній привал"
@@ -626,7 +626,7 @@
       "key": "quest.q09.start",
       "category": "quest",
       "stage": "Full",
-      "context": "У лагеря",
+      "context": "At the camp",
       "ru": "Кто-то спешно покинул лагерь. Дорога дальше завалена.",
       "en": "Someone left this camp in a hurry. The road ahead is blocked.",
       "uk": "Хтось поспіхом покинув табір. Далі дорога завалена."
@@ -635,7 +635,7 @@
       "key": "quest.q09.obj_clear",
       "category": "quest",
       "stage": "Full",
-      "context": "До расчистки",
+      "context": "Before clearing",
       "ru": "Освободи проход у лагеря.",
       "en": "Clear the passage by the camp.",
       "uk": "Звільни прохід біля табору."
@@ -644,7 +644,7 @@
       "key": "quest.q09.obj_map",
       "category": "quest",
       "stage": "Full",
-      "context": "После расчистки",
+      "context": "After clearing",
       "ru": "Осмотри оставленную карту на столе.",
       "en": "Inspect the map left on the table.",
       "uk": "Оглянь мапу, залишену на столі."
@@ -653,7 +653,7 @@
       "key": "quest.q09.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "Необязательная запись",
+      "context": "Optional entry",
       "ru": "Последний караван ждал разрешения идти на север. Разрешение не пришло.",
       "en": "The last caravan waited for permission to head north. It never came.",
       "uk": "Останній караван чекав дозволу йти на північ. Дозвіл так і не надійшов."
@@ -662,7 +662,7 @@
       "key": "quest.q09.done",
       "category": "quest",
       "stage": "Full",
-      "context": "Открыта карта",
+      "context": "Map unlocked",
       "ru": "Путь к Северной заставе отмечен на карте.",
       "en": "The route to the Northern Outpost is marked on your map.",
       "uk": "Шлях до Північної застави позначено на мапі."
@@ -671,7 +671,7 @@
       "key": "quest.q10.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Замёрзший пост",
       "en": "The Frozen Post",
       "uk": "Замерзлий пост"
@@ -680,7 +680,7 @@
       "key": "quest.q10.start",
       "category": "quest",
       "stage": "Full",
-      "context": "Перед холодным переходом",
+      "context": "Before the cold crossing",
       "ru": "Северная дорога открыта ветру. Впереди видна крыша старого поста.",
       "en": "The northern road is exposed to the wind. An old post's roof is visible ahead.",
       "uk": "Північна дорога відкрита вітру. Попереду видно дах старого поста."
@@ -689,7 +689,7 @@
       "key": "quest.q10.obj_prepare",
       "category": "quest",
       "stage": "Full",
-      "context": "Совет, не обязательная цель",
+      "context": "Advice, not a mandatory goal",
       "ru": "Возьми тёплую еду и топливо, если собираешься идти в холод.",
       "en": "Pack hot food and fuel if you are heading into the cold.",
       "uk": "Візьми теплу їжу й паливо, якщо збираєшся йти на холод."
@@ -698,7 +698,7 @@
       "key": "quest.q10.obj_post",
       "category": "quest",
       "stage": "Full",
-      "context": "До обнаружения",
+      "context": "Before discovery",
       "ru": "Доберись до первого дорожного поста.",
       "en": "Reach the first roadside post.",
       "uk": "Дістанься першого дорожнього поста."
@@ -707,7 +707,7 @@
       "key": "quest.q10.obj_light",
       "category": "quest",
       "stage": "Full",
-      "context": "После обнаружения",
+      "context": "After discovery",
       "ru": "Восстанови очаг в укрытии.",
       "en": "Restore the hearth in the shelter.",
       "uk": "Віднови вогнище в укритті."
@@ -716,7 +716,7 @@
       "key": "quest.q10.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "После огня",
+      "context": "After the fire",
       "ru": "На стене висят сухие рукавицы. Хозяин, похоже, собирался вернуться.",
       "en": "Dry mittens hang on the wall. Their owner must have meant to return.",
       "uk": "На стіні висять сухі рукавиці. Власник, схоже, збирався повернутися."
@@ -725,7 +725,7 @@
       "key": "quest.q10.done",
       "category": "quest",
       "stage": "Full",
-      "context": "При установке checkpoint",
+      "context": "When the checkpoint is set",
       "ru": "Северное укрытие восстановлено. Здесь можно закрепить точку возвращения.",
       "en": "The northern shelter is restored. You can set a return point here.",
       "uk": "Північне укриття відновлено. Тут можна закріпити точку повернення."
@@ -734,7 +734,7 @@
       "key": "quest.q11.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Обход хранителя",
       "en": "The Warden's Circuit",
       "uk": "Обхід хранителя"
@@ -743,7 +743,7 @@
       "key": "quest.q11.start",
       "category": "quest",
       "stage": "Full",
-      "context": "У первой вехи",
+      "context": "At the first waymarker",
       "ru": "От одного знака к другому тянется оборванная линия.",
       "en": "A broken line runs from one mark to the next.",
       "uk": "Від одного знака до іншого тягнеться обірвана лінія."
@@ -752,7 +752,7 @@
       "key": "quest.q11.obj_mark",
       "category": "quest",
       "stage": "Full",
-      "context": "До всех отметок",
+      "context": "Before all marks",
       "ru": "Запомни следы обхода у трёх постов: {current}/{total}.",
       "en": "Remember the patrol trails at the three posts: {current}/{total}.",
       "uk": "Запам’ятай сліди обходу біля трьох постів: {current}/{total}."
@@ -761,7 +761,7 @@
       "key": "quest.q11.obj_repair",
       "category": "quest",
       "stage": "Full",
-      "context": "После отметок",
+      "context": "After the marks",
       "ru": "Восстанови дорожные вехи: {current}/{total}.",
       "en": "Restore the waystones: {current}/{total}.",
       "uk": "Віднови дорожні віхи: {current}/{total}."
@@ -770,7 +770,7 @@
       "key": "quest.q11.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "После ночного обхода",
+      "context": "After the night round",
       "ru": "Хранитель зажигал каждый пост только после того, как видел огонь предыдущего. Один огонь не мог заменить всю дорогу.",
       "en": "The warden lit each post only after seeing the previous one's light. One flame could not replace an entire road.",
       "uk": "Хранитель запалював кожен пост лише після того, як бачив вогонь попереднього. Одне полум’я не могло замінити всю дорогу."
@@ -779,7 +779,7 @@
       "key": "quest.q11.done",
       "category": "quest",
       "stage": "Full",
-      "context": "После соединения",
+      "context": "After connecting",
       "ru": "Вехи снова связаны. Путь к последней заставе открыт.",
       "en": "The waystones are linked again. The road to the last outpost is open.",
       "uk": "Віхи знову з’єднані. Шлях до останньої застави відкрито."
@@ -788,7 +788,7 @@
       "key": "quest.q12.title",
       "category": "quest",
       "stage": "Full",
-      "context": "Название",
+      "context": "Title",
       "ru": "Последняя дорога",
       "en": "The Last Road",
       "uk": "Остання дорога"
@@ -797,7 +797,7 @@
       "key": "quest.q12.start",
       "category": "quest",
       "stage": "Full",
-      "context": "У святилища",
+      "context": "At the shrine",
       "ru": "Знак на камне совпадает с тем, что скрыт внутри тебя.",
       "en": "The mark on the stone matches the one hidden within you.",
       "uk": "Знак на камені збігається з тим, що прихований усередині тебе."
@@ -806,7 +806,7 @@
       "key": "quest.q12.obj_memory",
       "category": "quest",
       "stage": "Full",
-      "context": "До памяти",
+      "context": "Before the memory",
       "ru": "Ночью осмотри память последнего хранителя.",
       "en": "At night, inspect the last warden's memory.",
       "uk": "Уночі оглянь пам’ять останнього хранителя."
@@ -815,7 +815,7 @@
       "key": "quest.q12.obj_restore",
       "category": "quest",
       "stage": "Full",
-      "context": "После памяти",
+      "context": "After the memory",
       "ru": "Восстанови последнюю дорожную связь в человеческом облике.",
       "en": "Restore the final road link in human form.",
       "uk": "Віднови останній дорожній зв’язок у людській подобі."
@@ -824,7 +824,7 @@
       "key": "quest.q12.obj_activate",
       "category": "quest",
       "stage": "Full",
-      "context": "После ремонта",
+      "context": "After the repair",
       "ru": "В облике духа активируй восстановленную веху.",
       "en": "In spirit form, activate the restored waystone.",
       "uk": "У подобі духа активуй відновлену віху."
@@ -833,7 +833,7 @@
       "key": "quest.q12.obj_dawn",
       "category": "quest",
       "stage": "Full",
-      "context": "После активации",
+      "context": "After activation",
       "ru": "Дождись рассвета. Можешь остаться здесь или вернуться домой.",
       "en": "Wait for dawn. You may stay here or return home.",
       "uk": "Дочекайся світанку. Можеш залишитися тут або повернутися додому."
@@ -842,7 +842,7 @@
       "key": "quest.q12.journal",
       "category": "quest",
       "stage": "Full",
-      "context": "После памяти",
+      "context": "After the memory",
       "ru": "Хранитель отдал свою оболочку дорожному духу, чтобы кто-то мог вновь связать дороги. Ты не забрал её. Он доверил её тебе.",
       "en": "The warden gave his form to a road spirit so someone could link the roads again. You did not take it. He entrusted it to you.",
       "uk": "Хранитель віддав свою оболонку дорожньому духові, щоб хтось міг знову з’єднати дороги. Ти не забрав її. Він довірив її тобі."
@@ -851,7 +851,7 @@
       "key": "quest.q12.done",
       "category": "quest",
       "stage": "Full",
-      "context": "Финал",
+      "context": "Finale",
       "ru": "Последняя дорога открыта. Твоя история может продолжаться.",
       "en": "The last road is open. Your story can continue.",
       "uk": "Остання дорога відкрита. Твоя історія може тривати."
@@ -860,7 +860,7 @@
       "key": "lore.forest.cart",
       "category": "lore",
       "stage": "Demo",
-      "context": "Повозка у старта; необязательно, без спойлера",
+      "context": "The cart at the start; optional, no spoiler",
       "ru": "На дне ящика осталась дорожная пыль. На крышке — три короткие риски.",
       "en": "Road dust lines the crate. Three short strokes mark its lid.",
       "uk": "На дні ящика лишився дорожній пил. На кришці — три короткі риски."
@@ -869,7 +869,7 @@
       "key": "lore.forest.table",
       "category": "lore",
       "stage": "Demo",
-      "context": "Две чашки в доме",
+      "context": "Two cups in the house",
       "ru": "Две чашки. Одна стоит ближе к окну, словно кто-то ждал гостя.",
       "en": "Two cups. One sits by the window, as if someone were expecting a guest.",
       "uk": "Дві чашки. Одна стоїть ближче до вікна, наче хтось чекав гостя."
@@ -878,7 +878,7 @@
       "key": "lore.forest.door",
       "category": "lore",
       "stage": "Demo",
-      "context": "Надпись у порога",
+      "context": "Inscription at the threshold",
       "ru": "Если вернёшься поздно, не стучи. Огонь оставлю.",
       "en": "If you return late, don't knock. I'll leave the fire burning.",
       "uk": "Якщо повернешся пізно, не стукай. Вогонь залишу."
@@ -887,7 +887,7 @@
       "key": "lore.forest.bench",
       "category": "lore",
       "stage": "Demo",
-      "context": "Скамья у озера",
+      "context": "Bench by the lake",
       "ru": "Здесь лучше всего слышно, как ветер проходит над водой.",
       "en": "Here you can hear the wind moving across the water.",
       "uk": "Тут найкраще чути, як вітер проходить над водою."
@@ -896,7 +896,7 @@
       "key": "lore.forest.bridge_note",
       "category": "lore",
       "stage": "Demo",
-      "context": "Рядом с механизмом после ремонта Q01",
+      "context": "Next to the mechanism after the Q01 repair",
       "ru": "Пружину убрал под плиту. До утра никто мост не тронет.",
       "en": "Spring stowed under the slab. No one will touch the bridge before morning.",
       "uk": "Пружину сховав під плитою. До ранку ніхто мосту не чіпатиме."
@@ -905,7 +905,7 @@
       "key": "lore.forest.stone",
       "category": "lore",
       "stage": "Demo",
-      "context": "Дорожная табличка возле вехи",
+      "context": "Road sign near the waymarker",
       "ru": "Не гаси чужой огонь. На дороге он может стать твоим.",
       "en": "Never put out another's flame. On the road, it may become your own.",
       "uk": "Не гаси чужого вогню. На дорозі він може стати твоїм."
@@ -914,7 +914,7 @@
       "key": "lore.forest.garden",
       "category": "lore",
       "stage": "Demo",
-      "context": "Каменная метка у сада",
+      "context": "Stone marker by the garden",
       "ru": "Лунолист срезать только после раскрытия. Семена оставить для следующего путника.",
       "en": "Cut moonleaf only after it opens. Leave seeds for the next traveler.",
       "uk": "Місяцелист зрізати лише після розкриття. Насіння залишити наступному путникові."
@@ -923,7 +923,7 @@
       "key": "lore.forest.cellar",
       "category": "lore",
       "stage": "Demo",
-      "context": "Полка Q04",
+      "context": "Shelf, Q04",
       "ru": "Сухое — наверх. Мокрое — к двери. Ключ не прятать под ковриком, как в прошлый раз.",
       "en": "Dry goods up top. Wet things by the door. Don't hide the key under the mat again.",
       "uk": "Сухе — нагору. Мокре — до дверей. Ключ під килимком більше не ховати."
@@ -932,7 +932,7 @@
       "key": "lore.forest.wall",
       "category": "lore",
       "stage": "Demo",
-      "context": "Детская или бытовая зарубка, без отдельной модели",
+      "context": "A child's or household notch, no separate model",
       "ru": "Семь рисок роста на дверном косяке. Восьмая осталась недорезанной.",
       "en": "Seven height marks on the doorframe. The eighth was never finished.",
       "uk": "Сім позначок зросту на одвірку. Восьму так і не дорізали."
@@ -941,7 +941,7 @@
       "key": "lore.forest.lantern",
       "category": "lore",
       "stage": "Demo",
-      "context": "Крюк у придорожного укрытия",
+      "context": "Hook at a roadside shelter",
       "ru": "Для тех, кто идёт после нас.",
       "en": "For those who travel after us.",
       "uk": "Для тих, хто йде після нас."
@@ -950,7 +950,7 @@
       "key": "lore.forest.shelf",
       "category": "lore",
       "stage": "Demo",
-      "context": "Записка среди мебели",
+      "context": "A note among the furniture",
       "ru": "Взял одеяло. Верну, когда доберусь до долины.",
       "en": "Borrowed a blanket. I'll return it when I reach the valley.",
       "uk": "Взяв ковдру. Поверну, коли дістануся долини."
@@ -959,7 +959,7 @@
       "key": "lore.forest.milestone",
       "category": "lore",
       "stage": "Demo",
-      "context": "Старая веха после Q03",
+      "context": "Old waymarker after Q03",
       "ru": "До долины — один долгий день. До дома — сколько понадобится.",
       "en": "To the valley, one long day. To home, however long it takes.",
       "uk": "До долини — один довгий день. Додому — скільки знадобиться."
@@ -968,7 +968,7 @@
       "key": "lore.valley.orders",
       "category": "lore",
       "stage": "Full",
-      "context": "Доска мельника Q06",
+      "context": "The miller's board, Q06",
       "ru": "Два мешка муки для заставы. Один для дороги. Остальное заберут утром.",
       "en": "Two sacks of flour for the outpost. One for the road. The rest will be collected in the morning.",
       "uk": "Два мішки борошна для застави. Один у дорогу. Решту заберуть уранці."
@@ -977,7 +977,7 @@
       "key": "lore.valley.wheel",
       "category": "lore",
       "stage": "Full",
-      "context": "Механизм мельницы",
+      "context": "Mill mechanism",
       "ru": "Колесо остановили не из-за поломки. Крепление снято аккуратно.",
       "en": "The wheel was not stopped by a breakdown. Its fastening was carefully removed.",
       "uk": "Колесо зупинилося не через поломку. Кріплення зняли обережно."
@@ -986,7 +986,7 @@
       "key": "lore.valley.market",
       "category": "lore",
       "stage": "Full",
-      "context": "Пустой торговый стол",
+      "context": "Empty market stall",
       "ru": "На доске цены. Последняя запись — «для путников бесплатно».",
       "en": "Prices are chalked on the board. The last entry reads: free for travelers.",
       "uk": "На дошці ціни. Останній запис: «для путників безкоштовно»."
@@ -995,7 +995,7 @@
       "key": "lore.valley.orchard",
       "category": "lore",
       "stage": "Full",
-      "context": "Табличка у ряда деревьев",
+      "context": "Sign by a row of trees",
       "ru": "Если не вернёмся к осени, соберите плоды. Не дайте саду пропасть.",
       "en": "If we aren't back by autumn, gather the fruit. Don't let the orchard go to waste.",
       "uk": "Якщо не повернемося до осені, зберіть плоди. Не дайте саду пропасти."
@@ -1004,7 +1004,7 @@
       "key": "lore.valley.gate_order",
       "category": "lore",
       "stage": "Full",
-      "context": "После второй метки Q05, не раньше",
+      "context": "After the second Q05 mark, not earlier",
       "ru": "Приказ: закрыть ворота до окончания ритуала. Не размыкать печати по отдельности.",
       "en": "Order: close the gates until the rite is complete. Do not break the seals separately.",
       "uk": "Наказ: зачинити брами до завершення ритуалу. Не розмикати печатки окремо."
@@ -1013,7 +1013,7 @@
       "key": "lore.valley.gate_margin",
       "category": "lore",
       "stage": "Full",
-      "context": "Рядом с приказом",
+      "context": "Next to the order",
       "ru": "А если люди ещё в пути?",
       "en": "What if people are still on the road?",
       "uk": "А якщо люди ще в дорозі?"
@@ -1022,7 +1022,7 @@
       "key": "lore.valley.caravan",
       "category": "lore",
       "stage": "Full",
-      "context": "Ящик у развилки",
+      "context": "Crate at the fork",
       "ru": "Возчик сменил маршрут. Кто-то нарисовал на крышке вторую дорогу, в обход ворот.",
       "en": "The driver changed course. Someone drew a second road on the lid, around the gates.",
       "uk": "Візник змінив маршрут. Хтось намалював на кришці другу дорогу, в обхід брами."
@@ -1031,7 +1031,7 @@
       "key": "lore.valley.seeds",
       "category": "lore",
       "stage": "Full",
-      "context": "Полка садовника",
+      "context": "The gardener's shelf",
       "ru": "Семена на весну. Не тратить весь запас, даже если будет голодно.",
       "en": "Seeds for spring. Never use the whole supply, even if hunger comes.",
       "uk": "Насіння на весну. Не витрачати весь запас, навіть якщо буде голодно."
@@ -1040,7 +1040,7 @@
       "key": "lore.valley.camp",
       "category": "lore",
       "stage": "Full",
-      "context": "Костёр каравана",
+      "context": "Caravan campfire",
       "ru": "Семь человек. Восемь кружек. Последнюю взяли для того, кого встретим по дороге.",
       "en": "Seven people. Eight cups. The last is for whoever we meet along the way.",
       "uk": "Семеро людей. Вісім кухлів. Останній — для того, кого зустрінемо в дорозі."
@@ -1049,7 +1049,7 @@
       "key": "lore.valley.workshop",
       "category": "lore",
       "stage": "Full",
-      "context": "После Q05, не раскрывает финал",
+      "context": "After Q05, does not reveal the finale",
       "ru": "Память удерживает форму, пока хотя бы один из знаков отвечает на зов.",
       "en": "Memory holds a shape while at least one mark answers the call.",
       "uk": "Пам’ять утримує подобу, доки хоча б один знак відповідає на поклик."
@@ -1058,7 +1058,7 @@
       "key": "lore.valley.seal",
       "category": "lore",
       "stage": "Full",
-      "context": "У каменной печати",
+      "context": "At the stone seal",
       "ru": "Камень хранит не голос, а прикосновение.",
       "en": "Stone remembers not the voice, but the touch.",
       "uk": "Камінь зберігає не голос, а дотик."
@@ -1067,7 +1067,7 @@
       "key": "lore.valley.route",
       "category": "lore",
       "stage": "Full",
-      "context": "На указателе",
+      "context": "On the signpost",
       "ru": "Через мельницу быстрее. Через пост надёжнее.",
       "en": "The mill is quicker. The post is safer.",
       "uk": "Через млин швидше. Через пост надійніше."
@@ -1076,7 +1076,7 @@
       "key": "lore.north.mittens",
       "category": "lore",
       "stage": "Full",
-      "context": "Полка поста Q10",
+      "context": "Post shelf, Q10",
       "ru": "Сушить у огня. Забрать утром.",
       "en": "Dry by the fire. Collect in the morning.",
       "uk": "Сушити біля вогню. Забрати вранці."
@@ -1085,7 +1085,7 @@
       "key": "lore.north.fuel",
       "category": "lore",
       "stage": "Full",
-      "context": "Ящик у очага",
+      "context": "Crate by the hearth",
       "ru": "Оставь последние поленья тому, кто придёт после тебя.",
       "en": "Leave the last logs for whoever comes after you.",
       "uk": "Залиш останні поліна тому, хто прийде після тебе."
@@ -1094,7 +1094,7 @@
       "key": "lore.north.first_post",
       "category": "lore",
       "stage": "Full",
-      "context": "Первый пост",
+      "context": "First post",
       "ru": "Вижу огонь второго поста. Дорога открыта.",
       "en": "Second post's fire visible. Road open.",
       "uk": "Бачу вогонь другого поста. Дорога відкрита."
@@ -1103,7 +1103,7 @@
       "key": "lore.north.second_post",
       "category": "lore",
       "stage": "Full",
-      "context": "Второй пост",
+      "context": "Second post",
       "ru": "Первый отвечает. Третий молчит. Ждём.",
       "en": "First answers. Third is silent. We wait.",
       "uk": "Перший відповідає. Третій мовчить. Чекаємо."
@@ -1112,7 +1112,7 @@
       "key": "lore.north.third_post",
       "category": "lore",
       "stage": "Full",
-      "context": "Третий пост",
+      "context": "Third post",
       "ru": "Огни погасли в обратном порядке. Не оставляйте вехи поодиночке.",
       "en": "The lights went out in reverse order. Do not leave the waystones isolated.",
       "uk": "Вогні згасли у зворотному порядку. Не залишайте віхи поодинці."
@@ -1121,7 +1121,7 @@
       "key": "lore.north.shelter",
       "category": "lore",
       "stage": "Full",
-      "context": "Старое убежище у скалы",
+      "context": "Old shelter by the cliff",
       "ru": "Снегом занесло дорогу, но не забыли путь.",
       "en": "Snow covered the road, but the way was not forgotten.",
       "uk": "Сніг засипав дорогу, але шлях не забули."
@@ -1130,7 +1130,7 @@
       "key": "lore.north.warden_desk",
       "category": "lore",
       "stage": "Full",
-      "context": "У стола хранителя после Q11",
+      "context": "At the warden's desk after Q11",
       "ru": "Если никто не придёт, придётся искать того, кто сможет пройти между огнями.",
       "en": "If no one comes, I must find someone who can travel between the lights.",
       "uk": "Якщо ніхто не прийде, доведеться знайти того, хто зможе пройти між вогнями."
@@ -1139,7 +1139,7 @@
       "key": "lore.north.last_ritual",
       "category": "lore",
       "stage": "Full",
-      "context": "Только после remembered Q12",
+      "context": "Only after Q12 remembered",
       "ru": "Оболочку доверяю тому, кто сможет нести её дальше. Пускай он сам выберет дорогу.",
       "en": "I entrust my form to one who can carry it onward. Let them choose their own road.",
       "uk": "Довіряю свою подобу тому, хто зможе нести її далі. Нехай сам обере дорогу."
@@ -1148,7 +1148,7 @@
       "key": "lore.north.empty_lantern",
       "category": "lore",
       "stage": "Full",
-      "context": "После памяти Q12",
+      "context": "After the Q12 memory",
       "ru": "Фонарь пуст. Знакомый знак на оправе светится в такт твоему ядру.",
       "en": "The lantern is empty. Its familiar mark glows in time with your core.",
       "uk": "Ліхтар порожній. Знайомий знак на оправі світиться в такт твоєму ядру."
@@ -1157,7 +1157,7 @@
       "key": "lore.north.after",
       "category": "lore",
       "stage": "Full",
-      "context": "Только после финала",
+      "context": "Only after the finale",
       "ru": "В снегу остались следы. В этот раз они уходят вдаль.",
       "en": "Tracks remain in the snow. This time, they lead away.",
       "uk": "На снігу лишилися сліди. Цього разу вони ведуть у далечінь."
@@ -1166,7 +1166,7 @@
       "key": "ambient.home.first_fire",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Огонь зажжён впервые; после подсказки",
+      "context": "Fire lit for the first time; after the hint",
       "ru": "Здесь можно остаться до утра.",
       "en": "Here, you can stay until morning.",
       "uk": "Тут можна залишитися до ранку."
@@ -1175,7 +1175,7 @@
       "key": "ambient.home.first_rest",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Первый успешный отдых",
+      "context": "First successful rest",
       "ru": "Наконец-то можно не спешить.",
       "en": "For once, there is no need to hurry.",
       "uk": "Нарешті можна не поспішати."
@@ -1184,7 +1184,7 @@
       "key": "ambient.home.rain",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Внутри дома при первом дожде",
+      "context": "Inside the house during the first rain",
       "ru": "Дождь стучит по крыше.",
       "en": "Rain taps on the roof.",
       "uk": "Дощ стукає по даху."
@@ -1193,7 +1193,7 @@
       "key": "ambient.home.first_chest",
       "category": "ambient",
       "stage": "Demo",
-      "context": "После первого размещения сундука",
+      "context": "After the first chest is placed",
       "ru": "Теперь не всё нужно носить с собой.",
       "en": "Not everything needs to travel with you now.",
       "uk": "Тепер не все потрібно носити із собою."
@@ -1202,7 +1202,7 @@
       "key": "ambient.home.first_crop",
       "category": "ambient",
       "stage": "Demo",
-      "context": "После первого урожая любой культуры",
+      "context": "After the first harvest of any crop",
       "ru": "У этого места появилось будущее.",
       "en": "This place has a future now.",
       "uk": "У цього місця з’явилося майбутнє."
@@ -1211,7 +1211,7 @@
       "key": "ambient.home.return",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Возвращение после первой ночной вылазки",
+      "context": "Returning after the first night outing",
       "ru": "Знакомый огонь виден издалека.",
       "en": "The familiar fire is visible from afar.",
       "uk": "Знайомий вогонь видно здалеку."
@@ -1220,7 +1220,7 @@
       "key": "ambient.forest.dawn",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Редкая мысль на рассвете, не первая подсказка",
+      "context": "Rare thought at dawn, not the first hint",
       "ru": "Птицы снова здесь.",
       "en": "The birds are back.",
       "uk": "Птахи знову тут."
@@ -1229,7 +1229,7 @@
       "key": "ambient.forest.fog",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Первый туман в лесу",
+      "context": "First fog in the forest",
       "ru": "В тумане лес кажется гораздо больше.",
       "en": "The forest feels much larger in the mist.",
       "uk": "У тумані ліс здається набагато більшим."
@@ -1238,7 +1238,7 @@
       "key": "ambient.forest.echo",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Первый видимый Ranger, без цели",
+      "context": "First visible Ranger, without a goal",
       "ru": "Он не смотрит на тебя. Он смотрит на дорогу.",
       "en": "He isn't looking at you. He's looking at the road.",
       "uk": "Він дивиться не на тебе. Він дивиться на дорогу."
@@ -1247,7 +1247,7 @@
       "key": "ambient.forest.echo_end",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Путник ушёл до отметки; только если след доступен",
+      "context": "The traveler left before the mark; only if the track is available",
       "ru": "Отголосок исчез, но след ещё здесь.",
       "en": "The echo is gone, but the trail remains.",
       "uk": "Відгомін зник, та слід ще тут."
@@ -1256,7 +1256,7 @@
       "key": "ambient.forest.bridge_again",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Первый проход по мосту после ремонта",
+      "context": "First walk across the bridge after the repair",
       "ru": "Ещё вчера здесь заканчивалась дорога.",
       "en": "Yesterday, the road ended here.",
       "uk": "Ще вчора тут закінчувалася дорога."
@@ -1265,7 +1265,7 @@
       "key": "ambient.forest.moon",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Первый видимый бутон в лунную ночь",
+      "context": "First visible bud on a moon night",
       "ru": "Листья тянутся не к солнцу.",
       "en": "The leaves are reaching for something other than the sun.",
       "uk": "Листя тягнеться не до сонця."
@@ -1274,7 +1274,7 @@
       "key": "ambient.spirit.ember",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Первое применение Искры в Demo",
+      "context": "First use of the Spark in Demo",
       "ru": "Тепло исходит не от фонаря.",
       "en": "The warmth isn't coming from the lantern.",
       "uk": "Тепло йде не від ліхтаря."
@@ -1283,7 +1283,7 @@
       "key": "ambient.spirit.verdant",
       "category": "ambient",
       "stage": "Demo",
-      "context": "Первое обнаружение Verdant, после unlock",
+      "context": "First Verdant detection, after unlock",
       "ru": "Трава едва заметно отвечает на твоё присутствие.",
       "en": "The grass stirs faintly in answer to your presence.",
       "uk": "Трава ледь помітно відгукується на твою присутність."
@@ -1292,7 +1292,7 @@
       "key": "ambient.valley.mill",
       "category": "ambient",
       "stage": "Full",
-      "context": "После начала вращения колеса",
+      "context": "After the wheel starts turning",
       "ru": "Снова слышна вода и скрип дерева.",
       "en": "Water and creaking wood can be heard again.",
       "uk": "Знову чути воду й скрип дерева."
@@ -1301,7 +1301,7 @@
       "key": "ambient.valley.orchard",
       "category": "ambient",
       "stage": "Full",
-      "context": "При первом входе в сад",
+      "context": "On first entering the orchard",
       "ru": "Даже без садовника деревья пережили столько осеней.",
       "en": "Even without their gardener, the trees survived so many autumns.",
       "uk": "Навіть без садівника дерева пережили стільки осеней."
@@ -1310,7 +1310,7 @@
       "key": "ambient.valley.road",
       "category": "ambient",
       "stage": "Full",
-      "context": "Первый проход восстановленного тракта",
+      "context": "First walk along the restored highway",
       "ru": "Дорога стала короче. Мир — немного ближе.",
       "en": "The journey is shorter. The world feels a little closer.",
       "uk": "Шлях став коротшим. Світ — трохи ближчим."
@@ -1319,7 +1319,7 @@
       "key": "ambient.north.snow",
       "category": "ambient",
       "stage": "Full",
-      "context": "Первый снег в регионе",
+      "context": "First snow in the region",
       "ru": "Снег скрывает камни, но не их память.",
       "en": "Snow hides the stones, but not their memory.",
       "uk": "Сніг ховає каміння, але не його пам’ять."
@@ -1328,7 +1328,7 @@
       "key": "ambient.north.fire",
       "category": "ambient",
       "stage": "Full",
-      "context": "После первого северного поста",
+      "context": "After the first northern post",
       "ru": "Огонь здесь кажется ярче, чем в лесу.",
       "en": "The fire seems brighter here than in the forest.",
       "uk": "Вогонь тут здається яскравішим, ніж у лісі."
@@ -1337,7 +1337,7 @@
       "key": "ambient.north.storm_end",
       "category": "ambient",
       "stage": "Full",
-      "context": "После первой завершённой метели",
+      "context": "After the first completed blizzard",
       "ru": "Снова видно дорогу.",
       "en": "The road is visible again.",
       "uk": "Знову видно дорогу."
@@ -1346,7 +1346,7 @@
       "key": "ambient.spirit.stone",
       "category": "ambient",
       "stage": "Full",
-      "context": "Первое безопасное применение Stone",
+      "context": "First safe use of Stone",
       "ru": "Камень больше не кажется холодным.",
       "en": "Stone no longer feels cold.",
       "uk": "Камінь більше не здається холодним."
@@ -1355,7 +1355,7 @@
       "key": "ambient.ending.home",
       "category": "ambient",
       "stage": "Full",
-      "context": "Первое возвращение в дом после финала",
+      "context": "First return home after the finale",
       "ru": "Теперь здесь есть куда возвращаться.",
       "en": "Now there is somewhere to return to.",
       "uk": "Тепер є куди повертатися."
@@ -1364,7 +1364,7 @@
       "key": "ambient.ending.night",
       "category": "ambient",
       "stage": "Full",
-      "context": "Первая ночь после финала",
+      "context": "First night after the finale",
       "ru": "Ночь всё ещё полна голосов. Но не все зовут на помощь.",
       "en": "Night is still full of voices. Not all are calling for help.",
       "uk": "Ніч досі сповнена голосів. Та не всі кличуть на допомогу."
@@ -1373,7 +1373,7 @@
       "key": "echo.bridge.01",
       "category": "echo",
       "stage": "Demo",
-      "context": "Q01; рядом с плитой; вместо озвучки, не вместе с story.bridge.echo",
+      "context": "Q01; next to the slab; instead of voice-over, not together with story.bridge.echo",
       "ru": "Успеть бы до темноты…",
       "en": "If only I could make it before dark…",
       "uk": "Хоч би встигнути до темряви…"
@@ -1382,7 +1382,7 @@
       "key": "echo.bridge.02",
       "category": "echo",
       "stage": "Demo",
-      "context": "Q01; после ремонта, первая следующая ночь",
+      "context": "Q01; after the repair, the first following night",
       "ru": "Вот она. Дорога домой.",
       "en": "There it is. The road home.",
       "uk": "Ось вона. Дорога додому."
@@ -1391,7 +1391,7 @@
       "key": "echo.gardener.01",
       "category": "echo",
       "stage": "Demo",
-      "context": "Q02; у бутона",
+      "context": "Q02; at the bud",
       "ru": "Не сейчас. Когда взойдёт луна.",
       "en": "Not yet. When the moon rises.",
       "uk": "Не зараз. Коли зійде місяць."
@@ -1400,7 +1400,7 @@
       "key": "echo.cellar.01",
       "category": "echo",
       "stage": "Demo",
-      "context": "Q04; след у ящиков",
+      "context": "Q04; track by the crates",
       "ru": "Ключ здесь. Утром заберу.",
       "en": "The key is here. I'll get it in the morning.",
       "uk": "Ключ тут. Уранці заберу."
@@ -1409,7 +1409,7 @@
       "key": "echo.waystone.01",
       "category": "echo",
       "stage": "Demo",
-      "context": "Q03; веха",
+      "context": "Q03; waymarker",
       "ru": "Дальше по дороге. До следующего огня.",
       "en": "Onward. To the next light.",
       "uk": "Далі дорогою. До наступного вогню."
@@ -1418,7 +1418,7 @@
       "key": "echo.caravan.01",
       "category": "echo",
       "stage": "Full",
-      "context": "Q05; первая развилка",
+      "context": "Q05; first fork",
       "ru": "Через мельницу быстрее.",
       "en": "The mill is quicker.",
       "uk": "Через млин швидше."
@@ -1427,7 +1427,7 @@
       "key": "echo.caravan.02",
       "category": "echo",
       "stage": "Full",
-      "context": "Q05; вторая развилка",
+      "context": "Q05; second fork",
       "ru": "Нет. Дождёмся остальных у поста.",
       "en": "No. We'll wait for the others at the post.",
       "uk": "Ні. Зачекаємо решту біля поста."
@@ -1436,7 +1436,7 @@
       "key": "echo.caravan.03",
       "category": "echo",
       "stage": "Full",
-      "context": "Q05; после второй метки",
+      "context": "Q05; after the second mark",
       "ru": "Ворота закрыты. Нас не слышат.",
       "en": "The gates are closed. They can't hear us.",
       "uk": "Брами зачинено. Нас не чують."
@@ -1445,7 +1445,7 @@
       "key": "echo.miller.01",
       "category": "echo",
       "stage": "Full",
-      "context": "Q06; след у мастерской",
+      "context": "Q06; track by the workshop",
       "ru": "До утра хватит. Потом починю.",
       "en": "It'll last till morning. I'll fix it then.",
       "uk": "До ранку вистачить. Потім полагоджу."
@@ -1454,7 +1454,7 @@
       "key": "echo.orchard.01",
       "category": "echo",
       "stage": "Full",
-      "context": "Q07; сад",
+      "context": "Q07; orchard",
       "ru": "Один мешок оставим здесь.",
       "en": "We'll leave one bag here.",
       "uk": "Один мішок залишимо тут."
@@ -1463,7 +1463,7 @@
       "key": "echo.camp.01",
       "category": "echo",
       "stage": "Full",
-      "context": "Q09; лагерь",
+      "context": "Q09; camp",
       "ru": "Ещё немного. Скоро разрешат идти.",
       "en": "A little longer. They'll let us go soon.",
       "uk": "Ще трохи. Скоро дозволять іти."
@@ -1472,7 +1472,7 @@
       "key": "echo.post.01",
       "category": "echo",
       "stage": "Full",
-      "context": "Q10; пост",
+      "context": "Q10; post",
       "ru": "Положи дрова ближе к двери.",
       "en": "Leave the firewood closer to the door.",
       "uk": "Поклади дрова ближче до дверей."
@@ -1481,7 +1481,7 @@
       "key": "echo.warden.01",
       "category": "echo",
       "stage": "Full",
-      "context": "Q11; первая веха",
+      "context": "Q11; first waymarker",
       "ru": "Первый огонь вижу.",
       "en": "I can see the first light.",
       "uk": "Бачу перший вогонь."
@@ -1490,7 +1490,7 @@
       "key": "echo.warden.02",
       "category": "echo",
       "stage": "Full",
-      "context": "Q11; третья веха",
+      "context": "Q11; third waymarker",
       "ru": "Не отвечает. Нужно вернуться.",
       "en": "No answer. We must go back.",
       "uk": "Не відповідає. Треба повернутися."
@@ -1499,7 +1499,7 @@
       "key": "echo.warden.03",
       "category": "echo",
       "stage": "Full",
-      "context": "Q12; после памяти",
+      "context": "Q12; after the memory",
       "ru": "Теперь ты можешь идти сам.",
       "en": "Now you can choose your own way.",
       "uk": "Тепер ти можеш іти сам."
@@ -1508,7 +1508,7 @@
       "key": "echo.final.01",
       "category": "echo",
       "stage": "Full",
-      "context": "Q12; только после активации",
+      "context": "Q12; only after activation",
       "ru": "Открыто. Идём.",
       "en": "It's open. Let's go.",
       "uk": "Відчинено. Ходімо."
@@ -1517,7 +1517,7 @@
       "key": "sign.forest.home",
       "category": "sign",
       "stage": "Demo",
-      "context": "Укрытие, после discovery",
+      "context": "Shelter, after discovery",
       "ru": "Дорожное убежище",
       "en": "Roadside Shelter",
       "uk": "Дорожнє укриття"
@@ -1526,7 +1526,7 @@
       "key": "sign.forest.bridge",
       "category": "sign",
       "stage": "Demo",
-      "context": "У переправы",
+      "context": "At the crossing",
       "ru": "Старая переправа",
       "en": "Old Crossing",
       "uk": "Стара переправа"
@@ -1535,7 +1535,7 @@
       "key": "sign.forest.lake",
       "category": "sign",
       "stage": "Demo",
-      "context": "У озера",
+      "context": "By the lake",
       "ru": "Тихое озеро",
       "en": "Stillwater Lake",
       "uk": "Тихе озеро"
@@ -1544,7 +1544,7 @@
       "key": "sign.forest.garden",
       "category": "sign",
       "stage": "Demo",
-      "context": "После открытия POI",
+      "context": "After the POI is discovered",
       "ru": "Лунный сад",
       "en": "Moon Garden",
       "uk": "Місячний сад"
@@ -1553,7 +1553,7 @@
       "key": "sign.forest.waystone",
       "category": "sign",
       "stage": "Demo",
-      "context": "У вехи",
+      "context": "At the waymarker",
       "ru": "Путевой камень",
       "en": "Waystone",
       "uk": "Путівна віха"
@@ -1562,7 +1562,7 @@
       "key": "sign.forest.cellar",
       "category": "sign",
       "stage": "Demo",
-      "context": "У дома Q04",
+      "context": "By the Q04 house",
       "ru": "Дом у дороги",
       "en": "House by the Road",
       "uk": "Будинок при дорозі"
@@ -1571,7 +1571,7 @@
       "key": "sign.region.forest",
       "category": "sign",
       "stage": "Demo",
-      "context": "Название региона",
+      "context": "Region name",
       "ru": "Шепчущий лес",
       "en": "Whispering Woods",
       "uk": "Шепітний ліс"
@@ -1580,7 +1580,7 @@
       "key": "sign.region.valley",
       "category": "sign",
       "stage": "Demo",
-      "context": "Переход/карта",
+      "context": "Transition/map",
       "ru": "Янтарная долина",
       "en": "Amber Valley",
       "uk": "Бурштинова долина"
@@ -1589,7 +1589,7 @@
       "key": "sign.region.north",
       "category": "sign",
       "stage": "Full",
-      "context": "Карта после Q09",
+      "context": "Map after Q09",
       "ru": "Северная застава",
       "en": "Northern Outpost",
       "uk": "Північна застава"
@@ -1598,7 +1598,7 @@
       "key": "sign.valley.mill",
       "category": "sign",
       "stage": "Full",
-      "context": "Мельница",
+      "context": "Mill",
       "ru": "Старая мельница",
       "en": "Old Mill",
       "uk": "Старий млин"
@@ -1607,7 +1607,7 @@
       "key": "sign.valley.orchard",
       "category": "sign",
       "stage": "Full",
-      "context": "Сад",
+      "context": "Garden",
       "ru": "Сад хранителей",
       "en": "Wardens' Orchard",
       "uk": "Сад хранителів"
@@ -1616,7 +1616,7 @@
       "key": "sign.valley.camp",
       "category": "sign",
       "stage": "Full",
-      "context": "Лагерь",
+      "context": "Camp",
       "ru": "Караванный привал",
       "en": "Caravan Rest",
       "uk": "Караванний привал"
@@ -1625,7 +1625,7 @@
       "key": "sign.valley.fork",
       "category": "sign",
       "stage": "Full",
-      "context": "Развилка",
+      "context": "Fork",
       "ru": "Две дороги",
       "en": "The Fork",
       "uk": "Роздоріжжя"
@@ -1634,7 +1634,7 @@
       "key": "sign.north.post1",
       "category": "sign",
       "stage": "Full",
-      "context": "Первый пост",
+      "context": "First post",
       "ru": "Первый пост",
       "en": "First Post",
       "uk": "Перший пост"
@@ -1643,7 +1643,7 @@
       "key": "sign.north.post2",
       "category": "sign",
       "stage": "Full",
-      "context": "Второй пост",
+      "context": "Second post",
       "ru": "Второй пост",
       "en": "Second Post",
       "uk": "Другий пост"
@@ -1652,7 +1652,7 @@
       "key": "sign.north.post3",
       "category": "sign",
       "stage": "Full",
-      "context": "Третий пост",
+      "context": "Third post",
       "ru": "Третий пост",
       "en": "Third Post",
       "uk": "Третій пост"
@@ -1661,7 +1661,7 @@
       "key": "sign.north.sanctuary",
       "category": "sign",
       "stage": "Full",
-      "context": "Финальное святилище",
+      "context": "Final shrine",
       "ru": "Последняя веха",
       "en": "The Last Waystone",
       "uk": "Остання віха"
@@ -1670,7 +1670,7 @@
       "key": "ui.action.interact",
       "category": "ui",
       "stage": "P0",
-      "context": "Подсказка взаимодействия",
+      "context": "Interaction prompt",
       "ru": "Взаимодействовать",
       "en": "Interact",
       "uk": "Взаємодіяти"
@@ -1679,7 +1679,7 @@
       "key": "ui.action.remember",
       "category": "ui",
       "stage": "P0",
-      "context": "Доступная метка",
+      "context": "Available mark",
       "ru": "Запомнить след",
       "en": "Remember trail",
       "uk": "Запам’ятати слід"
@@ -1688,7 +1688,7 @@
       "key": "ui.action.inspect",
       "category": "ui",
       "stage": "P0",
-      "context": "Осмотр",
+      "context": "Inspect",
       "ru": "Осмотреть",
       "en": "Inspect",
       "uk": "Оглянути"
@@ -1697,7 +1697,7 @@
       "key": "ui.action.restore",
       "category": "ui",
       "stage": "P0",
-      "context": "Ремонт",
+      "context": "Repair",
       "ru": "Восстановить",
       "en": "Restore",
       "uk": "Відновити"
@@ -1706,7 +1706,7 @@
       "key": "ui.action.open",
       "category": "ui",
       "stage": "P0",
-      "context": "Контейнер/дверь",
+      "context": "Container/door",
       "ru": "Открыть",
       "en": "Open",
       "uk": "Відкрити"
@@ -1715,7 +1715,7 @@
       "key": "ui.action.take",
       "category": "ui",
       "stage": "P0",
-      "context": "Подбор",
+      "context": "Pickup",
       "ru": "Взять",
       "en": "Take",
       "uk": "Взяти"
@@ -1724,7 +1724,7 @@
       "key": "ui.action.ignite",
       "category": "ui",
       "stage": "P0",
-      "context": "Погашенный очаг",
+      "context": "Extinguished hearth",
       "ru": "Разжечь очаг",
       "en": "Light hearth",
       "uk": "Розпалити вогнище"
@@ -1733,7 +1733,7 @@
       "key": "ui.action.human",
       "category": "ui",
       "stage": "P0",
-      "context": "Spirit ночью у активного очага",
+      "context": "Spirit at night at an active hearth",
       "ru": "Принять человеческий облик",
       "en": "Take human form",
       "uk": "Прийняти людську подобу"
@@ -1742,7 +1742,7 @@
       "key": "ui.action.spirit",
       "category": "ui",
       "stage": "P0",
-      "context": "Human ночью у активного очага",
+      "context": "Human at night at an active hearth",
       "ru": "Принять облик духа",
       "en": "Take spirit form",
       "uk": "Прийняти подобу духа"
@@ -1751,7 +1751,7 @@
       "key": "ui.action.save",
       "category": "ui",
       "stage": "P0",
-      "context": "Допустимый ручной сейв",
+      "context": "Valid manual save",
       "ru": "Сохранить мир",
       "en": "Save world",
       "uk": "Зберегти світ"
@@ -1760,7 +1760,7 @@
       "key": "ui.action.continue",
       "category": "ui",
       "stage": "P0",
-      "context": "После меню/паузы",
+      "context": "After menu/pause",
       "ru": "Продолжить",
       "en": "Continue",
       "uk": "Продовжити"
@@ -1787,7 +1787,7 @@
       "key": "ui.form.ember",
       "category": "ui",
       "stage": "P0",
-      "context": "Состояние",
+      "context": "State",
       "ru": "Искра",
       "en": "Ember",
       "uk": "Іскра"
@@ -1796,7 +1796,7 @@
       "key": "ui.form.verdant",
       "category": "ui",
       "stage": "Demo",
-      "context": "После unlock",
+      "context": "After unlock",
       "ru": "Смоляной дух",
       "en": "Verdant Spirit",
       "uk": "Смоляний дух"
@@ -1805,7 +1805,7 @@
       "key": "ui.form.stone",
       "category": "ui",
       "stage": "Full",
-      "context": "После unlock",
+      "context": "After unlock",
       "ru": "Каменный дух",
       "en": "Stone Spirit",
       "uk": "Кам’яний дух"
@@ -1850,7 +1850,7 @@
       "key": "ui.warn.dusk",
       "category": "ui",
       "stage": "P0",
-      "context": "Один раз за сумерки",
+      "context": "Once per dusk",
       "ru": "Сумерки. Вне укрытия облик изменится.",
       "en": "Dusk. Your form will change outside shelter.",
       "uk": "Сутінки. Поза укриттям подоба зміниться."
@@ -1859,7 +1859,7 @@
       "key": "ui.warn.unprotected",
       "category": "ui",
       "stage": "P0",
-      "context": "Начался grace period; исчезает при отмене",
+      "context": "Grace period started; disappears on cancel",
       "ru": "В темноте человеческий облик исчезнет.",
       "en": "In the dark, your human form will fade.",
       "uk": "У темряві людська подоба зникне."
@@ -1868,7 +1868,7 @@
       "key": "ui.warn.hearth_out",
       "category": "ui",
       "stage": "P0",
-      "context": "Очаг погас ночью; приоритет над unprotected",
+      "context": "Hearth went out at night; priority over unprotected",
       "ru": "Очаг погас. Человеческий облик больше не защищён.",
       "en": "The hearth has gone out. Your human form is no longer protected.",
       "uk": "Вогнище згасло. Людська подоба більше не захищена."
@@ -1877,7 +1877,7 @@
       "key": "ui.info.sanctuary",
       "category": "ui",
       "stage": "P0",
-      "context": "Human ночью в sanctuary, первое вхождение",
+      "context": "Human at night in sanctuary, first entry",
       "ru": "Очаг удерживает твой облик.",
       "en": "The hearth sustains your form.",
       "uk": "Вогнище утримує твою подобу."
@@ -1886,7 +1886,7 @@
       "key": "ui.info.spirit",
       "category": "ui",
       "stage": "P0",
-      "context": "После первого превращения, не одновременно с story.first_shift",
+      "context": "After the first transformation, not together with story.first_shift",
       "ru": "Ты видишь следы, которых не видел днём.",
       "en": "You can see trails hidden by daylight.",
       "uk": "Ти бачиш сліди, приховані денним світлом."
@@ -1895,7 +1895,7 @@
       "key": "ui.info.remembered",
       "category": "ui",
       "stage": "P0",
-      "context": "Успешное запоминание",
+      "context": "Successful remembering",
       "ru": "Место запомнено.",
       "en": "Place remembered.",
       "uk": "Місце запам’ятовано."
@@ -1904,7 +1904,7 @@
       "key": "ui.info.dawn_marked",
       "category": "ui",
       "stage": "P0",
-      "context": "Рассвет после remembered, пока не найден тайник",
+      "context": "Dawn after remembered, while the cache is not found",
       "ru": "Отметка осталась. Вернись сюда человеком.",
       "en": "The mark remains. Return here in human form.",
       "uk": "Позначка залишилася. Повернися сюди людиною."
@@ -1913,7 +1913,7 @@
       "key": "ui.error.human_required",
       "category": "ui",
       "stage": "P0",
-      "context": "Запрет инструмента/крафта/ремонта",
+      "context": "Tool/craft/repair ban",
       "ru": "Для этого нужен человеческий облик.",
       "en": "This requires human form.",
       "uk": "Для цього потрібна людська подоба."
@@ -1922,7 +1922,7 @@
       "key": "ui.error.spirit_required",
       "category": "ui",
       "stage": "P0",
-      "context": "След недоступен Human",
+      "context": "Track unavailable to Human",
       "ru": "Этот след виден только духу.",
       "en": "Only a spirit can read this trail.",
       "uk": "Цей слід бачить лише дух."
@@ -1931,7 +1931,7 @@
       "key": "ui.error.night_required",
       "category": "ui",
       "stage": "P0",
-      "context": "Дневная попытка чтения ночной метки",
+      "context": "Daytime attempt to read a night mark",
       "ru": "Вернись после наступления ночи.",
       "en": "Return after nightfall.",
       "uk": "Повернися після настання ночі."
@@ -1940,7 +1940,7 @@
       "key": "ui.error.sanctuary_required",
       "category": "ui",
       "stage": "P0",
-      "context": "Ручная смена формы вне допустимой области",
+      "context": "Manual form change outside a valid area",
       "ru": "Нужен действующий очаг в укрытии.",
       "en": "You need a lit hearth inside a shelter.",
       "uk": "Потрібне запалене вогнище в укритті."
@@ -1949,7 +1949,7 @@
       "key": "ui.error.combat",
       "category": "ui",
       "stage": "P0",
-      "context": "При смене состояния, отдыхе, сейве по правилам",
+      "context": "On state change, rest, save per the rules",
       "ru": "Сначала уйди от опасности.",
       "en": "Get to safety first.",
       "uk": "Спершу відійди від небезпеки."
@@ -1958,7 +1958,7 @@
       "key": "ui.error.materials",
       "category": "ui",
       "stage": "P0",
-      "context": "Операция не проведена; список отдельно",
+      "context": "Operation not performed; list separately",
       "ru": "Не хватает материалов.",
       "en": "Not enough materials.",
       "uk": "Бракує матеріалів."
@@ -1967,7 +1967,7 @@
       "key": "ui.error.inventory_full",
       "category": "ui",
       "stage": "P0",
-      "context": "Выход остался в контейнере/мире",
+      "context": "Output left in a container/the world",
       "ru": "Инвентарь заполнен. Освободи место.",
       "en": "Inventory full. Make some room.",
       "uk": "Інвентар заповнений. Звільни місце."
@@ -1976,7 +1976,7 @@
       "key": "ui.error.already_taken",
       "category": "ui",
       "stage": "P0",
-      "context": "Повторный осмотр уникального тайника",
+      "context": "Repeat inspection of a unique cache",
       "ru": "Здесь больше ничего нет.",
       "en": "There is nothing else here.",
       "uk": "Тут більше нічого немає."
@@ -1985,7 +1985,7 @@
       "key": "ui.info.saved",
       "category": "ui",
       "stage": "P0",
-      "context": "Только после успешной записи",
+      "context": "Only after a successful write",
       "ru": "Мир сохранён.",
       "en": "World saved.",
       "uk": "Світ збережено."
@@ -1994,7 +1994,7 @@
       "key": "ui.error.save_failed",
       "category": "ui",
       "stage": "P0",
-      "context": "Ошибка записи; не говорить про backup без проверки",
+      "context": "Write error; do not mention the backup without checking",
       "ru": "Не удалось сохранить мир. Проверь доступ к файлам и свободное место.",
       "en": "Could not save the world. Check file access and available storage.",
       "uk": "Не вдалося зберегти світ. Перевір доступ до файлів і вільне місце."
@@ -2003,7 +2003,7 @@
       "key": "ui.error.load_failed",
       "category": "ui",
       "stage": "P0",
-      "context": "Ошибка загрузки",
+      "context": "Load error",
       "ru": "Не удалось загрузить сохранение.",
       "en": "Could not load the save.",
       "uk": "Не вдалося завантажити збереження."
@@ -2012,7 +2012,7 @@
       "key": "ui.menu.journal",
       "category": "ui",
       "stage": "P0",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Журнал",
       "en": "Journal",
       "uk": "Журнал"
@@ -2021,7 +2021,7 @@
       "key": "ui.menu.map",
       "category": "ui",
       "stage": "P0",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Карта",
       "en": "Map",
       "uk": "Мапа"
@@ -2030,7 +2030,7 @@
       "key": "ui.menu.inventory",
       "category": "ui",
       "stage": "P0",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Инвентарь",
       "en": "Inventory",
       "uk": "Інвентар"
@@ -2039,7 +2039,7 @@
       "key": "ui.quest.new",
       "category": "ui",
       "stage": "P0",
-      "context": "Короткое уведомление с подставленным названием",
+      "context": "Short notification with the name substituted",
       "ru": "Новая запись: {title}",
       "en": "New entry: {title}",
       "uk": "Новий запис: {title}"
@@ -2048,7 +2048,7 @@
       "key": "ui.quest.updated",
       "category": "ui",
       "stage": "P0",
-      "context": "Если есть новая цель, не на reload",
+      "context": "If there is a new goal, not on reload",
       "ru": "Цель обновлена",
       "en": "Objective updated",
       "uk": "Ціль оновлено"
@@ -2057,7 +2057,7 @@
       "key": "ui.quest.completed",
       "category": "ui",
       "stage": "P0",
-      "context": "Одноразовое завершение",
+      "context": "One-time completion",
       "ru": "Завершено: {title}",
       "en": "Completed: {title}",
       "uk": "Завершено: {title}"
@@ -2066,7 +2066,7 @@
       "key": "ui.action.rest",
       "category": "ui",
       "stage": "Demo",
-      "context": "Отдых",
+      "context": "Rest",
       "ru": "Отдохнуть",
       "en": "Rest",
       "uk": "Відпочити"
@@ -2075,7 +2075,7 @@
       "key": "ui.action.refuel",
       "category": "ui",
       "stage": "Demo",
-      "context": "Очаг",
+      "context": "Hearth",
       "ru": "Добавить топливо",
       "en": "Add fuel",
       "uk": "Додати паливо"
@@ -2084,7 +2084,7 @@
       "key": "ui.action.set_home",
       "category": "ui",
       "stage": "Demo",
-      "context": "Безопасная точка",
+      "context": "Safe point",
       "ru": "Закрепить точку возвращения",
       "en": "Set return point",
       "uk": "Закріпити точку повернення"
@@ -2093,7 +2093,7 @@
       "key": "ui.action.plant",
       "category": "ui",
       "stage": "Demo",
-      "context": "Пустая грядка",
+      "context": "Empty garden bed",
       "ru": "Посадить",
       "en": "Plant",
       "uk": "Посадити"
@@ -2102,7 +2102,7 @@
       "key": "ui.action.harvest",
       "category": "ui",
       "stage": "Demo",
-      "context": "Зрелая культура",
+      "context": "Ripe crop",
       "ru": "Собрать урожай",
       "en": "Harvest",
       "uk": "Зібрати врожай"
@@ -2111,7 +2111,7 @@
       "key": "ui.action.craft",
       "category": "ui",
       "stage": "Demo",
-      "context": "Рецепт",
+      "context": "Recipe",
       "ru": "Изготовить",
       "en": "Craft",
       "uk": "Виготовити"
@@ -2120,7 +2120,7 @@
       "key": "ui.action.cook",
       "category": "ui",
       "stage": "Demo",
-      "context": "Рецепт еды",
+      "context": "Food recipe",
       "ru": "Приготовить",
       "en": "Cook",
       "uk": "Приготувати"
@@ -2129,7 +2129,7 @@
       "key": "ui.action.eat",
       "category": "ui",
       "stage": "Demo",
-      "context": "Пища",
+      "context": "Food",
       "ru": "Съесть",
       "en": "Eat",
       "uk": "З’їсти"
@@ -2138,7 +2138,7 @@
       "key": "ui.action.build",
       "category": "ui",
       "stage": "Demo",
-      "context": "Строительство",
+      "context": "Building",
       "ru": "Построить",
       "en": "Build",
       "uk": "Побудувати"
@@ -2156,7 +2156,7 @@
       "key": "ui.action.cancel",
       "category": "ui",
       "stage": "Demo",
-      "context": "Preview/меню",
+      "context": "Preview/menu",
       "ru": "Отмена",
       "en": "Cancel",
       "uk": "Скасувати"
@@ -2165,7 +2165,7 @@
       "key": "ui.action.echo_sight",
       "category": "ui",
       "stage": "Demo",
-      "context": "Способность после реализации",
+      "context": "Ability after implementation",
       "ru": "Эхо-взгляд",
       "en": "Echo Sight",
       "uk": "Ехо-зір"
@@ -2174,7 +2174,7 @@
       "key": "ui.action.pulse",
       "category": "ui",
       "stage": "Demo",
-      "context": "Способность",
+      "context": "Ability",
       "ru": "Духовный импульс",
       "en": "Spirit Pulse",
       "uk": "Духовний імпульс"
@@ -2183,7 +2183,7 @@
       "key": "ui.info.home_set",
       "category": "ui",
       "stage": "Demo",
-      "context": "После фактического изменения",
+      "context": "After the actual change",
       "ru": "Точка возвращения установлена.",
       "en": "Return point set.",
       "uk": "Точку повернення встановлено."
@@ -2192,7 +2192,7 @@
       "key": "ui.info.recipe",
       "category": "ui",
       "stage": "Demo",
-      "context": "Рецепт открыт",
+      "context": "Recipe unlocked",
       "ru": "Новый рецепт: {title}",
       "en": "New recipe: {title}",
       "uk": "Новий рецепт: {title}"
@@ -2201,7 +2201,7 @@
       "key": "ui.info.form_unlocked",
       "category": "ui",
       "stage": "Demo",
-      "context": "Состояние реально открыто",
+      "context": "State actually unlocked",
       "ru": "Новое состояние духа: {title}",
       "en": "New spirit aspect: {title}",
       "uk": "Новий стан духа: {title}"
@@ -2210,7 +2210,7 @@
       "key": "ui.error.cooldown",
       "category": "ui",
       "stage": "Demo",
-      "context": "Способность недоступна",
+      "context": "Ability unavailable",
       "ru": "Способность ещё восстанавливается.",
       "en": "Ability is on cooldown.",
       "uk": "Здібність ще відновлюється."
@@ -2219,7 +2219,7 @@
       "key": "ui.error.build_blocked",
       "category": "ui",
       "stage": "Demo",
-      "context": "Недопустимое размещение",
+      "context": "Invalid placement",
       "ru": "Здесь нельзя разместить постройку.",
       "en": "You cannot build here.",
       "uk": "Тут не можна розмістити споруду."
@@ -2228,7 +2228,7 @@
       "key": "ui.error.exit_blocked",
       "category": "ui",
       "stage": "Demo",
-      "context": "Стройка перекрывает обязательный выход",
+      "context": "The build blocks a mandatory exit",
       "ru": "Постройка перекрывает проход.",
       "en": "This would block a passage.",
       "uk": "Споруда перекриє прохід."
@@ -2237,7 +2237,7 @@
       "key": "ui.error.room_incomplete",
       "category": "ui",
       "stage": "Demo",
-      "context": "Проверка sanctuary после D06",
+      "context": "Sanctuary check after D06",
       "ru": "Для укрытия нужны стены, крыша и действующий очаг.",
       "en": "A shelter needs walls, a roof and a lit hearth.",
       "uk": "Для укриття потрібні стіни, дах і запалене вогнище."
@@ -2246,7 +2246,7 @@
       "key": "ui.warn.door_open",
       "category": "ui",
       "stage": "Demo",
-      "context": "Только при реальной угрозе у открытой двери",
+      "context": "Only with a real threat at an open door",
       "ru": "Дверь открыта. Враги могут войти.",
       "en": "The door is open. Enemies can enter.",
       "uk": "Двері відчинені. Вороги можуть увійти."
@@ -2255,7 +2255,7 @@
       "key": "ui.warn.fuel_low",
       "category": "ui",
       "stage": "Demo",
-      "context": "Порог остатка топлива",
+      "context": "Remaining fuel threshold",
       "ru": "В очаге мало топлива.",
       "en": "The hearth is low on fuel.",
       "uk": "У вогнищі мало палива."
@@ -2264,7 +2264,7 @@
       "key": "ui.farm.empty",
       "category": "ui",
       "stage": "Demo",
-      "context": "Грядка",
+      "context": "Garden bed",
       "ru": "Грядка пуста.",
       "en": "Garden bed is empty.",
       "uk": "Грядка порожня."
@@ -2273,7 +2273,7 @@
       "key": "ui.farm.growing",
       "category": "ui",
       "stage": "Demo",
-      "context": "Рост",
+      "context": "Growth",
       "ru": "Растёт",
       "en": "Growing",
       "uk": "Росте"
@@ -2282,7 +2282,7 @@
       "key": "ui.farm.ripe",
       "category": "ui",
       "stage": "Demo",
-      "context": "Зрелость",
+      "context": "Ripeness",
       "ru": "Готово к сбору",
       "en": "Ready to harvest",
       "uk": "Готово до збору"
@@ -2291,7 +2291,7 @@
       "key": "ui.farm.moon_wait",
       "category": "ui",
       "stage": "Demo",
-      "context": "Бутон ожидает подходящее окно",
+      "context": "Bud waiting for a suitable window",
       "ru": "Бутон раскроется в лунную ночь.",
       "en": "The bud will open on a moonlit night.",
       "uk": "Бутон розкриється місячної ночі."
@@ -2300,7 +2300,7 @@
       "key": "ui.farm.seed_missing",
       "category": "ui",
       "stage": "Demo",
-      "context": "Нет семени",
+      "context": "No seed",
       "ru": "Нет подходящего семени.",
       "en": "No suitable seed.",
       "uk": "Немає відповідного насіння."
@@ -2309,7 +2309,7 @@
       "key": "ui.info.echo_none",
       "category": "ui",
       "stage": "Demo",
-      "context": "Эхо-взгляд, нет активного следа в радиусе",
+      "context": "Echo sight, no active track in range",
       "ru": "Поблизости нет явных следов.",
       "en": "No distinct trails nearby.",
       "uk": "Поблизу немає виразних слідів."
@@ -2318,7 +2318,7 @@
       "key": "ui.info.nocturnal_mark",
       "category": "ui",
       "stage": "Demo",
-      "context": "Предвестник без точной координаты",
+      "context": "Forewarning without exact coordinates",
       "ru": "Сегодня ночью у старой дороги может появиться отголосок.",
       "en": "An echo may appear by the old road tonight.",
       "uk": "Сьогодні вночі біля старої дороги може з’явитися відгомін."
@@ -2327,7 +2327,7 @@
       "key": "ui.warn.hunger",
       "category": "ui",
       "stage": "Demo",
-      "context": "Только при включённом питании",
+      "context": "Only with food enabled",
       "ru": "Ты голоден. Поешь, пока есть возможность.",
       "en": "You're hungry. Eat while you can.",
       "uk": "Ти голодний. Поїж, поки є можливість."
@@ -2336,7 +2336,7 @@
       "key": "ui.warn.health",
       "category": "ui",
       "stage": "Demo",
-      "context": "Низкое здоровье",
+      "context": "Low health",
       "ru": "Мало здоровья. Найди безопасное место.",
       "en": "Health is low. Find somewhere safe.",
       "uk": "Мало здоров’я. Знайди безпечне місце."
@@ -2345,7 +2345,7 @@
       "key": "ui.death.title",
       "category": "ui",
       "stage": "Demo",
-      "context": "Экран смерти",
+      "context": "Death screen",
       "ru": "Дорога ещё не закончена",
       "en": "The road is not over",
       "uk": "Дорога ще не закінчилася"
@@ -2354,7 +2354,7 @@
       "key": "ui.death.respawn",
       "category": "ui",
       "stage": "Demo",
-      "context": "Кнопка после выбора безопасной точки",
+      "context": "Button after choosing a safe point",
       "ru": "Вернуться к убежищу",
       "en": "Return to shelter",
       "uk": "Повернутися до укриття"
@@ -2363,7 +2363,7 @@
       "key": "ui.death.bag",
       "category": "ui",
       "stage": "Demo",
-      "context": "Только если мешок реально появился",
+      "context": "Only if a bag actually appeared",
       "ru": "Часть вещей осталась там, где ты погиб.",
       "en": "Some of your belongings remain where you fell.",
       "uk": "Частина речей залишилася там, де ти загинув."
@@ -2399,7 +2399,7 @@
       "key": "ui.night.normal",
       "category": "ui",
       "stage": "Demo",
-      "context": "Календарь",
+      "context": "Calendar",
       "ru": "Обычная ночь",
       "en": "Ordinary Night",
       "uk": "Звичайна ніч"
@@ -2408,7 +2408,7 @@
       "key": "ui.night.echo",
       "category": "ui",
       "stage": "Demo",
-      "context": "Календарь",
+      "context": "Calendar",
       "ru": "Ночь отголосков",
       "en": "Night of Echoes",
       "uk": "Ніч відгомонів"
@@ -2417,7 +2417,7 @@
       "key": "ui.night.moon",
       "category": "ui",
       "stage": "Demo",
-      "context": "Календарь",
+      "context": "Calendar",
       "ru": "Лунная ночь",
       "en": "Moonlit Night",
       "uk": "Місячна ніч"
@@ -2426,7 +2426,7 @@
       "key": "ui.warn.rain",
       "category": "ui",
       "stage": "Demo",
-      "context": "Предвестник",
+      "context": "Forewarning",
       "ru": "Приближается дождь.",
       "en": "Rain is approaching.",
       "uk": "Наближається дощ."
@@ -2435,7 +2435,7 @@
       "key": "ui.warn.fog",
       "category": "ui",
       "stage": "Demo",
-      "context": "Предвестник",
+      "context": "Forewarning",
       "ru": "Ожидается туман. Держись знакомых ориентиров.",
       "en": "Fog expected. Keep familiar landmarks in sight.",
       "uk": "Очікується туман. Тримай у полі зору знайомі орієнтири."
@@ -2444,7 +2444,7 @@
       "key": "ui.menu.settings",
       "category": "ui",
       "stage": "Demo",
-      "context": "Меню",
+      "context": "Menu",
       "ru": "Настройки",
       "en": "Settings",
       "uk": "Налаштування"
@@ -2453,7 +2453,7 @@
       "key": "ui.menu.world_rules",
       "category": "ui",
       "stage": "Demo",
-      "context": "Меню создания/мира",
+      "context": "Creation/world menu",
       "ru": "Правила мира",
       "en": "World Rules",
       "uk": "Правила світу"
@@ -2462,7 +2462,7 @@
       "key": "ui.menu.almanac",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Альманах",
       "en": "Almanac",
       "uk": "Альманах"
@@ -2471,7 +2471,7 @@
       "key": "ui.menu.crafting",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Ремесло",
       "en": "Crafting",
       "uk": "Ремесло"
@@ -2480,7 +2480,7 @@
       "key": "ui.menu.new_world",
       "category": "ui",
       "stage": "Demo",
-      "context": "Кнопка",
+      "context": "Button",
       "ru": "Создать мир",
       "en": "Create World",
       "uk": "Створити світ"
@@ -2489,7 +2489,7 @@
       "key": "ui.menu.load_world",
       "category": "ui",
       "stage": "Demo",
-      "context": "Кнопка",
+      "context": "Button",
       "ru": "Загрузить мир",
       "en": "Load World",
       "uk": "Завантажити світ"
@@ -2498,7 +2498,7 @@
       "key": "ui.menu.exit_save",
       "category": "ui",
       "stage": "Demo",
-      "context": "При успешной возможности сохранения",
+      "context": "When saving is possible",
       "ru": "Сохранить и выйти",
       "en": "Save and Quit",
       "uk": "Зберегти й вийти"
@@ -2507,7 +2507,7 @@
       "key": "ui.mode.cozy",
       "category": "ui",
       "stage": "Demo",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Уютный",
       "en": "Cozy",
       "uk": "Затишний"
@@ -2516,7 +2516,7 @@
       "key": "ui.mode.cozy_desc",
       "category": "ui",
       "stage": "Demo",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Меньше угроз. Больше времени для дома и путешествий.",
       "en": "Fewer threats. More time for home and exploration.",
       "uk": "Менше загроз. Більше часу для дому й подорожей."
@@ -2525,7 +2525,7 @@
       "key": "ui.mode.standard",
       "category": "ui",
       "stage": "Demo",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Обычный",
       "en": "Standard",
       "uk": "Звичайний"
@@ -2534,7 +2534,7 @@
       "key": "ui.mode.standard_desc",
       "category": "ui",
       "stage": "Demo",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Выживание, приключения и ночные открытия.",
       "en": "Survival, adventure and discoveries after dark.",
       "uk": "Виживання, пригоди й нічні відкриття."
@@ -2543,7 +2543,7 @@
       "key": "ui.mode.custom",
       "category": "ui",
       "stage": "Demo",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Пользовательский",
       "en": "Custom",
       "uk": "Власний"
@@ -2552,7 +2552,7 @@
       "key": "ui.mode.echo_exception",
       "category": "ui",
       "stage": "Demo",
-      "context": "При Off случайных событий",
+      "context": "With random events Off",
       "ru": "Сюжетные ночи останутся доступными.",
       "en": "Story-related nights will remain available.",
       "uk": "Сюжетні ночі залишаться доступними."
@@ -2561,7 +2561,7 @@
       "key": "ui.demo.end_title",
       "category": "ui",
       "stage": "Demo",
-      "context": "После законченной главы, не после Q01 P0",
+      "context": "After a finished chapter, not after Q01 P0",
       "ru": "Дорога продолжается",
       "en": "The Road Continues",
       "uk": "Дорога триває"
@@ -2570,7 +2570,7 @@
       "key": "ui.demo.end_body",
       "category": "ui",
       "stage": "Demo",
-      "context": "При реальной границе демо",
+      "context": "At the real demo boundary",
       "ru": "Ты открыл путь из Шепчущего леса. За его пределами ждут другие дороги. Здесь можно продолжать жить и исследовать.",
       "en": "You have opened the way out of Whispering Woods. Other roads await beyond it. You can keep living and exploring here.",
       "uk": "Ти відкрив шлях із Шепітного лісу. За його межами чекають інші дороги. Тут можна й далі жити й досліджувати."
@@ -2579,7 +2579,7 @@
       "key": "ui.demo.wishlist",
       "category": "ui",
       "stage": "Demo",
-      "context": "До релиза и при доступной ссылке",
+      "context": "Before release and when a link is available",
       "ru": "Добавить полную игру в желаемое",
       "en": "Wishlist the full game",
       "uk": "Додати повну гру до бажаного"
@@ -2588,7 +2588,7 @@
       "key": "ui.demo.store",
       "category": "ui",
       "stage": "Demo",
-      "context": "После релиза и при доступной ссылке",
+      "context": "After release and when a link is available",
       "ru": "Открыть страницу полной игры",
       "en": "View the full game",
       "uk": "Відкрити сторінку повної гри"
@@ -2597,7 +2597,7 @@
       "key": "ui.demo.stay",
       "category": "ui",
       "stage": "Demo",
-      "context": "После завершения демо",
+      "context": "After the demo ends",
       "ru": "Остаться в лесу",
       "en": "Stay in the woods",
       "uk": "Залишитися в лісі"
@@ -2606,7 +2606,7 @@
       "key": "ui.warn.cold",
       "category": "ui",
       "stage": "Full",
-      "context": "При активной потребности",
+      "context": "When the need is active",
       "ru": "Ты замерзаешь. Найди тепло или укрытие.",
       "en": "You're freezing. Find warmth or shelter.",
       "uk": "Ти замерзаєш. Знайди тепло або укриття."
@@ -2615,7 +2615,7 @@
       "key": "ui.warn.fatigue",
       "category": "ui",
       "stage": "Full",
-      "context": "При включённой усталости",
+      "context": "When fatigue is enabled",
       "ru": "Нужен отдых.",
       "en": "You need rest.",
       "uk": "Потрібен відпочинок."
@@ -2624,7 +2624,7 @@
       "key": "ui.warn.wet",
       "category": "ui",
       "stage": "Full",
-      "context": "При включённой влажности",
+      "context": "When wetness is enabled",
       "ru": "Ты промок. У огня можно высохнуть.",
       "en": "You're soaked. Dry off by a fire.",
       "uk": "Ти промок. Біля вогню можна висохнути."
@@ -2633,7 +2633,7 @@
       "key": "ui.warn.spoilage",
       "category": "ui",
       "stage": "Full",
-      "context": "При включённой порче, для еды",
+      "context": "When spoilage is enabled, for food",
       "ru": "Эта еда скоро испортится.",
       "en": "This food will spoil soon.",
       "uk": "Ця їжа скоро зіпсується."
@@ -2642,7 +2642,7 @@
       "key": "ui.farm.cold_wait",
       "category": "ui",
       "stage": "Full",
-      "context": "Северное растение, рост на паузе",
+      "context": "Northern plant, growth paused",
       "ru": "Слишком холодно. Рост приостановлен.",
       "en": "Too cold. Growth is paused.",
       "uk": "Надто холодно. Ріст призупинено."
@@ -2669,7 +2669,7 @@
       "key": "ui.warn.blizzard",
       "category": "ui",
       "stage": "Full",
-      "context": "Предвестник",
+      "context": "Forewarning",
       "ru": "Приближается метель. Подготовь запас топлива.",
       "en": "A blizzard is approaching. Stock up on fuel.",
       "uk": "Наближається хуртовина. Підготуй запас палива."
@@ -2678,7 +2678,7 @@
       "key": "ui.night.star",
       "category": "ui",
       "stage": "Full",
-      "context": "Календарь",
+      "context": "Calendar",
       "ru": "Звёздная ночь",
       "en": "Starfall Night",
       "uk": "Зоряна ніч"
@@ -2687,7 +2687,7 @@
       "key": "ui.night.fog",
       "category": "ui",
       "stage": "Full",
-      "context": "Календарь",
+      "context": "Calendar",
       "ru": "Туманная ночь",
       "en": "Mistbound Night",
       "uk": "Туманна ніч"
@@ -2696,7 +2696,7 @@
       "key": "ui.night.restless",
       "category": "ui",
       "stage": "Full",
-      "context": "Календарь",
+      "context": "Calendar",
       "ru": "Беспокойная ночь",
       "en": "Restless Night",
       "uk": "Неспокійна ніч"
@@ -2705,7 +2705,7 @@
       "key": "ui.warn.restless",
       "category": "ui",
       "stage": "Full",
-      "context": "Предвестник",
+      "context": "Forewarning",
       "ru": "Сегодня ночью дозорные будут особенно активны.",
       "en": "Watchmen will be unusually active tonight.",
       "uk": "Сьогодні вночі дозорці будуть особливо активні."
@@ -2714,7 +2714,7 @@
       "key": "ui.mode.hard",
       "category": "ui",
       "stage": "Full",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Суровый",
       "en": "Harsh",
       "uk": "Суворий"
@@ -2723,7 +2723,7 @@
       "key": "ui.mode.hard_desc",
       "category": "ui",
       "stage": "Full",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Усталость, влажность и свежесть еды требуют внимания.",
       "en": "Fatigue, wetness and food freshness need attention.",
       "uk": "Втома, вологість і свіжість їжі потребують уваги."
@@ -2732,7 +2732,7 @@
       "key": "ui.mode.merciless",
       "category": "ui",
       "stage": "Full",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Безжалостный",
       "en": "Merciless",
       "uk": "Безжальний"
@@ -2741,7 +2741,7 @@
       "key": "ui.mode.merciless_desc",
       "category": "ui",
       "stage": "Full",
-      "context": "Пресет",
+      "context": "Preset",
       "ru": "Больше угроз, меньше ресурсов. Ручной сейв у безопасного огня.",
       "en": "More threats, fewer resources. Manual saves at a safe fire.",
       "uk": "Більше загроз, менше ресурсів. Ручне збереження біля безпечного вогню."
@@ -2750,7 +2750,7 @@
       "key": "ui.error.manual_save",
       "category": "ui",
       "stage": "Full",
-      "context": "AtFire, вне безопасного места",
+      "context": "AtFire, outside a safe place",
       "ru": "Ручное сохранение доступно у безопасного огня.",
       "en": "Manual saving requires a safe fire.",
       "uk": "Ручне збереження доступне біля безпечного вогню."
@@ -2759,7 +2759,7 @@
       "key": "ui.full.ending_title",
       "category": "ui",
       "stage": "Full",
-      "context": "Финал",
+      "context": "Finale",
       "ru": "Дорога домой",
       "en": "The Road Home",
       "uk": "Дорога додому"
@@ -2768,7 +2768,7 @@
       "key": "ui.full.ending_continue",
       "category": "ui",
       "stage": "Full",
-      "context": "Кнопка",
+      "context": "Button",
       "ru": "Продолжить путешествие",
       "en": "Continue the journey",
       "uk": "Продовжити подорож"
@@ -2777,7 +2777,7 @@
       "key": "ui.full.ending_credits",
       "category": "ui",
       "stage": "Full",
-      "context": "Кнопка",
+      "context": "Button",
       "ru": "Титры",
       "en": "Credits",
       "uk": "Титри"
@@ -2786,7 +2786,7 @@
       "key": "ui.dlc.missing",
       "category": "ui",
       "stage": "Full",
-      "context": "Нет необходимого контента, исходный сейв сохранён",
+      "context": "Required content missing, the original save is kept",
       "ru": "Для этой области недоступно необходимое дополнение.",
       "en": "The required add-on for this area is unavailable.",
       "uk": "Для цієї області недоступне потрібне доповнення."
@@ -2795,7 +2795,7 @@
       "key": "item.wood.name",
       "category": "item",
       "stage": "P0",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Древесина",
       "en": "Wood",
       "uk": "Деревина"
@@ -2804,7 +2804,7 @@
       "key": "item.wood.desc",
       "category": "item",
       "stage": "P0",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Для огня, ремонта и простых построек.",
       "en": "For fires, repairs and simple structures.",
       "uk": "Для вогню, ремонту й простих споруд."
@@ -2813,7 +2813,7 @@
       "key": "item.stone.name",
       "category": "item",
       "stage": "P0",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Камень",
       "en": "Stone",
       "uk": "Камінь"
@@ -2822,7 +2822,7 @@
       "key": "item.stone.desc",
       "category": "item",
       "stage": "P0",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Основа очагов и прочных сооружений.",
       "en": "A foundation for hearths and sturdy structures.",
       "uk": "Основа вогнищ і міцних споруд."
@@ -2831,7 +2831,7 @@
       "key": "item.bridge_part.name",
       "category": "item",
       "stage": "P0",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Деталь моста",
       "en": "Bridge Part",
       "uk": "Деталь мосту"
@@ -2840,7 +2840,7 @@
       "key": "item.bridge_part.desc",
       "category": "item",
       "stage": "P0",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Старая деталь переправы. Нужна для ремонта моста.",
       "en": "An old crossing mechanism part. Needed to repair the bridge.",
       "uk": "Стара деталь переправи. Потрібна для ремонту мосту."
@@ -2849,7 +2849,7 @@
       "key": "item.fiber.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Волокно",
       "en": "Fiber",
       "uk": "Волокно"
@@ -2858,7 +2858,7 @@
       "key": "item.fiber.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Гибкие растительные нити для ремесла.",
       "en": "Flexible plant strands for crafting.",
       "uk": "Гнучкі рослинні нитки для ремесла."
@@ -2867,7 +2867,7 @@
       "key": "item.resin.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Смола",
       "en": "Resin",
       "uk": "Смола"
@@ -2876,7 +2876,7 @@
       "key": "item.resin.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Липкая янтарная смола для фонарей и деталей.",
       "en": "Sticky amber resin for lanterns and fittings.",
       "uk": "Липка бурштинова смола для ліхтарів і деталей."
@@ -2885,7 +2885,7 @@
       "key": "item.berries.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Ягоды",
       "en": "Berries",
       "uk": "Ягоди"
@@ -2894,7 +2894,7 @@
       "key": "item.berries.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Простой запас еды, который можно найти у дороги.",
       "en": "A simple food supply found along the road.",
       "uk": "Простий запас їжі, який можна знайти при дорозі."
@@ -2903,7 +2903,7 @@
       "key": "item.seed_root.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Семя светокорня",
       "en": "Glowroot Seed",
       "uk": "Насінина світлокореня"
@@ -2912,7 +2912,7 @@
       "key": "item.seed_root.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Посади на грядке в подходящем климате.",
       "en": "Plant in a garden bed in a suitable climate.",
       "uk": "Посади на грядці у відповідному кліматі."
@@ -2921,7 +2921,7 @@
       "key": "item.root_food.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Светокорень",
       "en": "Glowroot",
       "uk": "Світлокорінь"
@@ -2930,7 +2930,7 @@
       "key": "item.root_food.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Плотный корнеплод. Лучше раскрывает вкус у огня.",
       "en": "A firm root vegetable. Its flavor improves over a fire.",
       "uk": "Щільний коренеплід. Біля вогню його смак розкривається краще."
@@ -2939,7 +2939,7 @@
       "key": "item.road_fragment.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Фрагмент вехи",
       "en": "Waystone Fragment",
       "uk": "Фрагмент віхи"
@@ -2948,7 +2948,7 @@
       "key": "item.road_fragment.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "На сколе видна часть знакомого дорожного знака.",
       "en": "Part of a familiar road mark is visible on the fragment.",
       "uk": "На сколі видно частину знайомого дорожнього знака."
@@ -2957,7 +2957,7 @@
       "key": "item.seed_moon.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Семя лунолиста",
       "en": "Moonleaf Seed",
       "uk": "Насінина місяцелисту"
@@ -2966,7 +2966,7 @@
       "key": "item.seed_moon.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Бутон ждёт лунного окна; зрелый урожай дождётся тебя утром.",
       "en": "The bud awaits a moonlit window; a ripe crop will wait until morning.",
       "uk": "Бутон чекає місячного вікна; стиглий урожай дочекається тебе вранці."
@@ -2975,7 +2975,7 @@
       "key": "item.moon_leaf.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Лунолист",
       "en": "Moonleaf",
       "uk": "Місяцелист"
@@ -2984,7 +2984,7 @@
       "key": "item.moon_leaf.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Серебристый лист для лечебного настоя.",
       "en": "A silvery leaf for healing infusions.",
       "uk": "Сріблястий листок для лікувального настою."
@@ -2993,7 +2993,7 @@
       "key": "item.moon_relic.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Лунная реликвия",
       "en": "Moon Relic",
       "uk": "Місячна реліквія"
@@ -3002,7 +3002,7 @@
       "key": "item.moon_relic.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Сохранила память о саде и его ночном цветении.",
       "en": "It holds the memory of a garden and its nocturnal blooms.",
       "uk": "Зберегла пам’ять про сад та його нічне цвітіння."
@@ -3011,7 +3011,7 @@
       "key": "item.iron_scrap.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Металлолом",
       "en": "Scrap Metal",
       "uk": "Металобрухт"
@@ -3020,7 +3020,7 @@
       "key": "item.iron_scrap.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Старые металлические детали для новых инструментов.",
       "en": "Old metal pieces for new tools.",
       "uk": "Старі металеві деталі для нових інструментів."
@@ -3029,7 +3029,7 @@
       "key": "item.cloth.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Ткань",
       "en": "Cloth",
       "uk": "Тканина"
@@ -3038,7 +3038,7 @@
       "key": "item.cloth.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Для одежды и домашнего уюта.",
       "en": "For clothing and comforts at home.",
       "uk": "Для одягу й домашнього затишку."
@@ -3047,7 +3047,7 @@
       "key": "item.sun_leaf.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Солнцелист",
       "en": "Sunleaf",
       "uk": "Сонцелист"
@@ -3056,7 +3056,7 @@
       "key": "item.sun_leaf.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Ароматные листья для согревающего настоя.",
       "en": "Fragrant leaves for a warming infusion.",
       "uk": "Запашне листя для зігрівального настою."
@@ -3065,7 +3065,7 @@
       "key": "item.frost_mushroom.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Морозный гриб",
       "en": "Frost Mushroom",
       "uk": "Морозний гриб"
@@ -3074,7 +3074,7 @@
       "key": "item.frost_mushroom.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Растёт там, где другим растениям слишком холодно.",
       "en": "Grows where other plants find it too cold.",
       "uk": "Росте там, де іншим рослинам надто холодно."
@@ -3083,7 +3083,7 @@
       "key": "item.stone_relic.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Каменная реликвия",
       "en": "Stone Relic",
       "uk": "Кам’яна реліквія"
@@ -3092,7 +3092,7 @@
       "key": "item.stone_relic.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Помнит прикосновения тех, кто строил дороги.",
       "en": "It remembers the hands that built the roads.",
       "uk": "Пам’ятає дотики тих, хто будував дороги."
@@ -3101,7 +3101,7 @@
       "key": "item.star_shard.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Звёздный осколок",
       "en": "Star Shard",
       "uk": "Зоряний уламок"
@@ -3110,7 +3110,7 @@
       "key": "item.star_shard.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Редкий материал для светильников и украшений.",
       "en": "A rare material for lamps and decorations.",
       "uk": "Рідкісний матеріал для світильників і прикрас."
@@ -3119,7 +3119,7 @@
       "key": "item.roasted_root.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Жареный светокорень",
       "en": "Roasted Glowroot",
       "uk": "Смажений світлокорінь"
@@ -3128,7 +3128,7 @@
       "key": "item.roasted_root.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Сытнее сырого корня. Удобно взять в дорогу.",
       "en": "More filling than a raw root. Easy to take on the road.",
       "uk": "Поживніший за сирий корінь. Зручно взяти в дорогу."
@@ -3137,7 +3137,7 @@
       "key": "item.stew.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Дорожная похлёбка",
       "en": "Travel Stew",
       "uk": "Дорожня юшка"
@@ -3146,7 +3146,7 @@
       "key": "item.stew.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Горячая еда для долгого пути.",
       "en": "A hot meal for a long journey.",
       "uk": "Гаряча їжа для довгої дороги."
@@ -3155,7 +3155,7 @@
       "key": "item.moon_infusion.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Лунный настой",
       "en": "Moonleaf Infusion",
       "uk": "Місячний настій"
@@ -3164,7 +3164,7 @@
       "key": "item.moon_infusion.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Помогает восстановиться после опасной вылазки.",
       "en": "Helps you recover after a dangerous expedition.",
       "uk": "Допомагає відновитися після небезпечної вилазки."
@@ -3173,7 +3173,7 @@
       "key": "item.warming_infusion.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Согревающий настой",
       "en": "Warming Infusion",
       "uk": "Зігрівальний настій"
@@ -3182,7 +3182,7 @@
       "key": "item.warming_infusion.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "На время облегчает путь по холодным землям.",
       "en": "Makes travel through cold lands easier for a while.",
       "uk": "На деякий час полегшує шлях холодними землями."
@@ -3191,7 +3191,7 @@
       "key": "item.dried_berries.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Сушёные ягоды",
       "en": "Dried Berries",
       "uk": "Сушені ягоди"
@@ -3200,7 +3200,7 @@
       "key": "item.dried_berries.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Долго хранящийся дорожный запас.",
       "en": "A long-lasting travel provision.",
       "uk": "Дорожній запас тривалого зберігання."
@@ -3209,7 +3209,7 @@
       "key": "item.stone_axe.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Каменный топор",
       "en": "Stone Axe",
       "uk": "Кам’яна сокира"
@@ -3218,7 +3218,7 @@
       "key": "item.stone_axe.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Простой инструмент для добычи древесины.",
       "en": "A simple tool for gathering wood.",
       "uk": "Простий інструмент для заготівлі деревини."
@@ -3227,7 +3227,7 @@
       "key": "item.upgraded_lantern.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Улучшенный фонарь",
       "en": "Improved Lantern",
       "uk": "Поліпшений ліхтар"
@@ -3236,7 +3236,7 @@
       "key": "item.upgraded_lantern.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Освещает дорогу. Не удерживает человеческий облик вне укрытия.",
       "en": "Lights the road. Does not sustain human form outside shelter.",
       "uk": "Освітлює дорогу. Не утримує людську подобу поза укриттям."
@@ -3245,7 +3245,7 @@
       "key": "item.hearth.name",
       "category": "item",
       "stage": "P0",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Очаг",
       "en": "Hearth",
       "uk": "Вогнище"
@@ -3254,7 +3254,7 @@
       "key": "item.hearth.desc",
       "category": "item",
       "stage": "P0",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Действующий очаг внутри укрытия закрепляет человеческий облик ночью.",
       "en": "A lit hearth inside shelter sustains human form at night.",
       "uk": "Запалене вогнище в укритті утримує людську подобу вночі."
@@ -3263,7 +3263,7 @@
       "key": "item.workbench.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Верстак",
       "en": "Workbench",
       "uk": "Верстак"
@@ -3272,7 +3272,7 @@
       "key": "item.workbench.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Место для ремесла в человеческом облике.",
       "en": "A place to craft in human form.",
       "uk": "Місце для ремесла в людській подобі."
@@ -3281,7 +3281,7 @@
       "key": "item.garden_bed.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Грядка",
       "en": "Garden Bed",
       "uk": "Грядка"
@@ -3290,7 +3290,7 @@
       "key": "item.garden_bed.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Для посева и выращивания растений.",
       "en": "For sowing and growing plants.",
       "uk": "Для посіву й вирощування рослин."
@@ -3299,7 +3299,7 @@
       "key": "item.chest.name",
       "category": "item",
       "stage": "Demo",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Сундук",
       "en": "Chest",
       "uk": "Скриня"
@@ -3308,7 +3308,7 @@
       "key": "item.chest.desc",
       "category": "item",
       "stage": "Demo",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Храни припасы дома, чтобы не носить всё с собой.",
       "en": "Keep provisions at home instead of carrying everything.",
       "uk": "Зберігай припаси вдома, щоб не носити все із собою."
@@ -3317,7 +3317,7 @@
       "key": "item.stone_hearth.name",
       "category": "item",
       "stage": "Full",
-      "context": "Название существующего или утверждённого предмета; ID-кандидат, сопоставить с реальным",
+      "context": "Name of an existing or approved item; candidate ID, map to the real one",
       "ru": "Каменный очаг",
       "en": "Stone Hearth",
       "uk": "Кам’яне вогнище"
@@ -3326,7 +3326,7 @@
       "key": "item.stone_hearth.desc",
       "category": "item",
       "stage": "Full",
-      "context": "Короткое описание; числовые эффекты отдельно из definition",
+      "context": "Short description; numeric effects separately from the definition",
       "ru": "Улучшенный очаг для длительного обогрева.",
       "en": "An improved hearth for longer-lasting warmth.",
       "uk": "Поліпшене вогнище для тривалого обігріву."
@@ -3335,7 +3335,7 @@
       "key": "rules.daySeconds.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Длительность дня",
       "en": "Day length",
       "uk": "Тривалість дня"
@@ -3344,7 +3344,7 @@
       "key": "rules.daySeconds.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Время дневной фазы, включая сумерки.",
       "en": "Length of the daylight phase, including dusk.",
       "uk": "Тривалість денної фази разом із сутінками."
@@ -3353,7 +3353,7 @@
       "key": "rules.nightSeconds.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Длительность ночи",
       "en": "Night length",
       "uk": "Тривалість ночі"
@@ -3362,7 +3362,7 @@
       "key": "rules.nightSeconds.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Время для ночных событий и духовных экспедиций.",
       "en": "Time for night events and spirit expeditions.",
       "uk": "Час для нічних подій і духовних вилазок."
@@ -3371,7 +3371,7 @@
       "key": "rules.hungerEnabled.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Питание",
       "en": "Hunger",
       "uk": "Голод"
@@ -3380,7 +3380,7 @@
       "key": "rules.hungerEnabled.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Нужно периодически есть.",
       "en": "Requires eating from time to time.",
       "uk": "Потрібно час від часу їсти."
@@ -3389,7 +3389,7 @@
       "key": "rules.hungerRate.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Расход питания",
       "en": "Hunger rate",
       "uk": "Швидкість зростання голоду"
@@ -3398,7 +3398,7 @@
       "key": "rules.hungerRate.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как быстро расходуется запас питания.",
       "en": "How quickly food reserves are used.",
       "uk": "Як швидко витрачається запас ситості."
@@ -3407,7 +3407,7 @@
       "key": "rules.fatigueEnabled.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Усталость",
       "en": "Fatigue",
       "uk": "Втома"
@@ -3416,7 +3416,7 @@
       "key": "rules.fatigueEnabled.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Для восстановления энергии нужен отдых.",
       "en": "Rest is needed to restore energy.",
       "uk": "Для відновлення енергії потрібен відпочинок."
@@ -3425,7 +3425,7 @@
       "key": "rules.fatigueRate.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Накопление усталости",
       "en": "Fatigue rate",
       "uk": "Накопичення втоми"
@@ -3434,7 +3434,7 @@
       "key": "rules.fatigueRate.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как быстро персонаж устаёт.",
       "en": "How quickly the character tires.",
       "uk": "Як швидко персонаж втомлюється."
@@ -3443,7 +3443,7 @@
       "key": "rules.wetnessEnabled.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Влажность",
       "en": "Wetness",
       "uk": "Вологість"
@@ -3452,7 +3452,7 @@
       "key": "rules.wetnessEnabled.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Дождь и мокрый снег могут усилить охлаждение.",
       "en": "Rain and wet snow can increase heat loss.",
       "uk": "Дощ і мокрий сніг можуть посилити охолодження."
@@ -3461,7 +3461,7 @@
       "key": "rules.spoilageEnabled.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Порча продуктов",
       "en": "Food spoilage",
       "uk": "Псування продуктів"
@@ -3470,7 +3470,7 @@
       "key": "rules.spoilageEnabled.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Еда постепенно теряет свежесть.",
       "en": "Food gradually loses freshness.",
       "uk": "Їжа поступово втрачає свіжість."
@@ -3479,7 +3479,7 @@
       "key": "rules.spoilageRate.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Скорость порчи",
       "en": "Spoilage rate",
       "uk": "Швидкість псування"
@@ -3488,7 +3488,7 @@
       "key": "rules.spoilageRate.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как быстро портится пища.",
       "en": "How quickly food spoils.",
       "uk": "Як швидко псується їжа."
@@ -3497,7 +3497,7 @@
       "key": "rules.coldEnabled.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Холод",
       "en": "Cold",
       "uk": "Холод"
@@ -3506,7 +3506,7 @@
       "key": "rules.coldEnabled.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "В холодных областях требуется тепло.",
       "en": "Warmth is required in cold areas.",
       "uk": "У холодних місцевостях потрібне тепло."
@@ -3515,7 +3515,7 @@
       "key": "rules.coldRate.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Потеря тепла",
       "en": "Heat loss",
       "uk": "Втрата тепла"
@@ -3524,7 +3524,7 @@
       "key": "rules.coldRate.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как быстро холод снижает запас тепла.",
       "en": "How quickly cold drains warmth.",
       "uk": "Як швидко холод зменшує запас тепла."
@@ -3533,7 +3533,7 @@
       "key": "rules.fuelRate.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Расход топлива",
       "en": "Fuel consumption",
       "uk": "Витрата палива"
@@ -3542,7 +3542,7 @@
       "key": "rules.fuelRate.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как быстро горящие очаги расходуют топливо.",
       "en": "How quickly lit hearths consume fuel.",
       "uk": "Як швидко запалені вогнища витрачають паливо."
@@ -3551,7 +3551,7 @@
       "key": "rules.enemyEnabled.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Враждебные существа",
       "en": "Hostile creatures",
       "uk": "Ворожі істоти"
@@ -3560,7 +3560,7 @@
       "key": "rules.enemyEnabled.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Отключение убирает боевые угрозы, но сохраняет сюжетные следы.",
       "en": "Disabling this removes combat threats but keeps story trails.",
       "uk": "Вимкнення прибирає бойові загрози, але зберігає сюжетні сліди."
@@ -3569,7 +3569,7 @@
       "key": "rules.enemyDamage.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Урон врагов",
       "en": "Enemy damage",
       "uk": "Шкода від ворогів"
@@ -3578,7 +3578,7 @@
       "key": "rules.enemyDamage.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Сила вражеских атак.",
       "en": "Strength of enemy attacks.",
       "uk": "Сила ворожих атак."
@@ -3587,7 +3587,7 @@
       "key": "rules.enemyFrequency.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Частота врагов",
       "en": "Enemy frequency",
       "uk": "Частота ворогів"
@@ -3596,7 +3596,7 @@
       "key": "rules.enemyFrequency.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как часто появляются обычные противники.",
       "en": "How often regular enemies appear.",
       "uk": "Як часто з’являються звичайні вороги."
@@ -3605,7 +3605,7 @@
       "key": "rules.simultaneousAttackers.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Одновременные атакующие",
       "en": "Simultaneous attackers",
       "uk": "Одночасні нападники"
@@ -3614,7 +3614,7 @@
       "key": "rules.simultaneousAttackers.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Максимум врагов, атакующих одновременно.",
       "en": "Maximum number of enemies attacking at once.",
       "uk": "Максимум ворогів, які атакують одночасно."
@@ -3623,7 +3623,7 @@
       "key": "rules.resourceYield.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Выход ресурсов",
       "en": "Resource yield",
       "uk": "Кількість ресурсів"
@@ -3632,7 +3632,7 @@
       "key": "rules.resourceYield.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Количество обычных материалов за сбор.",
       "en": "Amount of ordinary materials gathered.",
       "uk": "Кількість звичайних матеріалів за збір."
@@ -3641,7 +3641,7 @@
       "key": "rules.resourceRegen.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Возобновление ресурсов",
       "en": "Resource regrowth",
       "uk": "Відновлення ресурсів"
@@ -3650,7 +3650,7 @@
       "key": "rules.resourceRegen.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Скорость восстановления возобновляемых источников.",
       "en": "Speed of renewable resource recovery.",
       "uk": "Швидкість відновлення поновлюваних джерел."
@@ -3659,7 +3659,7 @@
       "key": "rules.cropGrowth.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Рост растений",
       "en": "Crop growth",
       "uk": "Ріст рослин"
@@ -3668,7 +3668,7 @@
       "key": "rules.cropGrowth.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Скорость роста при подходящих условиях.",
       "en": "Growth speed in suitable conditions.",
       "uk": "Швидкість росту за відповідних умов."
@@ -3677,7 +3677,7 @@
       "key": "rules.cropYield.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Урожайность",
       "en": "Crop yield",
       "uk": "Урожайність"
@@ -3686,7 +3686,7 @@
       "key": "rules.cropYield.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Количество обычного урожая. Гарантированные семена сохраняются.",
       "en": "Amount of regular produce. Guaranteed seeds are preserved.",
       "uk": "Кількість звичайного врожаю. Гарантоване насіння зберігається."
@@ -3695,7 +3695,7 @@
       "key": "rules.weatherFrequency.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Частота погоды",
       "en": "Weather frequency",
       "uk": "Частота погодних подій"
@@ -3704,7 +3704,7 @@
       "key": "rules.weatherFrequency.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как часто меняются необязательные погодные условия.",
       "en": "How often optional weather conditions change.",
       "uk": "Як часто змінюються необов’язкові погодні умови."
@@ -3713,7 +3713,7 @@
       "key": "rules.fogEnabled.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Туман",
       "en": "Fog",
       "uk": "Туман"
@@ -3722,7 +3722,7 @@
       "key": "rules.fogEnabled.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Туман может сокращать дальность видимости.",
       "en": "Fog can reduce visibility.",
       "uk": "Туман може зменшувати дальність видимості."
@@ -3731,7 +3731,7 @@
       "key": "rules.blizzardFrequency.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Частота метелей",
       "en": "Blizzard frequency",
       "uk": "Частота хуртовин"
@@ -3740,7 +3740,7 @@
       "key": "rules.blizzardFrequency.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Как часто метели приходят в холодные регионы.",
       "en": "How often blizzards reach cold regions.",
       "uk": "Як часто хуртовини приходять у холодні регіони."
@@ -3749,7 +3749,7 @@
       "key": "rules.randomNightEvents.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Случайные ночные события",
       "en": "Random night events",
       "uk": "Випадкові нічні події"
@@ -3758,7 +3758,7 @@
       "key": "rules.randomNightEvents.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Частота необязательных ночей. Сюжетные события не отключаются.",
       "en": "Frequency of optional nights. Story events are not disabled.",
       "uk": "Частота необов’язкових ночей. Сюжетні події не вимикаються."
@@ -3767,7 +3767,7 @@
       "key": "rules.manualSaveMode.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Ручное сохранение",
       "en": "Manual saving",
       "uk": "Ручне збереження"
@@ -3776,7 +3776,7 @@
       "key": "rules.manualSaveMode.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Везде или у безопасного огня. Сохранение при выходе остаётся доступным.",
       "en": "Anywhere or at a safe fire. Saving on exit remains available.",
       "uk": "Будь-де або біля безпечного вогню. Збереження при виході залишається доступним."
@@ -3785,7 +3785,7 @@
       "key": "rules.autosaveSeconds.name",
       "category": "rules",
       "stage": "Full",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Интервал автосохранения",
       "en": "Autosave interval",
       "uk": "Інтервал автозбереження"
@@ -3794,7 +3794,7 @@
       "key": "rules.autosaveSeconds.desc",
       "category": "rules",
       "stage": "Full",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Промежуток между плановыми автосохранениями.",
       "en": "Time between scheduled autosaves.",
       "uk": "Проміжок між плановими автозбереженнями."
@@ -3803,7 +3803,7 @@
       "key": "rules.deathDropPercent.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Потери при смерти",
       "en": "Death drop",
       "uk": "Втрати після загибелі"
@@ -3812,7 +3812,7 @@
       "key": "rules.deathDropPercent.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Доля обычных ресурсов, оставляемых в мешке. Ключевые предметы защищены.",
       "en": "Share of ordinary resources left in a dropped bag. Key items are protected.",
       "uk": "Частка звичайних ресурсів, залишених у мішку. Ключові предмети захищені."
@@ -3821,7 +3821,7 @@
       "key": "rules.questHints.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Подсказки заданий",
       "en": "Quest hints",
       "uk": "Підказки завдань"
@@ -3830,7 +3830,7 @@
       "key": "rules.questHints.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Показывать дополнительные указания к текущей цели.",
       "en": "Show extra guidance for the current objective.",
       "uk": "Показувати додаткові вказівки до поточної цілі."
@@ -3839,7 +3839,7 @@
       "key": "rules.questMarkers.name",
       "category": "rules",
       "stage": "Demo",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Метки заданий",
       "en": "Quest markers",
       "uk": "Позначки завдань"
@@ -3848,7 +3848,7 @@
       "key": "rules.questMarkers.desc",
       "category": "rules",
       "stage": "Demo",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "Показывать доступные ориентиры на карте.",
       "en": "Show available quest landmarks on the map.",
       "uk": "Показувати доступні орієнтири на мапі."
@@ -3857,7 +3857,7 @@
       "key": "rules.permadeath.name",
       "category": "rules",
       "stage": "Later",
-      "context": "Заголовок настройки из GDD §12.1",
+      "context": "Setting title from GDD §12.1",
       "ru": "Окончательная смерть",
       "en": "Permadeath",
       "uk": "Остаточна смерть"
@@ -3866,7 +3866,7 @@
       "key": "rules.permadeath.desc",
       "category": "rules",
       "stage": "Later",
-      "context": "Описание настройки; показывать только если реализована",
+      "context": "Setting description; show only if implemented",
       "ru": "После гибели мир помечается завершённым. Не удаляет резервную копию.",
       "en": "Death marks the world as ended. It does not delete the backup.",
       "uk": "Після загибелі світ позначається завершеним. Резервна копія не видаляється."
@@ -3875,7 +3875,7 @@
       "key": "ui.rules.off",
       "category": "ui",
       "stage": "Demo",
-      "context": "Значение частоты",
+      "context": "Frequency value",
       "ru": "Выкл.",
       "en": "Off",
       "uk": "Вимк."
@@ -3884,7 +3884,7 @@
       "key": "ui.rules.low",
       "category": "ui",
       "stage": "Demo",
-      "context": "Значение частоты",
+      "context": "Frequency value",
       "ru": "Редко",
       "en": "Low",
       "uk": "Рідко"
@@ -3893,7 +3893,7 @@
       "key": "ui.rules.normal",
       "category": "ui",
       "stage": "Demo",
-      "context": "Значение частоты",
+      "context": "Frequency value",
       "ru": "Обычно",
       "en": "Normal",
       "uk": "Звичайно"
@@ -3902,7 +3902,7 @@
       "key": "ui.rules.high",
       "category": "ui",
       "stage": "Demo",
-      "context": "Значение частоты",
+      "context": "Frequency value",
       "ru": "Часто",
       "en": "High",
       "uk": "Часто"
@@ -3911,7 +3911,7 @@
       "key": "ui.rules.reset",
       "category": "ui",
       "stage": "Demo",
-      "context": "Кнопка",
+      "context": "Button",
       "ru": "Сбросить к пресету",
       "en": "Reset to preset",
       "uk": "Скинути до пресету"
@@ -3920,7 +3920,7 @@
       "key": "ui.rules.apply",
       "category": "ui",
       "stage": "Demo",
-      "context": "Кнопка",
+      "context": "Button",
       "ru": "Применить правила",
       "en": "Apply rules",
       "uk": "Застосувати правила"
@@ -3929,7 +3929,7 @@
       "key": "ui.rules.confirm",
       "category": "ui",
       "stage": "Demo",
-      "context": "Диалог смены пресета",
+      "context": "Preset change dialog",
       "ru": "Применить изменённые правила к этому миру?",
       "en": "Apply the changed rules to this world?",
       "uk": "Застосувати змінені правила до цього світу?"
@@ -3938,7 +3938,7 @@
       "key": "ui.rules.next_day",
       "category": "ui",
       "stage": "Demo",
-      "context": "Изменение длины суток",
+      "context": "Day length change",
       "ru": "Новая длительность суток вступит в силу со следующего дня.",
       "en": "The new cycle length takes effect next day.",
       "uk": "Нова тривалість доби набуде чинності наступного дня."
@@ -3947,7 +3947,7 @@
       "key": "ui.rules.seed",
       "category": "ui",
       "stage": "Demo",
-      "context": "Поле создания мира",
+      "context": "World creation field",
       "ru": "Семя мира",
       "en": "World seed",
       "uk": "Зерно світу"
@@ -3956,7 +3956,7 @@
       "key": "ui.rules.seed_locked",
       "category": "ui",
       "stage": "Demo",
-      "context": "После создания",
+      "context": "After creation",
       "ru": "Семя нельзя изменить после создания мира.",
       "en": "The seed cannot be changed after world creation.",
       "uk": "Зерно не можна змінити після створення світу."
@@ -3965,7 +3965,7 @@
       "key": "ui.rules.anywhere",
       "category": "ui",
       "stage": "Demo",
-      "context": "Сейв везде",
+      "context": "Save anywhere",
       "ru": "В любом месте",
       "en": "Anywhere",
       "uk": "Будь-де"
@@ -3974,7 +3974,7 @@
       "key": "ui.rules.safe_fire",
       "category": "ui",
       "stage": "Demo",
-      "context": "Сейв у огня",
+      "context": "Save at a fire",
       "ru": "У безопасного огня",
       "en": "At a safe fire",
       "uk": "Біля безпечного вогню"
@@ -3983,7 +3983,7 @@
       "key": "ui.rules.group.survival",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Выживание",
       "en": "Survival",
       "uk": "Виживання"
@@ -3992,7 +3992,7 @@
       "key": "ui.rules.group.world",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Мир и погода",
       "en": "World and Weather",
       "uk": "Світ і погода"
@@ -4001,7 +4001,7 @@
       "key": "ui.rules.group.combat",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Противники",
       "en": "Enemies",
       "uk": "Вороги"
@@ -4010,7 +4010,7 @@
       "key": "ui.rules.group.farming",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Ресурсы и ферма",
       "en": "Resources and Farming",
       "uk": "Ресурси й ферма"
@@ -4019,7 +4019,7 @@
       "key": "ui.rules.group.saves",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Сохранения",
       "en": "Saving",
       "uk": "Збереження"
@@ -4028,7 +4028,7 @@
       "key": "ui.rules.group.help",
       "category": "ui",
       "stage": "Demo",
-      "context": "Вкладка",
+      "context": "Tab",
       "ru": "Помощь",
       "en": "Assistance",
       "uk": "Допомога"
@@ -4037,7 +4037,7 @@
       "key": "ui.settings.master",
       "category": "ui",
       "stage": "Demo",
-      "context": "Слайдер",
+      "context": "Slider",
       "ru": "Общая громкость",
       "en": "Master Volume",
       "uk": "Загальна гучність"
@@ -4046,7 +4046,7 @@
       "key": "ui.settings.music",
       "category": "ui",
       "stage": "Demo",
-      "context": "Слайдер",
+      "context": "Slider",
       "ru": "Музыка",
       "en": "Music",
       "uk": "Музика"
@@ -4055,7 +4055,7 @@
       "key": "ui.settings.ambient",
       "category": "ui",
       "stage": "Demo",
-      "context": "Слайдер",
+      "context": "Slider",
       "ru": "Атмосфера",
       "en": "Ambience",
       "uk": "Атмосфера"
@@ -4064,7 +4064,7 @@
       "key": "ui.settings.sfx",
       "category": "ui",
       "stage": "Demo",
-      "context": "Слайдер",
+      "context": "Slider",
       "ru": "Звуковые эффекты",
       "en": "Sound Effects",
       "uk": "Звукові ефекти"
@@ -4073,7 +4073,7 @@
       "key": "ui.settings.ui",
       "category": "ui",
       "stage": "Demo",
-      "context": "Слайдер",
+      "context": "Slider",
       "ru": "Звуки интерфейса",
       "en": "UI Sounds",
       "uk": "Звуки інтерфейсу"
@@ -4082,7 +4082,7 @@
       "key": "ui.settings.story_toasts",
       "category": "ui",
       "stage": "Demo",
-      "context": "Опция доступности, кандидат",
+      "context": "Accessibility option, candidate",
       "ru": "Атмосферные надписи",
       "en": "Atmospheric Messages",
       "uk": "Атмосферні написи"
@@ -4091,7 +4091,7 @@
       "key": "ui.settings.camera_shake",
       "category": "ui",
       "stage": "Demo",
-      "context": "Опция доступности",
+      "context": "Accessibility option",
       "ru": "Тряска камеры",
       "en": "Camera Shake",
       "uk": "Тремтіння камери"
@@ -4100,7 +4100,7 @@
       "key": "ui.settings.flashes",
       "category": "ui",
       "stage": "Demo",
-      "context": "Опция доступности",
+      "context": "Accessibility option",
       "ru": "Интенсивность вспышек",
       "en": "Flash Intensity",
       "uk": "Інтенсивність спалахів"
@@ -4109,7 +4109,7 @@
       "key": "ui.hud.health",
       "category": "ui",
       "stage": "Demo",
-      "context": "Шкала",
+      "context": "Meter",
       "ru": "Здоровье",
       "en": "Health",
       "uk": "Здоров’я"
@@ -4118,7 +4118,7 @@
       "key": "ui.hud.hunger",
       "category": "ui",
       "stage": "Demo",
-      "context": "Шкала",
+      "context": "Meter",
       "ru": "Сытость",
       "en": "Fullness",
       "uk": "Ситість"
@@ -4127,7 +4127,7 @@
       "key": "ui.hud.day",
       "category": "ui",
       "stage": "Demo",
-      "context": "Номер игрового дня",
+      "context": "Game day number",
       "ru": "День {day}",
       "en": "Day {day}",
       "uk": "День {day}"
@@ -4136,7 +4136,7 @@
       "key": "ui.hud.night_in",
       "category": "ui",
       "stage": "Demo",
-      "context": "Таймер",
+      "context": "Timer",
       "ru": "До ночи: {time}",
       "en": "Night in: {time}",
       "uk": "До ночі: {time}"
@@ -4145,7 +4145,7 @@
       "key": "ui.hud.dawn_in",
       "category": "ui",
       "stage": "Demo",
-      "context": "Таймер",
+      "context": "Timer",
       "ru": "До рассвета: {time}",
       "en": "Dawn in: {time}",
       "uk": "До світанку: {time}"
@@ -4154,7 +4154,7 @@
       "key": "ui.tooltip.protected",
       "category": "ui",
       "stage": "Demo",
-      "context": "Ключевой предмет",
+      "context": "Key item",
       "ru": "Не теряется при смерти.",
       "en": "Not lost on death.",
       "uk": "Не втрачається після загибелі."
@@ -4163,7 +4163,7 @@
       "key": "ui.tooltip.effect",
       "category": "ui",
       "stage": "Demo",
-      "context": "Значение из данных, форматирует локаль",
+      "context": "Value from data, formatted by the locale",
       "ru": "{stat}: {value}",
       "en": "{stat}: {value}",
       "uk": "{stat}: {value}"
@@ -4172,7 +4172,7 @@
       "key": "ui.hud.warmth",
       "category": "ui",
       "stage": "Full",
-      "context": "Шкала",
+      "context": "Meter",
       "ru": "Тепло",
       "en": "Warmth",
       "uk": "Тепло"
@@ -4181,7 +4181,7 @@
       "key": "ui.hud.energy",
       "category": "ui",
       "stage": "Full",
-      "context": "Шкала",
+      "context": "Meter",
       "ru": "Энергия",
       "en": "Energy",
       "uk": "Енергія"
@@ -4190,7 +4190,7 @@
       "key": "ui.hud.wetness",
       "category": "ui",
       "stage": "Full",
-      "context": "Шкала",
+      "context": "Meter",
       "ru": "Влажность",
       "en": "Wetness",
       "uk": "Вологість"
@@ -4199,7 +4199,7 @@
       "key": "ui.tooltip.freshness",
       "category": "ui",
       "stage": "Full",
-      "context": "Остаток срока из данных",
+      "context": "Remaining shelf life from data",
       "ru": "Свежесть: {time}",
       "en": "Freshness: {time}",
       "uk": "Свіжість: {time}"
@@ -4208,7 +4208,7 @@
       "key": "ui.full.import_demo",
       "category": "ui",
       "stage": "Full",
-      "context": "Кнопка только при найденном совместимом сейве",
+      "context": "Button only when a compatible save is found",
       "ru": "Импортировать мир из демо",
       "en": "Import Demo World",
       "uk": "Імпортувати світ із демо"
@@ -4217,7 +4217,7 @@
       "key": "ui.full.import_done",
       "category": "ui",
       "stage": "Full",
-      "context": "Только после успешного копирования",
+      "context": "Only after a successful copy",
       "ru": "Мир импортирован. Исходное сохранение демо не изменено.",
       "en": "World imported. The original demo save is unchanged.",
       "uk": "Світ імпортовано. Початкове збереження демо не змінено."
@@ -4226,7 +4226,7 @@
       "key": "ui.full.import_failed",
       "category": "ui",
       "stage": "Full",
-      "context": "Ошибка импорта; только если исходное сохранение действительно осталось неизменным",
+      "context": "Import error; only if the original save actually stayed unchanged",
       "ru": "Не удалось импортировать мир. Исходное сохранение не изменено.",
       "en": "Could not import the world. The original save is unchanged.",
       "uk": "Не вдалося імпортувати світ. Початкове збереження не змінено."

@@ -18,14 +18,17 @@
   <Project Path="Assets/TemplateSources/Kits/TopDown/Starter/Runtime/RD.TopDown.Starter.gen.csproj" />
   <Project Path="Assets/TemplateSources/Modules/Core/Audio/Runtime/RD.Audio.gen.csproj" />
   <Project Path="Assets/TemplateSources/Modules/Core/Save/Runtime/RD.Save.gen.csproj" />
+  <Project Path="Assets/TemplateSources/Modules/Core/SceneFlow/Editor/RD.SceneFlow.Editor.gen.csproj" />
   <Project Path="Assets/TemplateSources/Modules/Core/SceneFlow/Runtime/RD.SceneFlow.gen.csproj" />
   <Project Path="Assets/TemplateSources/Modules/Framework/Localization/Runtime/RD.Localization.gen.csproj" />
   <Project Path="Assets/TemplateSources/Modules/Movement/TopDownCharacter/Runtime/RD.TopDownCharacter.gen.csproj" />
   <Project Path="Assets/TemplateSources/Modules/Presentation/Menus/Runtime/RD.Menus.gen.csproj" />
   <Project Path="Assets/TemplateSources/Modules/Strategy/MapCamera/Runtime/RD.MapCamera.gen.csproj" />
+  <Project Path="Assets/_Project/Editor/LastEmber.Editor.gen.csproj" />
   <Project Path="Assets/_Project/Runtime/ArtLab/LastEmber.ArtLab.gen.csproj" />
   <Project Path="Assets/_Project/Runtime/Bootstrap/LastEmber.Bootstrap.gen.csproj" />
   <Project Path="Assets/_Project/Runtime/Core/LastEmber.Core.gen.csproj" />
   <Project Path="Assets/_Project/Runtime/Gameplay/LastEmber.Gameplay.gen.csproj" />
+  <Project Path="Assets/_Project/Tests/EditMode/LastEmber.Tests.EditMode.gen.csproj" />
   <Project Path="Main.EntryPoint.csproj" />
 </Solution>
