@@ -41,6 +41,7 @@ namespace LastEmber.UI
 		private VisualElement _healthFill;
 		private Label _healthLabel;
 		private Label _pulseLabel;
+		private Label _controls;
 		private Label _objective;
 		private Label _weather;
 		private VisualElement _center;
@@ -81,13 +82,14 @@ namespace LastEmber.UI
 			_text.Apply(root, ("pause-title", "pause.title"), ("resume", "pause.resume"), ("save-run", "pause.save"),
 				("load-run", "pause.load"), ("restart", "pause.restart"), ("main-menu", "pause.menu"),
 				("leave-title", "pause.leave"), ("leave-message", "pause.unsaved"), ("cancel-leave", "pause.stay"),
-				("confirm-leave", "pause.return"), ("controls", "hud.controls"), ("victory-title", "result.valley"),
+				("confirm-leave", "pause.return"), ("victory-title", "result.valley"),
 				("victory-sub", "hud.explore"));
 			_warmthFill = root.Q("warmth-fill");
 			_warmthLabel = root.Q<Label>("warmth-label");
 			_healthFill = root.Q("health-fill");
 			_healthLabel = root.Q<Label>("health-label");
 			_pulseLabel = root.Q<Label>("pulse-label");
+			_controls = root.Q<Label>("controls");
 			_objective = root.Q<Label>("objective");
 			_weather = root.Q<Label>("weather");
 			_storyCaption = root.Q<Label>("story-caption");
@@ -193,6 +195,7 @@ namespace LastEmber.UI
 				return;
 			}
 			UpdateVitals();
+			UpdateControls();
 			UpdateResources();
 			_objective.text = Objective();
 			UpdateWeather();
@@ -227,7 +230,16 @@ namespace LastEmber.UI
 			SetFill(_healthFill, vitals.Health / vitals.MaxHealth);
 			_healthLabel.text = _text.Get("hud.health", Mathf.CeilToInt(vitals.Health), vitals.IsFreezing ? _text.Get("hud.freezing") : string.Empty);
 			float pulse = _player.PulseCooldownRemaining;
-			_pulseLabel.text = pulse > 0f ? _text.Get("hud.pulse.cooldown", pulse) : _text.Get("hud.pulse.ready", _session.Tuning.Player.ImpulseCostWarmth);
+			string binding = _player.Input.GetBindingDisplayString("Pulse", 0);
+			_pulseLabel.text = pulse > 0f
+				? _text.Get("hud.pulse.cooldown", pulse, binding)
+				: _text.Get("hud.pulse.ready", _session.Tuning.Player.ImpulseCostWarmth, binding);
+		}
+
+		private void UpdateControls()
+		{
+			_controls.text = _text.Get("hud.controls", _player.Input.GetBindingDisplayString("Dodge", 0),
+				_player.Input.GetBindingDisplayString("Pulse", 0));
 		}
 
 		private void UpdateResources()
@@ -325,14 +337,14 @@ namespace LastEmber.UI
 			Show(_storyCaption, false);
 			string[] seen = _session.Progress.SeenStoryIds;
 			string key = null;
-			if (!seen.Contains("story.a.wake"))
+			if (!seen.Contains(StoryEventIds.ValleyWake))
 			{
-				key = "story.a.wake";
+				key = StoryEventIds.ValleyWake;
 			}
-			else if (!seen.Contains("story.c.life") && _clearingResin.Any(node =>
+			else if (!seen.Contains(StoryEventIds.ValleyResinLife) && _clearingResin.Any(node =>
 				node.IsThawedResin && (node.transform.position - _player.transform.position).sqrMagnitude <= 64f))
 			{
-				key = "story.c.life";
+				key = StoryEventIds.ValleyResinLife;
 			}
 			if (key != null)
 			{

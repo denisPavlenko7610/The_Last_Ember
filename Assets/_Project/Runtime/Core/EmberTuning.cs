@@ -3,55 +3,8 @@ using UnityEngine;
 
 namespace LastEmber.Core
 {
-	public enum ColdProfileId
-	{
-		A_Original,
-		B_Experiment
-	}
-
 	[Serializable]
-	public sealed class ColdProfile
-	{
-		public float ColdRate = 1f;
-		public float StormRate = 1.8f;
-		public float WarmRecovery = 5f;
-	}
-
-	[Serializable]
-	public sealed class PlayerTuning
-	{
-		public float SpeedMps = 4f;
-		public float MaxWarmth = 100f;
-		public float MaxHp = 100f;
-		public float ColdDamagePerSecond = 3f;
-		public float HealPerSecondAtPermanentHearth = 5f;
-		public float HealDelaySeconds = 3f;
-		public float ImpulseCostWarmth = 12f;
-		public float ImpulseCooldownSeconds = 8f;
-		public float ImpulseDurationSeconds = 4f;
-		public float ImpulseRadiusMeters = 2.5f;
-		public float AttackDamage = 10f;
-		public float AttackRangeMeters = 1.5f;
-		public float AttackCooldownSeconds = 0.55f;
-		public float AttackConeDegrees = 90f;
-		public float InteractionDistanceMeters = 1.8f;
-		public float GatherSeconds = 0.6f;
-	}
-
-	[Serializable]
-	public sealed class HeatTuning
-	{
-		public float TickSeconds = 0.5f;
-		public float EnterWarmAt = 0.55f;
-		public float ExitWarmAt = 0.45f;
-		public float ThawSeconds = 4f;
-		public float RefreezeSeconds = 12f;
-		public float ResinMinThaw = 0.75f;
-		public float GateStationaryWarmSeconds = 6f;
-	}
-
-	[Serializable]
-	public sealed class WeatherTuning
+	internal sealed class LegacyWeatherTuning
 	{
 		public float DaySeconds = 360f;
 		public float NightSeconds = 240f;
@@ -64,7 +17,7 @@ namespace LastEmber.Core
 	}
 
 	[Serializable]
-	public sealed class SanctuaryTuning
+	internal sealed class LegacySanctuaryTuning
 	{
 		[Tooltip("Fuel the prepared hearth gets when lit for free the first time; covers the first night.")]
 		public float PreparedFuelSeconds = 360f;
@@ -75,7 +28,7 @@ namespace LastEmber.Core
 	}
 
 	[Serializable]
-	public sealed class SourceTuning
+	internal sealed class LegacySourceTuning
 	{
 		public float IgniteWarmthCost = 10f;
 		public float MinIgniteWarmth = 15f;
@@ -91,7 +44,7 @@ namespace LastEmber.Core
 	}
 
 	[Serializable]
-	public sealed class EnemyTuning
+	internal sealed class LegacyEnemyTuning
 	{
 		public float Hp = 30f;
 		public float SpeedMps = 2.5f;
@@ -113,22 +66,45 @@ namespace LastEmber.Core
 	public sealed class EmberTuning : ScriptableObject
 	{
 		public string TuningVersion = "p0-08-v1";
-		public int WorldSeed = 42;
-		public Vector2Int WorldSize = new(64, 64);
-		public ColdProfileId ActiveProfile = ColdProfileId.B_Experiment;
-		public ColdProfile ProfileA = new();
-		public ColdProfile ProfileB = new() { ColdRate = 4f, StormRate = 6f, WarmRecovery = 8f };
-		public PlayerTuning Player = new();
-		public HeatTuning Heat = new();
-		public WeatherTuning Weather = new();
-		public SourceTuning Sources = new();
-		public EnemyTuning Enemy = new();
-		public FormTuning Forms = new();
-		public SanctuaryTuning Sanctuary = new();
-		public int InventorySlots = 16;
-		public int MaxStack = 99;
-		public float DeathDropFraction = 0.25f;
-		public float PlacementMaxDistance = 3f;
+		public WorldTuning World;
+		public int WorldSeed { get => World.WorldSeed; set => World.WorldSeed = value; }
+		public Vector2Int WorldSize { get => World.WorldSize; set => World.WorldSize = value; }
+		public ColdProfileId ActiveProfile { get => World.ActiveProfile; set => World.ActiveProfile = value; }
+		public ColdProfile ProfileA { get => World.ProfileA; set => World.ProfileA = value; }
+		public ColdProfile ProfileB { get => World.ProfileB; set => World.ProfileB = value; }
+		public PlayerTuning Player;
+		public HeatTuning Heat;
+		public WeatherTuning Weather;
+		public SourceTuning Sources;
+		public EnemyTuning Enemy;
+		public FormTuning Forms;
+		public SanctuaryTuning Sanctuary;
+		public InventoryTuning Inventory;
+		public int InventorySlots { get => Inventory.Slots; set => Inventory.Slots = value; }
+		public int MaxStack { get => Inventory.MaxStack; set => Inventory.MaxStack = value; }
+		public float DeathDropFraction { get => Inventory.DeathDropFraction; set => Inventory.DeathDropFraction = value; }
+		public float PlacementMaxDistance { get => Inventory.PlacementMaxDistance; set => Inventory.PlacementMaxDistance = value; }
+
+		public void ValidateRequiredReferences()
+		{
+			string missing = World == null ? nameof(World)
+				: World.ProfileA == null ? "World.ProfileA"
+				: World.ProfileB == null ? "World.ProfileB"
+				: Player == null ? nameof(Player)
+				: Heat == null ? nameof(Heat)
+				: Weather == null ? nameof(Weather)
+				: Sources == null ? nameof(Sources)
+				: Enemy == null ? nameof(Enemy)
+				: Forms == null ? nameof(Forms)
+				: Forms.Value == null ? "Forms.Value"
+				: Sanctuary == null ? nameof(Sanctuary)
+				: Inventory == null ? nameof(Inventory)
+				: null;
+			if (missing != null)
+			{
+				throw new InvalidOperationException($"{nameof(EmberTuning)} requires a {missing} asset.");
+			}
+		}
 
 		public ColdProfile GetProfile(ColdProfileId id) => id == ColdProfileId.B_Experiment ? ProfileB : ProfileA;
 	}

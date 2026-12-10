@@ -1,4 +1,5 @@
 Foundation
+Modules/Core/Input
 Modules/Core/Audio
 Modules/Core/Save
 Modules/Core/SceneFlow

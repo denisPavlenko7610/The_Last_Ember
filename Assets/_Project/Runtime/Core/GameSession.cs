@@ -17,14 +17,15 @@ namespace LastEmber.Core
 		public GameSession(EmberTuning tuning)
 		{
 			Tuning = tuning != null ? tuning : throw new ArgumentNullException(nameof(tuning));
+			Tuning.ValidateRequiredReferences();
 			Heat = new HeatGrid(tuning.WorldSize.x, tuning.WorldSize.y, Vector2.zero, 1f,
 				tuning.Heat.ThawSeconds, tuning.Heat.RefreezeSeconds);
 			Clock = new WorldClock(tuning.Weather);
 			Inventory = new Inventory(tuning.InventorySlots, tuning.MaxStack);
 			Vitals = new PlayerVitals(tuning.Player);
-			Form = new PlayerFormState(tuning.Forms);
+			Form = new PlayerFormState(tuning.Forms.Value);
 			Sanctuary = new Sanctuary(tuning.Sanctuary);
-			if (tuning.Forms.Rules == FormRuleSet.Roads)
+			if (tuning.Forms.Value.Rules == FormRuleSet.Roads)
 			{
 				Forms = new FormDirector(Form, tuning.Sanctuary.ExposureSeconds);
 			}

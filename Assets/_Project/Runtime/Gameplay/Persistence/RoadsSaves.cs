@@ -20,7 +20,7 @@ namespace LastEmber.Gameplay
 	public sealed class RoadsSaves
 	{
 		private const int SchemaVersion = 1;
-		private const string Region = "roads_p0";
+		private const string Region = RegionIds.RoadsP0;
 		private const string Slot = "roads";
 		private const float WorldHalf = 60f;
 
@@ -167,7 +167,8 @@ namespace LastEmber.Gameplay
 				&& player.Health > 0f && InRange(player.Health, tuning.MaxHp) && InRange(player.Warmth, tuning.MaxWarmth)
 				&& InRange(player.SecondsSinceDamage) && InRange(player.PulseCooldown, tuning.ImpulseCooldownSeconds)
 				&& InRange(player.PulseRemaining, tuning.ImpulseDurationSeconds)
-				&& InRange(player.AttackCooldown, tuning.AttackCooldownSeconds), "Invalid player state.");
+				&& InRange(player.AttackCooldown, tuning.AttackCooldownSeconds)
+				&& InRange(player.DodgeCooldown, tuning.DodgeCooldownSeconds), "Invalid player state.");
 			Require(player.Slots != null && player.Slots.Length == _session.Inventory.SlotCount
 				&& player.Slots.All(slot => slot.Count == 0
 					? string.IsNullOrEmpty(slot.Id)

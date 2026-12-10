@@ -4851,7 +4851,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e7d0461ade6055c4e9e07ed25e43dff5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: LastEmber.Gameplay::LastEmber.Gameplay.PlayerFormPresenter
+  m_EditorClassIdentifier: LastEmber.UI::LastEmber.UI.PlayerFormPresenter
   _human: {fileID: 1321378346336347300}
   _spirit: {fileID: 2482724409014168073}
   _humanAnimator: {fileID: 4581599248250896441}
@@ -4875,7 +4875,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastEmber.Gameplay::LastEmber.Gameplay.PlayerController
   _camera: {fileID: 0}
   _visual: {fileID: 2719008648803070688}
-  _lootBagPrefab: {fileID: 0}
+  _lootBagPrefab: {fileID: 6705088152634983641, guid: 170e74aa21f398943b3b306c18dcaabe, type: 3}
   _pulseBurst: {fileID: 643854143531787547}
   _zoomLimits: {x: 4.5, y: 9}
 --- !u!1 &7667567176085091032

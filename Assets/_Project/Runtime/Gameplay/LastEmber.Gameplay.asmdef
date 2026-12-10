@@ -5,6 +5,7 @@
     "LastEmber.Core",
     "VContainer",
     "Unity.InputSystem",
+    "RD.Input",
     "Unity.RenderPipelines.Core.Runtime",
     "RD.Audio",
     "RD.Save",

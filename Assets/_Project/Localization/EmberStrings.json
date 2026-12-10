@@ -545,6 +545,278 @@
       "uk": "Застосувати"
     },
     {
+      "id": "settings.controls",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Controls",
+      "ru": "Управление",
+      "uk": "Керування"
+    },
+    {
+      "id": "settings.controls.movement",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Movement",
+      "ru": "Движение",
+      "uk": "Рух"
+    },
+    {
+      "id": "settings.controls.actions",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Actions",
+      "ru": "Действия",
+      "uk": "Дії"
+    },
+    {
+      "id": "settings.controls.interface",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Interface",
+      "ru": "Интерфейс",
+      "uk": "Інтерфейс"
+    },
+    {
+      "id": "settings.controls.move.up",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move up",
+      "ru": "Вверх",
+      "uk": "Вгору"
+    },
+    {
+      "id": "settings.controls.move.down",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move down",
+      "ru": "Вниз",
+      "uk": "Вниз"
+    },
+    {
+      "id": "settings.controls.move.left",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move left",
+      "ru": "Влево",
+      "uk": "Ліворуч"
+    },
+    {
+      "id": "settings.controls.move.right",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move right",
+      "ru": "Вправо",
+      "uk": "Праворуч"
+    },
+    {
+      "id": "settings.controls.move.up.wasd",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move up (WASD)",
+      "ru": "Вверх (WASD)",
+      "uk": "Вгору (WASD)"
+    },
+    {
+      "id": "settings.controls.move.down.wasd",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move down (WASD)",
+      "ru": "Вниз (WASD)",
+      "uk": "Вниз (WASD)"
+    },
+    {
+      "id": "settings.controls.move.left.wasd",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move left (WASD)",
+      "ru": "Влево (WASD)",
+      "uk": "Ліворуч (WASD)"
+    },
+    {
+      "id": "settings.controls.move.right.wasd",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move right (WASD)",
+      "ru": "Вправо (WASD)",
+      "uk": "Праворуч (WASD)"
+    },
+    {
+      "id": "settings.controls.move.up.arrows",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move up (arrow keys)",
+      "ru": "Вверх (стрелки)",
+      "uk": "Вгору (стрілки)"
+    },
+    {
+      "id": "settings.controls.move.down.arrows",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move down (arrow keys)",
+      "ru": "Вниз (стрелки)",
+      "uk": "Вниз (стрілки)"
+    },
+    {
+      "id": "settings.controls.move.left.arrows",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move left (arrow keys)",
+      "ru": "Влево (стрелки)",
+      "uk": "Ліворуч (стрілки)"
+    },
+    {
+      "id": "settings.controls.move.right.arrows",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Move right (arrow keys)",
+      "ru": "Вправо (стрелки)",
+      "uk": "Праворуч (стрілки)"
+    },
+    {
+      "id": "settings.controls.interact",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Interact",
+      "ru": "Взаимодействие",
+      "uk": "Взаємодія"
+    },
+    {
+      "id": "settings.controls.alternate",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Alternate action",
+      "ru": "Альтернативное действие",
+      "uk": "Альтернативна дія"
+    },
+    {
+      "id": "settings.controls.attack",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Attack",
+      "ru": "Атака",
+      "uk": "Атака"
+    },
+    {
+      "id": "settings.controls.cancel",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Cancel",
+      "ru": "Отмена",
+      "uk": "Скасування"
+    },
+    {
+      "id": "settings.controls.pulse",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Pulse",
+      "ru": "Импульс",
+      "uk": "Імпульс"
+    },
+    {
+      "id": "settings.controls.dodge",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Dodge",
+      "ru": "Уклонение",
+      "uk": "Ухилення"
+    },
+    {
+      "id": "settings.controls.build",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Build",
+      "ru": "Строить",
+      "uk": "Будувати"
+    },
+    {
+      "id": "settings.controls.rotate",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Rotate",
+      "ru": "Повернуть",
+      "uk": "Повернути"
+    },
+    {
+      "id": "settings.controls.slot1",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Select slot 1",
+      "ru": "Выбрать слот 1",
+      "uk": "Вибрати слот 1"
+    },
+    {
+      "id": "settings.controls.slot2",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Select slot 2",
+      "ru": "Выбрать слот 2",
+      "uk": "Вибрати слот 2"
+    },
+    {
+      "id": "settings.controls.pause",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Pause",
+      "ru": "Пауза",
+      "uk": "Пауза"
+    },
+    {
+      "id": "settings.controls.inventory",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Inventory",
+      "ru": "Инвентарь",
+      "uk": "Інвентар"
+    },
+    {
+      "id": "settings.controls.reset",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Restore default controls",
+      "ru": "Сбросить управление",
+      "uk": "Скинути керування"
+    },
+    {
+      "id": "settings.controls.press",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Press a key or mouse button. Esc cancels.",
+      "ru": "Нажмите клавишу или кнопку мыши. Esc отменяет.",
+      "uk": "Натисніть клавішу або кнопку миші. Esc скасовує."
+    },
+    {
+      "id": "settings.controls.saved",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Controls saved.",
+      "ru": "Управление сохранено.",
+      "uk": "Керування збережено."
+    },
+    {
+      "id": "settings.controls.unchanged",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Binding unchanged.",
+      "ru": "Назначение не изменено.",
+      "uk": "Прив'язку не змінено."
+    },
+    {
+      "id": "settings.controls.reset.done",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Default controls restored.",
+      "ru": "Стандартное управление восстановлено.",
+      "uk": "Типове керування відновлено."
+    },
+    {
+      "id": "settings.controls.reset.failed",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Could not save controls.",
+      "ru": "Не удалось сохранить управление.",
+      "uk": "Не вдалося зберегти керування."
+    },
+    {
       "id": "pause.title",
       "stage": "P0",
       "kind": "interface",
@@ -732,17 +1004,17 @@
       "id": "hud.pulse.cooldown",
       "stage": "P0",
       "kind": "interface",
-      "en": "Pulse [Space]: {0:0.0}s",
-      "ru": "Импульс [Пробел]: {0:0.0} с",
-      "uk": "Імпульс [Пробіл]: {0:0.0} с"
+      "en": "Pulse [{1}]: {0:0.0}s",
+      "ru": "Импульс [{1}]: {0:0.0} с",
+      "uk": "Імпульс [{1}]: {0:0.0} с"
     },
     {
       "id": "hud.pulse.ready",
       "stage": "P0",
       "kind": "interface",
-      "en": "Pulse [Space]: ready ({0} warmth)",
-      "ru": "Импульс [Пробел]: готов ({0} тепла)",
-      "uk": "Імпульс [Пробіл]: готовий ({0} тепла)"
+      "en": "Pulse [{1}]: ready ({0} warmth)",
+      "ru": "Импульс [{1}]: готов ({0} тепла)",
+      "uk": "Імпульс [{1}]: готовий ({0} тепла)"
     },
     {
       "id": "hud.stock",
@@ -812,9 +1084,9 @@
       "id": "hud.controls",
       "stage": "P0",
       "kind": "interface",
-      "en": "[B] build  [E] interact  [LMB] attack  [Space] pulse  [Tab] bag  [Esc] pause",
-      "ru": "[B] строить  [E] действие  [ЛКМ] удар  [Пробел] импульс  [Tab] сумка  [Esc] пауза",
-      "uk": "[B] будувати  [E] дія  [ЛКМ] удар  [Пробіл] імпульс  [Tab] торба  [Esc] пауза"
+      "en": "[B] build  [E] interact  [LMB] attack  [{0}] dodge  [{1}] pulse  [Tab] bag  [Esc] pause",
+      "ru": "[B] строить  [E] действие  [ЛКМ] удар  [{0}] уклонение  [{1}] импульс  [Tab] сумка  [Esc] пауза",
+      "uk": "[B] будувати  [E] дія  [ЛКМ] удар  [{0}] ухилення  [{1}] імпульс  [Tab] торба  [Esc] пауза"
     },
     {
       "id": "hud.explore",
@@ -1180,17 +1452,17 @@
       "id": "hud.roads.controls",
       "stage": "P0",
       "kind": "interface",
-      "en": "[WASD/Arrows] move · [E] interact · [F] hearth choice · [LMB] tool/attack · [Space] pulse · [Tab] bag · [Esc] pause",
-      "ru": "[WASD/стрелки] движение · [E] действие · [F] выбор у очага · [ЛКМ] инструмент/удар · [Пробел] импульс · [Tab] сумка · [Esc] пауза",
-      "uk": "[WASD/стрілки] рух · [E] дія · [F] вибір біля вогнища · [ЛКМ] інструмент/удар · [Пробіл] імпульс · [Tab] торба · [Esc] пауза"
+      "en": "[WASD/Arrows] move · [E] interact · [F] hearth choice · [LMB] tool/attack · [{0}] dodge · [{1}] pulse · [Tab] bag · [Esc] pause",
+      "ru": "[WASD/стрелки] движение · [E] действие · [F] выбор у очага · [ЛКМ] инструмент/удар · [{0}] уклонение · [{1}] импульс · [Tab] сумка · [Esc] пауза",
+      "uk": "[WASD/стрілки] рух · [E] дія · [F] вибір біля вогнища · [ЛКМ] інструмент/удар · [{0}] ухилення · [{1}] імпульс · [Tab] торба · [Esc] пауза"
     },
     {
       "id": "hud.pulse.free",
       "stage": "P0",
       "kind": "interface",
-      "en": "Pulse [Space]: ready",
-      "ru": "Импульс [Пробел]: готов",
-      "uk": "Імпульс [Пробіл]: готовий"
+      "en": "Pulse [{0}]: ready",
+      "ru": "Импульс [{0}]: готов",
+      "uk": "Імпульс [{0}]: готовий"
     },
     {
       "id": "story.first_shift",

@@ -191,7 +191,7 @@ namespace LastEmber.Gameplay
 			return true;
 		}
 
-		private string SourceName => _text.Building(_kind == HeatEmitterKind.Campfire ? "campfire" : "lantern");
+		private string SourceName => _text.Building(_kind == HeatEmitterKind.Campfire ? BuildableIds.Campfire : BuildableIds.Lantern);
 
 		private float FuelPerWood => _kind == HeatEmitterKind.Campfire
 			? _session.Tuning.Sources.CampfireWoodFuelSeconds

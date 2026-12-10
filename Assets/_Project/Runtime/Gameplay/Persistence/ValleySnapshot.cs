@@ -38,6 +38,7 @@ namespace LastEmber.Gameplay
 		public float PulseRemaining;
 		public Vector2 PulseCenter;
 		public float AttackCooldown;
+		public float DodgeCooldown;
 	}
 
 	[Serializable]

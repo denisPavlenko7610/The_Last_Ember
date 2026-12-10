@@ -4,6 +4,7 @@ using RD.Foundation;
 using RD.Menus;
 using RD.SceneFlow;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using VContainer;
 using VContainer.Unity;
 
@@ -25,6 +26,8 @@ namespace LastEmber.Bootstrap
 		[SerializeField] private SceneCatalog _scenes;
 		[Tooltip("Game string table (languages, fallback and ru/en/uk lines).")]
 		[SerializeField] private TextAsset _strings;
+		[Tooltip("Stable action and binding IDs used for saved player rebinds.")]
+		[SerializeField] private InputActionAsset _inputActions;
 
 		protected override void Awake()
 		{
@@ -40,12 +43,13 @@ namespace LastEmber.Bootstrap
 
 		protected override void Configure(IContainerBuilder builder)
 		{
-			if (_scenes == null || _strings == null)
+			if (_scenes == null || _strings == null || _inputActions == null)
 			{
-				throw new InvalidOperationException($"{nameof(ApplicationLifetimeScope)} requires a scene catalog and a string table.");
+				throw new InvalidOperationException($"{nameof(ApplicationLifetimeScope)} requires a scene catalog, string table and input actions.");
 			}
 			_scenes.ThrowIfInvalid();
 			builder.RegisterInstance(_scenes);
+			builder.RegisterInstance(_inputActions);
 			builder.Register<SceneFlow>(resolver => new SceneFlow(resolver.Resolve<SceneCatalog>()), Lifetime.Singleton)
 				.As<ISceneFlow>();
 			builder.Register(_ => new EmberText(_strings), Lifetime.Singleton);

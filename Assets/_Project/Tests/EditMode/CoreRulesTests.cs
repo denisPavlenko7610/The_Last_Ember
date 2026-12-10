@@ -1,4 +1,5 @@
 using LastEmber.Core;
+using LastEmber.Tests.EditMode;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -6,6 +7,16 @@ namespace LastEmber.Tests
 {
 	public sealed class HeatGridTests
 	{
+		private PlayerTuning _playerTuning;
+		private HeatTuning _heatTuning;
+
+		[TearDown]
+		public void TearDown()
+		{
+			Object.DestroyImmediate(_playerTuning);
+			Object.DestroyImmediate(_heatTuning);
+		}
+
 		private static HeatGrid NewGrid() => new(64, 64, Vector2.zero, 1f, 4f, 12f);
 
 		[Test]
@@ -36,15 +47,15 @@ namespace LastEmber.Tests
 		[Test]
 		public void H03_WarmStateHasHysteresis()
 		{
-			var tuning = new PlayerTuning();
-			var heat = new HeatTuning();
-			var vitals = new PlayerVitals(tuning);
+			_playerTuning = ScriptableObject.CreateInstance<PlayerTuning>();
+			_heatTuning = ScriptableObject.CreateInstance<HeatTuning>();
+			var vitals = new PlayerVitals(_playerTuning);
 			var profile = new ColdProfile();
-			vitals.Tick(0.1f, 0.56f, 0f, false, profile, heat);
+			vitals.Tick(0.1f, 0.56f, 0f, false, profile, _heatTuning);
 			Assert.That(vitals.IsWarm, Is.True);
-			vitals.Tick(0.1f, 0.5f, 0f, false, profile, heat);
+			vitals.Tick(0.1f, 0.5f, 0f, false, profile, _heatTuning);
 			Assert.That(vitals.IsWarm, Is.True, "Between thresholds the state must hold.");
-			vitals.Tick(0.1f, 0.44f, 0f, false, profile, heat);
+			vitals.Tick(0.1f, 0.44f, 0f, false, profile, _heatTuning);
 			Assert.That(vitals.IsWarm, Is.False);
 		}
 
@@ -152,19 +163,34 @@ namespace LastEmber.Tests
 	public sealed class SessionTests
 	{
 		[Test]
-		public void W03_ZeroDeltaChangesNothing()
+		public void IncompleteTuningReportsTheMissingAsset()
 		{
 			var tuning = ScriptableObject.CreateInstance<EmberTuning>();
+			try
+			{
+				System.InvalidOperationException exception = Assert.Throws<System.InvalidOperationException>(tuning.ValidateRequiredReferences);
+				Assert.That(exception.Message, Does.Contain("World"));
+			}
+			finally
+			{
+				Object.DestroyImmediate(tuning);
+			}
+		}
+
+		[Test]
+		public void W03_ZeroDeltaChangesNothing()
+		{
+			var tuning = EmberTuningTestFactory.Create();
 			var session = new GameSession(tuning);
 			session.Advance(0f);
 			Assert.That(session.Clock.Elapsed, Is.EqualTo(0f));
-			Object.DestroyImmediate(tuning);
+			EmberTuningTestFactory.Destroy(tuning);
 		}
 
 		[Test]
 		public void StormNeedsFirstResinThenWarns()
 		{
-			var tuning = ScriptableObject.CreateInstance<EmberTuning>();
+			var tuning = EmberTuningTestFactory.Create();
 			var session = new GameSession(tuning);
 			for (int i = 0; i < 400; i++)
 			{
@@ -177,7 +203,7 @@ namespace LastEmber.Tests
 				session.Advance(0.5f);
 			}
 			Assert.That(session.Clock.Weather, Is.Not.EqualTo(WeatherState.Clear));
-			Object.DestroyImmediate(tuning);
+			EmberTuningTestFactory.Destroy(tuning);
 		}
 	}
 }

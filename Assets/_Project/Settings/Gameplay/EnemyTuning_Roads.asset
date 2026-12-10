@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f131fd1ba972cf7429254c38465d5b13, type: 3}
+  m_Name: EnemyTuning_Roads
+  m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.EnemyTuning
+  Hp: 30
+  SpeedMps: 2.5
+  DetectionMeters: 7
+  TelegraphSeconds: 0.65
+  Damage: 10
+  HitRangeMeters: 1.3
+  RecoverySeconds: 1.5
+  MaxActiveAttackers: 3
+  MinSpawnDistance: 8
+  RetreatSeconds: 3
+  PulseMoteWarmth: 8
+  RaidFuelPerSecond: 1
+  RaidWarmthPerSecond: 3

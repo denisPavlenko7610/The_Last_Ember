@@ -36,15 +36,15 @@ namespace LastEmber.Editor.Generation
 		{
 			EnsureFolder("Assets/_Project/Settings/Quests");
 			QuestDefinition quest = GetOrCreate(CrossingQuestPath, ScriptableObject.CreateInstance<QuestDefinition>);
-			quest.Id = "q01";
+			quest.Id = QuestIds.LostCrossing;
 			quest.TitleKey = "quest.q01.title";
 			quest.CompletedKey = "quest.q01.done";
 			quest.Stages = new[]
 			{
-				new QuestStage { Id = "available", ObjectiveKey = "quest.q01.obj_echo", DawnKey = "quest.q01.repeat" },
-				new QuestStage { Id = "remembered", ObjectiveKey = "quest.q01.obj_cache", DawnKey = "ui.info.dawn_marked" },
-				new QuestStage { Id = "part_obtained", ObjectiveKey = "quest.q01.obj_repair" },
-				new QuestStage { Id = "restored" }
+				new QuestStage { Id = QuestStageIds.Available, ObjectiveKey = "quest.q01.obj_echo", DawnKey = "quest.q01.repeat" },
+				new QuestStage { Id = QuestStageIds.Remembered, ObjectiveKey = "quest.q01.obj_cache", DawnKey = "ui.info.dawn_marked" },
+				new QuestStage { Id = QuestStageIds.PartObtained, ObjectiveKey = "quest.q01.obj_repair" },
+				new QuestStage { Id = QuestStageIds.Restored }
 			};
 			EditorUtility.SetDirty(quest);
 			return quest;
@@ -139,7 +139,7 @@ namespace LastEmber.Editor.Generation
 			Set(questTrace, "_stage", Available);
 			Set(questTrace, "_echo", echo);
 			Set(questTrace, "_visual", traceVisual);
-			Set(questTrace, "_storyKey", "story.bridge.echo");
+			Set(questTrace, "_storyKey", StoryEventIds.BridgeEcho);
 			traceVisual.SetActive(false);
 
 			// Repair mechanism at the west end (Restore); its glow marks the objective once the part is in hand.
@@ -155,7 +155,7 @@ namespace LastEmber.Editor.Generation
 			Set(site, "_quest", quest);
 			Set(site, "_repairStage", PartObtained);
 			Set(site, "_inspectKey", "quest.q01.start");
-			Set(site, "_storyKey", "story.bridge.done");
+			Set(site, "_storyKey", StoryEventIds.BridgeRestored);
 			SetCost(site, new ItemStack(ItemIds.Wood, 3), new ItemStack(ItemIds.Stone, 2), new ItemStack(ItemIds.BridgePart, 1));
 			GameObject glow = Child(mechanism.transform, "RepairGlow");
 			PointLight(glow.transform, "GlowLight", new Vector3(0f, 0.8f, 0f), new Color(1f, 0.72f, 0.38f), 3.5f, 2.4f);

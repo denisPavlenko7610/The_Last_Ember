@@ -8,6 +8,7 @@
     "RD.Audio",
     "RD.Foundation",
     "RD.Menus",
+    "Unity.InputSystem",
     "VContainer",
     "RD.SceneFlow"
   ],

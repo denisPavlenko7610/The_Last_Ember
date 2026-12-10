@@ -13,73 +13,12 @@ MonoBehaviour:
   m_Name: EmberTuning_P0
   m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.EmberTuning
   TuningVersion: p0-08-v1
-  WorldSeed: 42
-  WorldSize: {x: 64, y: 64}
-  ActiveProfile: 1
-  ProfileA:
-    ColdRate: 1
-    StormRate: 1.8
-    WarmRecovery: 5
-  ProfileB:
-    ColdRate: 4
-    StormRate: 6
-    WarmRecovery: 8
-  Player:
-    SpeedMps: 4
-    MaxWarmth: 100
-    MaxHp: 100
-    ColdDamagePerSecond: 3
-    HealPerSecondAtPermanentHearth: 5
-    HealDelaySeconds: 3
-    ImpulseCostWarmth: 12
-    ImpulseCooldownSeconds: 8
-    ImpulseDurationSeconds: 4
-    ImpulseRadiusMeters: 2.5
-    AttackDamage: 10
-    AttackRangeMeters: 1.5
-    AttackCooldownSeconds: 0.55
-    AttackConeDegrees: 90
-    InteractionDistanceMeters: 1.8
-    GatherSeconds: 0.6
-  Heat:
-    TickSeconds: 0.5
-    EnterWarmAt: 0.55
-    ExitWarmAt: 0.45
-    ThawSeconds: 4
-    RefreezeSeconds: 12
-    ResinMinThaw: 0.75
-    GateStationaryWarmSeconds: 6
-  Weather:
-    DaySeconds: 360
-    NightSeconds: 240
-    StormWarningSeconds: 20
-    StormSeconds: 60
-    EarliestStormSeconds: 180
-    StormRepeatSeconds: 300
-  Sources:
-    IgniteWarmthCost: 10
-    MinIgniteWarmth: 15
-    StarterRadius: 4
-    CampfireRadius: 5
-    CampfireWoodFuelSeconds: 90
-    CampfireMaxFuelSeconds: 360
-    LanternRadius: 3
-    LanternWoodFuelSeconds: 120
-    LanternMaxFuelSeconds: 480
-    AncientHearthRadius: 10
-    LowFuelWarningSeconds: 15
-  Enemy:
-    Hp: 30
-    SpeedMps: 2.5
-    DetectionMeters: 7
-    TelegraphSeconds: 0.65
-    Damage: 10
-    HitRangeMeters: 1.3
-    RecoverySeconds: 1.5
-    MaxActiveAttackers: 3
-    MinSpawnDistance: 8
-    RetreatSeconds: 3
-  InventorySlots: 16
-  MaxStack: 99
-  DeathDropFraction: 0.25
-  PlacementMaxDistance: 3
+  World: {fileID: 11400000, guid: 4594ec52915916045805e58596de24fc, type: 2}
+  Player: {fileID: 11400000, guid: 8e1324e4ac112d94e8387aaab3744de0, type: 2}
+  Heat: {fileID: 11400000, guid: 2b16dc3402910f448890e9cc1893898f, type: 2}
+  Weather: {fileID: 11400000, guid: 34b87b978077d6d47a821c4ce21fffa6, type: 2}
+  Sources: {fileID: 11400000, guid: 5cbcd081d7fd64a4aa6b6c8db394c15a, type: 2}
+  Enemy: {fileID: 11400000, guid: 7f13c0ef6fc005846803da800c8e796d, type: 2}
+  Forms: {fileID: 11400000, guid: 30ee793df111f804fa8319d08c9c89c8, type: 2}
+  Sanctuary: {fileID: 11400000, guid: ee4ed893b17da914293f79e1ba1b8fd9, type: 2}
+  Inventory: {fileID: 11400000, guid: 815c9b9a0f68e8d43ae71d186ca0e0dc, type: 2}

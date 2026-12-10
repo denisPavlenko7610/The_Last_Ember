@@ -146,6 +146,8 @@ namespace LastEmber.Gameplay
 			DestroyGhost();
 		}
 
+		private void OnDisable() => DestroyGhost();
+
 		private void DestroyGhost()
 		{
 			if (_ghost != null)

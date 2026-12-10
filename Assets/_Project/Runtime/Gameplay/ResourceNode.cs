@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using LastEmber.Core;
 using UnityEngine;
@@ -6,7 +7,7 @@ using VContainer;
 namespace LastEmber.Gameplay
 {
 	/// <summary>Gatherable node with a stable placement ID, full-yield pickup and timed respawn.</summary>
-	public sealed class ResourceNode : MonoBehaviour, IInteractable
+	public sealed class ResourceNode : MonoBehaviour, IInteractable, IInteractionFocusVisual
 	{
 		private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
@@ -23,9 +24,11 @@ namespace LastEmber.Gameplay
 		private Renderer[] _renderers;
 		private MaterialPropertyBlock _block;
 		private bool _available = true;
+		private bool _interactionFocused;
 		private float _respawnRemaining;
 
 		public string PlacementId => _placementId;
+		public event Action Gathered;
 		public bool IsThawedResin => _requiresThaw && !IsFrozen;
 		public float RespawnRemaining => _respawnRemaining;
 		public float RespawnSeconds => _respawnSeconds;
@@ -63,16 +66,50 @@ namespace LastEmber.Gameplay
 					SetAvailable(true);
 				}
 			}
-			if (_requiresThaw && _available)
+			if (_available && (_requiresThaw || _interactionFocused))
+			{
+				ApplyVisualTint();
+			}
+		}
+
+		public void SetInteractionFocused(bool focused)
+		{
+			if (_interactionFocused == focused)
+			{
+				return;
+			}
+			_interactionFocused = focused;
+			ApplyVisualTint();
+		}
+
+		private void ApplyVisualTint()
+		{
+			if (!_available)
+			{
+				return;
+			}
+
+			Color tint = Color.white;
+			if (_requiresThaw)
 			{
 				float thaw = _session.Heat.SampleThaw(WorldXZ.Of(transform.position));
-				Color tint = Color.Lerp(_frozenTint, Color.white, Mathf.InverseLerp(0.2f, _session.Tuning.Heat.ResinMinThaw, thaw));
-				foreach (Renderer target in _renderers)
+				tint = Color.Lerp(_frozenTint, Color.white,
+					Mathf.InverseLerp(0.2f, _session.Tuning.Heat.ResinMinThaw, thaw));
+			}
+			if (_interactionFocused)
+			{
+				tint = Color.Lerp(tint, InteractionSelector.FocusColor, 0.4f);
+			}
+
+			foreach (Renderer target in _renderers)
+			{
+				if (target == null)
 				{
-					target.GetPropertyBlock(_block);
-					_block.SetColor(BaseColorId, tint);
-					target.SetPropertyBlock(_block);
+					continue;
 				}
+				target.GetPropertyBlock(_block);
+				_block.SetColor(BaseColorId, tint);
+				target.SetPropertyBlock(_block);
 			}
 		}
 
@@ -112,6 +149,7 @@ namespace LastEmber.Gameplay
 				_session.MarkFirstResin();
 			}
 			SetAvailable(false);
+			Gathered?.Invoke();
 		}
 
 		private void SetAvailable(bool available)

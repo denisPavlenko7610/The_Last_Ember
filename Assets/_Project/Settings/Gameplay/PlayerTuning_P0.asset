@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f5cc237095eb0849b1ef2d831e6c514, type: 3}
+  m_Name: PlayerTuning_P0
+  m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.PlayerTuning
+  SpeedMps: 4
+  HumanAccelerationMps2: 12
+  HumanBrakingMps2: 18
+  HumanTurnDegreesPerSecond: 540
+  DodgeDistanceMeters: 2
+  DodgeDurationSeconds: 0.25
+  DodgeCooldownSeconds: 2
+  MaxWarmth: 100
+  MaxHp: 100
+  ColdDamagePerSecond: 3
+  HealPerSecondAtPermanentHearth: 5
+  HealDelaySeconds: 3
+  ImpulseCostWarmth: 12
+  ImpulseCooldownSeconds: 8
+  ImpulseDurationSeconds: 4
+  ImpulseRadiusMeters: 2.5
+  AttackDamage: 10
+  AttackRangeMeters: 1.5
+  AttackCooldownSeconds: 0.55
+  AttackConeDegrees: 90
+  InteractionDistanceMeters: 1.8
+  GatherSeconds: 0.6

@@ -14,8 +14,11 @@ namespace LastEmber.UI
 	[DefaultExecutionOrder(20)]
 	public sealed class PlayerFormPresenter : MonoBehaviour
 	{
-		private static readonly int SpeedId = Animator.StringToHash("Speed");
-		private static readonly int AttackId = Animator.StringToHash("Attack");
+ 		private static readonly int SpeedId = Animator.StringToHash("Speed");
+ 		private static readonly int AttackId = Animator.StringToHash("Attack");
+ 		private static readonly int GatherId = Animator.StringToHash("Gather");
+ 		private static readonly int DodgeId = Animator.StringToHash("Dodge");
+ 		private static readonly int HurtId = Animator.StringToHash("Hurt");
 
 		[SerializeField] private Transform _human;
 		[SerializeField] private Transform _spirit;
@@ -63,9 +66,12 @@ namespace LastEmber.UI
 		private void Start()
 		{
 			_session.Form.Changed += OnChanged;
+			_session.Vitals.Damaged += OnDamaged;
 			if (_player != null)
 			{
 				_player.WeaponAttackPerformed += TriggerAttack;
+				_player.GatherPerformed += TriggerGather;
+				_player.DodgePerformed += TriggerDodge;
 			}
 			Snap(_session.Form.Current);
 		}
@@ -75,19 +81,36 @@ namespace LastEmber.UI
 			if (_session != null)
 			{
 				_session.Form.Changed -= OnChanged;
+				_session.Vitals.Damaged -= OnDamaged;
 			}
 			if (_player != null)
 			{
 				_player.WeaponAttackPerformed -= TriggerAttack;
+				_player.GatherPerformed -= TriggerGather;
+				_player.DodgePerformed -= TriggerDodge;
 			}
 		}
 
 		/// <summary>Weapon swing on the human presentation; the spirit answers with its pulse instead.</summary>
-		public void TriggerAttack()
+		public void TriggerAttack() => TriggerHumanAction(AttackId);
+
+		public void TriggerGather() => TriggerHumanAction(GatherId);
+
+		public void TriggerDodge() => TriggerHumanAction(DodgeId);
+
+		private void OnDamaged()
+		{
+			if (!_session.Vitals.IsDead)
+			{
+				TriggerHumanAction(HurtId);
+			}
+		}
+
+		private void TriggerHumanAction(int parameter)
 		{
 			if (_shown == PlayerForm.Human && _humanAnimator != null && _humanAnimator.isActiveAndEnabled)
 			{
-				_humanAnimator.SetTrigger(AttackId);
+				_humanAnimator.SetTrigger(parameter);
 			}
 		}
 

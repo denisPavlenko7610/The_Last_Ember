@@ -18,6 +18,7 @@
   <Project Path="Assets/UnityTemplates/Foundation/Runtime/Timers/RD.Timers.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Kits/TopDown/Starter/Runtime/RD.TopDown.Starter.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Modules/Core/Audio/Runtime/RD.Audio.gen.csproj" />
+  <Project Path="Assets/UnityTemplates/Modules/Core/Input/Runtime/RD.Input.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Modules/Core/Save/Runtime/RD.Save.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Modules/Core/SceneFlow/Editor/RD.SceneFlow.Editor.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Modules/Core/SceneFlow/Runtime/RD.SceneFlow.gen.csproj" />

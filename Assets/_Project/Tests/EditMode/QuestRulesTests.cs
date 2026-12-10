@@ -11,7 +11,7 @@ namespace LastEmber.Tests.EditMode
 	/// <summary>R04/N00–N02: Q01 stage rules, one-time flags, reading time and the shipped string table.</summary>
 	public sealed class QuestRulesTests
 	{
-		private const string Q01 = "q01";
+		private const string Q01 = QuestIds.LostCrossing;
 
 		[Test]
 		public void StagesMoveOnlyForwardFromTheExactStage()
@@ -53,9 +53,9 @@ namespace LastEmber.Tests.EditMode
 		public void OnceFlagsMarkOnlyOnce()
 		{
 			var progress = new GameProgress();
-			Assert.IsTrue(OnceFlags.TryMark(progress, "story.first_shift"));
-			Assert.IsFalse(OnceFlags.TryMark(progress, "story.first_shift"));
-			Assert.IsTrue(OnceFlags.Has(progress, "story.first_shift"));
+			Assert.IsTrue(OnceFlags.TryMark(progress, StoryEventIds.FirstShift));
+			Assert.IsFalse(OnceFlags.TryMark(progress, StoryEventIds.FirstShift));
+			Assert.IsTrue(OnceFlags.Has(progress, StoryEventIds.FirstShift));
 			Assert.AreEqual(1, progress.SeenStoryIds.Length);
 		}
 

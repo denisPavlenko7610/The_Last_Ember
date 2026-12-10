@@ -145,3 +145,43 @@
     font-size: 16px;
     -unity-text-align: middle-right;
 }
+
+.controls-panel {
+    margin-top: 10px;
+}
+
+.controls-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 42px;
+    margin: 2px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(172, 196, 214, 0.12);
+}
+
+.controls-label {
+    flex-grow: 1;
+    min-width: 0;
+    color: rgb(238, 242, 245);
+    font-size: 16px;
+}
+
+.controls-binding {
+    width: 150px;
+    min-height: 36px;
+    margin-left: 12px;
+    font-size: 16px;
+}
+
+.controls-status {
+    color: rgb(167, 186, 201);
+    font-size: 14px;
+    white-space: normal;
+    margin-top: 8px;
+}
+
+.controls-defaults {
+    min-height: 40px;
+    margin-top: 8px;
+    font-size: 16px;
+}

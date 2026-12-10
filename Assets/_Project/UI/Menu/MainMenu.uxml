@@ -34,6 +34,34 @@
                                    class="settings-field"/>
                         <ui:Label name="audio.master-volume-value" class="volume-value"/>
                     </ui:VisualElement>
+                    <ui:VisualElement name="controls" class="controls-panel">
+                        <ui:Label name="controls-title" class="settings-section"/>
+                        <ui:Label name="controls-movement-title" class="settings-section"/>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-up-wasd" class="controls-label"/><ui:Button name="controls-binding-move-up-wasd" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-down-wasd" class="controls-label"/><ui:Button name="controls-binding-move-down-wasd" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-left-wasd" class="controls-label"/><ui:Button name="controls-binding-move-left-wasd" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-right-wasd" class="controls-label"/><ui:Button name="controls-binding-move-right-wasd" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-up-arrows" class="controls-label"/><ui:Button name="controls-binding-move-up-arrows" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-down-arrows" class="controls-label"/><ui:Button name="controls-binding-move-down-arrows" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-left-arrows" class="controls-label"/><ui:Button name="controls-binding-move-left-arrows" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-move-right-arrows" class="controls-label"/><ui:Button name="controls-binding-move-right-arrows" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:Label name="controls-actions-title" class="settings-section"/>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-interact" class="controls-label"/><ui:Button name="controls-binding-interact" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-alternate" class="controls-label"/><ui:Button name="controls-binding-alternate" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-attack" class="controls-label"/><ui:Button name="controls-binding-attack" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-cancel" class="controls-label"/><ui:Button name="controls-binding-cancel" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-pulse" class="controls-label"/><ui:Button name="controls-binding-pulse" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-dodge" class="controls-label"/><ui:Button name="controls-binding-dodge" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-build" class="controls-label"/><ui:Button name="controls-binding-build" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-rotate" class="controls-label"/><ui:Button name="controls-binding-rotate" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-slot1" class="controls-label"/><ui:Button name="controls-binding-slot1" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-slot2" class="controls-label"/><ui:Button name="controls-binding-slot2" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:Label name="controls-interface-title" class="settings-section"/>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-pause" class="controls-label"/><ui:Button name="controls-binding-pause" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:VisualElement class="controls-row"><ui:Label name="controls-label-inventory" class="controls-label"/><ui:Button name="controls-binding-inventory" class="rd-button controls-binding"/></ui:VisualElement>
+                        <ui:Label name="controls-status" class="controls-status"/>
+                        <ui:Button name="controls-defaults" class="rd-button controls-defaults"/>
+                    </ui:VisualElement>
                 </ui:ScrollView>
                 <ui:Label name="settings-status" class="rd-settings__status"/>
                 <ui:VisualElement class="rd-settings__footer">
