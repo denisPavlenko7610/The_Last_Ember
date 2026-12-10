@@ -931,6 +931,10 @@ random events disabled.
 - 2026-12-10, architecture / ROADMAP 023. `PlayerFormPresenter` and the shared `FormTransitionPose` belong in `Runtime/UI`.
   `PlayerController` publishes `WeaponAttackPerformed` after permitted attack gameplay; UI subscribes for animation, while
   Gameplay keeps no UI assembly reference. `ArtLab` depends on UI only to reuse the authored transformation curve.
+- 2026-12-10, architecture / ROADMAP 024. Keep `GameSession` as the plain-C# aggregate and tick coordinator for one run:
+  it constructs independent models (`HeatGrid`, `WorldClock`, `Inventory`, `PlayerVitals`, form, sanctuary, progress and
+  quest state) and preserves their update order. Extract a subsystem only when it gains an independently owned lifecycle
+  or a distinct rule boundary; current direct model access is also used by both save flows, so avoid wrapper-only splits.
 
 ## 19. P0 status
 
@@ -1510,6 +1514,12 @@ the start, the forest atmosphere, the hearth and the transformation cue are enou
 - Commands/evidence: `unity command script recompile --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` and `script recompile_status` — completed, `failed=false`, `compilationFailed=false`; `unity command test run --mode all --async-tests true` then `unity command test status --detail summary` — 62/62; `unity command editor.playmode start` / `stop`; targeted `unity command script eval` scene transition and resolver probe; `unity command script eval --file Roadmap023Reserialize.cs` called `AssetDatabase.ForceReserializeAssets` for the two affected assets. Final `git diff --check` and Console status are recorded after documentation updates.
 - Scope/open issues: Unity retains the old `m_EditorClassIdentifier` text in `Player_Roads.prefab`, but the unchanged script GUID resolved to `LastEmber.UI.PlayerFormPresenter` in live Play Mode; no missing script or runtime issue was observed. R01 and R06 remain independent blockers. ROADMAP 023 is removed from the active list; 024 is next. Existing staged and unstaged work was preserved.
 
+**2026-12-10 — ROADMAP 024, GameSession subsystem boundaries.** DONE: audited the session aggregate and retained its current composition; no extraction was justified by a separate responsibility or lifecycle.
+
+- Design evidence: `GameSession` constructs standalone domain models and coordinates their deterministic update order; `SessionTicker` only supplies scaled time. `ValleySaves` and `RoadsSaves` capture/apply the session's independently owned models directly, so adding wrapper-only subsystems would expand the API without reducing coupling. Existing `SessionTests` cover zero-delta behavior and storm-unlock integration; model-specific behavior has separate tests.
+- Verification: Unity CLI `1.3.0` (latest check reports current), Editor `7000.0.0a23`; `unity status --until-ready --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` — Editor `ready`. One parallel `editor status` query returned `EDITOR_CONNECTION_LOST`; the ready check succeeded afterward. `unity command script recompile --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` — `up_to_date`; `unity command test run --mode all --async-tests true` and `test status --detail summary` — 62/62 Passed, 0 failed/skipped/inconclusive. Final Console status and `console get --since 160 --since-session 51a3c7bfbe7644c790da491fa2613467 --level error` — 0 current errors/warnings, `compilationFailed=false`, no new errors.
+- Scope/open issues: no runtime source or Unity assets changed; the existing aggregate and serialization access remain intact. R01 and R06 remain independent open items. `git diff --check` is recorded after this documentation update; ROADMAP 024 is removed from the active list and 025 is next.
+
 ## 20. P0 task queue
 
 | ID | Task | Acceptance |
@@ -1526,7 +1536,7 @@ the closed-bridge bypass (CT01) was found and closed; the loop "human → shelte
 far bank" was completed on foot with saves of all stages. `Roads_P0` opens from MainMenu, the `Builds/R06_Playtest` build
 is verified. R06 — BLOCKED: waiting for external players.
 Status as of 2026-12-10: R01 remains BLOCKED pending physical keyboard input and owner art review; R02–R05 remain PASS in the Editor;
-R06 remains BLOCKED pending external players. R01 is an independent open manual/art review; ROADMAP 010–023 are DONE, including 016 after configured-track license verification and human listening. ROADMAP 024 is next.
+R06 remains BLOCKED pending external players. R01 is an independent open manual/art review; ROADMAP 010–024 are DONE, including 016 after configured-track license verification and human listening. ROADMAP 025 is next.
 Boot: the game and Editor Play Mode start from `Boot.unity`; scenes change via `ISceneFlow` (§18, §19).
 
 After an iteration, record in §19 the commands, actual results, links to frames or logs and the remaining questions.
