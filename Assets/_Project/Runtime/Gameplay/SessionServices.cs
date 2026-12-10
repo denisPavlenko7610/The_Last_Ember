@@ -16,7 +16,7 @@ namespace LastEmber.Gameplay
 
 	public sealed class PauseService : System.IDisposable
 	{
-		internal bool SaveOperationInProgress { get; set; }
+		public bool SaveOperationInProgress { get; set; }
 		public bool IsPaused { get; private set; }
 
 		public void SetPaused(bool paused)

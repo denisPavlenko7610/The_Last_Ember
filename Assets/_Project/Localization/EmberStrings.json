@@ -1180,9 +1180,9 @@
       "id": "hud.roads.controls",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] interact  [F] hearth choice  [LMB] tool / attack  [Space] spirit pulse  [Tab] bag  [Esc] pause",
-      "ru": "[E] действие  [F] выбор у очага  [ЛКМ] инструмент / удар  [Пробел] импульс духа  [Tab] сумка  [Esc] пауза",
-      "uk": "[E] дія  [F] вибір біля вогнища  [ЛКМ] інструмент / удар  [Пробіл] імпульс духа  [Tab] торба  [Esc] пауза"
+      "en": "[WASD/Arrows] move · [E] interact · [F] hearth choice · [LMB] tool/attack · [Space] pulse · [Tab] bag · [Esc] pause",
+      "ru": "[WASD/стрелки] движение · [E] действие · [F] выбор у очага · [ЛКМ] инструмент/удар · [Пробел] импульс · [Tab] сумка · [Esc] пауза",
+      "uk": "[WASD/стрілки] рух · [E] дія · [F] вибір біля вогнища · [ЛКМ] інструмент/удар · [Пробіл] імпульс · [Tab] торба · [Esc] пауза"
     },
     {
       "id": "hud.pulse.free",
@@ -1268,9 +1268,9 @@
       "id": "story.awake",
       "stage": "P0",
       "kind": "story",
-      "ru": "Кажется, здесь когда-то проходила дорога.",
-      "en": "A road once ran through here.",
-      "uk": "Здається, тут колись пролягала дорога."
+      "ru": "Ты очнулся у старой дороги. Впереди — дом и телега.",
+      "en": "You wake on an old road. The house and cart lie ahead.",
+      "uk": "Ти прокинувся біля старої дороги. Попереду — будинок і віз."
     },
     {
       "id": "story.bridge.echo",

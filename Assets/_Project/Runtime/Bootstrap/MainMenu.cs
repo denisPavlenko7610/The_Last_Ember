@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using LastEmber.Gameplay;
+using LastEmber.UI;
 using RD.Menus;
 using RD.SceneFlow;
 using UnityEngine;

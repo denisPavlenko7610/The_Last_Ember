@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using LastEmber.Bootstrap;
 using LastEmber.Core;
 using LastEmber.Gameplay;
+using LastEmber.UI;
 using RD.MapCamera;
 using RD.TopDownCharacter;
 using RD.TopDown;

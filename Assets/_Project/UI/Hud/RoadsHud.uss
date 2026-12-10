@@ -59,3 +59,15 @@
     -unity-text-align: middle-center;
     white-space: normal;
 }
+
+.controls {
+    font-size: 22px;
+    opacity: 1;
+    padding: 6px 10px;
+    background-color: var(--ink);
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+    color: var(--text);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
+}

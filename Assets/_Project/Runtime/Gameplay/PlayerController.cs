@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using LastEmber.Core;
 using RD.TopDownCharacter;
@@ -19,7 +20,6 @@ namespace LastEmber.Gameplay
 
 		[SerializeField] private Camera _camera;
 		[SerializeField] private EmberVisual _visual;
-		[SerializeField] private PlayerFormPresenter _forms;
 		[SerializeField] private LootBag _lootBagPrefab;
 		[SerializeField] private ParticleSystem _pulseBurst;
 		[SerializeField] private Vector2 _zoomLimits = new(4.5f, 9f);
@@ -47,6 +47,7 @@ namespace LastEmber.Gameplay
 		public float PulseCooldownRemaining => _pulseCooldown;
 		public Camera ViewCamera => _camera;
 		public bool InventoryOpen { get; private set; }
+		public event Action WeaponAttackPerformed;
 
 		[Inject]
 		public void Construct(GameSession session, PauseService pause, IObjectResolver resolver, EmberText text)
@@ -305,14 +306,6 @@ namespace LastEmber.Gameplay
 			}
 			PlayerTuning tuning = _session.Tuning.Player;
 			_attackCooldown = tuning.AttackCooldownSeconds;
-			if (_forms != null)
-			{
-				_forms.TriggerAttack();
-			}
-			else
-			{
-				_visual?.TriggerAttack();
-			}
 			Vector3 aim = transform.forward;
 			foreach (FrostMote mote in new List<FrostMote>(FrostMote.Active))
 			{
@@ -324,6 +317,14 @@ namespace LastEmber.Gameplay
 					continue;
 				}
 				mote.TakeDamage(tuning.AttackDamage, transform.position);
+			}
+			if (WeaponAttackPerformed != null)
+			{
+				WeaponAttackPerformed.Invoke();
+			}
+			else
+			{
+				_visual?.TriggerAttack();
 			}
 		}
 

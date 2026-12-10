@@ -3,6 +3,7 @@
   "rootNamespace": "LastEmber.ArtLab",
   "references": [
     "LastEmber.Gameplay",
+    "LastEmber.UI",
     "Unity.InputSystem",
     "Unity.RenderPipelines.Core.Runtime"
   ],

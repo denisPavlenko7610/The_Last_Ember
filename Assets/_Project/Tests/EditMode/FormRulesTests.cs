@@ -71,6 +71,17 @@ namespace LastEmber.Tests.EditMode
 			Assert.AreEqual(FormCheck.Allowed, form.Check(PlayerAction.Gather));
 		}
 
+		[TestCase(PlayerAction.Pickup)]
+		[TestCase(PlayerAction.Hearth)]
+		[TestCase(PlayerAction.UseItem)]
+		public void ItemTransactionsAreBlockedDuringFormTransition(PlayerAction action)
+		{
+			var form = new PlayerFormState(Roads());
+			Assert.IsTrue(form.Transform(PlayerForm.Spirit));
+
+			Assert.AreEqual(FormCheck.Transforming, form.Check(action));
+		}
+
 		[Test]
 		public void TransformToSameFormDoesNothing()
 		{

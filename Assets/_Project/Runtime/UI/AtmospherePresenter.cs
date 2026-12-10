@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using VContainer;
 
-namespace LastEmber.Gameplay
+namespace LastEmber.UI
 {
 	/// <summary>
 	/// Drives sun, ambient, fog, post volumes and snowfall from the clock and weather. Presentation only

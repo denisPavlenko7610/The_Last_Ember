@@ -1,0 +1,13 @@
+{
+  "name": "LastEmber.UI",
+  "rootNamespace": "LastEmber.UI",
+  "references": [
+    "LastEmber.Core",
+    "LastEmber.Gameplay",
+    "Unity.RenderPipelines.Core.Runtime",
+    "RD.Audio",
+    "RD.SceneFlow",
+    "VContainer"
+  ],
+  "autoReferenced": true
+}

@@ -45354,7 +45354,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastEmber.Gameplay::LastEmber.Gameplay.PlayerController
   _camera: {fileID: 1529413831}
   _visual: {fileID: 117581297}
-  _forms: {fileID: 0}
   _lootBagPrefab: {fileID: 6705088152634983641, guid: 170e74aa21f398943b3b306c18dcaabe, type: 3}
   _pulseBurst: {fileID: 624535793}
   _zoomLimits: {x: 4.5, y: 9}
