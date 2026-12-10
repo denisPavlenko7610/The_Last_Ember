@@ -13,87 +13,12 @@ MonoBehaviour:
   m_Name: EmberTuning_Roads
   m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.EmberTuning
   TuningVersion: roads-p0-r04
-  WorldSeed: 5011
-  WorldSize: {x: 64, y: 64}
-  ActiveProfile: 0
-  ProfileA:
-    ColdRate: 0
-    StormRate: 0
-    WarmRecovery: 5
-  ProfileB:
-    ColdRate: 0
-    StormRate: 0
-    WarmRecovery: 5
-  Player:
-    SpeedMps: 4
-    MaxWarmth: 100
-    MaxHp: 100
-    ColdDamagePerSecond: 3
-    HealPerSecondAtPermanentHearth: 5
-    HealDelaySeconds: 3
-    ImpulseCostWarmth: 0
-    ImpulseCooldownSeconds: 5
-    ImpulseDurationSeconds: 1
-    ImpulseRadiusMeters: 2.5
-    AttackDamage: 18
-    AttackRangeMeters: 1.5
-    AttackCooldownSeconds: 0.65
-    AttackConeDegrees: 90
-    InteractionDistanceMeters: 1.8
-    GatherSeconds: 0.6
-  Heat:
-    TickSeconds: 0.5
-    EnterWarmAt: 0.55
-    ExitWarmAt: 0.45
-    ThawSeconds: 4
-    RefreezeSeconds: 12
-    ResinMinThaw: 0.75
-    GateStationaryWarmSeconds: 6
-  Weather:
-    DaySeconds: 360
-    NightSeconds: 240
-    StormWarningSeconds: 20
-    StormSeconds: 60
-    EarliestStormSeconds: 3.4028235e+38
-    StormRepeatSeconds: 3.4028235e+38
-    DuskSeconds: 45
-    StartSeconds: 270
-  Sources:
-    IgniteWarmthCost: 10
-    MinIgniteWarmth: 15
-    StarterRadius: 4
-    CampfireRadius: 5
-    CampfireWoodFuelSeconds: 90
-    CampfireMaxFuelSeconds: 360
-    LanternRadius: 3
-    LanternWoodFuelSeconds: 120
-    LanternMaxFuelSeconds: 480
-    AncientHearthRadius: 10
-    LowFuelWarningSeconds: 15
-  Enemy:
-    Hp: 30
-    SpeedMps: 2.5
-    DetectionMeters: 7
-    TelegraphSeconds: 0.65
-    Damage: 10
-    HitRangeMeters: 1.3
-    RecoverySeconds: 1.5
-    MaxActiveAttackers: 3
-    MinSpawnDistance: 8
-    RetreatSeconds: 3
-    PulseMoteWarmth: 8
-    RaidFuelPerSecond: 1
-    RaidWarmthPerSecond: 3
-  Forms:
-    Rules: 1
-    StartForm: 0
-    TransitionSeconds: 0.8
-  Sanctuary:
-    PreparedFuelSeconds: 360
-    WoodFuelSeconds: 120
-    MaxFuelSeconds: 480
-    ExposureSeconds: 2
-  InventorySlots: 16
-  MaxStack: 99
-  DeathDropFraction: 0
-  PlacementMaxDistance: 3
+  World: {fileID: 11400000, guid: 1c1f54169723a7a44b85478217b70951, type: 2}
+  Player: {fileID: 11400000, guid: dddd19a8b111ef14a80bbd0335506e90, type: 2}
+  Heat: {fileID: 11400000, guid: d5f3fbaabf56d6e4384cdc080867353d, type: 2}
+  Weather: {fileID: 11400000, guid: 0cfd7a0abd5408b41adfa2b06078c418, type: 2}
+  Sources: {fileID: 11400000, guid: a2b3d5ee51596d440951401ec41b11a6, type: 2}
+  Enemy: {fileID: 11400000, guid: 311ec4a237145cb4ba2c8cc0dd314432, type: 2}
+  Forms: {fileID: 11400000, guid: 7f59f0a6f2b73a049b38255a0f79946b, type: 2}
+  Sanctuary: {fileID: 11400000, guid: ae31a36a3f707444fa0e5388e71c760f, type: 2}
+  Inventory: {fileID: 11400000, guid: 16fe2e164ad171e4984d37af9bb89054, type: 2}

@@ -238,14 +238,14 @@ namespace LastEmber.Editor.Generation
 
 		private void BuildData()
 		{
-			Tuning = GetOrCreate(Data + "EmberTuning_P0.asset", ScriptableObject.CreateInstance<EmberTuning>);
+			Tuning = EmberTuningAssetsBuilder.BuildValleyProfile();
 			Campfire = GetOrCreate(Data + "Buildable_Campfire.asset", ScriptableObject.CreateInstance<BuildableDefinition>);
-			Campfire.Id = "campfire";
+			Campfire.Id = BuildableIds.Campfire;
 			Campfire.DisplayName = "Campfire";
 			Campfire.Cost = new[] { new ItemStack(ItemIds.Wood, 3), new ItemStack(ItemIds.Stone, 2) };
 			Campfire.Footprint = new Vector2Int(2, 2);
 			Lantern = GetOrCreate(Data + "Buildable_Lantern.asset", ScriptableObject.CreateInstance<BuildableDefinition>);
-			Lantern.Id = "lantern";
+			Lantern.Id = BuildableIds.Lantern;
 			Lantern.DisplayName = "Lantern";
 			Lantern.Cost = new[] { new ItemStack(ItemIds.Wood, 2), new ItemStack(ItemIds.Stone, 1), new ItemStack(ItemIds.Resin, 1) };
 			Lantern.Footprint = new Vector2Int(1, 1);

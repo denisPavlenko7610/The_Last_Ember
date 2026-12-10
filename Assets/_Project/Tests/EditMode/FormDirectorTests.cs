@@ -9,11 +9,15 @@ namespace LastEmber.Tests.EditMode
 	{
 		private PlayerFormState _form;
 		private FormDirector _director;
+		private SanctuaryTuning _sanctuaryTuning;
+
+		[TearDown]
+		public void TearDown() => Object.DestroyImmediate(_sanctuaryTuning);
 
 		[SetUp]
 		public void SetUp()
 		{
-			_form = new PlayerFormState(new FormTuning { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human });
+			_form = new PlayerFormState(new FormTuningSettings { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human });
 			_director = new FormDirector(_form, 2f);
 			_director.Tick(0.1f, night: false, isProtected: false); // initial resolve
 		}
@@ -117,7 +121,11 @@ namespace LastEmber.Tests.EditMode
 		[Test]
 		public void PreparedHearthLightsOnceAndBurnsOut()
 		{
-			var sanctuary = new Sanctuary(new SanctuaryTuning { PreparedFuelSeconds = 10f, WoodFuelSeconds = 5f, MaxFuelSeconds = 12f });
+			_sanctuaryTuning = ScriptableObject.CreateInstance<SanctuaryTuning>();
+			_sanctuaryTuning.PreparedFuelSeconds = 10f;
+			_sanctuaryTuning.WoodFuelSeconds = 5f;
+			_sanctuaryTuning.MaxFuelSeconds = 12f;
+			var sanctuary = new Sanctuary(_sanctuaryTuning);
 			sanctuary.PlayerInside = true;
 			Assert.IsFalse(sanctuary.IsProtected, "An unlit hearth does not protect");
 			Assert.IsTrue(sanctuary.TryLightPrepared());
@@ -135,11 +143,15 @@ namespace LastEmber.Tests.EditMode
 		[Test]
 		public void ClockReportsDuskAndStartsWhereTuned()
 		{
-			var tuning = ScriptableObject.CreateInstance<EmberTuning>();
+			var tuning = EmberTuningTestFactory.Create();
+			EmberTuning legacyTuning = null;
 			try
 			{
-				tuning.Weather = new WeatherTuning { DaySeconds = 360f, NightSeconds = 240f, DuskSeconds = 45f, StartSeconds = 300f };
-				tuning.Forms = new FormTuning { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human };
+				tuning.Weather.DaySeconds = 360f;
+				tuning.Weather.NightSeconds = 240f;
+				tuning.Weather.DuskSeconds = 45f;
+				tuning.Weather.StartSeconds = 300f;
+				tuning.Forms.Value = new FormTuningSettings { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human };
 				var session = new GameSession(tuning);
 				Assert.AreEqual(300f, session.Clock.Elapsed);
 				Assert.IsFalse(session.Clock.IsDusk);
@@ -156,13 +168,15 @@ namespace LastEmber.Tests.EditMode
 				Assert.AreEqual(PlayerForm.Spirit, session.Form.Current, "Night met on the road");
 				Assert.IsNotNull(session.Forms);
 
-				var legacy = new GameSession(ScriptableObject.CreateInstance<EmberTuning>());
+				legacyTuning = EmberTuningTestFactory.Create();
+				var legacy = new GameSession(legacyTuning);
 				Assert.IsNull(legacy.Forms, "The valley keeps its single form");
 				Assert.AreEqual(0f, legacy.Clock.Elapsed);
 			}
 			finally
 			{
-				Object.DestroyImmediate(tuning);
+				EmberTuningTestFactory.Destroy(tuning);
+				EmberTuningTestFactory.Destroy(legacyTuning);
 			}
 		}
 	}

@@ -45,7 +45,7 @@ namespace LastEmber.Gameplay
 			if (readable && _session.Form.Current == PlayerForm.Spirit
 				&& Vector3.Distance(_player.transform.position, transform.position) <= _noticeMeters)
 			{
-				_session.NarrateOnce("ui.info.spirit");
+				_session.NarrateOnce(StoryEventIds.SpiritTraceNotice);
 			}
 		}
 

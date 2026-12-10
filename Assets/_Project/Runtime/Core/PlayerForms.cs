@@ -47,7 +47,7 @@ namespace LastEmber.Core
 	}
 
 	[Serializable]
-	public sealed class FormTuning
+	public sealed class FormTuningSettings
 	{
 		public FormRuleSet Rules = FormRuleSet.Legacy;
 		public PlayerForm StartForm = PlayerForm.Spirit;
@@ -84,10 +84,10 @@ namespace LastEmber.Core
 	/// </summary>
 	public sealed class PlayerFormState
 	{
-		private readonly FormTuning _tuning;
+		private readonly FormTuningSettings _tuning;
 		private float _transitionRemaining;
 
-		public PlayerFormState(FormTuning tuning)
+		public PlayerFormState(FormTuningSettings tuning)
 		{
 			_tuning = tuning ?? throw new ArgumentNullException(nameof(tuning));
 			Current = tuning.StartForm;

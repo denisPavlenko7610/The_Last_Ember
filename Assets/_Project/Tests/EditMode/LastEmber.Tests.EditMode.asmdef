@@ -3,6 +3,9 @@
   "rootNamespace": "LastEmber.Tests",
   "references": [
     "LastEmber.Core",
+    "LastEmber.Gameplay",
+    "LastEmber.Editor",
+    "Unity.InputSystem",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

@@ -15,7 +15,7 @@ namespace LastEmber.Gameplay
 	{
 		private const int SchemaVersion = 1;
 		private const int GenerationVersion = 1;
-		private const string Region = "valley_p0";
+		private const string Region = RegionIds.ValleyP0;
 		private const string Slot = "valley";
 		private const int MaxObjects = 4096;
 
@@ -255,6 +255,7 @@ namespace LastEmber.Gameplay
 			Require(player != null && InWorld(player.Position) && float.IsFinite(player.Yaw)
 				&& player.Health > 0f && InRange(player.Health, tuning.MaxHp) && InRange(player.Warmth, tuning.MaxWarmth)
 				&& InRange(player.SecondsSinceDamage) && InRange(player.AttackCooldown, tuning.AttackCooldownSeconds)
+				&& InRange(player.DodgeCooldown, tuning.DodgeCooldownSeconds)
 				&& InRange(player.PulseRemaining, tuning.ImpulseDurationSeconds) && InRange(player.PulseCooldown, tuning.ImpulseCooldownSeconds)
 				&& (player.PulseRemaining == 0f || InWorld(new Vector3(player.PulseCenter.x, 0f, player.PulseCenter.y))),
 				"Invalid player state.");

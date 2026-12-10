@@ -10,7 +10,7 @@ Supplementary documentation to `GDD.md` 0.6. It does not replace the main GDD an
 - `03_WORLD_TEXTS.md` — all lines, finds, inscriptions and item descriptions in Russian, with the place/condition of display.
 - `04_UI_AND_RULES_TEXTS.md` — all interface, warning, difficulty and item hint texts.
 - `05_LOCALIZATION_CATALOG.json` — a single catalog of all keys with RU/EN/UK, stage and context. The source of texts for import; not a runtime system.
-- `06_CODEX_NARRATIVE_TASKS.md` — integration by current stages, acceptance, tests and authoring decisions.
+- Narrative integration tasks, acceptance and tests are consolidated in [Tasks.md](../Tasks.md#narrative-tasks).
 
 ## Status and scope
 - Demo: 221 keys
@@ -27,6 +27,6 @@ P0 means a line may be needed by an existing R task, but does not require a sepa
 4. The eight `story.*` keys from GDD §2.3 are kept with their original texts. Where functional keys with the same meaning exist, use the existing IDs or an explicit mapping table; do not multiply duplicates.
 
 ## Installation
-Place the files in `Docs/Narrative/` next to the current GDD, without deleting old documents and saves. `05_LOCALIZATION_CATALOG.json` contains script notes and spoilers; do not put the whole file into Resources/StreamingAssets of a public build. Import only approved keys and localization fields. The translations are a working edition; proofreading in-game and by native speakers is needed before release. The story does not depend on language, random event frequency, sound, DLC or difficulty mode.
+Keep the narrative specification files in `Docs/Narrative/`; task lists are maintained in `Docs/Tasks.md`. `05_LOCALIZATION_CATALOG.json` contains script notes and spoilers; do not put the whole file into Resources/StreamingAssets of a public build. Import only approved keys and localization fields. The translations are a working edition; proofreading in-game and by native speakers is needed before release. The story does not depend on language, random event frequency, sound, DLC or difficulty mode.
 
 Basis: GDD 0.6, §2–4, §5–7, §9–12, §16–17, §20, §22–25; Q01–Q12 and region names are kept. New everyday details, wording and staging are proposed in this supplement, not extracted from code.

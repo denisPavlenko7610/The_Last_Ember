@@ -1,8 +1,13 @@
 # The Forgotten Roads (Unity project: The Last Ember)
 
-- Use [Docs/Design/GDD.md](Docs/Design/GDD.md) for design rules, implementation status (§19) and the current task (§20).
-  Record design decisions in §18 and verified results in §19, including commands, evidence and open issues.
+- Use [Docs/Tasks.md](Docs/Tasks.md) as the planned consolidated task source and [Docs/Design/GDD.md](Docs/Design/GDD.md)
+  for design rules and implementation status (§19). The migration is incomplete: some source queues are staged for deletion
+  before their full detail was transferred. Do not commit those deletions until the full task content is recovered into
+  `Docs/Tasks.md`. Record design decisions in §18 and verified results in §19, including commands, evidence and open issues.
   Check Git status, preserve existing changes and apply the closest nested `AGENTS.md`.
+- `Docs/Design/GDD.md` is ~229 KB. Locate §19 (status) and any design section by heading, read only sections the task
+  touches, and read the whole file only for a design-wide change. Re-read the exact section before editing it and never
+  cite a file you only searched.
 - Use the installed Unity version and Unity CLI with Pipeline from this project root. Add another Unity integration only
   for a demonstrated gap.
 - Use the installed VContainer for dependency injection. Put composition in `Assets/_Project/Runtime/Bootstrap`; keep
@@ -26,7 +31,7 @@
   in an authored catalog. Editor import and generation tools may use paths required for their workflow and must
   persist the resulting references in editable Unity assets.
 - Use assets already in the project first. Only when nothing there fits, look for free assets with a confirmed license
-  that match the game's visual style, and download those that fit well. Register every added pack in
+  that permits commercial use and matches the game's visual style, and download those that fit well. Register every added pack in
   the [GDD asset registry](Docs/Design/GDD.md#21-third-party-asset-registry) with its source, version and license.
 - Build all UI (HUD, menus, prompts, debug overlays) with UI Toolkit (UXML/USS, `UIDocument`). Do not use uGUI or IMGUI.
 - Author UI layouts in UXML/USS and assemble GameObject hierarchies in Unity scenes and prefabs ahead of time.

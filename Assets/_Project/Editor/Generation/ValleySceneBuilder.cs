@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LastEmber.Bootstrap;
 using LastEmber.Core;
 using LastEmber.Gameplay;
@@ -251,46 +252,46 @@ namespace LastEmber.Editor.Generation
 			KeepOut.Add((A, 4f));
 
 			// Resource nodes. Yields follow the minimum-route accounting with spare.
-			Node(root, "r1_wood_a", ItemIds.Wood, 3, new Vector2(13f, 11.5f));
-			Node(root, "r1_wood_b", ItemIds.Wood, 3, new Vector2(15.5f, 11f));
-			Node(root, "r1_wood_c", ItemIds.Wood, 3, new Vector2(16.5f, 8f));
-			Node(root, "r1_wood_d", ItemIds.Wood, 3, new Vector2(13f, 5.5f));
-			Node(root, "r1_stone_a", ItemIds.Stone, 4, new Vector2(17.5f, 10.5f));
-			Node(root, "r1_stone_b", ItemIds.Stone, 4, new Vector2(15f, 6f));
+			Node(root, ResourceNodeIds.Valley.R1WoodA, ItemIds.Wood, 3, new Vector2(13f, 11.5f));
+			Node(root, ResourceNodeIds.Valley.R1WoodB, ItemIds.Wood, 3, new Vector2(15.5f, 11f));
+			Node(root, ResourceNodeIds.Valley.R1WoodC, ItemIds.Wood, 3, new Vector2(16.5f, 8f));
+			Node(root, ResourceNodeIds.Valley.R1WoodD, ItemIds.Wood, 3, new Vector2(13f, 5.5f));
+			Node(root, ResourceNodeIds.Valley.R1StoneA, ItemIds.Stone, 4, new Vector2(17.5f, 10.5f));
+			Node(root, ResourceNodeIds.Valley.R1StoneB, ItemIds.Stone, 4, new Vector2(15f, 6f));
 			KeepOut.Add((R1, 4.5f));
 
-			Node(root, "c_wood_a", ItemIds.Wood, 4, new Vector2(19.5f, 18f));
-			Node(root, "c_wood_b", ItemIds.Wood, 4, new Vector2(27f, 22.5f));
-			Node(root, "c_stone_a", ItemIds.Stone, 2, new Vector2(20.5f, 23f));
-			Node(root, "c_stone_b", ItemIds.Stone, 2, new Vector2(26.5f, 17f));
-			Node(root, "c_resin_a", ItemIds.Resin, 2, new Vector2(22.5f, 19f));
-			Node(root, "c_resin_b", ItemIds.Resin, 2, new Vector2(24.5f, 19.5f));
-			Node(root, "c_resin_c", ItemIds.Resin, 2, new Vector2(23f, 17.5f));
+			Node(root, ResourceNodeIds.Valley.CWoodA, ItemIds.Wood, 4, new Vector2(19.5f, 18f));
+			Node(root, ResourceNodeIds.Valley.CWoodB, ItemIds.Wood, 4, new Vector2(27f, 22.5f));
+			Node(root, ResourceNodeIds.Valley.CStoneA, ItemIds.Stone, 2, new Vector2(20.5f, 23f));
+			Node(root, ResourceNodeIds.Valley.CStoneB, ItemIds.Stone, 2, new Vector2(26.5f, 17f));
+			Node(root, ResourceNodeIds.Valley.CResinA, ItemIds.Resin, 2, new Vector2(22.5f, 19f));
+			Node(root, ResourceNodeIds.Valley.CResinB, ItemIds.Resin, 2, new Vector2(24.5f, 19.5f));
+			Node(root, ResourceNodeIds.Valley.CResinC, ItemIds.Resin, 2, new Vector2(23f, 17.5f));
 			KeepOut.Add((C, 5.5f));
 
-			Node(root, "r2_wood_a", ItemIds.Wood, 2, new Vector2(41.5f, 16f));
-			Node(root, "r2_wood_b", ItemIds.Wood, 2, new Vector2(44.5f, 18.5f));
-			Node(root, "r2_stone", ItemIds.Stone, 3, new Vector2(43f, 14.5f));
+			Node(root, ResourceNodeIds.Valley.R2WoodA, ItemIds.Wood, 2, new Vector2(41.5f, 16f));
+			Node(root, ResourceNodeIds.Valley.R2WoodB, ItemIds.Wood, 2, new Vector2(44.5f, 18.5f));
+			Node(root, ResourceNodeIds.Valley.R2Stone, ItemIds.Stone, 3, new Vector2(43f, 14.5f));
 			KeepOut.Add((R2, 3.5f));
 
-			Node(root, "l_wood_a", ItemIds.Wood, 2, new Vector2(30.5f, 27f));
-			Node(root, "l_wood_b", ItemIds.Wood, 2, new Vector2(37.5f, 27f));
-			Node(root, "l_stone_a", ItemIds.Stone, 2, new Vector2(31f, 30.5f));
-			Node(root, "l_stone_b", ItemIds.Stone, 2, new Vector2(37f, 30.5f));
+			Node(root, ResourceNodeIds.Valley.LWoodA, ItemIds.Wood, 2, new Vector2(30.5f, 27f));
+			Node(root, ResourceNodeIds.Valley.LWoodB, ItemIds.Wood, 2, new Vector2(37.5f, 27f));
+			Node(root, ResourceNodeIds.Valley.LStoneA, ItemIds.Stone, 2, new Vector2(31f, 30.5f));
+			Node(root, ResourceNodeIds.Valley.LStoneB, ItemIds.Stone, 2, new Vector2(37f, 30.5f));
 			KeepOut.Add((L, 4.5f));
 
-			Node(root, "r3_wood_a", ItemIds.Wood, 2, new Vector2(21.5f, 44.5f));
-			Node(root, "r3_wood_b", ItemIds.Wood, 2, new Vector2(25.5f, 41.5f));
-			Node(root, "r3_stone_a", ItemIds.Stone, 2, new Vector2(20.5f, 41f));
-			Node(root, "r3_stone_b", ItemIds.Stone, 2, new Vector2(24.5f, 45.5f));
-			Node(root, "r3_resin_a", ItemIds.Resin, 1, new Vector2(27.5f, 45.5f));
-			Node(root, "r3_resin_b", ItemIds.Resin, 1, new Vector2(29f, 44f));
-			Node(root, "r3_resin_c", ItemIds.Resin, 1, new Vector2(27f, 43f));
+			Node(root, ResourceNodeIds.Valley.R3WoodA, ItemIds.Wood, 2, new Vector2(21.5f, 44.5f));
+			Node(root, ResourceNodeIds.Valley.R3WoodB, ItemIds.Wood, 2, new Vector2(25.5f, 41.5f));
+			Node(root, ResourceNodeIds.Valley.R3StoneA, ItemIds.Stone, 2, new Vector2(20.5f, 41f));
+			Node(root, ResourceNodeIds.Valley.R3StoneB, ItemIds.Stone, 2, new Vector2(24.5f, 45.5f));
+			Node(root, ResourceNodeIds.Valley.R3ResinA, ItemIds.Resin, 1, new Vector2(27.5f, 45.5f));
+			Node(root, ResourceNodeIds.Valley.R3ResinB, ItemIds.Resin, 1, new Vector2(29f, 44f));
+			Node(root, ResourceNodeIds.Valley.R3ResinC, ItemIds.Resin, 1, new Vector2(27f, 43f));
 			BuildRuin(root, R3 + new Vector2(-3f, 3f));
 			KeepOut.Add((R3, 5f));
 			KeepOut.Add((new Vector2(28f, 44.5f), 2.5f));
 
-			Node(root, "h_wood", ItemIds.Wood, 2, new Vector2(47.5f, 51f));
+			Node(root, ResourceNodeIds.Valley.HWood, ItemIds.Wood, 2, new Vector2(47.5f, 51f));
 
 			// G: frozen gate.
 			GameObject gate = Child(root, "G_FrozenGate", At(G));
@@ -623,6 +624,9 @@ namespace LastEmber.Editor.Generation
 			var follow = cameraGo.AddComponent<TopDownFollowCamera>();
 			Set(follow, "_target", root.transform);
 			Set(follow, "_smoothSeconds", 0.2f);
+			var occlusion = cameraGo.AddComponent<CameraOcclusionPresenter>();
+			Set(occlusion, "_camera", camera);
+			Set(occlusion, "_followCamera", follow);
 
 			var player = root.AddComponent<PlayerController>();
 			Set(player, "_camera", camera);
@@ -787,6 +791,18 @@ namespace LastEmber.Editor.Generation
 					trunk.radius = 0.35f / scale;
 					trunk.height = 2f / scale;
 					trunk.center = new Vector3(0f, 1f / scale, 0f);
+					Renderer[] renderers = tree.GetComponentsInChildren<Renderer>(true);
+					CameraOcclusionTarget target = tree.AddComponent<CameraOcclusionTarget>();
+					Set(target, "_renderers", renderers.Cast<Object>().ToList());
+					if (renderers.Length > 0)
+					{
+						Bounds bounds = renderers[0].bounds;
+						for (int rendererIndex = 1; rendererIndex < renderers.Length; rendererIndex++)
+						{
+							bounds.Encapsulate(renderers[rendererIndex].bounds);
+						}
+						AddOcclusionVolume(tree.transform, bounds);
+					}
 				}
 				trees++;
 			}
@@ -808,6 +824,20 @@ namespace LastEmber.Editor.Generation
 				);
 				rocksPlaced++;
 			}
+		}
+
+		private static void AddOcclusionVolume(Transform parent, Bounds bounds)
+		{
+			var volume = new GameObject("CameraOcclusionVolume");
+			volume.layer = LayerMask.NameToLayer("Ignore Raycast");
+			volume.transform.SetParent(parent, false);
+			volume.transform.localPosition = parent.InverseTransformPoint(bounds.center);
+			Vector3 scale = parent.lossyScale;
+			var collider = volume.AddComponent<BoxCollider>();
+			collider.size = new Vector3(bounds.size.x / Mathf.Max(0.0001f, Mathf.Abs(scale.x)),
+				bounds.size.y / Mathf.Max(0.0001f, Mathf.Abs(scale.y)),
+				bounds.size.z / Mathf.Max(0.0001f, Mathf.Abs(scale.z)));
+			collider.isTrigger = true;
 		}
 
 		private static bool Blocked(Vector2 p, float pathClearance)

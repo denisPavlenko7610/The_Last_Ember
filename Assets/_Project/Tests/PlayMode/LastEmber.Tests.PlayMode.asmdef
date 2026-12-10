@@ -6,6 +6,11 @@
     "LastEmber.Gameplay",
     "LastEmber.UI",
     "RD.Audio",
+    "Unity.InputSystem",
+    "Unity.InputSystem.TestFramework",
+    "RD.MapCamera",
+    "RD.TopDown.Starter",
+    "VContainer",
     "UnityEngine.TestRunner"
   ],
   "includePlatforms": [],

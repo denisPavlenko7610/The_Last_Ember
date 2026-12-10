@@ -7,7 +7,7 @@ namespace LastEmber.Tests.EditMode
 	/// <summary>R02: one hero, two forms, one capability check (GDD §3.2, §3.5, §13).</summary>
 	public sealed class FormRulesTests
 	{
-		private static FormTuning Roads(PlayerForm start = PlayerForm.Human) =>
+		private static FormTuningSettings Roads(PlayerForm start = PlayerForm.Human) =>
 			new() { Rules = FormRuleSet.Roads, StartForm = start, TransitionSeconds = 0.8f };
 
 		[TestCase(PlayerAction.Gather)]
@@ -52,7 +52,7 @@ namespace LastEmber.Tests.EditMode
 			{
 				Assert.IsTrue(FormRules.Allows(FormRuleSet.Legacy, PlayerForm.Spirit, action), action.ToString());
 			}
-			Assert.AreEqual(FormRuleSet.Legacy, new FormTuning().Rules, "Assets without the field must stay Legacy.");
+			Assert.AreEqual(FormRuleSet.Legacy, new FormTuningSettings().Rules, "Assets without the field must stay Legacy.");
 		}
 
 		[Test]
@@ -110,10 +110,10 @@ namespace LastEmber.Tests.EditMode
 		[Test]
 		public void SwitchingFormsKeepsSharedHealthItemsAndClock()
 		{
-			var tuning = ScriptableObject.CreateInstance<EmberTuning>();
+			var tuning = EmberTuningTestFactory.Create();
 			try
 			{
-				tuning.Forms = Roads();
+				tuning.Forms.Value = Roads();
 				var session = new GameSession(tuning);
 				session.Vitals.ApplyDamage(37f);
 				Assert.IsTrue(session.Inventory.TryAdd(ItemIds.Wood, 3));
@@ -133,7 +133,7 @@ namespace LastEmber.Tests.EditMode
 			}
 			finally
 			{
-				Object.DestroyImmediate(tuning);
+				EmberTuningTestFactory.Destroy(tuning);
 			}
 		}
 	}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using LastEmber.Core;
 using RD.TopDownCharacter;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using VContainer;
 using VContainer.Unity;
 
@@ -10,14 +11,13 @@ namespace LastEmber.Gameplay
 {
 	/// <summary>
 	/// The one player root: camera-relative movement through the TopDownCharacter motor, warmth/HP ticking,
-	/// context interaction (E), attack (LMB), heat pulse (Space), death and respawn at the checkpoint.
+	/// context interaction (E), attack (LMB), dodge (Left Shift), heat pulse (Space), death and respawn at the checkpoint.
 	/// Every action passes the shared form check (<see cref="PlayerFormState"/>) before it starts.
 	/// </summary>
+	[DefaultExecutionOrder(10)]
 	[RequireComponent(typeof(TopDownCharacter))]
 	public sealed class PlayerController : MonoBehaviour
 	{
-		private readonly Collider[] _hits = new Collider[24];
-
 		[SerializeField] private Camera _camera;
 		[SerializeField] private EmberVisual _visual;
 		[SerializeField] private LootBag _lootBagPrefab;
@@ -31,6 +31,9 @@ namespace LastEmber.Gameplay
 		private TopDownCharacter _character;
 		private Rigidbody _body;
 		private BuildController _build;
+		private readonly InteractionSelector _interactionSelector = new();
+		private readonly HumanMovement _humanMovement = new();
+		private readonly DodgeState _dodge = new();
 		private IInteractable _focus;
 		private bool _focusAllowed;
 		private IInteractable _pending;
@@ -40,22 +43,33 @@ namespace LastEmber.Gameplay
 		private float _pulseCooldown;
 		private float _pulseRemaining;
 		private HeatSource _pulseSource;
+		private InputActionAsset _inputActions;
 
 		public EmberInput Input { get; private set; }
 		public string FocusPrompt { get; private set; }
 		public float PendingProgress => _pending == null ? 0f : 1f - _pendingRemaining / Mathf.Max(0.01f, _pendingTotal);
 		public float PulseCooldownRemaining => _pulseCooldown;
+		public float DodgeCooldownRemaining => _dodge.CooldownRemaining;
 		public Camera ViewCamera => _camera;
 		public bool InventoryOpen { get; private set; }
 		public event Action WeaponAttackPerformed;
+		public event Action GatherPerformed;
+		public event Action DodgePerformed;
 
 		[Inject]
-		public void Construct(GameSession session, PauseService pause, IObjectResolver resolver, EmberText text)
+		public void Construct(
+			GameSession session,
+			PauseService pause,
+			IObjectResolver resolver,
+			EmberText text,
+			InputActionAsset inputActions
+		)
 		{
 			_session = session;
 			_text = text;
 			_pause = pause;
 			_resolver = resolver;
+			_inputActions = inputActions;
 		}
 
 		private void Awake()
@@ -63,17 +77,18 @@ namespace LastEmber.Gameplay
 			_character = GetComponent<TopDownCharacter>();
 			_body = GetComponent<Rigidbody>();
 			_build = GetComponent<BuildController>();
-			Input = new EmberInput();
 		}
 
 		private void Start()
 		{
+			Input = new EmberInput(_inputActions);
 			_session.Progress.Checkpoint = transform.position;
 			_session.Form.Changed += OnFormChanged;
 		}
 
 		private void OnDestroy()
 		{
+			_interactionSelector.Clear();
 			if (_session != null)
 			{
 				_session.Form.Changed -= OnFormChanged;
@@ -110,6 +125,7 @@ namespace LastEmber.Gameplay
 
 		private void OnFormChanged(PlayerForm form, bool animated)
 		{
+			_humanMovement.Reset();
 			// A started-but-unfinished interaction is dropped without spending anything (GDD §3.5).
 			_pending = null;
 			if (_build != null && !_session.Form.Allows(PlayerAction.Build))
@@ -122,23 +138,27 @@ namespace LastEmber.Gameplay
 		{
 			if (Input.Consume(Input.Pause))
 			{
-				_build?.Cancel();
 				_pause.Toggle();
 			}
+			SynchronizeInputContext();
 			if (_pause.IsPaused)
 			{
 				Input.ClearPresses();
+				_humanMovement.Reset();
 				_character.SetMoveInput(Vector2.zero);
 				return;
 			}
 
 			float dt = Time.deltaTime;
-			UpdateMovement();
-			UpdateZoom();
+			_dodge.Tick(dt);
 			if (Input.Consume(Input.Inventory))
 			{
 				InventoryOpen = !InventoryOpen;
+				SynchronizeInputContext();
 			}
+
+			UpdateMovement();
+			UpdateZoom();
 
 			Vector2 xz = WorldXZ.Of(transform.position);
 			_session.Vitals.Tick(dt, _session.Heat.SampleStationary(xz), _session.Heat.SamplePermanent(xz),
@@ -163,6 +183,10 @@ namespace LastEmber.Gameplay
 			{
 				TryPulse();
 			}
+			if (Input.Consume(Input.Dodge))
+			{
+				TryDodge();
+			}
 			if (_visual != null)
 			{
 				_visual.SetWarmth(_session.Vitals.Warmth / _session.Vitals.MaxWarmth);
@@ -170,16 +194,67 @@ namespace LastEmber.Gameplay
 			}
 		}
 
+		private void SynchronizeInputContext()
+		{
+			bool gameplayEnabled = !_pause.IsPaused && !InventoryOpen;
+			bool contextChanged = Input.GameplayMap.enabled != gameplayEnabled;
+			Input.SetGameplayEnabled(gameplayEnabled);
+			if (!contextChanged || gameplayEnabled)
+			{
+				return;
+			}
+
+			_build?.Cancel();
+			_pending = null;
+			_humanMovement.Reset();
+			_character.SetMoveInput(Vector2.zero);
+		}
+
 		private void UpdateMovement()
 		{
-			Vector2 raw = Input.Move.ReadValue<Vector2>();
-			float yaw = _camera != null ? _camera.transform.eulerAngles.y : 0f;
-			Vector3 world = Quaternion.Euler(0f, yaw, 0f) * new Vector3(raw.x, 0f, raw.y);
-			_character.SetMoveInput(new Vector2(world.x, world.z));
+			Vector2 moveInput = ReadWorldMoveInput();
+			if (_dodge.IsActive)
+			{
+				_humanMovement.Reset();
+				_character.SetMoveInput(Vector2.zero);
+			}
+			else if (_session.Form.Current == PlayerForm.Human)
+			{
+				PlayerTuning tuning = _session.Tuning.Player;
+				Vector2 velocity = _humanMovement.Advance(moveInput, tuning, Time.deltaTime);
+				_character.SetMoveInput(velocity / tuning.SpeedMps);
+			}
+			else
+			{
+				_humanMovement.Reset();
+				_character.SetMoveInput(moveInput);
+			}
 			if (_camera != null && TryGetPointerGround(out Vector3 point))
 			{
 				_character.AimAt(point);
 			}
+		}
+
+		private Vector2 ReadWorldMoveInput()
+		{
+			Vector2 raw = Input.Move.ReadValue<Vector2>();
+			float yaw = _camera != null ? _camera.transform.eulerAngles.y : 0f;
+			Vector3 world = Quaternion.Euler(0f, yaw, 0f) * new Vector3(raw.x, 0f, raw.y);
+			return new Vector2(world.x, world.z);
+		}
+
+		private void FixedUpdate()
+		{
+			if (!_dodge.IsActive || _body == null || Time.fixedDeltaTime <= 0f)
+			{
+				return;
+			}
+
+			Vector2 displacement = _dodge.ConsumeDisplacement(Time.fixedDeltaTime);
+			Vector3 velocity = _body.linearVelocity;
+			velocity.x = displacement.x / Time.fixedDeltaTime;
+			velocity.z = displacement.y / Time.fixedDeltaTime;
+			_body.linearVelocity = velocity;
 		}
 
 		private void UpdateZoom()
@@ -229,7 +304,7 @@ namespace LastEmber.Gameplay
 						_pending = null;
 						if (Permit(done.Action))
 						{
-							done.Interact();
+							Interact(done);
 						}
 					}
 				}
@@ -256,34 +331,11 @@ namespace LastEmber.Gameplay
 
 		private IInteractable FindFocus(out string prompt)
 		{
-			prompt = null;
 			float reach = _session.Tuning.Player.InteractionDistanceMeters;
-			int count = Physics.OverlapSphereNonAlloc(transform.position, reach + 1.5f, _hits, ~0, QueryTriggerInteraction.Collide);
-			IInteractable best = null;
-			float bestDistance = float.MaxValue;
-			for (int i = 0; i < count; i++)
-			{
-				Collider hit = _hits[i];
-				if (hit.attachedRigidbody == _body)
-				{
-					continue;
-				}
-				IInteractable candidate = hit.GetComponentInParent<IInteractable>();
-				if (candidate == null)
-				{
-					continue;
-				}
-				Vector3 closest = hit.ClosestPoint(transform.position);
-				closest.y = transform.position.y;
-				float distance = Vector3.Distance(closest, transform.position);
-				if (distance > reach || distance >= bestDistance || !candidate.TryGetPrompt(out string text))
-				{
-					continue;
-				}
-				best = candidate;
-				bestDistance = distance;
-				prompt = text;
-			}
+			bool hasPointerRay = _camera != null && Mouse.current != null;
+			Ray pointerRay = hasPointerRay ? _camera.ScreenPointToRay(EmberInput.PointerPosition) : default;
+			IInteractable best = _interactionSelector.Select(transform, _body, reach, pointerRay, hasPointerRay,
+				out prompt);
 			_focusAllowed = best == null || _session.Form.Allows(best.Action);
 			if (!_focusAllowed)
 			{
@@ -297,6 +349,27 @@ namespace LastEmber.Gameplay
 			}
 			return best;
 		}
+
+		private void Interact(IInteractable interactable)
+		{
+			if (interactable is not ResourceNode node)
+			{
+				interactable.Interact();
+				return;
+			}
+
+			node.Gathered += OnGathered;
+			try
+			{
+				node.Interact();
+			}
+			finally
+			{
+				node.Gathered -= OnGathered;
+			}
+		}
+
+		private void OnGathered() => GatherPerformed?.Invoke();
 
 		private void TryAttack()
 		{
@@ -361,6 +434,35 @@ namespace LastEmber.Gameplay
 			}
 		}
 
+		private void TryDodge()
+		{
+			if (!Permit(PlayerAction.Dodge))
+			{
+				return;
+			}
+
+			Vector2 direction = ReadWorldMoveInput();
+			if (direction.sqrMagnitude <= 0.0001f)
+			{
+				direction = WorldXZ.Of(_body.linearVelocity);
+			}
+			if (direction.sqrMagnitude <= 0.0001f)
+			{
+				direction = WorldXZ.Of(transform.forward);
+			}
+
+			PlayerTuning tuning = _session.Tuning.Player;
+			if (!_dodge.TryStart(direction, tuning.DodgeDistanceMeters, tuning.DodgeDurationSeconds,
+					tuning.DodgeCooldownSeconds))
+			{
+				return;
+			}
+
+			_humanMovement.Reset();
+			_character.SetMoveInput(Vector2.zero);
+			DodgePerformed?.Invoke();
+		}
+
 		private void UpdatePulse(float dt)
 		{
 			if (_pulseSource == null)
@@ -392,6 +494,7 @@ namespace LastEmber.Gameplay
 			snapshot.PulseRemaining = _pulseSource == null ? 0f : _pulseRemaining;
 			snapshot.PulseCenter = _pulseSource == null ? Vector2.zero : _pulseSource.Center;
 			snapshot.AttackCooldown = _attackCooldown;
+			snapshot.DodgeCooldown = _dodge.CooldownRemaining;
 		}
 
 		internal void RestoreMotion(PlayerSnapshot snapshot)
@@ -402,12 +505,14 @@ namespace LastEmber.Gameplay
 			FocusPrompt = null;
 			InventoryOpen = false;
 			Input.ClearPresses();
+			_humanMovement.Reset();
 			_character.ResetMotion();
 			_body.position = snapshot.Position;
 			_body.rotation = Quaternion.Euler(0f, snapshot.Yaw, 0f);
 			transform.SetPositionAndRotation(_body.position, _body.rotation);
 			_pulseCooldown = snapshot.PulseCooldown;
 			_attackCooldown = snapshot.AttackCooldown;
+			_dodge.RestoreCooldown(snapshot.DodgeCooldown);
 			_pulseRemaining = snapshot.PulseRemaining;
 			if (_pulseSource != null)
 			{
@@ -430,6 +535,8 @@ namespace LastEmber.Gameplay
 			Vector3 checkpoint = _session.Progress.Checkpoint;
 			_body.position = checkpoint;
 			transform.position = checkpoint;
+			_humanMovement.Reset();
+			_dodge.CancelMotion();
 			_character.ResetMotion();
 			_session.Vitals.Restore();
 			// Respawn decides the form from clock and place, without replaying the transformation (GDD §3.5).

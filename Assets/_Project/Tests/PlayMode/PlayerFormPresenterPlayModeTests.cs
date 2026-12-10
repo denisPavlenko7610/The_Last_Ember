@@ -22,6 +22,15 @@ namespace LastEmber.Tests.PlayMode
 			}
 			if (_tuning != null)
 			{
+				Object.Destroy(_tuning.World);
+				Object.Destroy(_tuning.Player);
+				Object.Destroy(_tuning.Heat);
+				Object.Destroy(_tuning.Weather);
+				Object.Destroy(_tuning.Sources);
+				Object.Destroy(_tuning.Enemy);
+				Object.Destroy(_tuning.Forms);
+				Object.Destroy(_tuning.Sanctuary);
+				Object.Destroy(_tuning.Inventory);
 				Object.Destroy(_tuning);
 			}
 			yield return null;
@@ -62,7 +71,16 @@ namespace LastEmber.Tests.PlayMode
 		private GameSession CreateSession()
 		{
 			_tuning = ScriptableObject.CreateInstance<EmberTuning>();
-			_tuning.Forms = new FormTuning { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human };
+			_tuning.World = ScriptableObject.CreateInstance<WorldTuning>();
+			_tuning.Player = ScriptableObject.CreateInstance<PlayerTuning>();
+			_tuning.Heat = ScriptableObject.CreateInstance<HeatTuning>();
+			_tuning.Weather = ScriptableObject.CreateInstance<WeatherTuning>();
+			_tuning.Sources = ScriptableObject.CreateInstance<SourceTuning>();
+			_tuning.Enemy = ScriptableObject.CreateInstance<EnemyTuning>();
+			_tuning.Forms = ScriptableObject.CreateInstance<FormTuning>();
+			_tuning.Forms.Value = new FormTuningSettings { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human };
+			_tuning.Sanctuary = ScriptableObject.CreateInstance<SanctuaryTuning>();
+			_tuning.Inventory = ScriptableObject.CreateInstance<InventoryTuning>();
 			return new GameSession(_tuning);
 		}
 

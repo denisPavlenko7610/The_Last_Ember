@@ -47,6 +47,11 @@ namespace LastEmber.Gameplay
 		void Interact();
 	}
 
+	public interface IInteractionFocusVisual
+	{
+		void SetInteractionFocused(bool focused);
+	}
+
 	/// <summary>A second, instant choice on the same object, bound to [F] (e.g. the hearth's form choice).</summary>
 	public interface IAlternateInteractable
 	{

@@ -33,6 +33,7 @@ namespace LastEmber.UI
 		private VisualElement _healthFill;
 		private Label _healthLabel;
 		private Label _pulseLabel;
+		private Label _controls;
 		private Label _objective;
 		private Label _phase;
 		private Label _shelter;
@@ -78,6 +79,7 @@ namespace LastEmber.UI
 			_healthFill = root.Q("health-fill");
 			_healthLabel = root.Q<Label>("health-label");
 			_pulseLabel = root.Q<Label>("pulse-label");
+			_controls = root.Q<Label>("controls");
 			_objective = root.Q<Label>("objective");
 			_phase = root.Q<Label>("phase");
 			_shelter = root.Q<Label>("shelter");
@@ -103,7 +105,7 @@ namespace LastEmber.UI
 				_bag.Add(slot);
 				_bagSlots.Add(slot);
 			}
-			_text.Apply(root, ("controls", "hud.roads.controls"), ("pause-title", "pause.title"), ("resume", "pause.resume"),
+			_text.Apply(root, ("pause-title", "pause.title"), ("resume", "pause.resume"),
 				("main-menu", "pause.menu"), ("save-run", "pause.save"), ("load-run", "pause.load"));
 			_saveRun.clicked += () => RunSaveOperation(false);
 			_loadRun.clicked += () => RunSaveOperation(true);
@@ -125,7 +127,7 @@ namespace LastEmber.UI
 			}
 			else
 			{
-				_session.NarrateOnce("story.awake");
+				_session.NarrateOnce(StoryEventIds.RoadsAwake);
 			}
 		}
 
@@ -134,7 +136,7 @@ namespace LastEmber.UI
 			// One story line for the first real transformation; later shifts are sound and VFX only (Narrative 01 §2).
 			if (animated && form == PlayerForm.Spirit)
 			{
-				_session.NarrateOnce("story.first_shift");
+				_session.NarrateOnce(StoryEventIds.FirstShift);
 			}
 		}
 
@@ -221,7 +223,11 @@ namespace LastEmber.UI
 			_healthLabel.text = _text.Get("hud.health", Mathf.CeilToInt(vitals.Health), string.Empty);
 			float pulse = _player.PulseCooldownRemaining;
 			Show(_pulseLabel, spirit);
-			_pulseLabel.text = pulse > 0f ? _text.Get("hud.pulse.cooldown", pulse) : _text.Get("hud.pulse.free");
+			string pulseBinding = _player.Input.GetBindingDisplayString("Pulse", 0);
+			_pulseLabel.text = pulse > 0f
+				? _text.Get("hud.pulse.cooldown", pulse, pulseBinding)
+				: _text.Get("hud.pulse.free", pulseBinding);
+			_controls.text = _text.Get("hud.roads.controls", _player.Input.GetBindingDisplayString("Dodge", 0), pulseBinding);
 
 			string objective = _quests != null ? _quests.Objective : string.Empty;
 			Show(_objective, !string.IsNullOrEmpty(objective));

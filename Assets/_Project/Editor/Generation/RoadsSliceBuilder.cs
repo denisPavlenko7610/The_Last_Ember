@@ -98,44 +98,7 @@ namespace LastEmber.Editor.Generation
 		/// <summary>Roads profile: GDD §3.2 form rules, human start, free 5 s pulse, no cold in the forest, 6/4 min cycle.</summary>
 		private static EmberTuning BuildRoadsTuning()
 		{
-			EmberTuning tuning = GetOrCreate(RoadsTuningPath, ScriptableObject.CreateInstance<EmberTuning>);
-			tuning.TuningVersion = "roads-p0-r04";
-			tuning.WorldSeed = Seed;
-			tuning.WorldSize = new Vector2Int(64, 64);
-			tuning.ActiveProfile = ColdProfileId.A_Original;
-			tuning.ProfileA = new ColdProfile { ColdRate = 0f, StormRate = 0f, WarmRecovery = 5f };
-			tuning.ProfileB = new ColdProfile { ColdRate = 0f, StormRate = 0f, WarmRecovery = 5f };
-			tuning.Player = new PlayerTuning
-			{
-				SpeedMps = 4f,
-				ImpulseCostWarmth = 0f,
-				ImpulseCooldownSeconds = 5f,
-				ImpulseDurationSeconds = 1f,
-				ImpulseRadiusMeters = 2.5f,
-				AttackDamage = 18f,
-				AttackCooldownSeconds = 0.65f
-			};
-			tuning.Weather = new WeatherTuning
-			{
-				DaySeconds = 360f,
-				NightSeconds = 240f,
-				EarliestStormSeconds = float.MaxValue,
-				StormRepeatSeconds = float.MaxValue,
-				DuskSeconds = 45f,
-				// Accelerated intro (GDD §5, §16): the session opens 90 s before nightfall, 45 s before dusk.
-				StartSeconds = 270f
-			};
-			tuning.Sanctuary = new SanctuaryTuning
-			{
-				PreparedFuelSeconds = 360f,
-				WoodFuelSeconds = 120f,
-				MaxFuelSeconds = 480f,
-				ExposureSeconds = 2f
-			};
-			tuning.Forms = new FormTuning { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human, TransitionSeconds = 0.8f };
-			tuning.DeathDropFraction = 0f;
-			EditorUtility.SetDirty(tuning);
-			return tuning;
+			return EmberTuningAssetsBuilder.BuildRoadsProfile();
 		}
 
 		/// <summary>Ground, map edge, stream (open only at the bridge), cabin and tree trunks block the one capsule.</summary>
@@ -186,6 +149,10 @@ namespace LastEmber.Editor.Generation
 					var capsule = trunk.AddComponent<CapsuleCollider>();
 					capsule.radius = 0.35f;
 					capsule.height = 2f;
+					Renderer[] renderers = tree.GetComponentsInChildren<Renderer>(true);
+					CameraOcclusionTarget target = trunk.AddComponent<CameraOcclusionTarget>();
+					Set(target, "_renderers", renderers.Cast<Object>().ToList());
+					AddOcclusionVolume(trunk.transform, WorldBounds(renderers));
 				}
 				// Rocks the character cannot step over; bushes and grass stay walkable.
 				foreach (Transform rock in forest.Cast<Transform>().Where(t => t.name.StartsWith("Rock_")))
@@ -229,6 +196,24 @@ namespace LastEmber.Editor.Generation
 					mesh.gameObject.AddComponent<BoxCollider>();
 				}
 			}
+			Renderer[] renderers = prop.GetComponentsInChildren<Renderer>(true);
+			if (renderers.Length > 0)
+			{
+				CameraOcclusionTarget target = prop.GetComponent<CameraOcclusionTarget>()
+					?? prop.gameObject.AddComponent<CameraOcclusionTarget>();
+				Set(target, "_renderers", renderers.Cast<Object>().ToList());
+			}
+		}
+
+		private static void AddOcclusionVolume(Transform parent, Bounds bounds)
+		{
+			var volume = new GameObject("CameraOcclusionVolume");
+			volume.layer = LayerMask.NameToLayer("Ignore Raycast");
+			volume.transform.SetParent(parent, false);
+			volume.transform.localPosition = parent.InverseTransformPoint(bounds.center);
+			var collider = volume.AddComponent<BoxCollider>();
+			collider.size = bounds.size;
+			collider.isTrigger = true;
 		}
 
 		/// <summary>
@@ -267,6 +252,10 @@ namespace LastEmber.Editor.Generation
 			GameObject floor = MeshObject(shelter, "Floor", PrimitiveMesh(PrimitiveType.Quad), kit.Bank,
 				new Vector3(0f, 0.03f, 0f), new Vector3(half.x * 2f, half.y * 2f, 1f), false);
 			floor.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+			Renderer[] buildingRenderers = building.GetComponentsInChildren<Renderer>(true);
+			CameraOcclusionTarget cameraTarget = shelter.gameObject.AddComponent<CameraOcclusionTarget>();
+			Set(cameraTarget, "_renderers", buildingRenderers.Cast<Object>().ToList());
+			AddOcclusionVolume(shelter, bounds);
 
 			Vector3 hearthWorld = shelter.TransformPoint(new Vector3(-half.x * 0.45f, 0f, -half.y * 0.45f));
 			Light hearthLight = BuildFire(kit, shelter, "Hearth", hearthWorld);
@@ -282,7 +271,7 @@ namespace LastEmber.Editor.Generation
 
 			var zone = shelter.gameObject.AddComponent<SanctuaryZone>();
 			Set(zone, "_size", new Vector3(half.x * 2f, height, half.y * 2f));
-			Set(zone, "_cutaway", building.GetComponentsInChildren<Renderer>().Cast<Object>().ToList());
+			Set(zone, "_cutaway", buildingRenderers.Cast<Object>().ToList());
 		}
 
 		/// <summary>Interior half extents and the doorway in the cabin's frame, metres (measured against the KayKit home).</summary>
@@ -311,12 +300,12 @@ namespace LastEmber.Editor.Generation
 				Set(resource, "_requiresThaw", false);
 				Set(resource, "_visual", visual);
 			}
-			Node("roads.wood.01", ItemIds.Wood, 3, "Wood_Log_Stack.fbx", 0.6f, new Vector3(2.6f, 0f, -1.6f));
-			Node("roads.stone.01", ItemIds.Stone, 2, "Stone_Chunks_Large.fbx", 0.5f, new Vector3(4.6f, 0f, 3.6f));
+			Node(ResourceNodeIds.Roads.Wood01, ItemIds.Wood, 3, "Wood_Log_Stack.fbx", 0.6f, new Vector3(2.6f, 0f, -1.6f));
+			Node(ResourceNodeIds.Roads.Stone01, ItemIds.Stone, 2, "Stone_Chunks_Large.fbx", 0.5f, new Vector3(4.6f, 0f, 3.6f));
 			// Second wood and stone source on the near bank (content 01 §2: 6 wood and 4 stone before the bridge), so the
 			// hearth can be relit without spending the repair materials.
-			Node("roads.wood.02", ItemIds.Wood, 3, "Wood_Log_Stack.fbx", 0.6f, new Vector3(-1.2f, 0f, -3.4f));
-			Node("roads.stone.02", ItemIds.Stone, 2, "Stone_Chunks_Large.fbx", 0.5f, new Vector3(1.6f, 0f, 5.6f));
+			Node(ResourceNodeIds.Roads.Wood02, ItemIds.Wood, 3, "Wood_Log_Stack.fbx", 0.6f, new Vector3(-1.2f, 0f, -3.4f));
+			Node(ResourceNodeIds.Roads.Stone02, ItemIds.Stone, 2, "Stone_Chunks_Large.fbx", 0.5f, new Vector3(1.6f, 0f, 5.6f));
 		}
 
 		/// <summary>The R01 stream continued past both map edges (slice-only meshes; the ArtLab keeps its own).</summary>
@@ -385,8 +374,8 @@ namespace LastEmber.Editor.Generation
 			Set(forms, "_flash", rig.Flash);
 			Set(forms, "_transformCue", AudioAssetsBuilder.FormShiftCue());
 			// The scene opens on the start form so the saved hierarchy matches the first frame.
-			rig.Spirit.SetActive(tuning.Forms.StartForm == PlayerForm.Spirit);
-			rig.Human.SetActive(tuning.Forms.StartForm == PlayerForm.Human);
+			rig.Spirit.SetActive(tuning.Forms.Value.StartForm == PlayerForm.Spirit);
+			rig.Human.SetActive(tuning.Forms.Value.StartForm == PlayerForm.Human);
 
 			var cameraGo = new GameObject("MainCamera") { tag = "MainCamera" };
 			camera = cameraGo.AddComponent<Camera>();
@@ -413,6 +402,9 @@ namespace LastEmber.Editor.Generation
 			var follow = cameraGo.AddComponent<TopDownFollowCamera>();
 			Set(follow, "_target", root.transform);
 			Set(follow, "_smoothSeconds", 0.2f);
+			var occlusion = cameraGo.AddComponent<CameraOcclusionPresenter>();
+			Set(occlusion, "_camera", camera);
+			Set(occlusion, "_followCamera", follow);
 
 			var player = root.AddComponent<PlayerController>();
 			Set(player, "_camera", camera);

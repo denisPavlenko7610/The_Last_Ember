@@ -1,0 +1,214 @@
+using System.Collections;
+using System.Reflection;
+using LastEmber.Core;
+using LastEmber.Gameplay;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.TestTools;
+
+namespace LastEmber.Tests.PlayMode
+{
+	public sealed class PlayerDodgePlayModeTests : InputTestFixture
+	{
+		private GameObject _playerRoot;
+		private GameObject _wall;
+		private GameObject _preview;
+		private EmberTuning _tuning;
+		private InputActionAsset _sourceAsset;
+		private GameSession _session;
+		private PauseService _pause;
+		private PlayerController _player;
+
+		[UnityTearDown]
+		public IEnumerator Cleanup()
+		{
+			if (_wall != null)
+			{
+				Object.Destroy(_wall);
+			}
+			if (_preview != null)
+			{
+				Object.Destroy(_preview);
+			}
+			if (_playerRoot != null)
+			{
+				Object.Destroy(_playerRoot);
+			}
+			_pause?.Dispose();
+			yield return null;
+
+			if (_sourceAsset != null)
+			{
+				Object.Destroy(_sourceAsset);
+			}
+			DestroyTuning();
+		}
+
+		[UnityTest]
+		public IEnumerator DodgeMovesInBothFormsAndKeepsItsCooldownWhenFormChanges()
+		{
+			CreatePlayer();
+			Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+			yield return null;
+			_player.Input.Dodge.ApplyBindingOverride(0, "<Keyboard>/leftShift");
+
+			Press(keyboard.leftShiftKey);
+			yield return new WaitUntil(() => _player.DodgeCooldownRemaining > 0f);
+			yield return new WaitForSeconds(0.35f);
+			Assert.That(_playerRoot.transform.position.z, Is.EqualTo(2f).Within(0.12f));
+
+			_session.Form.Transform(PlayerForm.Spirit);
+			float cooldown = _player.DodgeCooldownRemaining;
+			Release(keyboard.leftShiftKey);
+			yield return null;
+			Press(keyboard.leftShiftKey);
+			yield return null;
+			Assert.That(_player.DodgeCooldownRemaining, Is.GreaterThan(0f));
+			Assert.That(_player.DodgeCooldownRemaining, Is.LessThan(cooldown));
+
+			yield return new WaitUntil(() => _player.DodgeCooldownRemaining <= 0f);
+			float beforeSpiritDodge = _playerRoot.transform.position.z;
+			Release(keyboard.leftShiftKey);
+			yield return null;
+			Press(keyboard.leftShiftKey);
+			yield return new WaitUntil(() => _player.DodgeCooldownRemaining > 0f);
+			yield return new WaitForSeconds(0.35f);
+			Assert.That(_playerRoot.transform.position.z - beforeSpiritDodge, Is.EqualTo(2f).Within(0.12f));
+		}
+
+		[UnityTest]
+		public IEnumerator DodgeStopsAtAStaticWall()
+		{
+			CreatePlayer();
+			_wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+			_wall.transform.SetPositionAndRotation(new Vector3(0f, 0.9f, 1f), Quaternion.identity);
+			_wall.transform.localScale = new Vector3(4f, 2f, 0.2f);
+			Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+			yield return null;
+			_player.Input.Dodge.ApplyBindingOverride(0, "<Keyboard>/leftShift");
+
+			Press(keyboard.leftShiftKey);
+			yield return new WaitUntil(() => _player.DodgeCooldownRemaining > 0f);
+			yield return new WaitForSeconds(0.35f);
+
+			Assert.That(_playerRoot.transform.position.z, Is.GreaterThan(0.2f));
+			Assert.That(_playerRoot.transform.position.z, Is.LessThan(0.75f));
+		}
+
+		[UnityTest]
+		public IEnumerator InventoryContextDisablesGameplayAndCancelsBuildPreview()
+		{
+			CreatePlayer();
+			Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+			Mouse mouse = InputSystem.AddDevice<Mouse>();
+			yield return null;
+
+			BuildController build = _playerRoot.AddComponent<BuildController>();
+			typeof(PlayerController).GetField("_build", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_player, build);
+			_preview = new GameObject("BuildGhost");
+			typeof(BuildController).GetField("_ghost", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(build, _preview);
+			Assert.IsTrue(build.IsActive);
+
+			Press(keyboard.tabKey);
+			yield return null;
+
+			Assert.IsTrue(_player.InventoryOpen);
+			Assert.IsFalse(_player.Input.GameplayMap.enabled);
+			Assert.IsTrue(_player.Input.UIMap.enabled);
+			Assert.IsFalse(build.IsActive);
+
+			Press(mouse.leftButton);
+			yield return null;
+			Assert.IsFalse(_player.Input.Consume(_player.Input.Attack));
+			Release(mouse.leftButton);
+			Release(keyboard.tabKey);
+			yield return null;
+
+			Press(keyboard.tabKey);
+			yield return null;
+
+			Assert.IsFalse(_player.InventoryOpen);
+			Assert.IsTrue(_player.Input.GameplayMap.enabled);
+			Assert.IsFalse(_player.Input.Consume(_player.Input.Attack));
+		}
+
+		[UnityTest]
+		public IEnumerator PausedContextDisablesGameplayButKeepsPauseInputAvailable()
+		{
+			CreatePlayer();
+			Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+			Mouse mouse = InputSystem.AddDevice<Mouse>();
+			yield return null;
+
+			Press(keyboard.escapeKey);
+			yield return null;
+
+			Assert.IsTrue(_pause.IsPaused);
+			Assert.IsFalse(_player.Input.GameplayMap.enabled);
+			Assert.IsTrue(_player.Input.UIMap.enabled);
+
+			Press(mouse.leftButton);
+			yield return null;
+			Assert.IsFalse(_player.Input.Consume(_player.Input.Attack));
+			Release(mouse.leftButton);
+			Release(keyboard.escapeKey);
+			yield return null;
+
+			Press(keyboard.escapeKey);
+			yield return null;
+
+			Assert.IsFalse(_pause.IsPaused);
+			Assert.IsTrue(_player.Input.GameplayMap.enabled);
+			Assert.IsFalse(_player.Input.Consume(_player.Input.Attack));
+		}
+
+		private void CreatePlayer()
+		{
+			_tuning = ScriptableObject.CreateInstance<EmberTuning>();
+			_tuning.World = ScriptableObject.CreateInstance<WorldTuning>();
+			_tuning.Player = ScriptableObject.CreateInstance<PlayerTuning>();
+			_tuning.Heat = ScriptableObject.CreateInstance<HeatTuning>();
+			_tuning.Weather = ScriptableObject.CreateInstance<WeatherTuning>();
+			_tuning.Sources = ScriptableObject.CreateInstance<SourceTuning>();
+			_tuning.Enemy = ScriptableObject.CreateInstance<EnemyTuning>();
+			_tuning.Forms = ScriptableObject.CreateInstance<FormTuning>();
+			_tuning.Forms.Value = new FormTuningSettings { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human };
+			_tuning.Sanctuary = ScriptableObject.CreateInstance<SanctuaryTuning>();
+			_tuning.Inventory = ScriptableObject.CreateInstance<InventoryTuning>();
+			_session = new GameSession(_tuning);
+			_pause = new PauseService();
+			_sourceAsset = EmberInput.CreateDefaultActionAsset();
+
+			_playerRoot = new GameObject(nameof(PlayerDodgePlayModeTests));
+			Rigidbody body = _playerRoot.AddComponent<Rigidbody>();
+			body.useGravity = false;
+			body.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotation;
+			body.collisionDetectionMode = CollisionDetectionMode.Continuous;
+			CapsuleCollider capsule = _playerRoot.AddComponent<CapsuleCollider>();
+			capsule.height = 1.8f;
+			capsule.radius = 0.35f;
+			capsule.center = Vector3.up * 0.9f;
+			_player = _playerRoot.AddComponent<PlayerController>();
+			_player.Construct(_session, _pause, null, null, _sourceAsset);
+		}
+
+		private void DestroyTuning()
+		{
+			if (_tuning == null)
+			{
+				return;
+			}
+			Object.Destroy(_tuning.World);
+			Object.Destroy(_tuning.Player);
+			Object.Destroy(_tuning.Heat);
+			Object.Destroy(_tuning.Weather);
+			Object.Destroy(_tuning.Sources);
+			Object.Destroy(_tuning.Enemy);
+			Object.Destroy(_tuning.Forms);
+			Object.Destroy(_tuning.Sanctuary);
+			Object.Destroy(_tuning.Inventory);
+			Object.Destroy(_tuning);
+		}
+	}
+}

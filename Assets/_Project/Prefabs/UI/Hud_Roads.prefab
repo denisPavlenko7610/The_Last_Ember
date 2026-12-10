@@ -85,6 +85,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9a76ea016c607f46b54e79fa71ac69f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: LastEmber.Gameplay::LastEmber.Gameplay.RoadsHud
+  m_EditorClassIdentifier: LastEmber.UI::LastEmber.UI.RoadsHud
   _messageSeconds: 5
   _maxMessages: 4
