@@ -73,8 +73,9 @@ namespace LastEmber.Core
 		}
 
 		/// <summary>Actions that spend or create items or change the world; none may start mid-transformation (GDD §3.5).</summary>
-		public static bool IsTransactional(PlayerAction action) => action is PlayerAction.Gather or PlayerAction.Craft
-			or PlayerAction.Build or PlayerAction.Plant or PlayerAction.OpenCache or PlayerAction.Restore;
+		public static bool IsTransactional(PlayerAction action) => action is PlayerAction.Pickup or PlayerAction.Hearth
+			or PlayerAction.UseItem or PlayerAction.Gather or PlayerAction.Craft or PlayerAction.Build
+			or PlayerAction.Plant or PlayerAction.OpenCache or PlayerAction.Restore;
 	}
 
 	/// <summary>

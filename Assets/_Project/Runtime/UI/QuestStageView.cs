@@ -3,7 +3,7 @@ using LastEmber.Core;
 using UnityEngine;
 using VContainer;
 
-namespace LastEmber.Gameplay
+namespace LastEmber.UI
 {
 	/// <summary>
 	/// World presentation of a quest stage: each authored object is active while the stage is inside its range (e.g. the

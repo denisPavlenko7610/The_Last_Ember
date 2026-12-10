@@ -1,9 +1,10 @@
 using LastEmber.Core;
+using LastEmber.Gameplay;
 using RD.Audio;
 using UnityEngine;
 using VContainer;
 
-namespace LastEmber.Gameplay
+namespace LastEmber.UI
 {
 	/// <summary>
 	/// Shows the session's <see cref="PlayerFormState"/> on the one player root: human and spirit presentations share
@@ -28,6 +29,7 @@ namespace LastEmber.Gameplay
 
 		private GameSession _session;
 		private AudioService _audio;
+		private PlayerController _player;
 		private Rigidbody _body;
 		private Vector3 _humanScale = Vector3.one;
 		private Vector3 _spiritScale = Vector3.one;
@@ -38,10 +40,11 @@ namespace LastEmber.Gameplay
 		public bool IsPlaying => _time >= 0f;
 
 		[Inject]
-		public void Construct(GameSession session, AudioService audio)
+		public void Construct(GameSession session, AudioService audio, PlayerController player)
 		{
 			_session = session;
 			_audio = audio;
+			_player = player;
 		}
 
 		private void Awake()
@@ -60,6 +63,10 @@ namespace LastEmber.Gameplay
 		private void Start()
 		{
 			_session.Form.Changed += OnChanged;
+			if (_player != null)
+			{
+				_player.WeaponAttackPerformed += TriggerAttack;
+			}
 			Snap(_session.Form.Current);
 		}
 
@@ -68,6 +75,10 @@ namespace LastEmber.Gameplay
 			if (_session != null)
 			{
 				_session.Form.Changed -= OnChanged;
+			}
+			if (_player != null)
+			{
+				_player.WeaponAttackPerformed -= TriggerAttack;
 			}
 		}
 
@@ -147,7 +158,7 @@ namespace LastEmber.Gameplay
 		}
 	}
 
-	/// <summary>The R01 transformation curve, shared by the ArtLab probe and the gameplay presenter.</summary>
+	/// <summary>The R01 transformation curve, shared by the ArtLab probe and the player form presenter.</summary>
 	public static class FormTransitionPose
 	{
 		/// <summary>Outgoing form squashes and collapses (0..0.45), the incoming one rises with a small overshoot (0.35..1).</summary>

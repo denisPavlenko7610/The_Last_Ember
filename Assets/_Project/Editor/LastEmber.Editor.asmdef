@@ -6,6 +6,7 @@
     "LastEmber.Gameplay",
     "LastEmber.Bootstrap",
     "LastEmber.ArtLab",
+    "LastEmber.UI",
     "VContainer",
     "RD.Audio",
     "RD.TopDownCharacter",

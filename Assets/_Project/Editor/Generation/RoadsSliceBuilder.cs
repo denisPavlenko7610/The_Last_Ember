@@ -4,6 +4,7 @@ using System.Linq;
 using LastEmber.Bootstrap;
 using LastEmber.Core;
 using LastEmber.Gameplay;
+using LastEmber.UI;
 using RD.MapCamera;
 using RD.TopDown;
 using RD.TopDownCharacter;
@@ -79,6 +80,7 @@ namespace LastEmber.Editor.Generation
 			PlayerController player = BuildPlayerRoot(kit, tuning, out Camera camera);
 			BuildAtmosphere(sun, night, player, camera);
 			BuildRoadsHud(crossing);
+			AudioAssetsBuilder.EnsureGameSoundscape(AudioAssetsBuilder.BuildAssets());
 
 			scopeGo.SetActive(true);
 			EnsureFolder(Path.GetDirectoryName(SliceScenePath)!.Replace('\\', '/'));
@@ -415,7 +417,6 @@ namespace LastEmber.Editor.Generation
 			var player = root.AddComponent<PlayerController>();
 			Set(player, "_camera", camera);
 			Set(player, "_visual", rig.SpiritVisual);
-			Set(player, "_forms", forms);
 			Set(player, "_pulseBurst", pulse);
 			// Death drops part of the bag (GDD §8.3); without the prefab the dropped items would be lost.
 			LootBag lootBag = AssetDatabase.LoadAssetAtPath<LootBag>(LootBagPrefabPath)

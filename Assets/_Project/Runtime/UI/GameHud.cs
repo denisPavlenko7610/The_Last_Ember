@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using LastEmber.Core;
+using LastEmber.Gameplay;
 using UnityEngine;
 using RD.SceneFlow;
 using UnityEngine.UIElements;
 using VContainer;
 
-namespace LastEmber.Gameplay
+namespace LastEmber.UI
 {
 	/// <summary>
 	/// P0 HUD on UI Toolkit: warmth, HP, resources, objective, weather, prompts, build info, messages, pause menu.

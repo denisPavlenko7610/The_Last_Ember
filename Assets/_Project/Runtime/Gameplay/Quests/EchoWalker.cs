@@ -1,4 +1,5 @@
 using LastEmber.Core;
+using RD.Audio;
 using UnityEngine;
 using VContainer;
 
@@ -23,8 +24,10 @@ namespace LastEmber.Gameplay
 		[SerializeField, Min(0f)] private float _endPauseSeconds = 3f;
 		[SerializeField] private GameObject _visual;
 		[SerializeField] private Animator _animator;
+		[SerializeField] private AudioCue _appearanceCue;
 
 		private GameSession _session;
+		private AudioService _audio;
 		private float _length;
 
 		/// <summary>Night seconds after which the echo is gone and its trace is left behind.</summary>
@@ -36,7 +39,11 @@ namespace LastEmber.Gameplay
 		private float NightElapsed => _session.Tuning.Weather.NightSeconds - _session.Clock.SecondsToDawn;
 
 		[Inject]
-		public void Construct(GameSession session) => _session = session;
+		public void Construct(GameSession session, AudioService audio)
+		{
+			_session = session;
+			_audio = audio;
+		}
 
 		private void Awake()
 		{
@@ -54,6 +61,10 @@ namespace LastEmber.Gameplay
 			if (_visual.activeSelf != walking)
 			{
 				_visual.SetActive(walking);
+				if (walking && _appearanceCue != null)
+				{
+					_audio?.TryPlayAt(_appearanceCue, transform.position, out _);
+				}
 			}
 			if (!walking)
 			{

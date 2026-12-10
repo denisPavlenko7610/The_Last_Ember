@@ -3,6 +3,7 @@ using System.Linq;
 using LastEmber.Core;
 using LastEmber.ArtLab;
 using LastEmber.Gameplay;
+using LastEmber.UI;
 using UnityEditor;
 using UnityEngine;
 using static LastEmber.Editor.Generation.BuilderUtility;
@@ -120,6 +121,7 @@ namespace LastEmber.Editor.Generation
 			Set(echo, "_endPauseSeconds", 3f);
 			Set(echo, "_visual", model);
 			Set(echo, "_animator", model.GetComponent<Animator>());
+			Set(echo, "_appearanceCue", AudioAssetsBuilder.EchoAppearsCue());
 			model.SetActive(false);
 
 			GameObject trace = BuildTrace(kit, root);

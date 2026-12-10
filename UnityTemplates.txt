@@ -1,0 +1,10 @@
+Foundation
+Modules/Core/Audio
+Modules/Core/Save
+Modules/Core/SceneFlow
+Modules/Framework/Localization
+Modules/Movement/TopDownCharacter
+Modules/Presentation/Menus
+Modules/Strategy/MapCamera
+Kits/TopDown/Starter
+EditorTools

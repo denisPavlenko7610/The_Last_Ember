@@ -9,9 +9,9 @@
   rules and data usable outside the container. Follow the LifetimeScope wiring in the sibling `Planet_IO` as a reference
   for application-wide and scene-specific lifetimes.
 - Before implementing a reusable feature, check the sibling `../UnityTemplates`. If it has a suitable module or kit, use
-  that source via the Windows junction workflow used by `Planet_IO` under `Assets/TemplateSources`. Read its README and
-  dependencies, select only the units the current task uses, preserve `.meta` files, and record a reproducible source
-  revision. Keep game-specific wiring and variants in this project. Treat linked folders as shared source.
+  that source via the Windows junction workflow: list the units in `UnityTemplates.txt` and run
+  `../UnityTemplates/Tools/Link-UnityTemplates.ps1`. Read its README and dependencies, select only the units the current
+  task uses and preserve `.meta` files. Keep game-specific wiring and variants in this project. Treat linked folders as shared source.
 - Put new game-owned assets under `Assets/_Project` following its folder guide. Keep existing third-party source
   material under `Assets/ThirdPartyAssets`.
 - Author asset references in Unity and save them with the scene, prefab, or `.asset` that owns them. Use typed

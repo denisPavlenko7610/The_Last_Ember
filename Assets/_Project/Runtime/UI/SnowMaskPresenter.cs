@@ -3,7 +3,7 @@ using LastEmber.Core;
 using UnityEngine;
 using VContainer;
 
-namespace LastEmber.Gameplay
+namespace LastEmber.UI
 {
 	/// <summary>
 	/// Uploads the authoritative thaw field as a global mask consumed by ground and prop shaders.

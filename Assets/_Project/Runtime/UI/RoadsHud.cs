@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using LastEmber.Core;
+using LastEmber.Gameplay;
 using UnityEngine;
 using RD.SceneFlow;
 using UnityEngine.UIElements;
 using VContainer;
 
-namespace LastEmber.Gameplay
+namespace LastEmber.UI
 {
 	/// <summary>
 	/// The Forgotten Roads HUD: current form, shared health, pulse, interaction prompt, messages, bag and pause.

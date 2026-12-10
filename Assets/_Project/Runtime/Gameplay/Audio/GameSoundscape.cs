@@ -62,7 +62,8 @@ namespace LastEmber.Gameplay
 
 			float stormTarget = weather == WeatherState.Storm ? 1f : weather == WeatherState.Warning ? 0.35f : 0f;
 			_stormLevel = Mathf.MoveTowards(_stormLevel, stormTarget, dt * StormFadeRate);
-			_warmth = Mathf.MoveTowards(_warmth, vitals.IsWarm ? 1f : 0f, dt / WarmthFadeSeconds);
+			bool warmShelter = _session.Sanctuary.IsProtected;
+			_warmth = Mathf.MoveTowards(_warmth, vitals.IsWarm || warmShelter ? 1f : 0f, dt / WarmthFadeSeconds);
 			float calm = 1f - _stormLevel;
 
 			_cold.SetGain(Mathf.Lerp(0.25f, 1f, 1f - _warmth) * Mathf.Lerp(1f, 0.3f, _stormLevel));

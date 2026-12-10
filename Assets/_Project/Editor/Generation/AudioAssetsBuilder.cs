@@ -12,7 +12,7 @@ namespace LastEmber.Editor.Generation
 {
 	/// <summary>
 	/// Authors the soundscape (UX_AND_AUDIO §6): import settings of the licensed clips, AudioCue assets, the valley
-	/// profile, and the sound objects in MainMenu and Valley_P0. Idempotent; create-or-update keeps GUIDs.
+	/// profile, and the sound objects in MainMenu, Valley_P0 and Roads_P0. Idempotent; create-or-update keeps GUIDs.
 	/// </summary>
 	public static class AudioAssetsBuilder
 	{
@@ -66,6 +66,15 @@ namespace LastEmber.Editor.Generation
 		public static AudioCue FormShiftCue()
 		{
 			AudioCue cue = OneShot("Sfx_FormShift", "Assets/ThirdPartyAssets/kenney_impact-sounds/Audio/impactBell_heavy_000.ogg", 0.35f);
+			AssetDatabase.SaveAssets();
+			return cue;
+		}
+
+		/// <summary>Spatial bell cue for the night echo appearing (Forgotten Roads).</summary>
+		public static AudioCue EchoAppearsCue()
+		{
+			AudioCue cue = OneShot("Sfx_EchoAppears", "Assets/ThirdPartyAssets/kenney_impact-sounds/Audio/impactBell_heavy_001.ogg",
+				0.2f, spatialBlend: 1f, minDistance: 2f, maxDistance: 18f);
 			AssetDatabase.SaveAssets();
 			return cue;
 		}
@@ -137,14 +146,16 @@ namespace LastEmber.Editor.Generation
 		private static AudioCue Loop(string name, string clip, float volume, float fadeIn = 0f) =>
 			Cue(name, new[] { clip }, volume, loop: true, priority: 64, fadeIn, fadeOut: 1f);
 
-		private static AudioCue OneShot(string name, string clip, float volume) =>
-			Cue(name, new[] { clip }, volume, loop: false, priority: 160, fadeIn: 0f, fadeOut: 0.5f, maxInstances: 1);
+		private static AudioCue OneShot(string name, string clip, float volume, float? spatialBlend = 0f,
+			float? minDistance = null, float? maxDistance = null) =>
+			Cue(name, new[] { clip }, volume, loop: false, priority: 160, fadeIn: 0f, fadeOut: 0.5f, maxInstances: 1,
+				spatialBlend: spatialBlend, minDistance: minDistance, maxDistance: maxDistance);
 
 		private static AudioCue Music(string name, params string[] clips) =>
 			Cue(name, clips, 0.6f, loop: false, priority: 0, fadeIn: 4f, fadeOut: 4f, maxInstances: 1);
 
 		private static AudioCue Cue(string name, string[] clipPaths, float volume, bool loop, int priority, float fadeIn,
-			float fadeOut, int maxInstances = 0)
+			float fadeOut, int maxInstances = 0, float? spatialBlend = null, float? minDistance = null, float? maxDistance = null)
 		{
 			AudioCue cue = BuilderUtility.GetOrCreate($"{CueRoot}/{name}.asset", ScriptableObject.CreateInstance<AudioCue>);
 			var serialized = new SerializedObject(cue);
@@ -162,7 +173,18 @@ namespace LastEmber.Editor.Generation
 			serialized.FindProperty("_priority").intValue = priority;
 			serialized.FindProperty("_volumeRange").vector2Value = new Vector2(volume, volume);
 			serialized.FindProperty("_pitchRange").vector2Value = Vector2.one;
-			serialized.FindProperty("_spatialBlend").floatValue = 0f;
+			if (spatialBlend.HasValue)
+			{
+				serialized.FindProperty("_spatialBlend").floatValue = spatialBlend.Value;
+			}
+			if (minDistance.HasValue)
+			{
+				serialized.FindProperty("_minDistance").floatValue = minDistance.Value;
+			}
+			if (maxDistance.HasValue)
+			{
+				serialized.FindProperty("_maxDistance").floatValue = maxDistance.Value;
+			}
 			serialized.FindProperty("_fadeInSeconds").floatValue = fadeIn;
 			serialized.FindProperty("_fadeOutSeconds").floatValue = fadeOut;
 			serialized.FindProperty("_maxInstances").intValue = maxInstances;
