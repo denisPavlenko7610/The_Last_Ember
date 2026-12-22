@@ -34,8 +34,21 @@ namespace LastEmber.Core
 	{
 		private readonly string[] _ids;
 		private readonly int[] _counts;
+		private readonly Dictionary<string, int> _itemMaxStacks;
 
 		public Inventory(int slots, int maxStack)
+			: this(slots, maxStack, (Dictionary<string, int>)null)
+		{
+		}
+
+		public Inventory(int slots, int maxStack, ItemCatalog itemCatalog)
+			: this(slots, maxStack, itemCatalog != null
+				? itemCatalog.BuildStackLimitIndex()
+				: throw new ArgumentNullException(nameof(itemCatalog)))
+		{
+		}
+
+		private Inventory(int slots, int maxStack, Dictionary<string, int> itemMaxStacks)
 		{
 			if (slots <= 0 || maxStack <= 0)
 			{
@@ -44,6 +57,7 @@ namespace LastEmber.Core
 			_ids = new string[slots];
 			_counts = new int[slots];
 			MaxStack = maxStack;
+			_itemMaxStacks = itemMaxStacks;
 		}
 
 		public event Action Changed;
@@ -52,15 +66,63 @@ namespace LastEmber.Core
 
 		public ItemStack GetSlot(int index) => new(_ids[index], _counts[index]);
 
+		public int GetMaxStack(string id)
+		{
+			if (string.IsNullOrWhiteSpace(id))
+			{
+				return 0;
+			}
+
+			if (_itemMaxStacks == null)
+			{
+				return MaxStack;
+			}
+
+			return _itemMaxStacks.TryGetValue(id, out int maxStack) ? Math.Min(MaxStack, maxStack) : 0;
+		}
+
+		public bool TryMoveSlot(int fromIndex, int toIndex)
+		{
+			if (fromIndex < 0 || fromIndex >= SlotCount || toIndex < 0 || toIndex >= SlotCount
+				|| fromIndex == toIndex || _ids[fromIndex] == null)
+			{
+				return false;
+			}
+
+			string targetId = _ids[toIndex];
+			int targetCount = _counts[toIndex];
+			_ids[toIndex] = _ids[fromIndex];
+			_counts[toIndex] = _counts[fromIndex];
+			_ids[fromIndex] = targetId;
+			_counts[fromIndex] = targetCount;
+			Changed?.Invoke();
+			return true;
+		}
+
 		public void RestoreSlots(ItemStack[] slots)
 		{
+			ItemStack[] restored = NormalizeSlots(slots);
+
 			for (int index = 0; index < SlotCount; index++)
 			{
-				ItemStack slot = slots[index];
+				ItemStack slot = restored[index];
 				_ids[index] = slot.Count == 0 ? null : slot.Id;
 				_counts[index] = slot.Count;
 			}
 			Changed?.Invoke();
+		}
+
+		public bool CanRestoreSlots(ItemStack[] slots)
+		{
+			try
+			{
+				NormalizeSlots(slots);
+				return true;
+			}
+			catch (ArgumentException)
+			{
+				return false;
+			}
 		}
 
 		public int Count(string id)
@@ -78,20 +140,21 @@ namespace LastEmber.Core
 
 		public bool CanAdd(string id, int amount)
 		{
-			if (string.IsNullOrEmpty(id) || amount <= 0)
+			int maxStack = GetMaxStack(id);
+			if (maxStack <= 0 || amount <= 0)
 			{
 				return false;
 			}
-			int room = 0;
+			long room = 0;
 			for (int i = 0; i < _ids.Length && room < amount; i++)
 			{
 				if (_ids[i] == null)
 				{
-					room += MaxStack;
+					room += maxStack;
 				}
 				else if (_ids[i] == id)
 				{
-					room += MaxStack - _counts[i];
+					room += Math.Max(0, maxStack - _counts[i]);
 				}
 			}
 			return room >= amount;
@@ -104,11 +167,12 @@ namespace LastEmber.Core
 				return false;
 			}
 			int remaining = amount;
+			int maxStack = GetMaxStack(id);
 			for (int i = 0; i < _ids.Length && remaining > 0; i++)
 			{
-				if (_ids[i] == id && _counts[i] < MaxStack)
+				if (_ids[i] == id && _counts[i] < maxStack)
 				{
-					int put = Math.Min(MaxStack - _counts[i], remaining);
+					int put = Math.Min(maxStack - _counts[i], remaining);
 					_counts[i] += put;
 					remaining -= put;
 				}
@@ -117,7 +181,7 @@ namespace LastEmber.Core
 			{
 				if (_ids[i] == null)
 				{
-					int put = Math.Min(MaxStack, remaining);
+					int put = Math.Min(maxStack, remaining);
 					_ids[i] = id;
 					_counts[i] = put;
 					remaining -= put;
@@ -149,9 +213,15 @@ namespace LastEmber.Core
 			return true;
 		}
 
+		public bool CanAddAll(IReadOnlyList<ItemStack> stacks) => CanAddAll(Aggregate(stacks));
+
 		public bool CanAfford(IReadOnlyList<ItemStack> cost)
 		{
-			Dictionary<string, int> totals = Aggregate(cost);
+			return CanAfford(Aggregate(cost));
+		}
+
+		private bool CanAfford(Dictionary<string, int> totals)
+		{
 			if (totals == null)
 			{
 				return false;
@@ -184,11 +254,12 @@ namespace LastEmber.Core
 
 		public bool TrySpend(IReadOnlyList<ItemStack> cost)
 		{
-			if (!CanAfford(cost))
+			Dictionary<string, int> totals = Aggregate(cost);
+			if (!CanAfford(totals))
 			{
 				return false;
 			}
-			foreach (KeyValuePair<string, int> pair in Aggregate(cost))
+			foreach (KeyValuePair<string, int> pair in totals)
 			{
 				RemoveUnchecked(pair.Key, pair.Value);
 			}
@@ -198,28 +269,74 @@ namespace LastEmber.Core
 
 		public bool TryRemove(string id, int amount) => TrySpend(new[] { new ItemStack(id, amount) });
 
-		/// <summary>Remove a fraction (rounded up per item, at least one when present) of ordinary items.</summary>
+		/// <summary>Remove the total fraction rounded down, distributing remainders by stable item ID.</summary>
 		public List<ItemStack> TakeFraction(float fraction, Func<string, bool> eligible)
 		{
-			var taken = new List<ItemStack>();
-			var seen = new HashSet<string>();
+			List<ItemStack> taken = PreviewFraction(fraction, eligible);
+			if (taken.Count > 0 && !TrySpend(taken))
+			{
+				return new List<ItemStack>();
+			}
+			return taken;
+		}
+
+		/// <summary>Select a fraction of eligible items without changing the inventory.</summary>
+		public List<ItemStack> PreviewFraction(float fraction, Func<string, bool> eligible)
+		{
+			if (float.IsNaN(fraction) || float.IsInfinity(fraction) || fraction < 0f || fraction > 1f)
+			{
+				throw new ArgumentOutOfRangeException(nameof(fraction), "Fraction must be between zero and one.");
+			}
+			if (eligible == null)
+			{
+				throw new ArgumentNullException(nameof(eligible));
+			}
+
+			var counts = new SortedDictionary<string, int>(StringComparer.Ordinal);
+			long total = 0;
 			foreach (string id in _ids)
 			{
-				if (id == null || !seen.Add(id) || !eligible(id))
+				if (id == null || counts.ContainsKey(id) || !eligible(id))
 				{
 					continue;
 				}
 				int count = Count(id);
-				int take = Math.Min(count, (int)Math.Ceiling(count * fraction));
-				if (take > 0)
-				{
-					RemoveUnchecked(id, take);
-					taken.Add(new ItemStack(id, take));
-				}
+				counts.Add(id, count);
+				total += count;
 			}
-			if (taken.Count > 0)
+
+			long target = (long)Math.Floor(total * (double)fraction);
+			long allocated = 0;
+			var allocations = new Dictionary<string, int>(counts.Count, StringComparer.Ordinal);
+			var remainders = new List<(string id, double value)>(counts.Count);
+			foreach (KeyValuePair<string, int> pair in counts)
 			{
-				Changed?.Invoke();
+				double exact = pair.Value * (double)fraction;
+				int whole = (int)Math.Floor(exact);
+				allocations.Add(pair.Key, whole);
+				allocated += whole;
+				remainders.Add((pair.Key, exact - whole));
+			}
+
+			remainders.Sort((left, right) =>
+			{
+				int remainderOrder = right.value.CompareTo(left.value);
+				return remainderOrder != 0 ? remainderOrder : string.CompareOrdinal(left.id, right.id);
+			});
+			long extras = target - allocated;
+			for (int index = 0; index < remainders.Count && extras > 0; index++, extras--)
+			{
+				allocations[remainders[index].id]++;
+			}
+
+			var taken = new List<ItemStack>();
+			foreach (KeyValuePair<string, int> pair in counts)
+			{
+				int amount = allocations[pair.Key];
+				if (amount > 0)
+				{
+					taken.Add(new ItemStack(pair.Key, amount));
+				}
 			}
 			return taken;
 		}
@@ -251,14 +368,37 @@ namespace LastEmber.Core
 
 		private Inventory Clone()
 		{
-			var copy = new Inventory(_ids.Length, MaxStack);
+			var copy = new Inventory(_ids.Length, MaxStack, _itemMaxStacks);
 			Array.Copy(_ids, copy._ids, _ids.Length);
 			Array.Copy(_counts, copy._counts, _counts.Length);
 			return copy;
 		}
 
+		private bool CanAddAll(Dictionary<string, int> totals)
+		{
+			if (totals == null)
+			{
+				return false;
+			}
+
+			Inventory probe = Clone();
+			foreach (KeyValuePair<string, int> pair in totals)
+			{
+				if (!probe.TryAdd(pair.Key, pair.Value))
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+
 		private static Dictionary<string, int> Aggregate(IReadOnlyList<ItemStack> stacks)
 		{
+			if (stacks == null)
+			{
+				return null;
+			}
+
 			var totals = new Dictionary<string, int>();
 			foreach (ItemStack stack in stacks)
 			{
@@ -267,9 +407,64 @@ namespace LastEmber.Core
 					return null;
 				}
 				totals.TryGetValue(stack.Id, out int current);
+				if (current > int.MaxValue - stack.Count)
+				{
+					return null;
+				}
 				totals[stack.Id] = current + stack.Count;
 			}
 			return totals;
+		}
+
+		private ItemStack[] NormalizeSlots(ItemStack[] slots)
+		{
+			if (slots == null || slots.Length != SlotCount)
+			{
+				throw new ArgumentException("Restored inventory must match its slot count.", nameof(slots));
+			}
+
+			bool needsMigration = false;
+			for (int index = 0; index < slots.Length; index++)
+			{
+				ItemStack slot = slots[index];
+				if (slot.Count < 0 || slot.Count > MaxStack
+					|| (slot.Count > 0 && string.IsNullOrWhiteSpace(slot.Id)))
+				{
+					throw new ArgumentException($"Invalid stack in inventory slot {index}.", nameof(slots));
+				}
+				if (slot.Count == 0)
+				{
+					continue;
+				}
+
+				int itemMaxStack = GetMaxStack(slot.Id);
+				if (itemMaxStack <= 0)
+				{
+					throw new ArgumentException($"Unknown item ID '{slot.Id}' in inventory slot {index}.", nameof(slots));
+				}
+				needsMigration |= slot.Count > itemMaxStack;
+			}
+
+			if (!needsMigration)
+			{
+				return slots;
+			}
+
+			var migrated = new Inventory(SlotCount, MaxStack, _itemMaxStacks);
+			foreach (ItemStack slot in slots)
+			{
+				if (slot.Count > 0 && !migrated.TryAdd(slot.Id, slot.Count))
+				{
+					return slots;
+				}
+			}
+
+			var normalized = new ItemStack[SlotCount];
+			for (int index = 0; index < normalized.Length; index++)
+			{
+				normalized[index] = migrated.GetSlot(index);
+			}
+			return normalized;
 		}
 	}
 }

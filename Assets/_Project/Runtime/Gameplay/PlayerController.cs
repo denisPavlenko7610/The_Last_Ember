@@ -4,8 +4,7 @@ using LastEmber.Core;
 using RD.TopDownCharacter;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using VContainer;
-using VContainer.Unity;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -27,7 +26,7 @@ namespace LastEmber.Gameplay
 		private GameSession _session;
 		private EmberText _text;
 		private PauseService _pause;
-		private IObjectResolver _resolver;
+		private IPrefabInstantiator _prefabInstantiator;
 		private TopDownCharacter _character;
 		private Rigidbody _body;
 		private BuildController _build;
@@ -35,7 +34,6 @@ namespace LastEmber.Gameplay
 		private readonly HumanMovement _humanMovement = new();
 		private readonly DodgeState _dodge = new();
 		private IInteractable _focus;
-		private bool _focusAllowed;
 		private IInteractable _pending;
 		private float _pendingRemaining;
 		private float _pendingTotal;
@@ -44,9 +42,11 @@ namespace LastEmber.Gameplay
 		private float _pulseRemaining;
 		private HeatSource _pulseSource;
 		private InputActionAsset _inputActions;
+		private IDisposable _saveOperationInputContext;
 
 		public EmberInput Input { get; private set; }
 		public string FocusPrompt { get; private set; }
+		public ActionAvailability FocusAvailability { get; private set; } = ActionAvailability.Available;
 		public float PendingProgress => _pending == null ? 0f : 1f - _pendingRemaining / Mathf.Max(0.01f, _pendingTotal);
 		public float PulseCooldownRemaining => _pulseCooldown;
 		public float DodgeCooldownRemaining => _dodge.CooldownRemaining;
@@ -60,7 +60,7 @@ namespace LastEmber.Gameplay
 		public void Construct(
 			GameSession session,
 			PauseService pause,
-			IObjectResolver resolver,
+			IPrefabInstantiator prefabInstantiator,
 			EmberText text,
 			InputActionAsset inputActions
 		)
@@ -68,7 +68,7 @@ namespace LastEmber.Gameplay
 			_session = session;
 			_text = text;
 			_pause = pause;
-			_resolver = resolver;
+			_prefabInstantiator = prefabInstantiator;
 			_inputActions = inputActions;
 		}
 
@@ -82,13 +82,24 @@ namespace LastEmber.Gameplay
 		private void Start()
 		{
 			Input = new EmberInput(_inputActions);
+			_pause.PausedChanged += OnPauseStateChanged;
+			_pause.SaveOperationChanged += OnSaveOperationChanged;
 			_session.Progress.Checkpoint = transform.position;
 			_session.Form.Changed += OnFormChanged;
+			SynchronizeInputContext();
+			SynchronizeSaveOperationInputContext(_pause.SaveOperationInProgress);
 		}
 
 		private void OnDestroy()
 		{
 			_interactionSelector.Clear();
+			if (_pause != null)
+			{
+				_pause.PausedChanged -= OnPauseStateChanged;
+				_pause.SaveOperationChanged -= OnSaveOperationChanged;
+			}
+			_saveOperationInputContext?.Dispose();
+			_saveOperationInputContext = null;
 			if (_session != null)
 			{
 				_session.Form.Changed -= OnFormChanged;
@@ -96,31 +107,62 @@ namespace LastEmber.Gameplay
 			Input?.Dispose();
 		}
 
+		public IDisposable PushInputBlock()
+		{
+			if (Input == null)
+			{
+				throw new InvalidOperationException("Player input is not initialized.");
+			}
+
+			IDisposable inputContext = Input.PushBlockingContext();
+			try
+			{
+				ResetGameplayInputState();
+				return inputContext;
+			}
+			catch
+			{
+				inputContext.Dispose();
+				throw;
+			}
+		}
+
 		/// <summary>True when the current form may do this now; otherwise tells the player why (GDD §3.2, §3.5).</summary>
 		public bool Permit(PlayerAction action)
+		{
+			ActionAvailability availability = FormAvailability(action);
+			if (availability.CanExecute)
+			{
+				return true;
+			}
+			_session.ReportCommand(CommandResult.Denied(availability.Reason));
+			return false;
+		}
+
+		private ActionAvailability FormAvailability(PlayerAction action)
 		{
 			FormCheck check = _session.Form.Check(action);
 			if (check == FormCheck.Allowed)
 			{
-				return true;
+				return ActionAvailability.Available;
 			}
-			_session.Notify(DeniedText(action, check));
-			return false;
-		}
 
-		private string DeniedText(PlayerAction action, FormCheck check)
-		{
+			string key;
 			if (check == FormCheck.Transforming)
 			{
-				return _text.Get("form.denied.transforming");
+				key = "form.denied.transforming";
 			}
-			if (action == PlayerAction.RememberTrace)
+			else if (action == PlayerAction.RememberTrace)
 			{
-				return _text.Get("ui.error.spirit_required");
+				key = "ui.error.spirit_required";
 			}
-			return FormRules.Allows(_session.Form.Rules, PlayerForm.Human, action)
-				? _text.Get("form.denied.human")
-				: _text.Get("form.denied.spirit");
+			else
+			{
+				key = FormRules.Allows(_session.Form.Rules, PlayerForm.Human, action)
+					? "form.denied.human"
+					: "form.denied.spirit";
+			}
+			return ActionAvailability.Unavailable(new LocalizedFeedback(key));
 		}
 
 		private void OnFormChanged(PlayerForm form, bool animated)
@@ -138,7 +180,14 @@ namespace LastEmber.Gameplay
 		{
 			if (Input.Consume(Input.Pause))
 			{
-				_pause.Toggle();
+				HandleBackInput();
+				if (_pause.IsPaused)
+				{
+					Input.ClearPresses();
+					_humanMovement.Reset();
+					_character.SetMoveInput(Vector2.zero);
+				}
+				return;
 			}
 			SynchronizeInputContext();
 			if (_pause.IsPaused)
@@ -194,16 +243,65 @@ namespace LastEmber.Gameplay
 			}
 		}
 
+		private void HandleBackInput()
+		{
+			if (_pause.IsPaused)
+			{
+				_pause.ToggleFromInput();
+			}
+			else if (_build != null && _build.IsActive)
+			{
+				_build.Cancel();
+				Input.ClearPresses();
+			}
+			else if (InventoryOpen)
+			{
+				InventoryOpen = false;
+			}
+			else
+			{
+				_pause.ToggleFromInput();
+			}
+
+			SynchronizeInputContext();
+		}
+
 		private void SynchronizeInputContext()
 		{
 			bool gameplayEnabled = !_pause.IsPaused && !InventoryOpen;
-			bool contextChanged = Input.GameplayMap.enabled != gameplayEnabled;
+			bool contextChanged = Input.IsGameplayEnabled != gameplayEnabled;
 			Input.SetGameplayEnabled(gameplayEnabled);
 			if (!contextChanged || gameplayEnabled)
 			{
 				return;
 			}
 
+			ResetGameplayInputState();
+		}
+
+		private void OnPauseStateChanged(bool paused) => SynchronizeInputContext();
+
+		private void OnSaveOperationChanged(bool inProgress) => SynchronizeSaveOperationInputContext(inProgress);
+
+		private void SynchronizeSaveOperationInputContext(bool inProgress)
+		{
+			if (Input == null)
+			{
+				return;
+			}
+			if (inProgress)
+			{
+				_saveOperationInputContext ??= PushInputBlock();
+			}
+			else
+			{
+				_saveOperationInputContext?.Dispose();
+				_saveOperationInputContext = null;
+			}
+		}
+
+		private void ResetGameplayInputState()
+		{
 			_build?.Cancel();
 			_pending = null;
 			_humanMovement.Reset();
@@ -287,7 +385,7 @@ namespace LastEmber.Gameplay
 		private void UpdateInteraction(float dt)
 		{
 			_focus = FindFocus(out string prompt);
-			FocusPrompt = prompt;
+			FocusPrompt = Input.ResolveBindingTokens(prompt);
 			if (_pending != null)
 			{
 				bool moved = Input.Move.ReadValue<Vector2>().sqrMagnitude > 0.01f;
@@ -302,24 +400,24 @@ namespace LastEmber.Gameplay
 					{
 						IInteractable done = _pending;
 						_pending = null;
-						if (Permit(done.Action))
+						if (Permit(done.Action, done.Availability))
 						{
-							Interact(done);
+							_session.ReportCommand(Interact(done));
 						}
 					}
 				}
 			}
 			if (Input.Consume(Input.Alternate) && _pending == null && _focus is IAlternateInteractable alternate
-				&& alternate.TryGetAlternatePrompt(out _) && Permit(alternate.AlternateAction))
+				&& alternate.TryGetAlternatePrompt(out _) && Permit(alternate.AlternateAction, alternate.AlternateAvailability))
 			{
-				alternate.InteractAlternate();
+				_session.ReportCommand(alternate.InteractAlternate());
 			}
 			bool interact = Input.Consume(Input.Interact);
-			if (_pending == null && _focus != null && interact && Permit(_focus.Action))
+			if (_pending == null && _focus != null && interact && Permit(_focus.Action, _focus.Availability))
 			{
 				if (_focus.InteractSeconds <= 0f)
 				{
-					_focus.Interact();
+					_session.ReportCommand(Interact(_focus));
 				}
 				else
 				{
@@ -336,32 +434,59 @@ namespace LastEmber.Gameplay
 			Ray pointerRay = hasPointerRay ? _camera.ScreenPointToRay(EmberInput.PointerPosition) : default;
 			IInteractable best = _interactionSelector.Select(transform, _body, reach, pointerRay, hasPointerRay,
 				out prompt);
-			_focusAllowed = best == null || _session.Form.Allows(best.Action);
-			if (!_focusAllowed)
+			FocusAvailability = ActionAvailability.Available;
+			if (best != null)
 			{
-				prompt = _text.Get(FormRules.Allows(_session.Form.Rules, PlayerForm.Human, best.Action)
-					? "form.prompt.human"
-					: "form.prompt.spirit", prompt);
+				FocusAvailability = GetAvailability(best.Action, best.Availability);
+				prompt = AppendReason(prompt, FocusAvailability);
 			}
 			if (best is IAlternateInteractable alternate && alternate.TryGetAlternatePrompt(out string second))
 			{
-				prompt = string.IsNullOrEmpty(prompt) ? second : prompt + "\n" + second;
+				ActionAvailability availability = GetAvailability(alternate.AlternateAction, alternate.AlternateAvailability);
+				prompt = string.IsNullOrEmpty(prompt) ? AppendReason(second, availability)
+					: prompt + "\n" + AppendReason(second, availability);
 			}
 			return best;
 		}
 
-		private void Interact(IInteractable interactable)
+		private ActionAvailability GetAvailability(PlayerAction action, ActionAvailability actionAvailability)
+		{
+			ActionAvailability formAvailability = FormAvailability(action);
+			return formAvailability.CanExecute ? actionAvailability : formAvailability;
+		}
+
+		private bool Permit(PlayerAction action, ActionAvailability actionAvailability)
+		{
+			ActionAvailability availability = GetAvailability(action, actionAvailability);
+			if (availability.CanExecute)
+			{
+				return true;
+			}
+			_session.ReportCommand(CommandResult.Denied(availability.Reason));
+			return false;
+		}
+
+		private string AppendReason(string prompt, ActionAvailability availability)
+		{
+			if (availability.CanExecute || availability.Reason.IsEmpty)
+			{
+				return prompt;
+			}
+			string reason = _text.Get(availability.Reason.Key, availability.Reason.Arguments);
+			return string.IsNullOrEmpty(prompt) ? reason : prompt + "\n" + reason;
+		}
+
+		private CommandResult Interact(IInteractable interactable)
 		{
 			if (interactable is not ResourceNode node)
 			{
-				interactable.Interact();
-				return;
+				return interactable.Interact();
 			}
 
 			node.Gathered += OnGathered;
 			try
 			{
-				node.Interact();
+				return node.Interact();
 			}
 			finally
 			{
@@ -410,7 +535,7 @@ namespace LastEmber.Gameplay
 			}
 			if (!_session.Vitals.TrySpendWarmth(tuning.ImpulseCostWarmth))
 			{
-				_session.Notify(_text.Get("interaction.pulse.cold"));
+				_session.ReportCommand(CommandResult.Denied(new LocalizedFeedback("interaction.pulse.cold")));
 				return;
 			}
 			_pulseCooldown = tuning.ImpulseCooldownSeconds;
@@ -481,9 +606,21 @@ namespace LastEmber.Gameplay
 
 		internal LootBag SpawnLoot(Vector3 position, IEnumerable<ItemStack> stacks)
 		{
-			LootBag bag = _resolver.Instantiate(_lootBagPrefab, position, Quaternion.identity);
-			bag.SetContents(stacks);
-			return bag;
+			LootBag bag = _prefabInstantiator.Instantiate(_lootBagPrefab, position, Quaternion.identity);
+			try
+			{
+				bag.SetContents(stacks);
+				return bag;
+			}
+			catch (Exception)
+			{
+				if (bag != null)
+				{
+					bag.gameObject.SetActive(false);
+					Destroy(bag.gameObject);
+				}
+				throw;
+			}
 		}
 
 		internal void CaptureMotion(PlayerSnapshot snapshot)
@@ -503,6 +640,7 @@ namespace LastEmber.Gameplay
 			_focus = null;
 			_pending = null;
 			FocusPrompt = null;
+			FocusAvailability = ActionAvailability.Available;
 			InventoryOpen = false;
 			Input.ClearPresses();
 			_humanMovement.Reset();
@@ -527,11 +665,12 @@ namespace LastEmber.Gameplay
 		{
 			_build?.Cancel();
 			_pending = null;
-			List<ItemStack> dropped = _session.Inventory.TakeFraction(_session.Tuning.DeathDropFraction, ItemIds.IsOrdinary);
-			if (dropped.Count > 0 && _lootBagPrefab != null)
-			{
-				SpawnLoot(new Vector3(transform.position.x, 0f, transform.position.z), dropped);
-			}
+			_focus = null;
+			FocusPrompt = null;
+			FocusAvailability = ActionAvailability.Available;
+			InventoryOpen = false;
+			Input?.ClearPresses();
+			List<ItemStack> dropped = CreateDeathDrop();
 			Vector3 checkpoint = _session.Progress.Checkpoint;
 			_body.position = checkpoint;
 			transform.position = checkpoint;
@@ -541,9 +680,43 @@ namespace LastEmber.Gameplay
 			_session.Vitals.Restore();
 			// Respawn decides the form from clock and place, without replaying the transformation (GDD §3.5).
 			_session.Forms?.RequestResolve();
-			_session.Notify(dropped.Count > 0
-				? _text.Get("event.death.drop", _text.Stacks(dropped))
-				: _text.Get("event.death"));
+			_session.ReportReturnedFromDeath(dropped);
+		}
+
+		private List<ItemStack> CreateDeathDrop()
+		{
+			if (!CanSpawnLoot)
+			{
+				return new List<ItemStack>();
+			}
+
+			List<ItemStack> dropped = _session.Inventory.PreviewFraction(_session.Tuning.DeathDropFraction, ItemIds.IsOrdinary);
+			if (dropped.Count == 0)
+			{
+				return dropped;
+			}
+
+			LootBag bag;
+			try
+			{
+				bag = SpawnLoot(new Vector3(transform.position.x, 0f, transform.position.z), dropped);
+			}
+			catch (Exception)
+			{
+				return new List<ItemStack>();
+			}
+			if (bag == null)
+			{
+				return new List<ItemStack>();
+			}
+
+			if (!_session.Inventory.TrySpend(dropped))
+			{
+				bag.gameObject.SetActive(false);
+				Destroy(bag.gameObject);
+				return new List<ItemStack>();
+			}
+			return dropped;
 		}
 	}
 }

@@ -7,5 +7,5 @@ Modules/Framework/Localization
 Modules/Movement/TopDownCharacter
 Modules/Presentation/Menus
 Modules/Strategy/MapCamera
-Kits/TopDown/Starter
+Kits/TopDown
 EditorTools

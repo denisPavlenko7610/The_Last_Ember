@@ -56,6 +56,7 @@ namespace LastEmber.Tests.EditMode
 				ContentValidationReport report = ContentValidator.ValidateAssets(new ScriptableObject[] { tuning, player });
 
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("Slots and MaxStack must be positive")));
+				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("ItemCatalog is required")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("DeathDropFraction must be between 0 and 1")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("must be a finite number")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("HumanAccelerationMps2 must be positive")));

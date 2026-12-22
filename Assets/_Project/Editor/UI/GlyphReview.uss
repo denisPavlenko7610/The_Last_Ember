@@ -1,0 +1,51 @@
+.ui-glyph-review {
+    width: 100%;
+    min-height: 100%;
+    padding: var(--ui-space-6);
+    background-color: var(--ui-color-surface-base);
+}
+
+.ui-glyph-review__title {
+    margin-bottom: var(--ui-space-2);
+    color: var(--ui-color-text-primary);
+    font-size: 32px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+}
+
+.ui-glyph-review__subtitle {
+    margin-bottom: var(--ui-space-4);
+    color: var(--ui-color-text-secondary);
+    font-size: 18px;
+}
+
+.ui-glyph-review__surface {
+    padding: var(--ui-space-5);
+    background-color: var(--ui-color-surface-panel);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-subtle);
+    border-radius: var(--ui-radius-md);
+}
+
+.ui-glyph-review__heading {
+    margin-top: var(--ui-space-2);
+    margin-bottom: var(--ui-space-2);
+    color: var(--ui-color-accent-ember);
+    font-size: 20px;
+}
+
+.ui-glyph-review__row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: var(--ui-space-3);
+}
+
+.ui-glyph-review__sample {
+    width: 96px;
+    min-height: 76px;
+    align-items: center;
+    justify-content: center;
+    margin-right: var(--ui-space-2);
+    margin-bottom: var(--ui-space-2);
+    color: var(--ui-color-text-primary);
+    font-size: 18px;
+}

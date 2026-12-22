@@ -1,0 +1,65 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../UI/Shared/DesignTokens.uss" />
+    <Style src="../../UI/Shared/Base.uss" />
+    <Style src="../../UI/Shared/Glyphs.uss" />
+    <Style src="GlyphReview.uss" />
+    <ui:VisualElement name="glyph-review" class="ui-root ui-glyph-review">
+        <ui:Label name="glyph-review-title" class="ui-glyph-review__title" text="Gameplay glyph review" />
+        <ui:Label class="ui-glyph-review__subtitle" text="Actions 40 px · Forms 32 px · Weather HUD 24 px" />
+        <ui:VisualElement class="ui-glyph-review__surface">
+            <ui:Label class="ui-glyph-review__heading" text="Actions" />
+            <ui:VisualElement class="ui-glyph-review__row">
+                <ui:VisualElement name="glyph-interact" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-interact" class="ui-glyph ui-glyph--action ui-glyph--interact" />
+                    <ui:Label text="Interact" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-attack" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-attack" class="ui-glyph ui-glyph--action ui-glyph--attack" />
+                    <ui:Label text="Attack" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-dodge" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-dodge" class="ui-glyph ui-glyph--action ui-glyph--dodge" />
+                    <ui:Label text="Dodge" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-pulse" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-pulse" class="ui-glyph ui-glyph--action ui-glyph--pulse" />
+                    <ui:Label text="Pulse" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label class="ui-glyph-review__heading" text="Forms" />
+            <ui:VisualElement class="ui-glyph-review__row">
+                <ui:VisualElement name="glyph-human" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-human" class="ui-glyph ui-glyph--form ui-glyph--human" />
+                    <ui:Label text="Human" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-spirit" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-spirit" class="ui-glyph ui-glyph--form ui-glyph--spirit" />
+                    <ui:Label text="Spirit" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label class="ui-glyph-review__heading" text="Weather" />
+            <ui:VisualElement class="ui-glyph-review__row">
+                <ui:VisualElement name="glyph-clear" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-clear" class="ui-glyph ui-glyph--weather ui-glyph--clear" />
+                    <ui:Label text="Clear" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-rain" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-rain" class="ui-glyph ui-glyph--weather ui-glyph--rain" />
+                    <ui:Label text="Rain" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-fog" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-fog" class="ui-glyph ui-glyph--weather ui-glyph--fog" />
+                    <ui:Label text="Fog" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-snow" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-snow" class="ui-glyph ui-glyph--weather ui-glyph--snow" />
+                    <ui:Label text="Snow" />
+                </ui:VisualElement>
+                <ui:VisualElement name="glyph-blizzard" class="ui-glyph-review__sample">
+                    <ui:VisualElement name="icon-blizzard" class="ui-glyph ui-glyph--weather ui-glyph--blizzard" />
+                    <ui:Label text="Blizzard" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

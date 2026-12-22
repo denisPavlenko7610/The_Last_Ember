@@ -1,6 +1,6 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -25,6 +25,7 @@ namespace LastEmber.Gameplay
 
 		public PlayerAction Action => PlayerAction.RememberTrace;
 		public float InteractSeconds => 0.6f;
+		public ActionAvailability Availability => ActionAvailability.Available;
 		public bool IsReadable => _session.Quests.IsAt(_quest.Id, _stage) && _echo.HasPassedTonight;
 
 		[Inject]
@@ -51,15 +52,15 @@ namespace LastEmber.Gameplay
 
 		public bool TryGetPrompt(out string prompt)
 		{
-			prompt = IsReadable ? _text.Get("hud.prompt.e", _text.Get("ui.action.remember")) : null;
+			prompt = IsReadable ? _text.Get("hud.prompt.interact", _text.Get("ui.action.remember")) : null;
 			return prompt != null;
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			if (!IsReadable)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
 			// The feedback of the act comes before the quest toast it causes.
 			_session.Notify(_text.Get("ui.info.remembered"));
@@ -68,6 +69,7 @@ namespace LastEmber.Gameplay
 			{
 				_session.NarrateOnce(_storyKey);
 			}
+			return CommandResult.Succeeded();
 		}
 	}
 }

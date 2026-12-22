@@ -1,6 +1,6 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -27,6 +27,20 @@ namespace LastEmber.Gameplay
 
 		public PlayerAction Action => Stage == _repairStage ? PlayerAction.Restore : PlayerAction.Interact;
 		public float InteractSeconds => Stage == _repairStage ? 1f : 0f;
+		public ActionAvailability Availability
+		{
+			get
+			{
+				if (Stage != _repairStage)
+				{
+					return ActionAvailability.Available;
+				}
+				string shortfall = _session.Inventory.DescribeShortfall(_cost, _text.Item);
+				return string.IsNullOrEmpty(shortfall)
+					? ActionAvailability.Available
+					: ActionAvailability.Unavailable(new LocalizedFeedback("build.need", shortfall));
+			}
+		}
 
 		[Inject]
 		public void Construct(GameSession session, EmberText text)
@@ -45,46 +59,57 @@ namespace LastEmber.Gameplay
 			}
 			if (stage < _repairStage)
 			{
-				prompt = _text.Get("hud.prompt.e", _text.Get("ui.action.inspect"));
+				prompt = _text.Get("hud.prompt.interact", _text.Get("ui.action.inspect"));
 				return true;
 			}
-			string action = _text.Get("hud.prompt.e", _text.Get("ui.action.restore"));
-			string shortfall = _session.Inventory.DescribeShortfall(_cost, _text.Item);
-			prompt = string.IsNullOrEmpty(shortfall)
-				? _text.Get("hud.prompt.cost", action, _text.Stacks(_cost))
-				: _text.Get("hud.prompt.cost", action, _text.Get("build.need", shortfall));
+			string action = _text.Get("hud.prompt.interact", _text.Get("ui.action.restore"));
+			prompt = _text.Get("hud.prompt.cost", action, _text.Stacks(_cost));
 			return true;
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			int stage = Stage;
 			if (stage < _repairStage)
 			{
 				_session.Notify(_text.Get(_inspectKey));
 				// Inspecting by day starts the chain (Narrative 02, Q01); its objective names where to go at night.
-				_session.Quests.TryAdvance(_quest.Id, QuestLog.NotStarted, 0);
-				return;
+				return _session.Quests.TryAdvance(_quest.Id, QuestLog.NotStarted, 0)
+					? CommandResult.Succeeded()
+					: CommandResult.NoChange();
 			}
 			if (stage > _repairStage)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
 			string shortfall = _session.Inventory.DescribeShortfall(_cost, _text.Item);
 			if (!string.IsNullOrEmpty(shortfall))
 			{
-				_session.Notify(_text.Get("hud.prompt.cost", _text.Get("ui.error.materials"), _text.Get("build.need", shortfall)));
-				return;
+				return CommandResult.Denied(new LocalizedFeedback("build.need", shortfall));
 			}
 			if (!_session.Inventory.CanAfford(_cost) || !_session.Quests.TryAdvance(_quest.Id, _repairStage, _repairStage + 1))
 			{
-				return;
+				return CommandResult.NoChange();
 			}
-			_session.Inventory.TrySpend(_cost);
+			if (!_session.Inventory.TrySpend(_cost))
+			{
+				return CommandResult.NoChange();
+			}
 			if (!string.IsNullOrEmpty(_storyKey))
 			{
 				_session.NarrateOnce(_storyKey);
 			}
+			return CommandResult.Succeeded(default, CostDeltas());
+		}
+
+		private ItemDelta[] CostDeltas()
+		{
+			var deltas = new ItemDelta[_cost.Length];
+			for (int i = 0; i < _cost.Length; i++)
+			{
+				deltas[i] = new ItemDelta(_cost[i].Id, -_cost[i].Count);
+			}
+			return deltas;
 		}
 	}
 }

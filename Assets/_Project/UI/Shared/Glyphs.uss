@@ -1,0 +1,84 @@
+.ui-glyph {
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--ui-color-text-primary);
+}
+
+.ui-glyph--action {
+    width: 40px;
+    height: 40px;
+}
+
+.ui-glyph--form {
+    width: 32px;
+    height: 32px;
+}
+
+.ui-glyph--weather {
+    width: 24px;
+    height: 24px;
+}
+
+.ui-glyph--interact {
+    background-image: url("project://database/Assets/_Project/UI/Icons/action-interact.svg");
+}
+
+.ui-glyph--attack {
+    background-image: url("project://database/Assets/_Project/UI/Icons/action-attack.svg");
+}
+
+.ui-glyph--dodge {
+    background-image: url("project://database/Assets/_Project/UI/Icons/action-dodge.svg");
+}
+
+.ui-glyph--pulse {
+    background-image: url("project://database/Assets/_Project/UI/Icons/action-pulse.svg");
+}
+
+.ui-glyph--human {
+    background-image: url("project://database/Assets/_Project/UI/Icons/form-human.svg");
+}
+
+.ui-glyph--spirit {
+    background-image: url("project://database/Assets/_Project/UI/Icons/form-spirit.svg");
+}
+
+.ui-glyph--clear {
+    background-image: url("project://database/Assets/_Project/UI/Icons/weather-clear.svg");
+}
+
+.ui-glyph--rain {
+    background-image: url("project://database/Assets/_Project/UI/Icons/weather-rain.svg");
+}
+
+.ui-glyph--fog {
+    background-image: url("project://database/Assets/_Project/UI/Icons/weather-fog.svg");
+}
+
+.ui-glyph--snow {
+    background-image: url("project://database/Assets/_Project/UI/Icons/weather-snow.svg");
+}
+
+.ui-glyph--blizzard {
+    background-image: url("project://database/Assets/_Project/UI/Icons/weather-blizzard.svg");
+}
+.ui-glyph--status {
+    width: 24px;
+    height: 24px;
+}
+
+.ui-glyph--health {
+    background-image: url("project://database/Assets/_Project/UI/Icons/status-health.svg");
+}
+
+.ui-glyph--hearth {
+    background-image: url("project://database/Assets/_Project/UI/Icons/status-hearth.svg");
+}
+
+.ui-glyph--warning {
+    background-image: url("project://database/Assets/_Project/UI/Icons/status-warning.svg");
+}
+
+.ui-glyph--night {
+    background-image: url("project://database/Assets/_Project/UI/Icons/phase-night.svg");
+}

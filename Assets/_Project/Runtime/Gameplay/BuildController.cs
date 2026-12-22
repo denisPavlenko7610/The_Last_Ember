@@ -1,7 +1,6 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
-using VContainer.Unity;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -18,7 +17,7 @@ namespace LastEmber.Gameplay
 
 		private GameSession _session;
 		private EmberText _text;
-		private IObjectResolver _resolver;
+		private IPrefabInstantiator _prefabInstantiator;
 		private PlayerController _player;
 		private GameObject _ghost;
 		private Renderer[] _ghostRenderers;
@@ -29,16 +28,15 @@ namespace LastEmber.Gameplay
 
 		public bool IsActive => _ghost != null;
 		public BuildableDefinition Selected => _buildables != null && _buildables.Length > 0 ? _buildables[_selected] : null;
-		public bool LastValid { get; private set; }
-		public string LastReason { get; private set; }
+		public ActionAvailability PlacementAvailability { get; private set; } = ActionAvailability.Available;
 		public BuildableDefinition[] Buildables => _buildables;
 
 		[Inject]
-		public void Construct(GameSession session, IObjectResolver resolver, EmberText text)
+		public void Construct(GameSession session, IPrefabInstantiator prefabInstantiator, EmberText text)
 		{
 			_session = session;
 			_text = text;
-			_resolver = resolver;
+			_prefabInstantiator = prefabInstantiator;
 		}
 
 		private void Awake()
@@ -96,9 +94,10 @@ namespace LastEmber.Gameplay
 			Vector3 center = Snap(pointer, Selected.Footprint);
 			Quaternion rotation = Quaternion.Euler(0f, _rotation * 90f, 0f);
 			_ghost.transform.SetPositionAndRotation(center, rotation);
-			LastValid = Validate(center, Selected.Footprint, out string reason);
-			LastReason = reason;
-			Tint(LastValid ? new Color(0.4f, 1f, 0.5f, 0.45f) : new Color(1f, 0.3f, 0.25f, 0.45f));
+			PlacementAvailability = Validate(center, Selected.Footprint);
+			Tint(PlacementAvailability.CanExecute
+				? new Color(0.4f, 1f, 0.5f, 0.45f)
+				: new Color(1f, 0.3f, 0.25f, 0.45f));
 			if (input.Consume(input.Attack) && _placeCooldown <= 0f)
 			{
 				TryPlace(center, rotation);
@@ -174,21 +173,19 @@ namespace LastEmber.Gameplay
 			return new Vector3(x, 0f, z);
 		}
 
-		private bool Validate(Vector3 center, Vector2Int footprint, out string reason)
+		private ActionAvailability Validate(Vector3 center, Vector2Int footprint)
 		{
 			Vector2Int size = _session.Tuning.WorldSize;
 			Vector2 half = new(footprint.x * 0.5f, footprint.y * 0.5f);
 			if (center.x - half.x < 1f || center.z - half.y < 1f || center.x + half.x > size.x - 1 || center.z + half.y > size.y - 1)
 			{
-				reason = _text.Get("build.outside");
-				return false;
+				return ActionAvailability.Unavailable(new LocalizedFeedback("build.outside"));
 			}
 			Vector3 offset = center - transform.position;
 			offset.y = 0f;
 			if (offset.magnitude > _session.Tuning.PlacementMaxDistance + Mathf.Max(half.x, half.y))
 			{
-				reason = _text.Get("build.distance");
-				return false;
+				return ActionAvailability.Unavailable(new LocalizedFeedback("build.distance"));
 			}
 			int count = Physics.OverlapBoxNonAlloc(center + Vector3.up * 0.75f,
 				new Vector3(half.x - 0.05f, 0.7f, half.y - 0.05f), _overlaps, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
@@ -196,22 +193,22 @@ namespace LastEmber.Gameplay
 			{
 				if (_overlaps[i].GetComponentInParent<GroundSurface>() == null)
 				{
-					reason = _overlaps[i].GetComponentInParent<PlayerController>() != null ? _text.Get("build.player") : _text.Get("build.blocked");
-					return false;
+					string reasonKey = _overlaps[i].GetComponentInParent<PlayerController>() != null
+						? "build.player" : "build.blocked";
+					return ActionAvailability.Unavailable(new LocalizedFeedback(reasonKey));
 				}
 			}
 			if (!_session.Inventory.CanAfford(Selected.Cost))
 			{
-				reason = _text.Get("build.need", _session.Inventory.DescribeShortfall(Selected.Cost, _text.Item));
-				return false;
+				return ActionAvailability.Unavailable(new LocalizedFeedback("build.need",
+					_session.Inventory.DescribeShortfall(Selected.Cost, _text.Item)));
 			}
-			reason = null;
-			return true;
+			return ActionAvailability.Available;
 		}
 
 		public HeatEmitter SpawnBuilding(BuildableDefinition definition, Vector3 center, Quaternion rotation, string instanceId)
 		{
-			GameObject building = _resolver.Instantiate(definition.Prefab, center, rotation);
+			GameObject building = _prefabInstantiator.Instantiate(definition.Prefab, center, rotation);
 			var emitter = building.GetComponent<HeatEmitter>();
 			emitter.SetPlacement(definition.Id, instanceId);
 			return emitter;
@@ -224,13 +221,20 @@ namespace LastEmber.Gameplay
 			{
 				return;
 			}
-			if (!Validate(center, definition.Footprint, out string reason))
+			PlacementAvailability = Validate(center, definition.Footprint);
+			if (!PlacementAvailability.CanExecute)
 			{
-				_session.Notify(_text.Get("build.failure", _text.Building(definition.Id), reason));
+				_session.ReportCommand(CommandResult.Denied(PlacementAvailability.Reason));
 				return;
 			}
 			if (!_session.Inventory.TrySpend(definition.Cost))
 			{
+				string shortfall = _session.Inventory.DescribeShortfall(definition.Cost, _text.Item);
+				var reason = string.IsNullOrEmpty(shortfall)
+					? new LocalizedFeedback("ui.error.materials")
+					: new LocalizedFeedback("build.need", shortfall);
+				PlacementAvailability = ActionAvailability.Unavailable(reason);
+				_session.ReportCommand(CommandResult.Denied(reason));
 				return;
 			}
 			_placeCooldown = 0.25f;
@@ -245,7 +249,13 @@ namespace LastEmber.Gameplay
 				throw;
 			}
 			_session.Progress.SourcesBuilt++;
-			_session.Notify(_text.Get("build.success", _text.Building(definition.Id)));
+			var deltas = new ItemDelta[definition.Cost.Length];
+			for (int i = 0; i < definition.Cost.Length; i++)
+			{
+				deltas[i] = new ItemDelta(definition.Cost[i].Id, -definition.Cost[i].Count);
+			}
+			_session.ReportCommand(CommandResult.Succeeded(
+				new LocalizedFeedback("build.success", _text.Building(definition.Id)), deltas));
 			Cancel();
 		}
 	}

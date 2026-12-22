@@ -192,3 +192,10 @@ x86/
 desktop.ini
 .DS_Store
 .junie/
+
+/Assets/RD/DependencyInjection/Runtime/
+/Assets/RD/DependencyInjection/Editor/
+
+/Assets/RD/Tween/Runtime/
+/Assets/RD/Tween/Foundation/
+/Assets/RD/Tween/UGUI/

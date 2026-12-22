@@ -1,50 +1,149 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:ember="LastEmber.UI">
+    <Style src="../Shared/DesignTokens.uss" />
+    <Style src="../Shared/Base.uss" />
+    <Style src="../Shared/Components.uss" />
+    <Style src="../Shared/DeathReturn.uss" />
+    <Style src="../Shared/Glyphs.uss" />
     <ui:Template name="hud-message" src="HudMessage.uxml" />
-    <ui:Template name="hud-bag-slot" src="HudBagSlot.uxml" />
+    <ui:Template name="inventory-panel-template" src="../Shared/InventoryPanel.uxml" />
+    <ui:Template name="tutorial-help-screen" src="../Shared/TutorialHelp.uxml" />
+    <ui:Template name="death-return-screen-template" src="../Shared/DeathReturn.uxml" />
     <Style src="GameHud.uss" />
     <Style src="RoadsHud.uss" />
-    <ui:VisualElement name="root" class="hud-root" picking-mode="Ignore">
+    <ui:VisualElement name="root" class="ui-root hud-root roads-hud" picking-mode="Ignore">
         <ui:VisualElement name="templates" style="display: none;" picking-mode="Ignore">
             <ui:Instance template="hud-message" name="message-template" />
-            <ui:Instance template="hud-bag-slot" name="bag-slot-template" />
         </ui:VisualElement>
-        <ui:VisualElement name="vitals" class="vitals" picking-mode="Ignore">
-            <ui:Label name="form-label" class="form-label" picking-mode="Ignore" />
-            <ui:VisualElement class="bar" picking-mode="Ignore">
-                <ui:VisualElement class="bar__track" picking-mode="Ignore" />
-                <ui:VisualElement name="health-fill" class="bar__fill bar__fill--health" picking-mode="Ignore" />
-                <ui:Label name="health-label" class="bar__label" picking-mode="Ignore" />
+
+        <!-- Top left: who you are and how hurt you are. -->
+        <ui:VisualElement name="vitals" class="vitals roads-vitals ui-panel ui-panel--hud" picking-mode="Ignore">
+            <ui:VisualElement class="roads-vitals__form" picking-mode="Ignore">
+                <ui:VisualElement name="form-glyph" class="ui-glyph ui-glyph--form ui-glyph--human form-glyph" picking-mode="Ignore" />
+                <ui:Label name="form-label" class="form-label" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:Label name="pulse-label" class="small" picking-mode="Ignore" />
+            <ui:VisualElement class="roads-vitals__health" picking-mode="Ignore">
+                <ui:VisualElement class="ui-glyph ui-glyph--status ui-glyph--health health-glyph" picking-mode="Ignore" />
+                <ui:VisualElement class="roads-bar" picking-mode="Ignore">
+                    <ui:VisualElement class="roads-bar__track" picking-mode="Ignore" />
+                    <ui:VisualElement name="health-fill" class="roads-bar__fill roads-bar__fill--health" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="health-label" class="roads-vitals__value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="warmth-widget" class="roads-vitals__warmth" picking-mode="Ignore">
+                <ui:Label name="warmth-label" class="roads-vitals__warmth-label" picking-mode="Ignore" />
+                <ui:VisualElement class="roads-bar">
+                    <ui:VisualElement class="roads-bar__track" picking-mode="Ignore" />
+                    <ui:VisualElement name="warmth-fill" class="roads-bar__fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label name="objective" class="objective" picking-mode="Ignore" />
-        <ui:VisualElement name="phase-card" class="phase-card" picking-mode="Ignore">
-            <ui:Label name="phase" class="phase" picking-mode="Ignore" />
-            <ui:Label name="shelter" class="small shelter" picking-mode="Ignore" />
+
+        <!-- Top centre: the day dial, then warnings and shelter directly beneath it. -->
+        <ui:VisualElement name="phase-card" class="phase-card roads-clock" picking-mode="Ignore">
+            <ui:VisualElement class="roads-clock__row" picking-mode="Ignore">
+                <ember:DayPhaseDial name="day-dial" class="day-dial" picking-mode="Ignore">
+                    <ui:VisualElement name="phase-glyph" class="ui-glyph phase-glyph ui-glyph--clear" picking-mode="Ignore" />
+                </ember:DayPhaseDial>
+                <ui:VisualElement class="roads-clock__text" picking-mode="Ignore">
+                    <ui:Label name="day-label" class="day-label" picking-mode="Ignore" />
+                    <ui:Label name="phase" class="phase" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="weather" class="roads-weather" picking-mode="Ignore">
+                <ui:VisualElement class="roads-weather__row" picking-mode="Ignore">
+                    <ui:VisualElement name="weather-glyph" class="ui-glyph ui-glyph--weather ui-glyph--clear roads-weather__glyph" picking-mode="Ignore" />
+                    <ui:Label name="weather-status" class="roads-weather__status" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="weather-forecast" class="roads-weather__row roads-weather__forecast" picking-mode="Ignore">
+                    <ui:VisualElement class="ui-glyph ui-glyph--status ui-glyph--warning roads-weather__forecast-glyph" picking-mode="Ignore" />
+                    <ui:Label name="weather-forecast-status" class="roads-weather__status roads-weather__status--warning" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="exposure-band" class="exposure-band" picking-mode="Ignore">
+                <ui:VisualElement class="exposure-band__row" picking-mode="Ignore">
+                    <ui:VisualElement class="ui-glyph ui-glyph--status ui-glyph--warning exposure-band__glyph" picking-mode="Ignore" />
+                    <ui:Label name="exposure" class="exposure" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="roads-bar roads-bar--thin" picking-mode="Ignore">
+                    <ui:VisualElement class="roads-bar__track" picking-mode="Ignore" />
+                    <ui:VisualElement name="grace-fill" class="roads-bar__fill roads-bar__fill--grace" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="shelter-chip" class="shelter-chip ui-panel ui-panel--hud" picking-mode="Ignore">
+                <ui:VisualElement class="ui-glyph ui-glyph--status ui-glyph--hearth shelter-chip__glyph" picking-mode="Ignore" />
+                <ui:VisualElement class="shelter-chip__body" picking-mode="Ignore">
+                    <ui:Label name="shelter" class="shelter" picking-mode="Ignore" />
+                    <ui:VisualElement class="roads-bar roads-bar--thin" picking-mode="Ignore">
+                        <ui:VisualElement class="roads-bar__track" picking-mode="Ignore" />
+                        <ui:VisualElement name="fuel-fill" class="roads-bar__fill roads-bar__fill--fuel" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label name="exposure" class="exposure" picking-mode="Ignore" />
+
+        <!-- Top right: the one tracked objective. -->
+        <ui:VisualElement name="objective-card" class="objective-card" picking-mode="Ignore">
+            <ui:Label name="objective" class="objective roads-objective" picking-mode="Ignore" />
+        </ui:VisualElement>
+
         <ui:Label name="story-line" class="story-caption story-line" picking-mode="Ignore" />
-        <ui:VisualElement name="bottom" class="bottom" picking-mode="Ignore">
-            <ui:Label name="prompt" class="prompt" picking-mode="Ignore" />
-            <ui:VisualElement name="progress" class="progress" picking-mode="Ignore">
+
+        <!-- Context prompt near the hero, with the current field note above it. -->
+        <ui:VisualElement name="bottom" class="bottom roads-prompt-area" picking-mode="Ignore">
+            <ui:Label name="help-hint" class="roads-help-hint" picking-mode="Ignore" />
+            <ui:Label name="prompt" class="prompt roads-prompt" picking-mode="Ignore" />
+            <ui:VisualElement name="progress" class="progress roads-progress" picking-mode="Ignore">
                 <ui:VisualElement name="progress-fill" class="progress__fill" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:VisualElement name="messages" class="messages" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="footer" class="footer" picking-mode="Ignore">
-            <ui:Label name="resources" class="resources" picking-mode="Ignore" />
-            <ui:Label name="controls" class="small controls" picking-mode="Ignore" />
+
+        <!-- Bottom left: toasts stack above the carried resources. -->
+        <ui:VisualElement name="feed" class="roads-feed" picking-mode="Ignore">
+            <ui:VisualElement name="messages" class="messages roads-messages" picking-mode="Ignore" />
+            <ui:VisualElement name="resources" class="roads-resources ui-panel ui-panel--hud" picking-mode="Ignore">
+                <ui:VisualElement class="roads-resource" picking-mode="Ignore">
+                    <ui:VisualElement class="roads-resource__icon roads-resource__icon--wood" picking-mode="Ignore" />
+                    <ui:Label name="wood-count" class="roads-resource__count" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="roads-resource" picking-mode="Ignore">
+                    <ui:VisualElement class="roads-resource__icon roads-resource__icon--stone" picking-mode="Ignore" />
+                    <ui:Label name="stone-count" class="roads-resource__count" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="bag" class="bag" picking-mode="Ignore" />
+
+        <!-- Bottom right: abilities with their real bindings and model cooldowns. -->
+        <ui:VisualElement name="abilities" class="roads-abilities" picking-mode="Ignore">
+            <ui:VisualElement name="dodge-ability" class="roads-ability" picking-mode="Ignore">
+                <ember:RadialCooldown name="dodge-ring" class="roads-ability__ring" picking-mode="Ignore">
+                    <ui:VisualElement class="ui-glyph ui-glyph--dodge roads-ability__glyph" picking-mode="Ignore" />
+                </ember:RadialCooldown>
+                <ui:Label name="dodge-key" class="roads-keycap" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pulse-ability" class="roads-ability roads-ability--spirit" picking-mode="Ignore">
+                <ember:RadialCooldown name="pulse-ring" class="roads-ability__ring" picking-mode="Ignore">
+                    <ui:VisualElement class="ui-glyph ui-glyph--pulse roads-ability__glyph" picking-mode="Ignore" />
+                </ember:RadialCooldown>
+                <ui:Label name="pulse-key" class="roads-keycap" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="pulse-label" class="roads-ability__status" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:Label name="controls" class="controls roads-controls" picking-mode="Ignore" />
+
+        <ui:Instance template="inventory-panel-template" name="bag" class="inventory-screen-host" style="display: none;" />
         <ui:VisualElement name="pause" class="pause">
-            <ui:VisualElement name="pause-actions" class="pause__card">
+            <ui:VisualElement name="pause-actions" class="pause__card ui-panel ui-panel--overlay">
                 <ui:Label name="pause-title" text="Paused" class="pause__title" />
                 <ui:Button name="resume" text="Resume" class="pause__button" />
+                <ui:Button name="help" text="Help" class="pause__button" />
                 <ui:Button name="save-run" text="Save game" class="pause__button" />
                 <ui:Button name="load-run" text="Load save" class="pause__button" />
                 <ui:Label name="save-status" class="pause__message" />
                 <ui:Button name="main-menu" text="Main menu" class="pause__button" />
             </ui:VisualElement>
+            <ui:Instance template="tutorial-help-screen" name="tutorial-help-instance" class="tutorial-help-host" style="display: none;" />
+            <ui:Instance template="death-return-screen-template" name="death-return-instance" class="death-return-host" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

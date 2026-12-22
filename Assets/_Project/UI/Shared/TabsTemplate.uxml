@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <ui:VisualElement name="tabs" class="ui-root ui-tabs" />
+</ui:UXML>

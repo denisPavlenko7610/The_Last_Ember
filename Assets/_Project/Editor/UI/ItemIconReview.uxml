@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../UI/Shared/DesignTokens.uss" />
+    <Style src="../../UI/Shared/Base.uss" />
+    <Style src="ItemIconReview.uss" />
+    <ui:VisualElement name="item-icon-review" class="ui-root ui-item-icon-review">
+        <ui:Label name="item-icon-review-title" class="ui-item-icon-review__title" text="Inventory model icon review" />
+        <ui:Label class="ui-item-icon-review__subtitle" text="Actual gameplay IDs · 256 px transparent source · displayed at 40 px" />
+        <ui:VisualElement class="ui-item-icon-review__surface">
+            <ui:VisualElement class="ui-item-icon-review__row">
+                <ui:VisualElement name="item-icon-wood" class="ui-item-icon-review__sample ui-item-icon-review__sample--wood" />
+                <ui:Label class="ui-item-icon-review__id" text="wood" />
+                <ui:VisualElement class="ui-item-icon-review__slot">
+                    <ui:VisualElement name="item-icon-wood-40px" class="ui-item-icon-review__image ui-item-icon-review__image--wood" />
+                </ui:VisualElement>
+                <ui:Label class="ui-item-icon-review__size" text="40 px" />
+            </ui:VisualElement>
+            <ui:VisualElement class="ui-item-icon-review__row">
+                <ui:VisualElement name="item-icon-stone" class="ui-item-icon-review__sample ui-item-icon-review__sample--stone" />
+                <ui:Label class="ui-item-icon-review__id" text="stone" />
+                <ui:VisualElement class="ui-item-icon-review__slot">
+                    <ui:VisualElement name="item-icon-stone-40px" class="ui-item-icon-review__image ui-item-icon-review__image--stone" />
+                </ui:VisualElement>
+                <ui:Label class="ui-item-icon-review__size" text="40 px" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

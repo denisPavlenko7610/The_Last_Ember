@@ -497,6 +497,22 @@
       "uk": "Обмеження частоти кадрів"
     },
     {
+      "id": "settings.accessibility",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Accessibility",
+      "ru": "Доступность",
+      "uk": "Доступність"
+    },
+    {
+      "id": "settings.ui-scale",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "UI scale",
+      "ru": "Масштаб интерфейса",
+      "uk": "Масштаб інтерфейсу"
+    },
+    {
       "id": "settings.audio",
       "stage": "P0",
       "kind": "interface",
@@ -833,6 +849,94 @@
       "uk": "Продовжити"
     },
     {
+      "id": "pause.help",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Help",
+      "ru": "Помощь",
+      "uk": "Довідка"
+    },
+    {
+      "id": "help.title",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Field notes",
+      "ru": "Заметки в пути",
+      "uk": "Нотатки в дорозі"
+    },
+    {
+      "id": "help.empty",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "No notes yet. They appear on the road when they are needed.",
+      "ru": "Заметок пока нет. Они появятся в пути, когда понадобятся.",
+      "uk": "Нотаток поки немає. Вони з'являться в дорозі, коли знадобляться."
+    },
+    {
+      "id": "help.close",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Close",
+      "ru": "Закрыть",
+      "uk": "Закрити"
+    },
+    {
+      "id": "help.hint.movement",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Walk with [<binding:Move>]. The road leads to a house with a roof.",
+      "ru": "Иди с помощью [<binding:Move>]. Дорога ведёт к дому под крышей.",
+      "uk": "Іди за допомогою [<binding:Move>]. Дорога веде до хати під дахом."
+    },
+    {
+      "id": "help.hint.interaction",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Press [<binding:Interact>] to use what is in front of you. Some actions need holding.",
+      "ru": "Нажми [<binding:Interact>], чтобы использовать то, что перед тобой. Некоторые действия нужно удерживать.",
+      "uk": "Натисни [<binding:Interact>], щоб використати те, що перед тобою. Деякі дії треба утримувати."
+    },
+    {
+      "id": "help.hint.hearth",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Light the hearth with [<binding:Interact>]. A lit hearth inside the shelter keeps your human form at night.",
+      "ru": "Разожги очаг клавишей [<binding:Interact>]. Горящий очаг в укрытии сохраняет человеческий облик ночью.",
+      "uk": "Розпали вогнище клавішею [<binding:Interact>]. Запалене вогнище в укритті зберігає людську подобу вночі."
+    },
+    {
+      "id": "help.hint.dusk",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Dusk is falling. Stay by the lit hearth to remain human, or stay outside and become a spirit.",
+      "ru": "Наступают сумерки. Останься у горящего очага, чтобы остаться человеком, или выйди и стань духом.",
+      "uk": "Западають сутінки. Лишайся біля запаленого вогнища, щоб бути людиною, або вийди й стань духом."
+    },
+    {
+      "id": "help.hint.trace",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "As a spirit you can see old traces. Find the glowing trail by the slab and press [<binding:Interact>].",
+      "ru": "Дух видит старые следы. Найди светящийся след у плиты и нажми [<binding:Interact>].",
+      "uk": "Дух бачить старі сліди. Знайди сяйливий слід біля плити й натисни [<binding:Interact>]."
+    },
+    {
+      "id": "help.hint.dawn",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Morning. What the spirit remembered can now be found by human hands at the same place.",
+      "ru": "Утро. То, что запомнил дух, теперь можно найти руками человека на том же месте.",
+      "uk": "Ранок. Те, що запам'ятав дух, тепер можна знайти людськими руками на тому ж місці."
+    },
+    {
+      "id": "help.hint.repair",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "The mechanism is on this bank. Bring 3 wood, 2 stone and the bridge part, then press [<binding:Interact>].",
+      "ru": "Механизм на этом берегу. Принеси 3 дерева, 2 камня и деталь моста, затем нажми [<binding:Interact>].",
+      "uk": "Механізм на цьому березі. Принеси 3 дерева, 2 каменю й деталь мосту, потім натисни [<binding:Interact>]."
+    },
+    {
       "id": "pause.profile",
       "stage": "P0",
       "kind": "interface",
@@ -1041,6 +1145,14 @@
       "uk": "Ніч"
     },
     {
+      "id": "hud.day.number",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "DAY {0}",
+      "ru": "ДЕНЬ {0}",
+      "uk": "ДЕНЬ {0}"
+    },
+    {
       "id": "hud.calm",
       "stage": "P0",
       "kind": "interface",
@@ -1076,17 +1188,17 @@
       "id": "hud.start",
       "stage": "P0",
       "kind": "interface",
-      "en": "Gather wood and stone near the spark. Press B to build a campfire.",
-      "ru": "Собери дерево и камень у искры. Нажми B, чтобы построить костёр.",
-      "uk": "Збери деревину й камінь біля іскри. Натисни B, щоб збудувати багаття."
+      "en": "Gather wood and stone near the spark, then build a campfire.",
+      "ru": "Собери дерево и камень у искры, затем построй костёр.",
+      "uk": "Збери деревину й камінь біля іскри, а потім збудуй багаття."
     },
     {
       "id": "hud.controls",
       "stage": "P0",
       "kind": "interface",
-      "en": "[B] build  [E] interact  [LMB] attack  [{0}] dodge  [{1}] pulse  [Tab] bag  [Esc] pause",
-      "ru": "[B] строить  [E] действие  [ЛКМ] удар  [{0}] уклонение  [{1}] импульс  [Tab] сумка  [Esc] пауза",
-      "uk": "[B] будувати  [E] дія  [ЛКМ] удар  [{0}] ухилення  [{1}] імпульс  [Tab] торба  [Esc] пауза"
+      "en": "[<binding:Build>] build  [<binding:Interact>] interact  [<binding:Attack>] attack  [<binding:Dodge>] dodge  [<binding:Pulse>] pulse  [<binding:Inventory>] bag  [<binding:Pause>] pause",
+      "ru": "[<binding:Build>] строить  [<binding:Interact>] действие  [<binding:Attack>] удар  [<binding:Dodge>] уклонение  [<binding:Pulse>] импульс  [<binding:Inventory>] сумка  [<binding:Pause>] пауза",
+      "uk": "[<binding:Build>] будувати  [<binding:Interact>] дія  [<binding:Attack>] удар  [<binding:Dodge>] ухилення  [<binding:Pulse>] імпульс  [<binding:Inventory>] торба  [<binding:Pause>] пауза"
     },
     {
       "id": "hud.explore",
@@ -1100,9 +1212,9 @@
       "id": "hud.place",
       "stage": "P0",
       "kind": "interface",
-      "en": "place with LMB",
-      "ru": "поставить ЛКМ",
-      "uk": "поставити ЛКМ"
+      "en": "place with <binding:Attack>",
+      "ru": "поставить <binding:Attack>",
+      "uk": "поставити <binding:Attack>"
     },
     {
       "id": "hud.build",
@@ -1116,9 +1228,41 @@
       "id": "hud.build.keys",
       "stage": "P0",
       "kind": "interface",
-      "en": "[1] Campfire  [2] Lantern  [R] rotate  [RMB/B] cancel",
-      "ru": "[1] Костёр  [2] Фонарь  [R] поворот  [ПКМ/B] отменить",
-      "uk": "[1] Багаття  [2] Ліхтар  [R] обертати  [ПКМ/B] скасувати"
+      "en": "[<binding:Slot1>] Campfire  [<binding:Slot2>] Lantern  [<binding:Rotate>] rotate  [<binding:Cancel>/<binding:Build>] cancel",
+      "ru": "[<binding:Slot1>] Костёр  [<binding:Slot2>] Фонарь  [<binding:Rotate>] повернуть  [<binding:Cancel>/<binding:Build>] отменить",
+      "uk": "[<binding:Slot1>] Багаття  [<binding:Slot2>] Ліхтар  [<binding:Rotate>] обертати  [<binding:Cancel>/<binding:Build>] скасувати"
+    },
+    {
+      "id": "ui.inventory.title",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Inventory",
+      "ru": "Инвентарь",
+      "uk": "Інвентар"
+    },
+    {
+      "id": "ui.inventory.capacity",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Used slots: {0}/{1}",
+      "ru": "Занято слотов: {0}/{1}",
+      "uk": "Зайнято комірок: {0}/{1}"
+    },
+    {
+      "id": "ui.inventory.empty",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Your inventory is empty.",
+      "ru": "Инвентарь пуст.",
+      "uk": "Інвентар порожній."
+    },
+    {
+      "id": "ui.inventory.full",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "No more items can fit.",
+      "ru": "Больше предметы не поместятся.",
+      "uk": "Більше предметів не поміститься."
     },
     {
       "id": "item.wood",
@@ -1220,17 +1364,17 @@
       "id": "build.success",
       "stage": "P0",
       "kind": "interface",
-      "en": "Built: {0}. Press E to light it.",
-      "ru": "Построено: {0}. Нажми E, чтобы разжечь.",
-      "uk": "Збудовано: {0}. Натисни E, щоб розпалити."
+      "en": "Built: {0}.",
+      "ru": "Построено: {0}.",
+      "uk": "Збудовано: {0}."
     },
     {
       "id": "interaction.gather",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Gather {0} ×{1}",
-      "ru": "[E] Собрать {0} ×{1}",
-      "uk": "[E] Зібрати {0} ×{1}"
+      "en": "[<binding:Interact>] Gather {0} ×{1}",
+      "ru": "[<binding:Interact>] Собрать {0} ×{1}",
+      "uk": "[<binding:Interact>] Зібрати {0} ×{1}"
     },
     {
       "id": "interaction.frozen",
@@ -1252,17 +1396,17 @@
       "id": "interaction.pickup",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Pick up {0}",
-      "ru": "[E] Подобрать {0}",
-      "uk": "[E] Підібрати {0}"
+      "en": "[<binding:Interact>] Pick up {0}",
+      "ru": "[<binding:Interact>] Подобрать {0}",
+      "uk": "[<binding:Interact>] Підібрати {0}"
     },
     {
       "id": "interaction.seed",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Take the Ember Seed",
-      "ru": "[E] Взять Семя Искры",
-      "uk": "[E] Взяти Насінину Іскри"
+      "en": "[<binding:Interact>] Take the Ember Seed",
+      "ru": "[<binding:Interact>] Взять Семя Искры",
+      "uk": "[<binding:Interact>] Взяти Насінину Іскри"
     },
     {
       "id": "interaction.seed.taken",
@@ -1276,9 +1420,9 @@
       "id": "interaction.hearth",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Restore the Ancient Hearth (5 stone, 3 resin, seed)",
-      "ru": "[E] Пробудить Древний очаг (5 камней, 3 смолы, семя)",
-      "uk": "[E] Пробудити Стародавнє вогнище (5 каменів, 3 смоли, насінина)"
+      "en": "[<binding:Interact>] Restore the Ancient Hearth (5 stone, 3 resin, seed)",
+      "ru": "[<binding:Interact>] Пробудить Древний очаг (5 камней, 3 смолы, семя)",
+      "uk": "[<binding:Interact>] Пробудити Стародавнє вогнище (5 каменів, 3 смоли, насінина)"
     },
     {
       "id": "interaction.hearth.need",
@@ -1300,9 +1444,9 @@
       "id": "interaction.ignite",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Light {0} (1 wood + {1:0} warmth)",
-      "ru": "[E] Розжиг: {0} (1 дерево + {1:0} тепла)",
-      "uk": "[E] Розпалити: {0} (1 деревина + {1:0} тепла)"
+      "en": "[<binding:Interact>] Light {0} (1 wood + {1:0} warmth)",
+      "ru": "[<binding:Interact>] Розжиг: {0} (1 дерево + {1:0} тепла)",
+      "uk": "[<binding:Interact>] Розпалити: {0} (1 деревина + {1:0} тепла)"
     },
     {
       "id": "interaction.ignite.cold",
@@ -1316,9 +1460,9 @@
       "id": "interaction.fuel",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Add wood to {0} (+{1:0}s) — {2}",
-      "ru": "[E] Подложить дерево: {0} (+{1:0} с) — {2}",
-      "uk": "[E] Додати деревину: {0} (+{1:0} с) — {2}"
+      "en": "[<binding:Interact>] Add wood to {0} (+{1:0}s) — {2}",
+      "ru": "[<binding:Interact>] Подложить дерево: {0} (+{1:0} с) — {2}",
+      "uk": "[<binding:Interact>] Додати деревину: {0} (+{1:0} с) — {2}"
     },
     {
       "id": "interaction.fuel.time",
@@ -1375,6 +1519,38 @@
       "en": "Your flame rekindled at the checkpoint.",
       "ru": "Искра вновь зажглась у очага.",
       "uk": "Іскра знову запалилася біля вогнища."
+    },
+    {
+      "id": "death.title",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "After the fall",
+      "ru": "После падения",
+      "uk": "Після падіння"
+    },
+    {
+      "id": "death.loss.none",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "No resources were lost.",
+      "ru": "Ресурсы не потеряны.",
+      "uk": "Ресурси не втрачено."
+    },
+    {
+      "id": "death.loss.items",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Lost resources: {0}",
+      "ru": "Потерянные ресурсы: {0}",
+      "uk": "Втрачені ресурси: {0}"
+    },
+    {
+      "id": "death.continue",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Continue",
+      "ru": "Продолжить",
+      "uk": "Продовжити"
     },
     {
       "id": "event.storm",
@@ -1452,9 +1628,17 @@
       "id": "hud.roads.controls",
       "stage": "P0",
       "kind": "interface",
-      "en": "[WASD/Arrows] move · [E] interact · [F] hearth choice · [LMB] tool/attack · [{0}] dodge · [{1}] pulse · [Tab] bag · [Esc] pause",
-      "ru": "[WASD/стрелки] движение · [E] действие · [F] выбор у очага · [ЛКМ] инструмент/удар · [{0}] уклонение · [{1}] импульс · [Tab] сумка · [Esc] пауза",
-      "uk": "[WASD/стрілки] рух · [E] дія · [F] вибір біля вогнища · [ЛКМ] інструмент/удар · [{0}] ухилення · [{1}] імпульс · [Tab] торба · [Esc] пауза"
+      "en": "[<binding:Move>] move · [<binding:Interact>] interact · [<binding:Alternate>] hearth choice · [<binding:Attack>] tool/attack · [<binding:Dodge>] dodge · [<binding:Pulse>] pulse · [<binding:Inventory>] bag · [<binding:Pause>] pause",
+      "ru": "[<binding:Move>] движение · [<binding:Interact>] действие · [<binding:Alternate>] выбор у очага · [<binding:Attack>] инструмент/удар · [<binding:Dodge>] уклонение · [<binding:Pulse>] импульс · [<binding:Inventory>] сумка · [<binding:Pause>] пауза",
+      "uk": "[<binding:Move>] рух · [<binding:Interact>] дія · [<binding:Alternate>] вибір біля вогнища · [<binding:Attack>] інструмент/удар · [<binding:Dodge>] ухилення · [<binding:Pulse>] імпульс · [<binding:Inventory>] торба · [<binding:Pause>] пауза"
+    },
+    {
+      "id": "hud.dodge.cooldown",
+      "stage": "P0",
+      "kind": "interface",
+      "en": "Dodge [{1}]: {0:0.0}s",
+      "ru": "Уклонение [{1}]: {0:0.0} с",
+      "uk": "Ухилення [{1}]: {0:0.0} с"
     },
     {
       "id": "hud.pulse.free",
@@ -1500,17 +1684,17 @@
       "id": "interaction.hearth.fuel",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Add wood to the hearth (+{0}s, {1}s left)",
-      "ru": "[E] Подбросить дрова (+{0} с, осталось {1} с)",
-      "uk": "[E] Підкинути дрова (+{0} с, лишилося {1} с)"
+      "en": "[<binding:Interact>] Add wood to the hearth (+{0}s, {1}s left)",
+      "ru": "[<binding:Interact>] Подбросить дрова (+{0} с, осталось {1} с)",
+      "uk": "[<binding:Interact>] Підкинути дрова (+{0} с, лишилося {1} с)"
     },
     {
       "id": "interaction.hearth.relight",
       "stage": "P0",
       "kind": "interface",
-      "en": "[E] Relight the hearth with wood (+{0}s)",
-      "ru": "[E] Снова разжечь очаг дровами (+{0} с)",
-      "uk": "[E] Знову розпалити вогнище дровами (+{0} с)"
+      "en": "[<binding:Interact>] Relight the hearth with wood (+{0}s)",
+      "ru": "[<binding:Interact>] Снова разжечь очаг дровами (+{0} с)",
+      "uk": "[<binding:Interact>] Знову розпалити вогнище дровами (+{0} с)"
     },
     {
       "id": "interaction.hearth.full",
@@ -1841,20 +2025,20 @@
       "uk": "Деталь мосту"
     },
     {
-      "id": "hud.prompt.e",
+      "id": "hud.prompt.interact",
       "stage": "P0",
       "kind": "interface",
-      "ru": "[E] {0}",
-      "en": "[E] {0}",
-      "uk": "[E] {0}"
+      "ru": "[<binding:Interact>] {0}",
+      "en": "[<binding:Interact>] {0}",
+      "uk": "[<binding:Interact>] {0}"
     },
     {
-      "id": "hud.prompt.f",
+      "id": "hud.prompt.alternate",
       "stage": "P0",
       "kind": "interface",
-      "ru": "[F] {0}",
-      "en": "[F] {0}",
-      "uk": "[F] {0}"
+      "ru": "[<binding:Alternate>] {0}",
+      "en": "[<binding:Alternate>] {0}",
+      "uk": "[<binding:Alternate>] {0}"
     },
     {
       "id": "hud.prompt.cost",
@@ -1879,6 +2063,14 @@
       "ru": "Получено: {0}.",
       "en": "Received: {0}.",
       "uk": "Отримано: {0}."
+    },
+    {
+      "id": "settings.reduced-motion",
+      "stage": "P0",
+      "kind": "interface",
+      "ru": "Уменьшить анимацию",
+      "en": "Reduce motion",
+      "uk": "Зменшити анімацію"
     }
   ]
 }

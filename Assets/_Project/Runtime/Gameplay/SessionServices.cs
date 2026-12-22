@@ -1,6 +1,6 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer.Unity;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -16,8 +16,28 @@ namespace LastEmber.Gameplay
 
 	public sealed class PauseService : System.IDisposable
 	{
-		public bool SaveOperationInProgress { get; set; }
+		private bool _saveOperationInProgress;
+
+		public event System.Action<bool> PausedChanged;
+		public event System.Action<bool> SaveOperationChanged;
+
+		public bool SaveOperationInProgress
+		{
+			get => _saveOperationInProgress;
+			set
+			{
+				if (_saveOperationInProgress == value)
+				{
+					return;
+				}
+
+				_saveOperationInProgress = value;
+				SaveOperationChanged?.Invoke(value);
+			}
+		}
+
 		public bool IsPaused { get; private set; }
+		public System.Func<bool> BackHandler { get; set; }
 
 		public void SetPaused(bool paused)
 		{
@@ -25,11 +45,31 @@ namespace LastEmber.Gameplay
 			{
 				return;
 			}
+			bool changed = IsPaused != paused;
 			IsPaused = paused;
 			Time.timeScale = paused ? 0f : 1f;
+			if (changed)
+			{
+				PausedChanged?.Invoke(paused);
+			}
 		}
 
 		public void Toggle() => SetPaused(!IsPaused);
+
+		public void ToggleFromInput()
+		{
+			if (SaveOperationInProgress)
+			{
+				return;
+			}
+
+			if (IsPaused && BackHandler?.Invoke() == true)
+			{
+				return;
+			}
+
+			Toggle();
+		}
 
 		public void Dispose() => Time.timeScale = 1f;
 	}
@@ -39,12 +79,14 @@ namespace LastEmber.Gameplay
 		/// <summary>False when the object offers nothing right now.</summary>
 		bool TryGetPrompt(out string prompt);
 
+		ActionAvailability Availability { get; }
+
 		float InteractSeconds { get; }
 
 		/// <summary>What the hero does here; the form's capabilities are checked before <see cref="Interact"/>.</summary>
 		PlayerAction Action { get; }
 
-		void Interact();
+		CommandResult Interact();
 	}
 
 	public interface IInteractionFocusVisual
@@ -52,14 +94,16 @@ namespace LastEmber.Gameplay
 		void SetInteractionFocused(bool focused);
 	}
 
-	/// <summary>A second, instant choice on the same object, bound to [F] (e.g. the hearth's form choice).</summary>
+	/// <summary>A second, instant choice on the same object, bound to Alternate (e.g. the hearth's form choice).</summary>
 	public interface IAlternateInteractable
 	{
 		bool TryGetAlternatePrompt(out string prompt);
 
+		ActionAvailability AlternateAvailability { get; }
+
 		PlayerAction AlternateAction { get; }
 
-		void InteractAlternate();
+		CommandResult InteractAlternate();
 	}
 
 	internal static class WorldXZ

@@ -1,17 +1,17 @@
 .ember-ui {
     flex-grow: 1;
-    background-color: rgba(9, 16, 26, 0.12);
+    background-color: var(--ui-color-menu-tint);
 }
 
 .ember-ui .rd-screen {
-    --rd-bg: rgba(9, 16, 26, 0.80);
-    --rd-surface: rgb(26, 40, 53);
-    --rd-surface-hover: rgb(46, 64, 77);
-    --rd-surface-disabled: rgb(19, 29, 39);
-    --rd-accent: rgb(242, 176, 99);
-    --rd-accent-text: rgb(26, 19, 15);
-    --rd-text: rgb(238, 242, 245);
-    --rd-muted: rgb(167, 186, 201);
+    --rd-bg: var(--ui-color-hud-panel-strong);
+    --rd-surface: var(--ui-color-surface-panel);
+    --rd-surface-hover: var(--ui-color-surface-raised);
+    --rd-surface-disabled: var(--ui-color-surface-base);
+    --rd-accent: var(--ui-color-accent-ember);
+    --rd-accent-text: var(--ui-color-ink);
+    --rd-text: var(--ui-color-text-primary);
+    --rd-muted: var(--ui-color-text-secondary);
 }
 
 .ember-ui .ember-home {
@@ -22,8 +22,8 @@
     align-items: flex-start;
     padding-left: 6%;
     padding-right: 3%;
-    border-right-width: 1px;
-    border-right-color: rgba(172, 196, 214, 0.16);
+    border-right-width: var(--ui-border-width);
+    border-right-color: var(--ui-color-border-faint);
 }
 
 .ember-ui .ember-home .rd-screen__content {
@@ -41,19 +41,19 @@
     font-size: 76px;
     -unity-text-align: middle-left;
     white-space: normal;
-    margin: 8px 0 2px;
+    margin: var(--ui-space-2) 0 var(--ui-space-1);
 }
 
 .ember-rule {
     width: 58px;
     height: 3px;
-    background-color: rgb(242, 176, 99);
+    background-color: var(--ui-color-accent-ember);
 }
 
 .ember-subtitle {
     font-size: 23px;
-    color: rgb(184, 203, 215);
-    margin: 0 0 40px;
+    color: var(--ui-color-text-secondary);
+    margin: 0 0 var(--ui-space-7);
     white-space: normal;
 }
 
@@ -65,46 +65,43 @@
 .ember-ui .rd-screen .rd-menu__entry,
 .ember-ui .rd-screen .rd-button,
 .ember-ui .rd-screen .rd-settings__tab {
-    border-radius: 4px;
-    border-width: 2px;
-    border-color: rgba(172, 196, 214, 0.20);
+    border-radius: var(--ui-radius-sm);
+    border-width: var(--ui-border-width-strong);
+    border-color: var(--ui-color-border-subtle);
 }
 
 .ember-ui .ember-home .rd-menu__entry {
     min-height: 54px;
     font-size: 22px;
     -unity-text-align: middle-left;
-    margin-bottom: 12px;
+    margin-bottom: var(--ui-space-3);
 }
 
 .ember-ui .rd-screen #entry-play {
-    color: rgb(26, 19, 15);
-    background-color: rgb(224, 153, 77);
+    color: var(--ui-color-ink);
+    background-color: var(--ui-color-accent-ember);
     -unity-font-style: bold;
 }
 
 .ember-ui .rd-screen #entry-play:hover,
 .ember-ui .rd-screen #entry-play:focus {
-    background-color: rgb(250, 191, 119);
+    background-color: var(--ui-color-focus-ring);
 }
 
 .ember-ui .rd-screen .rd-menu__entry:focus,
 .ember-ui .rd-screen .rd-button:focus,
 .ember-ui .rd-screen .rd-settings__tab:focus {
-    border-color: rgb(255, 216, 161);
+    border-color: var(--ui-color-focus-ring);
 }
 
 .ember-ui .rd-screen .rd-menu__entry:active,
 .ember-ui .rd-screen .rd-button:active,
 .ember-ui .rd-screen #entry-play:active {
-    background-color: rgb(173, 108, 51);
+    background-color: var(--ui-color-surface-raised);
+    color: var(--ui-color-text-primary);
 }
 
 .ember-ui .ember-settings .rd-screen__content {
-    background-color: rgb(13, 23, 34);
-    border-width: 1px;
-    border-color: rgb(67, 88, 107);
-    border-radius: 8px;
     width: 690px;
     max-width: 96%;
 }
@@ -115,18 +112,18 @@
 
 .settings-section {
     font-size: 16px;
-    color: rgb(242, 176, 99);
+    color: var(--ui-color-accent-ember);
     -unity-font-style: bold;
-    margin-top: 14px;
-    margin-bottom: 5px;
+    margin-top: var(--ui-space-3);
+    margin-bottom: var(--ui-space-1);
 }
 
 .settings-field {
     min-height: 40px;
-    margin: 3px 0;
+    margin: var(--ui-space-1) 0;
     flex-grow: 1;
     font-size: 18px;
-    color: rgb(238, 242, 245);
+    color: var(--ui-color-text-primary);
 }
 
 .settings-field .unity-base-field__label {
@@ -141,47 +138,47 @@
 
 .volume-value {
     width: 58px;
-    color: rgb(167, 186, 201);
+    color: var(--ui-color-text-secondary);
     font-size: 16px;
     -unity-text-align: middle-right;
 }
 
 .controls-panel {
-    margin-top: 10px;
+    margin-top: var(--ui-space-3);
 }
 
 .controls-row {
     flex-direction: row;
     align-items: center;
     min-height: 42px;
-    margin: 2px 0;
-    border-bottom-width: 1px;
-    border-bottom-color: rgba(172, 196, 214, 0.12);
+    margin: var(--ui-space-1) 0;
+    border-bottom-width: var(--ui-border-width);
+    border-bottom-color: var(--ui-color-border-faint);
 }
 
 .controls-label {
     flex-grow: 1;
     min-width: 0;
-    color: rgb(238, 242, 245);
+    color: var(--ui-color-text-primary);
     font-size: 16px;
 }
 
 .controls-binding {
     width: 150px;
     min-height: 36px;
-    margin-left: 12px;
+    margin-left: var(--ui-space-3);
     font-size: 16px;
 }
 
 .controls-status {
-    color: rgb(167, 186, 201);
+    color: var(--ui-color-text-secondary);
     font-size: 14px;
     white-space: normal;
-    margin-top: 8px;
+    margin-top: var(--ui-space-2);
 }
 
 .controls-defaults {
     min-height: 40px;
-    margin-top: 8px;
+    margin-top: var(--ui-space-2);
     font-size: 16px;
 }

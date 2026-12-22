@@ -6,7 +6,7 @@ using System.Threading;
 using LastEmber.Core;
 using RD.Save;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 using Object = UnityEngine.Object;
 
 namespace LastEmber.Gameplay
@@ -169,11 +169,7 @@ namespace LastEmber.Gameplay
 				&& InRange(player.PulseRemaining, tuning.ImpulseDurationSeconds)
 				&& InRange(player.AttackCooldown, tuning.AttackCooldownSeconds)
 				&& InRange(player.DodgeCooldown, tuning.DodgeCooldownSeconds), "Invalid player state.");
-			Require(player.Slots != null && player.Slots.Length == _session.Inventory.SlotCount
-				&& player.Slots.All(slot => slot.Count == 0
-					? string.IsNullOrEmpty(slot.Id)
-					: !string.IsNullOrEmpty(slot.Id) && slot.Count > 0 && slot.Count <= _session.Inventory.MaxStack),
-				"Invalid inventory.");
+			Require(_session.Inventory.CanRestoreSlots(player.Slots), "Invalid inventory.");
 			Require(InRange(snapshot.ClockElapsed) && Enum.IsDefined(snapshot.Form)
 				&& InRange(snapshot.HearthFuel, _session.Tuning.Sanctuary.MaxFuelSeconds)
 				&& (snapshot.HearthFuel == 0f || snapshot.HearthEverLit), "Invalid clock, form or hearth.");

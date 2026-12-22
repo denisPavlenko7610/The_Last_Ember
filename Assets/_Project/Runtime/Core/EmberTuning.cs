@@ -99,6 +99,7 @@ namespace LastEmber.Core
 				: Forms.Value == null ? "Forms.Value"
 				: Sanctuary == null ? nameof(Sanctuary)
 				: Inventory == null ? nameof(Inventory)
+				: Inventory.ItemCatalog == null ? "Inventory.ItemCatalog"
 				: null;
 			if (missing != null)
 			{

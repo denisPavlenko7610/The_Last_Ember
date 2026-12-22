@@ -11,9 +11,35 @@ namespace LastEmber.Gameplay
 	public sealed class EmberInput : IDisposable
 	{
 		private const string DefaultBindingsKey = "last-ember.settings.input-bindings";
+		private static readonly (string Token, string ActionName, int BindingIndex)[] BindingDisplayTokens =
+		{
+			("<binding:MoveUpWASD>", "Move", 1),
+			("<binding:MoveDownWASD>", "Move", 2),
+			("<binding:MoveLeftWASD>", "Move", 3),
+			("<binding:MoveRightWASD>", "Move", 4),
+			("<binding:MoveUpArrows>", "Move", 6),
+			("<binding:MoveDownArrows>", "Move", 7),
+			("<binding:MoveLeftArrows>", "Move", 8),
+			("<binding:MoveRightArrows>", "Move", 9),
+			("<binding:Interact>", "Interact", 0),
+			("<binding:Alternate>", "Alternate", 0),
+			("<binding:Attack>", "Attack", 0),
+			("<binding:Cancel>", "Cancel", 0),
+			("<binding:Pulse>", "Pulse", 0),
+			("<binding:Dodge>", "Dodge", 0),
+			("<binding:Build>", "Build", 0),
+			("<binding:Rotate>", "Rotate", 0),
+			("<binding:Slot1>", "Slot1", 0),
+			("<binding:Slot2>", "Slot2", 0),
+			("<binding:Pause>", "Pause", 0),
+			("<binding:Inventory>", "Inventory", 0)
+		};
 
 		private readonly InputActionAsset _asset;
 		private readonly InputServices _services;
+		private IDisposable _gameplayContext;
+		private IDisposable _uiContext;
+		private bool _gameplayEnabled;
 
 		public EmberInput(InputActionAsset sourceAsset, bool enableMaps = true, string bindingsKey = DefaultBindingsKey)
 		{
@@ -48,8 +74,8 @@ namespace LastEmber.Gameplay
 			_services.Bindings.TryLoad();
 			if (enableMaps)
 			{
-				GameplayMap.Enable();
-				UIMap.Enable();
+				_gameplayContext = _services.Contexts.Push(GameplayMap, UIMap);
+				_gameplayEnabled = true;
 			}
 		}
 
@@ -96,7 +122,7 @@ namespace LastEmber.Gameplay
 
 		public void SetGameplayEnabled(bool enabled)
 		{
-			if (GameplayMap.enabled == enabled)
+			if (_gameplayEnabled == enabled)
 			{
 				return;
 			}
@@ -104,13 +130,24 @@ namespace LastEmber.Gameplay
 			ClearPresses();
 			if (enabled)
 			{
-				GameplayMap.Enable();
+				_uiContext?.Dispose();
+				_uiContext = null;
+				_gameplayContext ??= _services.Contexts.Push(GameplayMap, UIMap);
 			}
 			else
 			{
-				GameplayMap.Disable();
+				_uiContext = _services.Contexts.Push(UIMap);
 			}
+			_gameplayEnabled = enabled;
 			ClearPresses();
+		}
+
+		public IDisposable PushBlockingContext()
+		{
+			ClearPresses();
+			IDisposable context = _services.Contexts.Push();
+			ClearPresses();
+			return new BufferedInputContext(this, context);
 		}
 
 		private void OnPerformed(InputAction.CallbackContext context) => _pressed.Add(context.action);
@@ -130,10 +167,28 @@ namespace LastEmber.Gameplay
 		public InputAction Inventory { get; }
 		public InputActionMap GameplayMap { get; }
 		public InputActionMap UIMap { get; }
+		public bool IsGameplayEnabled => _gameplayEnabled;
 		public bool IsRebinding => _services.Rebinding.IsRebinding;
 
 		public string GetBindingDisplayString(string actionName, int bindingIndex) =>
 			FindAction(actionName).GetBindingDisplayString(bindingIndex);
+
+		public string ResolveBindingTokens(string text)
+		{
+			if (string.IsNullOrEmpty(text))
+			{
+				return text;
+			}
+
+			string movement = $"{GetBindingDisplayString("Move", 1)}/{GetBindingDisplayString("Move", 3)}/{GetBindingDisplayString("Move", 2)}/{GetBindingDisplayString("Move", 4)}"
+				+ $" · {GetBindingDisplayString("Move", 6)}/{GetBindingDisplayString("Move", 8)}/{GetBindingDisplayString("Move", 7)}/{GetBindingDisplayString("Move", 9)}";
+			text = text.Replace("<binding:Move>", movement);
+			foreach (var binding in BindingDisplayTokens)
+			{
+				text = text.Replace(binding.Token, GetBindingDisplayString(binding.ActionName, binding.BindingIndex));
+			}
+			return text;
+		}
 
 		public bool TrySaveBindings() => _services.Bindings.TrySave();
 
@@ -194,6 +249,40 @@ namespace LastEmber.Gameplay
 			return _asset.FindAction(actionName, true);
 		}
 
+		private sealed class BufferedInputContext : IDisposable
+		{
+			private EmberInput _input;
+			private IDisposable _context;
+
+			public BufferedInputContext(EmberInput input, IDisposable context)
+			{
+				_input = input;
+				_context = context;
+			}
+
+			public void Dispose()
+			{
+				EmberInput input = _input;
+				IDisposable context = _context;
+				_input = null;
+				_context = null;
+				if (context == null)
+				{
+					return;
+				}
+
+				input?.ClearPresses();
+				try
+				{
+					context.Dispose();
+				}
+				finally
+				{
+					input?.ClearPresses();
+				}
+			}
+		}
+
 		private static InputAction Button(InputActionMap map, string name, string binding)
 		{
 			var action = map.AddAction(name, InputActionType.Button);
@@ -208,6 +297,8 @@ namespace LastEmber.Gameplay
 				action.performed -= OnPerformed;
 			}
 			_pressed.Clear();
+			_uiContext?.Dispose();
+			_gameplayContext?.Dispose();
 			_services.Dispose();
 			_asset.Disable();
 			if (Application.isPlaying)

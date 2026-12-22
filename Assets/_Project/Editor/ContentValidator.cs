@@ -302,6 +302,27 @@ namespace LastEmber.Editor
 			{
 				report.Add(label, "Slots and MaxStack must be positive.");
 			}
+			if (tuning.ItemCatalog == null)
+			{
+				report.Add(label, "ItemCatalog is required.");
+			}
+			else
+			{
+				try
+				{
+					foreach (KeyValuePair<string, ItemDefinition> pair in tuning.ItemCatalog.BuildIndex())
+					{
+						if (pair.Value.MaxStack > tuning.MaxStack)
+						{
+							report.Add(label, $"Item '{pair.Key}' MaxStack cannot exceed the inventory ceiling.");
+						}
+					}
+				}
+				catch (ArgumentException exception)
+				{
+					report.Add(label, $"Invalid ItemCatalog: {exception.Message}");
+				}
+			}
 			ValidateRange(tuning.DeathDropFraction, 0f, 1f, nameof(tuning.DeathDropFraction), label, report);
 		}
 

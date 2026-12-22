@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <Style src="DeathReturn.uss" />
+    <ui:VisualElement name="death-return-screen" class="ui-root death-return" style="display: none;">
+        <ui:VisualElement class="death-return__card ui-panel ui-panel--overlay">
+            <ui:Label name="death-title" class="death-return__title" />
+            <ui:Label name="death-message" class="death-return__message" />
+            <ui:VisualElement class="death-return__loss ui-panel ui-panel--slot">
+                <ui:Label name="death-loss" class="death-return__loss-text" />
+            </ui:VisualElement>
+            <ui:Button name="death-continue" class="ui-button ui-button--primary death-return__continue" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

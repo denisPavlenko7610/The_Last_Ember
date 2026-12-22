@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <ui:ScrollView name="list" class="ui-root ui-list" />
+</ui:UXML>

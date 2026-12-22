@@ -1,0 +1,52 @@
+.ui-lab-window {
+    flex-grow: 1;
+    min-height: 480px;
+    padding: var(--ui-space-4);
+    background-color: var(--ui-color-surface-base);
+}
+
+.ui-lab-title {
+    margin-bottom: var(--ui-space-1);
+    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_TitleBold.asset");
+}
+
+.ui-lab-subtitle,
+.ui-lab-section-title {
+    color: var(--ui-color-text-secondary);
+    margin-bottom: var(--ui-space-2);
+}
+
+.ui-lab-tabs {
+    flex-direction: row;
+    margin-bottom: var(--ui-space-3);
+}
+
+.ui-lab-tab {
+    margin-right: var(--ui-space-2);
+}
+
+.ui-lab-tab--active {
+    border-color: var(--ui-color-accent-ember);
+}
+
+.ui-lab-panel {
+    flex-grow: 1;
+    min-height: 560px;
+}
+
+.ui-lab-source {
+    margin-bottom: var(--ui-space-2);
+}
+
+.ui-lab-preview {
+    flex-grow: 1;
+    min-height: 480px;
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-subtle);
+    background-color: var(--ui-color-surface-panel);
+}
+
+.ui-lab-preview--mock {
+    min-height: 420px;
+}

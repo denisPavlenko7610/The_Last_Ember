@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <Style src="TutorialHelp.uss" />
+    <ui:VisualElement name="tutorial-help-screen" class="tutorial-help-screen">
+        <ui:VisualElement class="tutorial-help-screen__card ui-panel ui-panel--overlay">
+            <ui:Label name="help-title" class="tutorial-help-screen__title" />
+            <ui:ScrollView name="help-scroll" class="tutorial-help-screen__scroll">
+                <ui:Label name="help-empty" class="tutorial-help-screen__empty" />
+                <ui:Label name="help-hint-movement" class="tutorial-help-screen__hint" />
+                <ui:Label name="help-hint-interaction" class="tutorial-help-screen__hint" />
+                <ui:Label name="help-hint-hearth" class="tutorial-help-screen__hint" />
+                <ui:Label name="help-hint-dusk" class="tutorial-help-screen__hint" />
+                <ui:Label name="help-hint-trace" class="tutorial-help-screen__hint" />
+                <ui:Label name="help-hint-dawn" class="tutorial-help-screen__hint" />
+                <ui:Label name="help-hint-repair" class="tutorial-help-screen__hint" />
+            </ui:ScrollView>
+            <ui:Button name="help-close" class="tutorial-help-screen__close" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

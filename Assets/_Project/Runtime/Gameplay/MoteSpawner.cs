@@ -1,7 +1,6 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
-using VContainer.Unity;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -14,15 +13,15 @@ namespace LastEmber.Gameplay
 
 		private GameSession _session;
 		private PlayerController _player;
-		private IObjectResolver _resolver;
+		private IPrefabInstantiator _prefabInstantiator;
 		private float _timer = 3f;
 
 		[Inject]
-		public void Construct(GameSession session, PlayerController player, IObjectResolver resolver)
+		public void Construct(GameSession session, PlayerController player, IPrefabInstantiator prefabInstantiator)
 		{
 			_session = session;
 			_player = player;
-			_resolver = resolver;
+			_prefabInstantiator = prefabInstantiator;
 		}
 
 		private void Update()
@@ -50,7 +49,7 @@ namespace LastEmber.Gameplay
 				{
 					continue;
 				}
-				_resolver.Instantiate(_prefab, position, Quaternion.identity);
+				_prefabInstantiator.Instantiate(_prefab, position, Quaternion.identity);
 				return;
 			}
 		}

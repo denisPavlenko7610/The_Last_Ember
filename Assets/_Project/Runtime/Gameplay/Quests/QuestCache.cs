@@ -1,6 +1,6 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -26,6 +26,20 @@ namespace LastEmber.Gameplay
 
 		public PlayerAction Action => Stage == _openStage ? PlayerAction.OpenCache : PlayerAction.Interact;
 		public float InteractSeconds => Stage == _openStage ? _session.Tuning.Player.GatherSeconds : 0f;
+		public ActionAvailability Availability
+		{
+			get
+			{
+				int stage = Stage;
+				if (stage > _openStage)
+				{
+					return ActionAvailability.Unavailable(new LocalizedFeedback("ui.error.already_taken"));
+				}
+				return stage == _openStage && !_session.Inventory.CanAdd(_itemId, _count)
+					? ActionAvailability.Unavailable(new LocalizedFeedback("interaction.full"))
+					: ActionAvailability.Available;
+			}
+		}
 
 		[Inject]
 		public void Construct(GameSession session, EmberText text)
@@ -36,37 +50,35 @@ namespace LastEmber.Gameplay
 
 		public bool TryGetPrompt(out string prompt)
 		{
-			prompt = _text.Get("hud.prompt.e", _text.Get(Stage == _openStage ? "ui.action.open" : "ui.action.inspect"));
+			prompt = _text.Get("hud.prompt.interact", _text.Get(Stage == _openStage ? "ui.action.open" : "ui.action.inspect"));
 			return true;
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			int stage = Stage;
 			if (stage < _openStage)
 			{
 				_session.Notify(_text.Get(_blockedKey));
-				return;
+				return CommandResult.NoChange();
 			}
 			if (stage > _openStage)
 			{
-				_session.Notify(_text.Get("ui.error.already_taken"));
-				return;
+				return CommandResult.Denied(new LocalizedFeedback("ui.error.already_taken"));
 			}
 			if (!_session.Inventory.CanAdd(_itemId, _count))
 			{
-				_session.Notify(_text.Get("interaction.full"));
-				return;
+				return CommandResult.Denied(new LocalizedFeedback("interaction.full"));
 			}
 			// One synchronous operation: the stage was checked above, so the item and the stage change together. The item
 			// line comes before the quest toast that the stage change raises (same order as the trace).
 			if (!_session.Inventory.TryAdd(_itemId, _count))
 			{
-				_session.Notify(_text.Get("interaction.full"));
-				return;
+				return CommandResult.Denied(new LocalizedFeedback("interaction.full"));
 			}
-			_session.Notify(_text.Get("event.item.got", _text.Item(_itemId)));
+			_session.Notify(_text.Get("event.item.got", _text.Stack(new ItemStack(_itemId, _count))));
 			_session.Quests.TryAdvance(_quest.Id, _openStage, _openStage + 1);
+			return CommandResult.Succeeded(default, new ItemDelta(_itemId, _count));
 		}
 	}
 }

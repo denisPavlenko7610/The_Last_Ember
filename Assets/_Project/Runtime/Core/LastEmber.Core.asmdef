@@ -1,6 +1,8 @@
 {
   "name": "LastEmber.Core",
   "rootNamespace": "LastEmber.Core",
-  "references": [],
+  "references": [
+    "RD.Foundation"
+  ],
   "autoReferenced": true
 }

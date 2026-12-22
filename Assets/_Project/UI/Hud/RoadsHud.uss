@@ -1,73 +1,592 @@
-/* The Forgotten Roads additions on top of GameHud.uss: the current form reads as a title above health. */
+/*
+ * The Forgotten Roads HUD on top of GameHud.uss (UI Bible §3.1 wireframe):
+ * vitals top-left, day dial + warnings top-centre, one objective top-right, toasts and resources bottom-left,
+ * abilities bottom-right, prompt near the hero. Day and night share geometry; only accents change.
+ */
+
+.roads-hud {
+    --hud-margin: var(--ui-safe-margin);
+    --hud-accent: var(--ui-color-accent-ember);
+}
+
+.roads-hud.roads-hud--spirit {
+    --hud-accent: var(--ui-color-accent-spirit);
+}
+
+.roads-hud.hud-root--compact {
+    --hud-margin: var(--ui-safe-margin-compact);
+}
+
+/* ---------- Shared slim bar ---------- */
+
+.roads-bar {
+    flex-grow: 1;
+    height: 10px;
+    justify-content: center;
+}
+
+.roads-bar--thin {
+    height: 6px;
+    flex-grow: 0;
+    margin-top: var(--ui-space-1);
+}
+
+.roads-bar__track,
+.roads-bar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 5px;
+}
+
+.roads-bar__track {
+    right: 0;
+    background-color: var(--ui-color-progress-track);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-faint);
+}
+
+.roads-bar__fill {
+    width: 100%;
+    transition-property: width;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.ui-reduced-motion .roads-bar__fill {
+    transition-duration: 0ms;
+}
+
+.roads-bar__fill--health {
+    background-color: var(--ui-color-status-danger);
+    border-top-width: var(--ui-border-width);
+    border-top-color: rgba(255, 220, 214, 0.55);
+}
+
+.roads-bar__fill--warm {
+    background-color: var(--ui-color-accent-ember);
+}
+
+.roads-bar__fill--cold {
+    background-color: var(--ui-color-accent-spirit);
+}
+
+.roads-bar__fill--grace {
+    background-color: var(--ui-color-accent-spirit);
+}
+
+.roads-bar__fill--fuel {
+    background-color: var(--ui-color-accent-ember);
+}
+
+/* ---------- Vitals ---------- */
+
+.roads-hud .roads-vitals {
+    left: var(--hud-margin);
+    top: var(--hud-margin);
+    width: 320px;
+    padding: var(--ui-space-3) var(--ui-space-4) var(--ui-space-3) var(--ui-space-4);
+    border-left-width: var(--ui-border-width-strong);
+    border-left-color: var(--hud-accent);
+    border-radius: var(--ui-radius-md);
+}
+
+.roads-vitals__form {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--ui-space-2);
+}
+
+.form-glyph {
+    margin-right: var(--ui-space-2);
+    -unity-background-image-tint-color: var(--hud-accent);
+}
+
 .form-label {
     -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_TitleBold.asset");
-    font-size: 22px;
-    color: var(--ember);
-    margin-bottom: 4px;
+    font-size: 28px;
+    color: var(--hud-accent);
+    letter-spacing: 1px;
 }
 
-.form-label--spirit {
-    color: var(--ice);
+.roads-vitals__health {
+    flex-direction: row;
+    align-items: center;
 }
 
-/* Clock phase and shelter state, top right; dusk turns amber, night cold blue. */
-.phase-card {
+.roads-vitals__warmth {
+    margin-top: var(--ui-space-2);
+}
+
+.roads-vitals__warmth-label {
+    margin-bottom: var(--ui-space-1);
+    font-size: 15px;
+    color: var(--ui-color-text-secondary);
+}
+
+.health-glyph {
+    width: 20px;
+    height: 20px;
+    margin-right: var(--ui-space-2);
+    -unity-background-image-tint-color: var(--ui-color-status-danger);
+}
+
+.roads-vitals__value {
+    min-width: 72px;
+    margin-left: var(--ui-space-3);
+    font-size: 20px;
+    -unity-text-align: middle-right;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
+}
+
+.roads-vitals--low .health-glyph {
+    -unity-background-image-tint-color: var(--ui-color-focus-ring);
+}
+
+.roads-vitals--low .roads-vitals__value {
+    color: var(--ui-color-status-danger);
+}
+
+/* ---------- Clock, warnings, shelter (top centre) ---------- */
+
+.roads-hud .phase-card {
     position: absolute;
-    top: 16px;
-    right: 20px;
-    align-items: flex-end;
+    top: var(--hud-margin);
+    left: 0;
+    right: 0;
+    align-items: center;
+}
+
+.roads-clock__row {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--ui-space-1) var(--ui-space-5) var(--ui-space-1) var(--ui-space-2);
+    background-color: var(--ui-color-hud-panel);
+    border-radius: 36px;
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-subtle);
+}
+
+.day-dial {
+    width: 64px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    --dial-day-color: rgb(244, 187, 100);
+    --dial-night-color: rgb(174, 219, 232);
+    --dial-track-color: rgba(255, 255, 255, 0.28);
+    --dial-marker-color: rgb(255, 240, 184);
+    --dial-width: 4;
+}
+
+.phase-glyph {
+    width: 26px;
+    height: 26px;
+    -unity-background-image-tint-color: var(--ui-color-accent-ember);
+}
+
+.phase-glyph.ui-glyph--night {
+    -unity-background-image-tint-color: var(--ui-color-accent-spirit);
+}
+
+.roads-clock__text {
+    margin-left: var(--ui-space-3);
+}
+
+.day-label {
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: var(--ui-color-text-secondary);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
 }
 
 .phase {
-    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
-    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_TitleBold.asset");
+    font-size: 28px;
+    margin-top: -4px;
 }
 
 .phase--dusk {
-    color: var(--ember);
+    color: var(--ui-color-accent-ember);
 }
 
 .phase--night {
-    color: var(--ice);
+    color: var(--ui-color-accent-spirit);
+}
+
+.roads-weather {
+    align-items: stretch;
+    margin-top: var(--ui-space-2);
+    padding: var(--ui-space-1) var(--ui-space-3);
+    background-color: var(--ui-color-hud-panel);
+    border-radius: var(--ui-radius-md);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-subtle);
+}
+
+.roads-weather__row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.roads-weather__forecast {
+    display: none;
+    margin-top: var(--ui-space-1);
+}
+
+.roads-weather__glyph {
+    margin-right: var(--ui-space-2);
+}
+
+.roads-weather__glyph.ui-glyph--clear {
+    -unity-background-image-tint-color: var(--ui-color-accent-ember);
+}
+
+.roads-weather__glyph.ui-glyph--blizzard {
+    -unity-background-image-tint-color: var(--ui-color-accent-spirit);
+}
+
+.roads-weather__forecast-glyph {
+    margin-right: var(--ui-space-2);
+    -unity-background-image-tint-color: var(--ui-color-status-warning);
+}
+
+.roads-weather__status {
+    font-size: 18px;
+    color: var(--ui-color-text-secondary);
+}
+
+.roads-weather__status--warning {
+    color: var(--ui-color-status-warning);
+}
+
+.roads-weather__status--storm {
+    color: var(--ui-color-accent-spirit);
+}
+
+/* Critical band: glyph + text + bar, never colour alone; replaces the story line while active. */
+.exposure-band {
+    display: none;
+    margin-top: var(--ui-space-3);
+    width: 460px;
+    padding: var(--ui-space-2) var(--ui-space-4) var(--ui-space-3) var(--ui-space-4);
+    background-color: var(--ui-color-hud-panel-strong);
+    border-radius: var(--ui-radius-md);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-accent-spirit);
+}
+
+.exposure-band__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.exposure-band__glyph {
+    margin-right: var(--ui-space-2);
+    -unity-background-image-tint-color: var(--ui-color-accent-spirit);
+}
+
+.roads-hud .exposure {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    flex-shrink: 1;
+    white-space: normal;
+    font-size: 22px;
+    -unity-text-align: middle-center;
+    color: var(--ui-color-accent-spirit);
+}
+
+.shelter-chip {
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--ui-space-2);
+    padding: var(--ui-space-2) var(--ui-space-3);
+    min-width: 260px;
+}
+
+.shelter-chip__glyph {
+    margin-right: var(--ui-space-3);
+    -unity-background-image-tint-color: var(--ui-color-text-disabled);
+}
+
+.shelter-chip--lit .shelter-chip__glyph {
+    -unity-background-image-tint-color: var(--ui-color-accent-ember);
+}
+
+.shelter-chip__body {
+    flex-grow: 1;
 }
 
 .shelter {
-    margin-top: 2px;
+    font-size: 18px;
+    color: var(--ui-color-text-secondary);
 }
 
-.shelter--safe {
-    color: var(--ember);
+.shelter-chip--lit .shelter {
+    color: var(--ui-color-accent-ember);
 }
 
-/* Exposure warning: immediate, centred above the player, readable without colour (text + timer). */
-.exposure {
+/* ---------- Objective (top right) ---------- */
+
+.objective-card {
     position: absolute;
-    top: 28%;
-    left: 0;
-    right: 0;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyBold.asset");
-    font-size: 24px;
-    color: var(--ice);
+    top: var(--hud-margin);
+    right: var(--hud-margin);
+    max-width: 440px;
+    padding: var(--ui-space-2) var(--ui-space-4) var(--ui-space-2) 0;
+    border-right-width: var(--ui-border-width-strong);
+    border-right-color: var(--ui-color-accent-ember);
+    align-items: flex-end;
 }
 
-/* Atmospheric line (Narrative 01 §2): lower centre, never blocks input, yields to warnings. */
-.story-line {
-    top: 22%;
-    left: 22%;
-    right: 22%;
+.roads-hud .roads-objective {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    font-size: 26px;
+    white-space: normal;
+    -unity-text-align: upper-right;
+}
+
+/* ---------- Story line ---------- */
+
+.roads-hud .story-line {
+    top: 24%;
+    left: 50%;
+    right: auto;
+    max-width: 960px;
+    translate: -50% 0;
     -unity-text-align: middle-center;
     white-space: normal;
+    -unity-font-style: italic;
+    background-color: rgba(21, 29, 36, 0.72);
+    border-radius: var(--ui-radius-md);
+    padding: var(--ui-space-3) var(--ui-space-5);
 }
 
-.controls {
+/* ---------- Prompt near the hero ---------- */
+
+.roads-hud .roads-prompt-area {
+    top: 64%;
+}
+
+.roads-prompt {
+    padding: var(--ui-space-2) var(--ui-space-4);
+    background-color: var(--ui-color-hud-panel);
+    border-radius: var(--ui-radius-md);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-subtle);
+    border-bottom-width: var(--ui-border-width-strong);
+    border-bottom-color: var(--ui-color-accent-ember);
     font-size: 22px;
+    white-space: normal;
+    max-width: 720px;
+    -unity-text-align: middle-center;
+}
+
+/* Above the prompt without moving it; centred by the prompt area. */
+.roads-help-hint {
+    position: absolute;
+    bottom: 100%;
+    max-width: 640px;
+    margin-bottom: var(--ui-space-2);
+    padding: var(--ui-space-2) var(--ui-space-4);
+    background-color: var(--ui-color-hud-panel);
+    border-radius: var(--ui-radius-md);
+    border-left-width: var(--ui-border-width-strong);
+    border-left-color: var(--ui-color-accent-ember);
+    color: var(--ui-color-text-primary);
+    font-size: 19px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.roads-hud .tutorial-help-host {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.roads-progress {
+    width: 240px;
+    height: 6px;
+    margin-top: var(--ui-space-2);
+}
+
+/* ---------- Toasts and resources (bottom left) ---------- */
+
+.roads-feed {
+    position: absolute;
+    left: var(--hud-margin);
+    bottom: var(--hud-margin);
+    align-items: flex-start;
+}
+
+.roads-hud .roads-messages {
+    margin-top: 0;
+    margin-bottom: var(--ui-space-2);
+    align-items: flex-start;
+}
+
+.roads-hud .message {
+    font-size: 19px;
+    max-width: 520px;
+    white-space: normal;
+    margin-top: var(--ui-space-1);
+    padding: var(--ui-space-1) var(--ui-space-3);
+    background-color: var(--ui-color-hud-panel);
+    border-radius: var(--ui-radius-sm);
+    border-left-width: var(--ui-border-width-strong);
+    border-left-color: var(--ui-color-accent-ember);
+}
+
+.roads-resources {
+    flex-direction: row;
+    padding: var(--ui-space-1) var(--ui-space-3);
+}
+
+.roads-resource {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 var(--ui-space-1);
+}
+
+.roads-resource__icon {
+    width: 40px;
+    height: 40px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.roads-resource__icon--wood {
+    background-image: url("project://database/Assets/_Project/UI/Icons/Items/wood.png");
+}
+
+.roads-resource__icon--stone {
+    background-image: url("project://database/Assets/_Project/UI/Icons/Items/stone.png");
+}
+
+.roads-resource__count {
+    min-width: 28px;
+    margin-left: var(--ui-space-1);
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyBold.asset");
+}
+
+/* ---------- Abilities (bottom right) ---------- */
+
+.roads-abilities {
+    position: absolute;
+    right: var(--hud-margin);
+    bottom: var(--hud-margin);
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.roads-ability {
+    align-items: center;
+    margin-left: var(--ui-space-3);
+}
+
+.roads-ability__ring {
+    width: 64px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ui-color-hud-panel);
+    border-radius: 32px;
+    --ring-fill-color: rgb(244, 187, 100);
+    --ring-track-color: rgba(255, 255, 255, 0.14);
+    --ring-width: 3;
+}
+
+.roads-ability--spirit .roads-ability__ring {
+    --ring-fill-color: rgb(174, 219, 232);
+}
+
+.roads-ability__glyph {
+    width: 32px;
+    height: 32px;
+}
+
+.roads-ability--cooling .roads-ability__glyph {
+    -unity-background-image-tint-color: var(--ui-color-text-disabled);
+}
+
+.roads-keycap {
+    margin-top: var(--ui-space-1);
+    min-width: 28px;
+    padding: 0 var(--ui-space-2);
+    font-size: 17px;
+    -unity-text-align: middle-center;
+    color: var(--ui-color-text-primary);
+    background-color: var(--ui-color-surface-raised);
+    border-radius: var(--ui-radius-sm);
+    border-bottom-width: var(--ui-border-width-strong);
+    border-bottom-color: var(--ui-color-border-muted);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyBold.asset");
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.roads-ability__status {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: var(--ui-space-2);
+    font-size: 18px;
+    color: var(--ui-color-text-secondary);
+    -unity-text-align: lower-right;
+    white-space: nowrap;
+}
+
+/* ---------- Control reminder (quiet, bottom centre) ---------- */
+
+.roads-hud .roads-controls {
+    position: absolute;
+    bottom: var(--ui-space-3);
+    left: 21%;
+    right: 21%;
+    font-size: 17px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: var(--ui-color-text-secondary);
     opacity: 1;
-    padding: 6px 10px;
-    background-color: var(--ink);
-    border-radius: 8px;
-    border-width: 1px;
-    border-color: var(--frost-line);
-    color: var(--text);
+    background-color: rgba(21, 29, 36, 0.62);
+    border-width: 0;
+    border-radius: 14px;
+    padding: var(--ui-space-1) var(--ui-space-4);
     -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_BodyMedium.asset");
+}
+
+/* ---------- Compact (narrow aspect or large user UI scale) ---------- */
+
+.hud-root--compact .roads-vitals {
+    width: 260px;
+}
+
+.hud-root--compact .objective-card {
+    max-width: 300px;
+}
+
+.hud-root--compact .roads-objective {
+    font-size: 22px;
+}
+
+.hud-root--compact .exposure-band {
+    width: 360px;
+}
+
+.hud-root--compact .roads-controls {
+    display: none;
+}
+
+.hud-root--compact .message {
+    max-width: 360px;
 }

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -36,6 +36,16 @@ namespace LastEmber.Gameplay
 		}
 
 		public PlayerAction Action => PlayerAction.Hearth;
+		public ActionAvailability Availability
+		{
+			get
+			{
+				string shortfall = MissingRequirements();
+				return string.IsNullOrEmpty(shortfall)
+					? ActionAvailability.Available
+					: ActionAvailability.Unavailable(new LocalizedFeedback("interaction.hearth.need", shortfall));
+			}
+		}
 
 		public bool TryGetPrompt(out string prompt)
 		{
@@ -44,16 +54,19 @@ namespace LastEmber.Gameplay
 				prompt = null;
 				return false;
 			}
+			prompt = _text.Get("interaction.hearth");
+			return true;
+		}
+
+		private string MissingRequirements()
+		{
 			string shortfall = _session.Inventory.DescribeShortfall(Cost, _text.Item);
-			if (!_session.Progress.SeedAcquired)
+			if (!_session.Progress.SeedAcquired || _session.Progress.SeedConsumed)
 			{
 				string seed = _text.Item(ItemIds.EmberSeed);
 				shortfall = string.IsNullOrEmpty(shortfall) ? seed : shortfall + ", " + seed;
 			}
-			prompt = string.IsNullOrEmpty(shortfall)
-				? _text.Get("interaction.hearth")
-				: _text.Get("interaction.hearth.need", shortfall);
-			return true;
+			return shortfall;
 		}
 
 		public void Restore(bool lit)
@@ -68,22 +81,24 @@ namespace LastEmber.Gameplay
 			}
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			GameProgress progress = _session.Progress;
 			if (progress.HearthActivated)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
-			if (!progress.SeedAcquired || progress.SeedConsumed)
+			ActionAvailability availability = Availability;
+			if (!availability.CanExecute)
 			{
-				_session.Notify(_text.Get("interaction.hearth.need", _text.Item(ItemIds.EmberSeed)));
-				return;
+				return CommandResult.Denied(availability.Reason);
 			}
 			if (!_session.Inventory.TrySpend(Cost))
 			{
-				_session.Notify(_text.Get("interaction.hearth.need", _session.Inventory.DescribeShortfall(Cost, _text.Item)));
-				return;
+				string shortfall = _session.Inventory.DescribeShortfall(Cost, _text.Item);
+				return CommandResult.Denied(string.IsNullOrEmpty(shortfall)
+					? new LocalizedFeedback("ui.error.materials")
+					: new LocalizedFeedback("interaction.hearth.need", shortfall));
 			}
 			progress.SeedConsumed = true;
 			progress.HearthActivated = true;
@@ -93,7 +108,8 @@ namespace LastEmber.Gameplay
 			{
 				_awakenBurst.Play();
 			}
-			_session.Notify(_text.Get("interaction.hearth.awake"));
+			return CommandResult.Succeeded(new LocalizedFeedback("interaction.hearth.awake"),
+				new ItemDelta(ItemIds.Stone, -5), new ItemDelta(ItemIds.Resin, -3));
 		}
 	}
 }

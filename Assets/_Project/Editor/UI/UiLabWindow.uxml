@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../UI/Shared/DesignTokens.uss" />
+    <Style src="../../UI/Shared/Base.uss" />
+    <Style src="../../UI/Shared/Components.uss" />
+    <Style src="UiLabWindow.uss" />
+    <ui:VisualElement class="ui-root ui-lab-window">
+        <ui:Label text="The Last Ember · UI Lab" class="ui-lab-title" />
+        <ui:Label text="Editor-only preview. Real authored layouts and static mock snapshots are kept separate." class="ui-lab-subtitle" />
+        <ui:VisualElement class="ui-lab-tabs">
+            <ui:Button name="real-tab" text="Real UXML / USS" class="ui-lab-tab ui-lab-tab--active" />
+            <ui:Button name="mock-tab" text="Mock snapshots" class="ui-lab-tab" />
+        </ui:VisualElement>
+        <ui:VisualElement name="real-panel" class="ui-lab-panel">
+            <ui:Label text="REAL · Authored assets, unbound preview" class="ui-lab-section-title" />
+            <ui:DropdownField name="real-source" label="Screen" class="ui-lab-source" />
+            <ui:ScrollView name="real-preview" class="ui-lab-preview" />
+        </ui:VisualElement>
+        <ui:VisualElement name="mock-panel" class="ui-lab-panel" style="display: none;">
+            <ui:Label text="MOCK · Static visual examples, not gameplay validation" class="ui-lab-section-title" />
+            <ui:ScrollView name="mock-preview" class="ui-lab-preview ui-lab-preview--mock" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

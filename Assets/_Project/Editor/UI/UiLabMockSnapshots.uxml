@@ -1,0 +1,86 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../UI/Shared/DesignTokens.uss" />
+    <Style src="../../UI/Shared/Base.uss" />
+    <Style src="../../UI/Shared/Components.uss" />
+    <Style src="UiLabMockSnapshots.uss" />
+    <ui:VisualElement class="ui-root ui-lab-mock-gallery">
+        <ui:VisualElement class="ui-lab-mock-notice ui-panel">
+            <ui:Label text="MOCK SNAPSHOTS · Static content for visual review only. No presenter, service or gameplay path is connected." class="ui-lab-mock-notice__text" />
+        </ui:VisualElement>
+        <ui:VisualElement class="ui-lab-mock-grid">
+            <ui:VisualElement name="mock-day-hud" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · HUD / DAY" class="ui-lab-mock-tag" />
+                <ui:Label text="DAY 3  ·  DUSK" class="ui-lab-mock-heading" />
+                <ui:Label text="Human · Hearth protected" class="ui-text-secondary" />
+                <ui:Label text="Health   86 / 100" class="ui-lab-mock-meter" />
+                <ui:Label text="Find the remembered trail" class="ui-lab-mock-objective" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-night-hud" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · HUD / NIGHT" class="ui-lab-mock-tag" />
+                <ui:Label text="NIGHT  ·  SPIRIT" class="ui-lab-mock-heading" />
+                <ui:Label text="The hearth is holding your shape" class="ui-lab-mock-good" />
+                <ui:Label text="Pulse ready" class="ui-text-secondary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-snow-hud" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · HUD / SNOW" class="ui-lab-mock-tag" />
+                <ui:Label text="SNOWFALL  ·  EXPOSED" class="ui-lab-mock-heading" />
+                <ui:Label text="Warmth falling" class="ui-lab-mock-warning" />
+                <ui:Label text="Seek shelter or light the hearth" class="ui-text-secondary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-full-inventory" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · INVENTORY / FULL" class="ui-lab-mock-tag" />
+                <ui:Label text="Traveler's bag" class="ui-lab-mock-heading" />
+                <ui:VisualElement class="ui-lab-mock-slots">
+                    <ui:Label text="WOOD ×9" class="ui-lab-mock-slot" />
+                    <ui:Label text="STONE ×6" class="ui-lab-mock-slot" />
+                    <ui:Label text="SEEDS ×4" class="ui-lab-mock-slot" />
+                    <ui:Label text="FULL" class="ui-lab-mock-slot ui-lab-mock-slot--full" />
+                </ui:VisualElement>
+                <ui:Label text="No room for more items" class="ui-lab-mock-warning" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-crafting-shortage" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · CRAFT / SHORTAGE" class="ui-lab-mock-tag" />
+                <ui:Label text="Repair kit" class="ui-lab-mock-heading" />
+                <ui:Label text="Wood     2 / 3  ·  missing 1" class="ui-lab-mock-warning" />
+                <ui:Label text="Stone    2 / 2" class="ui-text-secondary" />
+                <ui:Button text="Make repair kit" class="ui-button" enabled="false" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-building-invalid" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · BUILD / INVALID" class="ui-lab-mock-tag" />
+                <ui:Label text="Bridge repair" class="ui-lab-mock-heading" />
+                <ui:Label text="Placement unavailable" class="ui-lab-mock-danger" />
+                <ui:Label text="The ground is too steep here." class="ui-text-secondary" />
+                <ui:Label text="No materials spent" class="ui-lab-mock-good" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-journal-long-text" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · JOURNAL / LONG TEXT" class="ui-lab-mock-tag" />
+                <ui:Label text="Забытый переход" class="ui-lab-mock-heading" />
+                <ui:Label text="След ведёт к старому мосту. Вернись сюда ночью, когда появится отражение на воде; днём тропа почти незаметна, но запись остаётся доступной в журнале." class="ui-lab-mock-long-copy" />
+                <ui:Label text="A remembered route, readable without truncation." class="ui-text-secondary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-world-rules" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · WORLD RULES" class="ui-lab-mock-tag" />
+                <ui:Label text="A gentler road" class="ui-lab-mock-heading" />
+                <ui:Label text="✓  Cozy rules" class="ui-lab-mock-good" />
+                <ui:Label text="✓  Hunger disabled" class="ui-text-secondary" />
+                <ui:Label text="✓  Enemies disabled" class="ui-text-secondary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-save-error" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · SAVE ERROR" class="ui-lab-mock-tag" />
+                <ui:Label text="Could not save this world" class="ui-lab-mock-heading" />
+                <ui:Label text="The previous save is still safe." class="ui-text-secondary" />
+                <ui:Label text="Backup available" class="ui-lab-mock-good" />
+                <ui:VisualElement class="ui-lab-mock-actions">
+                    <ui:Button text="Retry" class="ui-button ui-button--primary" />
+                    <ui:Button text="Back" class="ui-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="mock-demo-end" class="ui-lab-mock-card ui-panel">
+                <ui:Label text="MOCK · DEMO END" class="ui-lab-mock-tag" />
+                <ui:Label text="The road remembers" class="ui-lab-mock-heading" />
+                <ui:Label text="The crossing is open. The forest is still yours to explore." class="ui-lab-mock-long-copy" />
+                <ui:Button text="Stay in the forest" class="ui-button ui-button--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

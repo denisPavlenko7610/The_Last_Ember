@@ -2,10 +2,11 @@ using System.Collections.Generic;
 using System.Linq;
 using LastEmber.Core;
 using LastEmber.Gameplay;
+using RD.Audio;
 using UnityEngine;
 using RD.SceneFlow;
 using UnityEngine.UIElements;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.UI
 {
@@ -19,23 +20,27 @@ namespace LastEmber.UI
 		private const float MessageSeconds = 5f;
 		private const int MaxMessages = 4;
 
-		private readonly List<(Label label, float until)> _messages = new();
-		private readonly List<Label> _bagSlots = new();
-
 		private GameSession _session;
 		private EmberText _text;
 		private ISceneFlow _scenes;
 		private PauseService _pause;
+		private AudioService _audio;
+		private AudioCue _uiClickCue;
+		private UiSoundFeedback _uiSoundFeedback;
 		private ValleySaves _saves;
+		private readonly UiAsyncOperationGate _saveOperation = new();
+		private readonly UiAsyncOperationGate _sceneOperation = new();
 		private Button _loadRun;
 		private Label _saveStatus;
 		private Label _storyCaption;
 		private ResourceNode[] _clearingResin;
 		private float _storyRemaining;
 		public const string StoryPreference = "last-ember.story-captions";
+		public static bool StoryCaptionsEnabled => PlayerPrefs.GetInt(StoryPreference, 1) != 0;
 		private PlayerController _player;
 		private BuildController _build;
 
+		private VisualElement _warmthWidget;
 		private VisualElement _warmthFill;
 		private Label _warmthLabel;
 		private VisualElement _healthFill;
@@ -49,13 +54,14 @@ namespace LastEmber.UI
 		private VisualElement _progress;
 		private VisualElement _progressFill;
 		private Label _buildLabel;
-		private VisualElement _messageList;
-		private VisualTreeAsset _messageTemplate;
+		private HudMessageQueue _messageQueue;
 		private Label _resources;
-		private VisualElement _bag;
+		private InventoryPanelPresenter _inventoryPanel;
 		private VisualElement _pausePanel;
 		private VisualElement _pauseActions;
 		private VisualElement _leaveConfirmation;
+		private UiScreenStack _navigation;
+		private DeathReturnPresenter _deathReturn;
 		private Button _resume;
 		private Button _mainMenu;
 		private Button _cancelLeave;
@@ -65,12 +71,14 @@ namespace LastEmber.UI
 
 		[Inject]
 		public void Construct(GameSession session, PauseService pause, PlayerController player, ValleySaves saves, EmberText text,
-			ISceneFlow scenes)
+			ISceneFlow scenes, AudioService audio, AudioCue uiClickCue)
 		{
 			_scenes = scenes;
 			_session = session;
 			_text = text;
 			_pause = pause;
+			_audio = audio;
+			_uiClickCue = uiClickCue;
 			_saves = saves;
 			_player = player;
 		}
@@ -79,11 +87,13 @@ namespace LastEmber.UI
 		{
 			_build = _player.GetComponent<BuildController>();
 			VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+			ReducedMotionPreference.Apply(root);
 			_text.Apply(root, ("pause-title", "pause.title"), ("resume", "pause.resume"), ("save-run", "pause.save"),
 				("load-run", "pause.load"), ("restart", "pause.restart"), ("main-menu", "pause.menu"),
 				("leave-title", "pause.leave"), ("leave-message", "pause.unsaved"), ("cancel-leave", "pause.stay"),
 				("confirm-leave", "pause.return"), ("victory-title", "result.valley"),
 				("victory-sub", "hud.explore"));
+			_warmthWidget = root.Q("warmth-widget");
 			_warmthFill = root.Q("warmth-fill");
 			_warmthLabel = root.Q<Label>("warmth-label");
 			_healthFill = root.Q("health-fill");
@@ -101,10 +111,11 @@ namespace LastEmber.UI
 			_progress = root.Q("progress");
 			_progressFill = root.Q("progress-fill");
 			_buildLabel = root.Q<Label>("build");
-			_messageList = root.Q("messages");
-			_messageTemplate = root.Q<TemplateContainer>("message-template").templateSource;
+			_messageQueue = new HudMessageQueue(root.Q("messages"),
+				root.Q<TemplateContainer>("message-template").templateSource, _text, MessageSeconds, MaxMessages);
 			_resources = root.Q<Label>("resources");
-			_bag = root.Q("bag");
+			_inventoryPanel = new InventoryPanelPresenter(_session.Inventory, _text,
+				root.Q<TemplateContainer>("bag"));
 			_pausePanel = root.Q("pause");
 			_pauseActions = root.Q("pause-actions");
 			_leaveConfirmation = root.Q("leave-confirmation");
@@ -112,14 +123,12 @@ namespace LastEmber.UI
 			_mainMenu = root.Q<Button>("main-menu");
 			_cancelLeave = root.Q<Button>("cancel-leave");
 			_profileButton = root.Q<Button>("profile");
-
-			VisualTreeAsset bagSlotTemplate = root.Q<TemplateContainer>("bag-slot-template").templateSource;
-			for (int i = 0; i < _session.Inventory.SlotCount; i++)
-			{
-				Label slot = bagSlotTemplate.Instantiate().Q<Label>();
-				_bag.Add(slot);
-				_bagSlots.Add(slot);
-			}
+			_navigation = new UiScreenStack();
+			_navigation.SetRoot(_pauseActions, _resume);
+			TemplateContainer deathReturnTemplate = root.Q<TemplateContainer>("death-return-instance");
+			_deathReturn = new DeathReturnPresenter(_session, _pause, _text, _navigation, _pausePanel, _pauseActions,
+				_resume, deathReturnTemplate.Q("death-return-screen"));
+			_pause.BackHandler = HandlePauseBack;
 
 			_resume.clicked += () => _pause.SetPaused(false);
 			_profileButton.clicked += ToggleProfile;
@@ -135,7 +144,9 @@ namespace LastEmber.UI
 			root.Q<Button>("confirm-leave").clicked += ReturnToMainMenu;
 
 			_session.Notified += OnNotified;
+			_session.CommandReported += OnCommandReported;
 			_session.Clock.WeatherChanged += OnWeatherChanged;
+			_uiSoundFeedback = new UiSoundFeedback(root, () => _audio.Play(_uiClickCue));
 			if (ValleySaves.ContinueRequested)
 			{
 				ValleySaves.ContinueRequested = false;
@@ -150,32 +161,50 @@ namespace LastEmber.UI
 
 		private void OnDestroy()
 		{
+			_inventoryPanel?.Dispose();
+			_deathReturn?.Dispose();
+			_uiSoundFeedback?.Dispose();
+			if (_pause != null && _pause.BackHandler == HandlePauseBack)
+			{
+				_pause.BackHandler = null;
+			}
+			bool wasSaving = _saveOperation.IsBusy;
+			_saveOperation.Cancel();
+			_sceneOperation.Cancel();
+			if (wasSaving && _pause != null)
+			{
+				_pause.SaveOperationInProgress = false;
+			}
 			if (_session != null)
 			{
 				_session.Notified -= OnNotified;
+				_session.CommandReported -= OnCommandReported;
 				_session.Clock.WeatherChanged -= OnWeatherChanged;
 			}
 		}
 
 		private void OnNotified(string text)
 		{
-			if (_messageList == null)
+			if (_messageQueue == null)
 			{
 				return;
 			}
-			Label label = _messageTemplate.Instantiate().Q<Label>();
-			label.text = text;
-			_messageList.Add(label);
-			_messages.Add((label, Time.unscaledTime + MessageSeconds));
-			while (_messages.Count > MaxMessages)
-			{
-				_messages[0].label.RemoveFromHierarchy();
-				_messages.RemoveAt(0);
-			}
+			_messageQueue.Add(text, Time.unscaledTime);
+			UpdateVictoryNotice();
+		}
+
+		private void UpdateVictoryNotice()
+		{
 			if (_session.Progress.HearthActivated && _victoryUntil <= 0f)
 			{
 				_victoryUntil = Time.unscaledTime + 10f;
 			}
+		}
+
+		private void OnCommandReported(CommandResult result)
+		{
+			_messageQueue?.Add(result, Time.unscaledTime);
+			UpdateVictoryNotice();
 		}
 
 		private void OnWeatherChanged(WeatherState state)
@@ -207,11 +236,9 @@ namespace LastEmber.UI
 			{
 				_showingPause = _pause.IsPaused;
 				Show(_pausePanel, _showingPause);
-				Show(_pauseActions, true);
-				Show(_leaveConfirmation, false);
-				if (_showingPause)
+				if (_navigation.CurrentModal == null)
 				{
-					_resume.schedule.Execute(_resume.Focus);
+					_navigation.SetRoot(_pauseActions, _showingPause ? _resume : null);
 				}
 			}
 			if (_pause.IsPaused)
@@ -223,10 +250,14 @@ namespace LastEmber.UI
 		private void UpdateVitals()
 		{
 			PlayerVitals vitals = _session.Vitals;
-			SetFill(_warmthFill, vitals.Warmth / vitals.MaxWarmth);
-			_warmthFill.EnableInClassList("bar__fill--warm", vitals.IsWarm);
-			_warmthFill.EnableInClassList("bar__fill--cold", !vitals.IsWarm);
-			_warmthLabel.text = _text.Get("hud.warmth", Mathf.CeilToInt(vitals.Warmth), _text.Get(vitals.IsWarm ? "hud.warm" : "hud.cold"));
+			Show(_warmthWidget, _session.WarmthIsRelevant);
+			if (_session.WarmthIsRelevant)
+			{
+				SetFill(_warmthFill, vitals.Warmth / vitals.MaxWarmth);
+				_warmthFill.EnableInClassList("bar__fill--warm", vitals.IsWarm);
+				_warmthFill.EnableInClassList("bar__fill--cold", !vitals.IsWarm);
+				_warmthLabel.text = _text.Get("hud.warmth", Mathf.CeilToInt(vitals.Warmth), _text.Get(vitals.IsWarm ? "hud.warm" : "hud.cold"));
+			}
 			SetFill(_healthFill, vitals.Health / vitals.MaxHealth);
 			_healthLabel.text = _text.Get("hud.health", Mathf.CeilToInt(vitals.Health), vitals.IsFreezing ? _text.Get("hud.freezing") : string.Empty);
 			float pulse = _player.PulseCooldownRemaining;
@@ -238,8 +269,7 @@ namespace LastEmber.UI
 
 		private void UpdateControls()
 		{
-			_controls.text = _text.Get("hud.controls", _player.Input.GetBindingDisplayString("Dodge", 0),
-				_player.Input.GetBindingDisplayString("Pulse", 0));
+			_controls.text = _player.Input.ResolveBindingTokens(_text.Get("hud.controls"));
 		}
 
 		private void UpdateResources()
@@ -248,15 +278,7 @@ namespace LastEmber.UI
 			GameProgress progress = _session.Progress;
 			string seed = progress.SeedAcquired && !progress.SeedConsumed ? $"   <color=#FFD27A>◆ {_text.Item(ItemIds.EmberSeed)}</color>" : string.Empty;
 			_resources.text = _text.Get("hud.stock", inventory.Count(ItemIds.Wood), inventory.Count(ItemIds.Stone), inventory.Count(ItemIds.Resin)) + seed;
-			Show(_bag, _player.InventoryOpen);
-			if (_player.InventoryOpen)
-			{
-				for (int i = 0; i < _bagSlots.Count; i++)
-				{
-					ItemStack slot = inventory.GetSlot(i);
-					_bagSlots[i].text = slot.Id == null ? string.Empty : $"{_text.Item(slot.Id)}\n{slot.Count}";
-				}
-			}
+			_inventoryPanel.SetVisible(_player.InventoryOpen);
 		}
 
 		private string Objective()
@@ -288,23 +310,27 @@ namespace LastEmber.UI
 		private void UpdateWeather()
 		{
 			WorldClock clock = _session.Clock;
-			string weather = clock.Weather switch
-			{
-				WeatherState.Warning => $"<color=#9FD4FF>{_text.Get("hud.warning", Mathf.CeilToInt(clock.WeatherRemaining))}</color>",
-				WeatherState.Storm => $"<color=#CFE8FF>{_text.Get("hud.storm", Mathf.CeilToInt(clock.WeatherRemaining))}</color>",
-				_ => _text.Get("hud.calm")
-			};
+			bool warning = clock.Weather == WeatherState.Warning;
+			bool storm = clock.Weather == WeatherState.Storm;
+			string weather = storm
+				? $"<color=#CFE8FF>{_text.Get("hud.storm", Mathf.CeilToInt(clock.WeatherRemaining))}</color>"
+				: _text.Get("hud.calm");
+			string forecast = warning
+				? $"\n<color=#9FD4FF>{_text.Get("hud.warning", Mathf.CeilToInt(clock.WeatherRemaining))}</color>"
+				: string.Empty;
 			string profile = _session.Profile == ColdProfileId.A_Original ? "A" : "B";
-			_weather.text = $"{_text.Get(clock.IsNight ? "hud.night" : "hud.day")} · {weather}\n<size=14>{_text.Get("hud.profile", profile)}</size>";
+			_weather.text = $"{_text.Get(clock.IsNight ? "hud.night" : "hud.day")} · {weather}{forecast}\n<size=14>{_text.Get("hud.profile", profile)}</size>";
 		}
 
 		private void UpdatePromptAndBuild()
 		{
 			bool building = _build != null && _build.IsActive;
-			string prompt = building ? null : _player.FocusPrompt;
+			bool interactionUiVisible = !building && !_pause.IsPaused && !_player.InventoryOpen;
+			string prompt = interactionUiVisible ? _player.FocusPrompt : null;
 			_prompt.text = prompt ?? string.Empty;
+			Show(_prompt, !string.IsNullOrEmpty(prompt));
 			float progress = _player.PendingProgress;
-			Show(_progress, !building && progress > 0f);
+			Show(_progress, interactionUiVisible && progress > 0f);
 			SetFill(_progressFill, progress);
 
 			if (!building)
@@ -314,24 +340,32 @@ namespace LastEmber.UI
 			}
 			BuildableDefinition selected = _build.Selected;
 			string cost = _text.Stacks(selected.Cost, " + ");
-			string state = _build.LastValid ? $"<color=#8CFF9A>{_text.Get("hud.place")}</color>" : $"<color=#FF8A7A>{_build.LastReason}</color>";
-			_buildLabel.text = _text.Get("hud.build", $"<b>{_text.Building(selected.Id)}</b>", cost, state)
-				+ $"\n<size=15>{_text.Get("hud.build.keys")}</size>";
+			ActionAvailability availability = _build.PlacementAvailability;
+			string state = availability.CanExecute
+				? $"<color=#8CFF9A>{_text.Get("hud.place")}</color>"
+				: $"<color=#FF8A7A>{_text.Get(availability.Reason.Key, availability.Reason.Arguments)}</color>";
+			_buildLabel.text = _player.Input.ResolveBindingTokens(_text.Get("hud.build", $"<b>{_text.Building(selected.Id)}</b>", cost, state)
+				+ $"\n<size=15>{_text.Get("hud.build.keys")}</size>");
 		}
 
 		private void UpdateStory()
 		{
-			if (_pause.IsPaused || _player.InventoryOpen || _session.Clock.Weather != WeatherState.Clear
-				|| !_session.Vitals.IsWarm || (_build != null && _build.IsActive)
-				|| PlayerPrefs.GetInt(StoryPreference, 1) == 0)
+			if (!StoryCaptionsEnabled)
 			{
 				_storyRemaining = 0f;
+				Show(_storyCaption, false);
+				return;
+			}
+			if (_pause.IsPaused || _player.InventoryOpen || _session.Clock.Weather != WeatherState.Clear
+				|| !_session.Vitals.IsWarm || (_build != null && _build.IsActive))
+			{
 				Show(_storyCaption, false);
 				return;
 			}
 			_storyRemaining = Mathf.Max(0f, _storyRemaining - Time.deltaTime);
 			if (_storyRemaining > 0f)
 			{
+				Show(_storyCaption, true);
 				return;
 			}
 			Show(_storyCaption, false);
@@ -350,21 +384,14 @@ namespace LastEmber.UI
 			{
 				_storyCaption.text = _text.Get(key);
 				Show(_storyCaption, true);
-				_storyRemaining = 6f;
+				_storyRemaining = ReadingTime.Seconds(_storyCaption.text);
 				_session.Progress.SeenStoryIds = seen.Append(key).ToArray();
 			}
 		}
 
 		private void UpdateMessages()
 		{
-			for (int i = _messages.Count - 1; i >= 0; i--)
-			{
-				if (_messages[i].until < Time.unscaledTime)
-				{
-					_messages[i].label.RemoveFromHierarchy();
-					_messages.RemoveAt(i);
-				}
-			}
+			_messageQueue?.Update(Time.unscaledTime);
 		}
 
 		private void ToggleProfile()
@@ -374,15 +401,22 @@ namespace LastEmber.UI
 
 		private void ShowLeaveConfirmation(bool visible)
 		{
-			Show(_pauseActions, !visible);
-			Show(_leaveConfirmation, visible);
-			Button focus = visible ? _cancelLeave : _mainMenu;
-			focus.schedule.Execute(focus.Focus);
+			if (visible)
+			{
+				_navigation.PushModal(_leaveConfirmation, _mainMenu, _cancelLeave);
+			}
+			else
+			{
+				_navigation.CloseTop();
+			}
 		}
+
+		private bool HandlePauseBack() => _navigation != null
+			&& (_navigation.CancelPointerCapture() || _navigation.CloseTop());
 
 		private async void RunSaveOperation(bool load, bool resumeAfterLoad = false)
 		{
-			if (_pause.SaveOperationInProgress)
+			if (_pause.SaveOperationInProgress || !_saveOperation.TryBegin(destroyCancellationToken, out var request))
 			{
 				return;
 			}
@@ -394,31 +428,40 @@ namespace LastEmber.UI
 			bool success = false;
 			try
 			{
-				await Awaitable.NextFrameAsync(destroyCancellationToken);
+				await Awaitable.NextFrameAsync(request.Token);
+				if (this == null || !request.IsCurrent)
+				{
+					return;
+				}
+
 				if (load)
 				{
-					await _saves.LoadAsync(destroyCancellationToken);
-					foreach (var message in _messages)
+					await _saves.LoadAsync(request.Token);
+					if (this == null || !request.IsCurrent)
 					{
-						message.label.RemoveFromHierarchy();
+						return;
 					}
-					_messages.Clear();
+					_messageQueue.Clear();
 					_storyRemaining = 0f;
 					Show(_storyCaption, false);
 					_victoryUntil = _session.Progress.HearthActivated ? Time.unscaledTime : 0f;
 				}
 				else
 				{
-					await _saves.SaveAsync(destroyCancellationToken);
+					await _saves.SaveAsync(request.Token);
+					if (this == null || !request.IsCurrent)
+					{
+						return;
+					}
 				}
 				success = true;
 				_saveStatus.text = _text.Get(load ? "save.loaded" : "save.saved");
 			}
-			catch (System.OperationCanceledException) when (this == null) { }
+			catch (System.OperationCanceledException) when (request.Token.IsCancellationRequested) { }
 			catch (System.Exception exception)
 			{
 				await Awaitable.MainThreadAsync();
-				if (this != null)
+				if (this != null && request.IsCurrent)
 				{
 					_saveStatus.text = exception is System.IO.FileNotFoundException
 						? _text.Get("save.missing") : _text.Get(load ? "save.load.failure" : "save.write.failure");
@@ -427,7 +470,7 @@ namespace LastEmber.UI
 			}
 			finally
 			{
-				if (this != null)
+				if (this != null && request.IsCurrent)
 				{
 					_pause.SaveOperationInProgress = false;
 					_pausePanel.SetEnabled(true);
@@ -441,36 +484,63 @@ namespace LastEmber.UI
 						_resume.Focus();
 					}
 				}
+				_saveOperation.Complete(request);
 			}
 		}
 
 		private async void ReturnToMainMenu()
 		{
+			if (_pause.SaveOperationInProgress || !_sceneOperation.TryBegin(destroyCancellationToken, out var request))
+			{
+				return;
+			}
+
 			_pausePanel.SetEnabled(false);
 			try
 			{
+				using System.IDisposable inputBlock = _player.PushInputBlock();
 				await _scenes.ChangeSceneAsync(SceneIds.Menu);
 			}
 			catch (System.Exception exception)
 			{
-				Debug.LogException(exception);
-				_pausePanel.SetEnabled(true);
+				if (this != null && request.IsCurrent)
+				{
+					Debug.LogException(exception);
+					_pausePanel.SetEnabled(true);
+				}
+			}
+			finally
+			{
+				_sceneOperation.Complete(request);
 			}
 		}
 
 		private async void Restart()
 		{
-			_pause.SetPaused(false);
-			_pausePanel.SetEnabled(false);
+			if (_pause.SaveOperationInProgress || !_sceneOperation.TryBegin(destroyCancellationToken, out var request))
+			{
+				return;
+			}
+
 			try
 			{
+				using System.IDisposable inputBlock = _player.PushInputBlock();
+				_pause.SetPaused(false);
+				_pausePanel.SetEnabled(false);
 				// Not tied to this HUD's lifetime: the reload itself destroys it.
 				await _scenes.ReloadActiveSceneAsync();
 			}
 			catch (System.Exception exception)
 			{
-				Debug.LogException(exception);
-				_pausePanel.SetEnabled(true);
+				if (this != null && request.IsCurrent)
+				{
+					Debug.LogException(exception);
+					_pausePanel.SetEnabled(true);
+				}
+			}
+			finally
+			{
+				_sceneOperation.Complete(request);
 			}
 		}
 

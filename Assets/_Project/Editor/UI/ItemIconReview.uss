@@ -1,0 +1,87 @@
+.ui-item-icon-review {
+    width: 100%;
+    min-height: 100%;
+    padding: var(--ui-space-6);
+    background-color: var(--ui-color-surface-base);
+}
+
+.ui-item-icon-review__title {
+    margin-bottom: var(--ui-space-2);
+    color: var(--ui-color-text-primary);
+    font-size: 32px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+}
+
+.ui-item-icon-review__subtitle {
+    margin-bottom: var(--ui-space-4);
+    color: var(--ui-color-text-secondary);
+    font-size: 18px;
+}
+
+.ui-item-icon-review__surface {
+    width: 520px;
+    padding: var(--ui-space-5);
+    background-color: var(--ui-color-surface-panel);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-subtle);
+    border-radius: var(--ui-radius-md);
+}
+
+.ui-item-icon-review__row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 76px;
+    margin-bottom: var(--ui-space-3);
+}
+
+.ui-item-icon-review__sample {
+    width: 64px;
+    height: 64px;
+    margin-right: var(--ui-space-3);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ui-item-icon-review__sample--wood {
+    background-image: url("../../UI/Icons/Items/wood.png");
+}
+
+.ui-item-icon-review__sample--stone {
+    background-image: url("../../UI/Icons/Items/stone.png");
+}
+
+.ui-item-icon-review__id {
+    width: 120px;
+    color: var(--ui-color-text-primary);
+    font-size: 22px;
+}
+
+.ui-item-icon-review__slot {
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    margin-right: var(--ui-space-2);
+    background-color: var(--ui-color-surface-raised);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-subtle);
+    border-radius: var(--ui-radius-sm);
+}
+
+.ui-item-icon-review__image {
+    width: 40px;
+    height: 40px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ui-item-icon-review__image--wood {
+    background-image: url("../../UI/Icons/Items/wood.png");
+}
+
+.ui-item-icon-review__image--stone {
+    background-image: url("../../UI/Icons/Items/stone.png");
+}
+
+.ui-item-icon-review__size {
+    color: var(--ui-color-text-secondary);
+    font-size: 18px;
+}

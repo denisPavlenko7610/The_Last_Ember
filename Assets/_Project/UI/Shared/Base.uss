@@ -1,0 +1,13 @@
+.ui-root {
+    color: var(--ui-color-text-primary);
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Body.asset");
+}
+
+.ui-text-secondary {
+    color: var(--ui-color-text-secondary);
+}
+
+.ui-text-disabled {
+    color: var(--ui-color-text-disabled);
+}

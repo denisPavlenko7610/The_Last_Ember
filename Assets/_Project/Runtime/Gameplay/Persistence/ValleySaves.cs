@@ -6,7 +6,7 @@ using System.Threading;
 using LastEmber.Core;
 using RD.Save;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 using Object = UnityEngine.Object;
 
 namespace LastEmber.Gameplay
@@ -259,9 +259,7 @@ namespace LastEmber.Gameplay
 				&& InRange(player.PulseRemaining, tuning.ImpulseDurationSeconds) && InRange(player.PulseCooldown, tuning.ImpulseCooldownSeconds)
 				&& (player.PulseRemaining == 0f || InWorld(new Vector3(player.PulseCenter.x, 0f, player.PulseCenter.y))),
 				"Invalid player state.");
-			Require(player.Slots != null && player.Slots.Length == _session.Inventory.SlotCount
-				&& player.Slots.All(slot => slot.Count == 0 ? string.IsNullOrEmpty(slot.Id)
-					: ValidStack(slot) && slot.Count <= _session.Inventory.MaxStack), "Invalid inventory.");
+			Require(_session.Inventory.CanRestoreSlots(player.Slots), "Invalid inventory.");
 
 			Require(progress != null && InWorld(progress.Checkpoint) && progress.SourcesBuilt >= 0
 				&& progress.SeedConsumed == progress.HearthActivated && (!progress.SeedConsumed || progress.SeedAcquired),

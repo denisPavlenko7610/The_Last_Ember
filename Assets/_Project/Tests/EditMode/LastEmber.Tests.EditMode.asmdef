@@ -4,6 +4,7 @@
   "references": [
     "LastEmber.Core",
     "LastEmber.Gameplay",
+    "LastEmber.UI",
     "LastEmber.Editor",
     "Unity.InputSystem",
     "UnityEngine.TestRunner",

@@ -10,7 +10,6 @@
     "Unity.InputSystem.TestFramework",
     "RD.MapCamera",
     "RD.TopDown.Starter",
-    "VContainer",
     "UnityEngine.TestRunner"
   ],
   "includePlatforms": [],

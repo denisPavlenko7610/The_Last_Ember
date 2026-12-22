@@ -9,14 +9,14 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using VContainer.Unity;
+using RD.DependencyInjection;
 using static LastEmber.Editor.Generation.BuilderUtility;
 
 namespace LastEmber.Editor.Bootstrap
 {
 	/// <summary>
 	/// Authors the application entry: the scene catalog, the ApplicationScope prefab, the Boot scene (first in the build)
-	/// and the parent link of every scene scope. Re-running it keeps GUIDs and only updates what changed.
+	/// and verifies that every gameplay scene has one scene scope. Re-running it keeps GUIDs and only updates what changed.
 	/// </summary>
 	public static class BootSceneBuilder
 	{
@@ -47,7 +47,7 @@ namespace LastEmber.Editor.Bootstrap
 			BuildBootScene(prefab);
 			foreach ((string id, string path) in Scenes.Where(scene => scene.id != SceneIds.Boot))
 			{
-				LinkSceneScope(path);
+				ValidateSceneScope(path);
 			}
 			EditorBuildSettings.scenes = Scenes.Select(scene => new EditorBuildSettingsScene(scene.path, true))
 				.Concat(EditorBuildSettings.scenes.Where(entry => Scenes.All(scene => scene.path != entry.path)))
@@ -58,14 +58,7 @@ namespace LastEmber.Editor.Bootstrap
 			{
 				EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
 			}
-			Debug.Log($"[Boot] Built {BootScenePath}, {CatalogPath} and {ScopePrefabPath}; linked {Scenes.Length - 1} scene scopes.");
-		}
-
-		/// <summary>Points a scene scope at the application scope, so it waits for Boot and inherits its services.</summary>
-		public static void ParentToApplication(LifetimeScope scope)
-		{
-			scope.parentReference = ParentReference.Create<ApplicationLifetimeScope>();
-			EditorUtility.SetDirty(scope);
+			Debug.Log($"[Boot] Built {BootScenePath}, {CatalogPath} and {ScopePrefabPath}; validated {Scenes.Length - 1} scene scopes.");
 		}
 
 		private static SceneCatalog BuildCatalog()
@@ -129,7 +122,7 @@ namespace LastEmber.Editor.Bootstrap
 			EditorSceneManager.SaveScene(scene, BootScenePath);
 		}
 
-		private static void LinkSceneScope(string path)
+		private static void ValidateSceneScope(string path)
 		{
 			Scene scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
 			List<LifetimeScope> scopes = scene.GetRootGameObjects()
@@ -138,13 +131,6 @@ namespace LastEmber.Editor.Bootstrap
 			{
 				throw new InvalidOperationException($"{path} must hold exactly one scene scope; found {scopes.Count}.");
 			}
-			if (scopes[0].parentReference.TypeName == typeof(ApplicationLifetimeScope).FullName)
-			{
-				return;
-			}
-			ParentToApplication(scopes[0]);
-			EditorSceneManager.MarkSceneDirty(scene);
-			EditorSceneManager.SaveScene(scene);
 		}
 	}
 }

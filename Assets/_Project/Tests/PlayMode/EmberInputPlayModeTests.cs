@@ -62,6 +62,44 @@ namespace LastEmber.Tests.PlayMode
 			}
 		}
 
+		[TestCase(true)]
+		[TestCase(false)]
+		public void BlockingContextClearsPressesAndRestoresUnderlyingMaps(bool gameplayEnabled)
+		{
+			PlayerPrefs.DeleteKey(TestBindingsKey);
+			InputActionAsset sourceAsset = EmberInput.CreateDefaultActionAsset();
+			try
+			{
+				Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+				using var input = new EmberInput(sourceAsset, bindingsKey: TestBindingsKey);
+				input.SetGameplayEnabled(gameplayEnabled);
+
+				Press(keyboard.escapeKey);
+				Assert.IsTrue(input.Consume(input.Pause));
+				Release(keyboard.escapeKey);
+				Press(keyboard.escapeKey);
+
+				using (input.PushBlockingContext())
+				{
+					Assert.IsFalse(input.GameplayMap.enabled);
+					Assert.IsFalse(input.UIMap.enabled);
+					Assert.IsFalse(input.Consume(input.Pause));
+					Release(keyboard.escapeKey);
+				}
+
+				Assert.AreEqual(gameplayEnabled, input.GameplayMap.enabled);
+				Assert.IsTrue(input.UIMap.enabled);
+				Assert.IsFalse(input.Consume(input.Pause));
+				Press(keyboard.escapeKey);
+				Assert.IsTrue(input.Consume(input.Pause));
+			}
+			finally
+			{
+				UnityEngine.Object.Destroy(sourceAsset);
+				PlayerPrefs.DeleteKey(TestBindingsKey);
+			}
+		}
+
 		[UnityTest]
 		public IEnumerator InteractiveRebindPersistsToTheNextInputInstance()
 		{

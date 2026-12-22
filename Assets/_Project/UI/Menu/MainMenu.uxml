@@ -1,7 +1,10 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <Style src="/Assets/TemplateSources/Modules/Presentation/Menus/Runtime/UI/Menus.uss"/>
+    <Style src="../Shared/DesignTokens.uss" />
+    <Style src="../Shared/Base.uss" />
+    <Style src="../Shared/Components.uss" />
+    <Style src="/Assets/UnityTemplates/Modules/Presentation/Menus/Runtime/UI/Menus.uss"/>
     <Style src="MainMenu.uss"/>
-    <ui:VisualElement class="ember-ui">
+    <ui:VisualElement class="ui-root ember-ui">
         <ui:VisualElement name="menu" class="rd-screen rd-profile--desktop ember-home">
             <ui:VisualElement class="rd-screen__content">
                 <ui:VisualElement class="ember-rule" picking-mode="Ignore"/>
@@ -18,7 +21,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="settings" class="rd-screen rd-profile--desktop ember-settings" style="display: none;">
-            <ui:VisualElement class="rd-screen__content">
+            <ui:VisualElement class="rd-screen__content ui-panel ui-panel--overlay">
                 <ui:Label name="settings-title" text="Settings" class="rd-screen__title"/>
                 <ui:ScrollView class="rd-settings__rows">
                     <ui:DropdownField name="locale" label="Language" class="settings-field"/>
@@ -28,6 +31,13 @@
                     <ui:DropdownField name="graphics.resolution" label="Resolution" class="settings-field"/>
                     <ui:Toggle name="graphics.vsync" label="VSync" class="settings-field"/>
                     <ui:DropdownField name="graphics.frame-rate" label="Frame rate limit" class="settings-field"/>
+                    <ui:Label name="accessibility-title" text="Accessibility" class="settings-section"/>
+                    <ui:Toggle name="reduced-motion" label="Reduce motion" class="settings-field"/>
+                    <ui:VisualElement class="volume-row">
+                        <ui:Slider name="ui-scale" label="UI scale" low-value="0.8" high-value="1.5"
+                                   class="settings-field"/>
+                        <ui:Label name="ui-scale-value" class="volume-value"/>
+                    </ui:VisualElement>
                     <ui:Label name="audio-title" text="Audio" class="settings-section"/>
                     <ui:VisualElement class="volume-row">
                         <ui:Slider name="audio.master-volume" label="Master volume" low-value="0" high-value="1"

@@ -9,7 +9,7 @@
     "RD.Foundation",
     "RD.Menus",
     "Unity.InputSystem",
-    "VContainer",
+    "RD.DependencyInjection",
     "RD.SceneFlow"
   ],
   "autoReferenced": true

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ff96410352fac7449fe6d5b90a3d62f, type: 3}
+  m_Name: UiLabCatalog
+  m_EditorClassIdentifier: LastEmber.Editor::LastEmber.Editor.UiLabCatalog
+  _windowLayout: {fileID: 9197481963319205126, guid: 37360b0eec03e2e48883274af1bbd4ce, type: 3}
+  _realScreens:
+  - _label: Main Menu
+    _visualTree: {fileID: 9197481963319205126, guid: c3fc0517ee0c2ce47b1a5e666fa3b2eb, type: 3}
+  - _label: Valley HUD
+    _visualTree: {fileID: 9197481963319205126, guid: 200bafdebf5c6b2469225abd4efdf446, type: 3}
+  - _label: Forgotten Roads HUD
+    _visualTree: {fileID: 9197481963319205126, guid: bf5d3075264c3994fa1031e595336515, type: 3}
+  _mockSnapshots: {fileID: 9197481963319205126, guid: 7944f901dc72ca549871afec4f5fb2dc, type: 3}

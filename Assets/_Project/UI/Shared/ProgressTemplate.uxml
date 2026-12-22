@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <ui:VisualElement name="progress" class="ui-root ui-progress">
+        <ui:Label name="progress-label" class="ui-progress__label" />
+        <ui:VisualElement name="progress-track" class="ui-progress__track" picking-mode="Ignore">
+            <ui:VisualElement name="progress-fill" class="ui-progress__fill" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,6 +1,6 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -72,6 +72,31 @@ namespace LastEmber.Gameplay
 		public bool IsFueled => _kind is HeatEmitterKind.Campfire or HeatEmitterKind.Lantern;
 		public FuelTank Tank => _tank;
 		public float InteractSeconds => 0f;
+		public ActionAvailability Availability
+		{
+			get
+			{
+				if (!IsFueled || _tank == null)
+				{
+					return ActionAvailability.Available;
+				}
+				float fuel = FuelPerWood;
+				if (!_tank.CanAdd(fuel))
+				{
+					return ActionAvailability.Unavailable(new LocalizedFeedback("interaction.fuel.full", SourceName,
+						Mathf.CeilToInt(_tank.Seconds)));
+				}
+				if (_session.Inventory.Count(ItemIds.Wood) < 1)
+				{
+					return ActionAvailability.Unavailable(new LocalizedFeedback("interaction.wood.need"));
+				}
+				float warmthCost = IgnitionCost;
+				return warmthCost > 0f && !CanIgnite(warmthCost)
+					? ActionAvailability.Unavailable(new LocalizedFeedback("interaction.ignite.cold", SourceName,
+						RequiredWarmth(warmthCost)))
+					: ActionAvailability.Available;
+			}
+		}
 
 		[Inject]
 		public void Construct(GameSession session, EmberText text)
@@ -179,15 +204,11 @@ namespace LastEmber.Gameplay
 			float warmthCost = IgnitionCost;
 			if (warmthCost > 0f)
 			{
-				prompt = CanIgnite(warmthCost)
-					? _text.Get("interaction.ignite", name, warmthCost)
-					: _text.Get("interaction.ignite.cold", name, RequiredWarmth(warmthCost));
+				prompt = _text.Get("interaction.ignite", name, warmthCost);
 				return true;
 			}
 			string state = _tank.HasFuel ? _text.Get("interaction.fuel.time", Mathf.CeilToInt(_tank.Seconds)) : _text.Get("interaction.fuel.unlit");
-			prompt = _tank.CanAdd(fuelPerWood)
-				? _text.Get("interaction.fuel", name, fuelPerWood, state)
-				: _text.Get("interaction.fuel.full", name, Mathf.CeilToInt(_tank.Seconds));
+			prompt = _text.Get("interaction.fuel", name, fuelPerWood, state);
 			return true;
 		}
 
@@ -203,28 +224,23 @@ namespace LastEmber.Gameplay
 
 		private bool CanIgnite(float cost) => !_session.Vitals.IsDead && _session.Vitals.Warmth >= RequiredWarmth(cost);
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			if (!IsFueled || _tank == null)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
 			float fuel = FuelPerWood;
-			if (!_tank.CanAdd(fuel))
+			ActionAvailability availability = Availability;
+			if (!availability.CanExecute)
 			{
-				_session.Notify(_text.Get("interaction.fuel.full", SourceName, Mathf.CeilToInt(_tank.Seconds)));
-				return;
-			}
-			if (_session.Inventory.Count(ItemIds.Wood) < 1)
-			{
-				_session.Notify(_text.Get("interaction.wood.need"));
-				return;
+				return CommandResult.Denied(availability.Reason);
 			}
 			float warmthCost = IgnitionCost;
 			if (warmthCost > 0f && (!CanIgnite(warmthCost) || !_session.Vitals.TrySpendWarmth(warmthCost)))
 			{
-				_session.Notify(_text.Get("interaction.ignite.cold", SourceName, RequiredWarmth(warmthCost)));
-				return;
+				return CommandResult.Denied(new LocalizedFeedback("interaction.ignite.cold", SourceName,
+					RequiredWarmth(warmthCost)));
 			}
 			if (!_tank.HasFuel)
 			{
@@ -234,6 +250,7 @@ namespace LastEmber.Gameplay
 			_hasBeenLit = true;
 			_session.Inventory.TryRemove(ItemIds.Wood, 1);
 			Refresh();
+			return CommandResult.Succeeded(default, new ItemDelta(ItemIds.Wood, -1));
 		}
 	}
 }

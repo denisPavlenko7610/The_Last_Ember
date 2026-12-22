@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <ui:VisualElement name="modal" class="ui-root ui-modal">
+        <ui:VisualElement name="modal-backdrop" class="ui-modal__backdrop" />
+        <ui:VisualElement name="modal-surface" class="ui-modal__surface">
+            <ui:VisualElement class="ui-modal__header">
+                <ui:Label name="modal-title" class="ui-modal__title" />
+                <ui:Button name="modal-close" class="ui-button ui-button--quiet ui-modal__close" />
+            </ui:VisualElement>
+            <ui:ScrollView name="modal-body" class="ui-modal__body">
+                <ui:Label name="modal-message" class="ui-modal__message" />
+            </ui:ScrollView>
+            <ui:VisualElement name="modal-actions" class="ui-modal__actions">
+                <ui:Button name="modal-cancel" class="ui-button ui-button--quiet" />
+                <ui:Button name="modal-confirm" class="ui-button ui-button--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <ui:VisualElement name="item-detail" class="ui-root ui-item-detail ui-item-detail--empty">
+        <ui:Label name="item-detail-empty" class="ui-item-detail__empty" />
+        <ui:VisualElement name="item-detail-content" class="ui-item-detail__content">
+            <ui:VisualElement name="item-detail-icon" class="ui-item-detail__icon" picking-mode="Ignore" />
+            <ui:VisualElement name="item-detail-properties" class="ui-item-detail__properties">
+                <ui:Label name="item-detail-name" class="ui-item-detail__name" />
+                <ui:Label name="item-detail-description" class="ui-item-detail__description" />
+                <ui:Label name="item-detail-quantity" class="ui-item-detail__quantity" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

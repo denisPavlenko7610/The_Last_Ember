@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -21,6 +21,9 @@ namespace LastEmber.Gameplay
 		}
 
 		public PlayerAction Action => PlayerAction.Pickup;
+		public ActionAvailability Availability => _session.Progress.SeedAcquired
+			? ActionAvailability.Unavailable(new LocalizedFeedback("ui.error.already_taken"))
+			: ActionAvailability.Available;
 
 		public bool TryGetPrompt(out string prompt)
 		{
@@ -28,15 +31,15 @@ namespace LastEmber.Gameplay
 			return !_session.Progress.SeedAcquired;
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			if (_session.Progress.SeedAcquired)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
 			_session.Progress.SeedAcquired = true;
-			_session.Notify(_text.Get("interaction.seed.taken"));
 			gameObject.SetActive(false);
+			return CommandResult.Succeeded(new LocalizedFeedback("interaction.seed.taken"));
 		}
 	}
 }

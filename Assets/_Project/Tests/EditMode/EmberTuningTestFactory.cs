@@ -17,6 +17,15 @@ namespace LastEmber.Tests.EditMode
 			tuning.Forms = Create<FormTuning>();
 			tuning.Sanctuary = Create<SanctuaryTuning>();
 			tuning.Inventory = Create<InventoryTuning>();
+			tuning.Inventory.ItemCatalog = Create<ItemCatalog>();
+			tuning.Inventory.ItemCatalog.Items = new[]
+			{
+				CreateItem(ItemIds.Wood, 20),
+				CreateItem(ItemIds.Stone, 20),
+				CreateItem(ItemIds.Resin, 20),
+				CreateItem(ItemIds.EmberSeed, 20),
+				CreateItem(ItemIds.BridgePart, 1)
+			};
 			return tuning;
 		}
 
@@ -34,10 +43,24 @@ namespace LastEmber.Tests.EditMode
 			Object.DestroyImmediate(tuning.Enemy);
 			Object.DestroyImmediate(tuning.Forms);
 			Object.DestroyImmediate(tuning.Sanctuary);
+			foreach (ItemDefinition item in tuning.Inventory.ItemCatalog.Items)
+			{
+				Object.DestroyImmediate(item);
+			}
+			Object.DestroyImmediate(tuning.Inventory.ItemCatalog);
 			Object.DestroyImmediate(tuning.Inventory);
 			Object.DestroyImmediate(tuning);
 		}
 
 		private static T Create<T>() where T : ScriptableObject => ScriptableObject.CreateInstance<T>();
+
+		private static ItemDefinition CreateItem(string id, int maxStack)
+		{
+			ItemDefinition item = Create<ItemDefinition>();
+			item.Id = id;
+			item.NameKey = $"item.{id}";
+			item.MaxStack = maxStack;
+			return item;
+		}
 	}
 }

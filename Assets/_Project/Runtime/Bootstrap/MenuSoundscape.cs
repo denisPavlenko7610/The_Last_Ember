@@ -1,12 +1,12 @@
 using RD.Audio;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Bootstrap
 {
 	/// <summary>
 	/// Main menu sound: quiet ambience loops and a playlist of menu-only themes separated by ambience gaps
-	/// (UX_AND_AUDIO §6.4). Fades everything out before the valley loads.
+	/// (UX_AND_AUDIO §6.4). Fades everything out as the next scene loads.
 	/// </summary>
 	public sealed class MenuSoundscape : MonoBehaviour
 	{
@@ -25,13 +25,7 @@ namespace LastEmber.Bootstrap
 
 		private void Start()
 		{
-			foreach (AudioCue cue in _ambience)
-			{
-				if (cue != null)
-				{
-					_audio.Play(cue);
-				}
-			}
+			PlayAmbience();
 			_nextTrackAt = Time.unscaledTime + _firstTrackDelaySeconds;
 		}
 
@@ -59,15 +53,30 @@ namespace LastEmber.Bootstrap
 			}
 		}
 
-		/// <summary>Stops the playlist and fades every menu voice out; completes when the fade has finished.</summary>
-		public async Awaitable FadeOutAsync(float seconds)
+		/// <summary>Starts fading every menu voice without delaying the scene transition.</summary>
+		public void FadeOut(float seconds)
 		{
 			enabled = false;
 			_audio.StopAll(seconds);
-			float end = Time.unscaledTime + seconds;
-			while (Time.unscaledTime < end)
+		}
+
+		public void Resume()
+		{
+			_audio.StopAll();
+			_track = default;
+			PlayAmbience();
+			_nextTrackAt = Time.unscaledTime + _firstTrackDelaySeconds;
+			enabled = true;
+		}
+
+		private void PlayAmbience()
+		{
+			foreach (AudioCue cue in _ambience)
 			{
-				await Awaitable.NextFrameAsync();
+				if (cue != null)
+				{
+					_audio.Play(cue);
+				}
 			}
 		}
 	}

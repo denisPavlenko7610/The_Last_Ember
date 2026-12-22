@@ -2,7 +2,7 @@ using LastEmber.Core;
 using LastEmber.Gameplay;
 using RD.Audio;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.UI
 {

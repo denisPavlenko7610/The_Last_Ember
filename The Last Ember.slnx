@@ -11,12 +11,17 @@
     <BuildType Name="StandaloneWindows64+Tests" />
   </Configurations>
   <Folder Name="/Packages/" />
+  <Project Path="Assets/RD/DependencyInjection/Editor/RD.DependencyInjection.Editor.gen.csproj" />
+  <Project Path="Assets/RD/DependencyInjection/Runtime/RD.DependencyInjection.gen.csproj" />
+  <Project Path="Assets/RD/Tween/Foundation/RD.Tween.Internal.gen.csproj" />
+  <Project Path="Assets/RD/Tween/Runtime/RD.Tween.gen.csproj" />
+  <Project Path="Assets/RD/Tween/UGUI/RD.Tween.UGUI.gen.csproj" />
   <Project Path="Assets/UnityTemplates/EditorTools/Editor/RD.EditorTools.Editor.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Foundation/Runtime/Pause/RD.Pause.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Foundation/Runtime/RD.Foundation.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Foundation/Runtime/Spatial/RD.Foundation.Spatial.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Foundation/Runtime/Timers/RD.Timers.gen.csproj" />
-  <Project Path="Assets/UnityTemplates/Kits/TopDown/Starter/Runtime/RD.TopDown.Starter.gen.csproj" />
+  <Project Path="Assets/UnityTemplates/Kits/TopDown/Runtime/RD.TopDown.Starter.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Modules/Core/Audio/Runtime/RD.Audio.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Modules/Core/Input/Runtime/RD.Input.gen.csproj" />
   <Project Path="Assets/UnityTemplates/Modules/Core/Save/Runtime/RD.Save.gen.csproj" />

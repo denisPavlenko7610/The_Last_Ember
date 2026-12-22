@@ -1,0 +1,89 @@
+.inventory-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(5, 9, 14, 0.58);
+}
+
+.inventory-panel__card {
+    width: 88%;
+    max-width: 860px;
+    max-height: 84%;
+    padding: var(--ui-space-5);
+    flex-direction: column;
+    border-top-width: var(--ui-border-width-strong);
+    border-top-color: var(--ui-color-accent-ember);
+}
+
+.inventory-panel__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--ui-space-3);
+}
+
+.inventory-panel__title {
+    color: var(--ui-color-text-primary);
+    font-size: 32px;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+}
+
+.inventory-panel__capacity {
+    color: var(--ui-color-text-secondary);
+    font-size: 17px;
+}
+
+.inventory-panel__state {
+    margin-bottom: var(--ui-space-2);
+    color: var(--ui-color-text-secondary);
+    font-size: 17px;
+}
+
+.inventory-panel__state--full {
+    color: var(--ui-color-accent-ember);
+}
+
+.inventory-panel__scroll {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.inventory-panel__grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+.inventory-grid__slot {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    margin: var(--ui-space-1);
+}
+
+.inventory-grid__slot .ui-item-slot {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    min-height: 76px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ui-space-1);
+}
+
+.inventory-grid__slot .ui-item-slot__icon {
+    display: none;
+}
+
+.inventory-grid__slot .ui-item-slot__name {
+    max-width: 100%;
+    color: var(--ui-color-text-primary);
+    font-size: 13px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}

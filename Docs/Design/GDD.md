@@ -1434,6 +1434,139 @@ random events disabled.
   Inventory UI is active; clear buffered presses when the context changes so UI input cannot become an attack,
   interaction or build action. On entry, cancel transient build previews and pending interactions and reset movement;
   re-enable gameplay input when the UI context closes. Inventory input gating does not pause world simulation.
+- 2026-12-11, UI/UX / UI-013. Approve the §1.1–1.2 direction as the initial P0 baseline: semantic surface/text/status
+  and ember/spirit accents, the 1920×1080 reference, spacing scale and compact safe margins, Alegreya Sans for body text
+  and Cormorant SC for display. Treat the listed HEX values and sizes as implementation targets to validate, not as a
+  claim of measured accessibility conformance; UI-015 will introduce shared tokens and UI-046 will measure contrast.
+  Preserve the current authored HUD and scene references.
+- 2026-12-11, UI/UX / UI-014. Use the linked `RD.Menus.MenuAssets` catalog for reusable menu/settings templates, while
+  keeping game-owned layouts and presenters in the current `Assets/_Project/UI` and `LastEmber.UI` structure. Preserve
+  authored HUDs, scenes and GUID references; do not add a project-wide asset registry before shared UI assets have
+  stable IDs and real consumers. Reference linked template styles through the active `Assets/UnityTemplates` junction.
+- 2026-12-11, UI/UX / UI-015. Centralize the approved §1.1–1.2 semantic colors and spacing scale in game-owned USS
+  tokens; keep root typography/utilities in `Base.uss` and reusable panel variants in `Components.uss`. Link these
+  shared styles from authored UI documents, map the existing `RD.Menus` color roles at the MainMenu boundary, and use
+  shared raised/base surfaces for hover/pressed states. Keep screen-specific geometry and font roles local. Treat the
+  palette and scale as targets, not measured accessibility conformance; retain contrast measurement in UI-046.
+- 2026-12-11, UI/UX / UI-017. Apply one user scale factor (0.8–1.5, default 1.0) directly to the shared
+  `PanelSettings.scale`; keep `ScaleWithScreenSize` and the 1920×1080 reference resolution for 720p–4K. Display the
+  actual percentage beside the slider and retain factor values in the existing settings key for compatibility.
+- 2026-12-11, UI/UX / UI-018. Use game-owned UXML templates with `DesignTokens.uss`, `Base.uss` and `Components.uss`
+  for reusable buttons, tabs, lists, modals, status, progress and tooltips; keep `RD.Menus` as the source for
+  main-menu/settings templates. Specify hover/focus/pressed/disabled button states, selected-control classes, status
+  markers plus text, and keep the modal/tooltip hidden until its owner opens it. Runtime binds content/actions and
+  toggles states; do not build UI hierarchies in code. Keep modal focus behavior and reduced-motion/transition policy
+  in UI-026/UI-027.
+- 2026-12-11, UI/UX / UI-019. Reuse one presentation-only item-slot template for bag, hotbar and chest, with a separate
+  item-detail template. Screen owners bind these views from the actual inventory and item definition; do not duplicate
+  item IDs, counts or inventory state in UI models. Keep empty, stacked and selected states in authored USS and supply
+  localized labels and icons from the owning screen.
+- 2026-12-11, UI/UX / UI-020. Use one original monochrome line-glyph set for action, form and weather symbols; keep
+  meaning in silhouette plus the owning screen's localized label, never color alone. Size actions at 40–48 px and HUD
+  forms/weather at 24–32 px; keep inventory item art as real-model renders under UI-021. The set is project-authored SVG,
+  so it adds no third-party license; retain Kenney Game Icons as an available CC0 source for generic UI only.
+- 2026-12-11, UI/UX / UI-021. Generate inventory icons from referenced real models through an editor-only catalog keyed by
+  validated stable item IDs. Use one orthographic camera, shared key/fill/ambient lighting and transparent 15% margins;
+  persist 256×256 RGBA textures as Unity assets and bind them from authored UI/item definitions, never by runtime path.
+- 2026-12-11, UI/UX / UI-027. Keep button-state transitions short (120 ms ease-out, limited to surface/text colors); when
+  the persisted reduced-motion setting is enabled, set this shared UI transition duration to 0 ms on `ui-root`. Apply
+  this preference only to authored UI presentation, never simulation, form or gameplay animation. Use the existing CC0
+  Kenney Interface Sounds click cue through `RD.Audio`; start scene loading alongside the menu fade instead of awaiting
+  the fade first.
+- 2026-12-12, UI/UX / UI-028. Keep UI Lab as an Editor-only window and catalog under `Assets/_Project/Editor`. Its Real
+  UXML tab instantiates the existing MainMenu, GameHud and RoadsHud assets with their authored USS dependencies; its
+  Mock Snapshots tab uses a separate static UXML gallery and must be clearly labelled as non-gameplay evidence. Keep the
+  Lab out of Player scenes and builds, and do not present mock data as live model bindings.
+- 2026-12-12, UI/UX / UI-029. Keep Gameplay+UI as the base context and switch synchronously to UI-only for pause or
+  inventory. Build remains an owner-level action mode (`BuildController` owns placement input); modal Back is routed by
+  `UiScreenStack` before unpausing. Save/load operations and in-game scene transitions push a disposable empty context
+  over the existing `InputMapContexts` stack. Clear buffered presses and transient gameplay state at context entry;
+  disposing the scope restores the prior base context. Reuse the already linked `Modules/Core/Input` source.
+- 2026-12-13, UI/UX / UI-033–UI-039. Roads HUD follows the Bible §3.1 anchors: vitals (form glyph + name + health bar
+  with numeric value) top-left, a day dial (`DayPhaseDial`, upper half day, lower half night, marker from
+  `WorldClock.DayPhase`) with day number and phase top-centre, the grace band (glyph + text + `FormDirector` remaining
+  bar) and shelter chip (hearth glyph + fuel bar from `Sanctuary.Hearth`) directly beneath it, one objective top-right,
+  toasts above carried resources bottom-left, ability rings (`RadialCooldown`, real binding keycap, model cooldown,
+  visibility from `FormRules.Allows`) bottom-right. The control strip stays as a quiet one-line reminder until
+  contextual help (UI-045) replaces it; the compact class hides it when the logical panel is narrower than 1500 px.
+  Day and night keep the same geometry; only the `--hud-accent` token changes.
+- 2026-12-13, Level design / LD-010, LD-011, LD-015. Dress Roads P0 only under `World/Dressing` (RoadVerge, StreamBank,
+  Meadow, Clearing, Flowers, Mushrooms, Bushes, Landmarks) with collider-free KayKit Forest/Nature Crops props, seed
+  `20261213`. Keep clear the road, cabin door approach, campfire, bridge mouth, Q01 slab/trace/mechanism/ghost route,
+  resources and the spawn. Landmarks carry small box colliders only: roadside cargo at the start (pallet, barrel, crate,
+  lantern) instead of the Bible cart, because the only cart model (`Ultimate Modular Ruins/Cart.fbx`) imports with
+  zero bounds and is culled; a signpost at the turn to the house; two lantern posts framing the bridge mouth. The
+  `RoadsSliceBuilder` does not reproduce this layer; rebuilding the slice drops it.
+
+- 2026-12-14, UI/UX / UI-030. Route Back from the most transient state outward. During active play, cancel the build
+  preview first, then close Inventory, and only otherwise toggle pause. While paused, release pointer capture before
+  closing a modal/screen; unpause only when the stack has nothing left to close. Clear buffered gameplay presses and
+  return from the input frame after handling Back, so the same press cannot trigger an action. HUDs route paused Back
+  through `PauseService.BackHandler`; authored menu UI consumes it through `UiScreenStack`.
+- 2026-12-14, UI/UX / UI-031. Only explicit Pause through `PauseService` freezes world time. Inventory, map and station
+  screens are live overlays: world clock, needs, weather, enemies and station timers continue while they are open,
+  including during danger. Opening these screens never creates a safe window or auto-pauses; no danger-based exception
+  is introduced. Resume restores normal scaled time.
+- 2026-12-14, UI/UX / UI-032. Localized prompts and control hints use stable action tokens rather than literal key names.
+  Resolve each token at presentation time from the owning `EmberInput` action asset using Input System display strings,
+  so rebind overrides remain reflected in contextual prompts, HUD help and build hints. Keep the token adapter game-owned;
+  linked `Modules/Core/Input` supplies binding/rebind services but no localized prompt adapter.
+- 2026-12-14, UI/UX / UI-034. Keep health visible in gameplay HUDs; show warmth only when the active cold profile drains
+  warmth or a configured gameplay action consumes it. Do not author placeholder widgets for needs without gameplay models
+  (food, energy, wetness or stamina); hide the authored warmth widget when no warmth mechanic applies.
+- 2026-12-14, UI/UX / UI-038. Show current weather in gameplay HUDs and show a forecast only when `WorldClock.Weather`
+  enters `Warning`; during the warning, preserve the current clear state alongside the localized countdown. Show an active
+  storm only from `Storm`, never infer forecasts from a future schedule or hidden RNG. Roads Demo weather remains governed
+  by its authored tuning and must not expose Full-only weather.
+- 2026-12-14, UI/UX / UI-042. Keep critical danger warnings, quest/loot/result toasts and story captions in separate HUD
+  channels. A critical warning suppresses story reading without pausing world time or input; preserve the remaining
+  reading time and resume the line when the warning clears. Toasts do not replace story state.
+- 2026-12-14, UI/UX / UI-043. Group successful item receipts by stable item ID during the existing toast lifetime and
+  display quantities only from positive `ItemDelta`s on succeeded commands. Negative deltas are costs, never loot;
+  refresh an identical active denial (same localized key and arguments) instead of flooding the HUD. Preserve an earlier
+  authored cache receipt and fold its reported delta into the active group without duplicating it.
+- 2026-12-14, UI/UX / UI-046. `RoadsHud` writes to UI Toolkit only when the shown value changes: integers it displays
+  (HP, warmth, counts, fuel and weather seconds, day, phase, form, cooldown tenths) and the last shown strings
+  (objective, prompt, story key) are cached; bar widths move in 0.1 % steps; `display` is set only on a change. Locale
+  and bindings can only change in a paused screen, so every cached text is re-read when the pause state flips and after
+  a load, instead of adding locale/binding events. Cooldown numbers update at 0.1 s steps (≤10 Hz); the grace band
+  and its fill are never throttled. The bag re-reads its slots on `Inventory.Changed` or when it opens.
+- 2026-12-14, UI/UX / UI-045. Contextual field notes on the Roads HUD follow UI Bible §S15 order: movement →
+  interaction → hearth → dusk → trace → dawn → repair. Each note applies only at its place and moment, read from the
+  models (focus prompt, `Sanctuary.PlayerInside`/`EverLit`, `WorldClock` dusk/night, form, Q01 stage), not from the
+  Valley-only `FirstResin`/`HearthActivated` flags, which Roads saves do not keep. One note is shown at a time, above
+  the context prompt without moving it; its reading clock (`ReadingTime`) runs only while gameplay is on screen, and the
+  note is recorded as a one-time flag (`tutorial.*` in `SeenStoryIds`, saved with the world) only when the clock ends.
+  A note whose place no longer applies leaves unrecorded and returns later. Notes are functional help: the story-caption
+  setting does not hide them. Pause → Help opens a screen of the pause stack listing only notes already read, in topic
+  order; it reads the flags and never marks, clears or advances anything. Valley (`GameHud`) is not wired.
+- 2026-12-14, UI/UX / UI-047. Death is a blocking return screen, not a toast, and is shown after the existing single
+  respawn. Display only the actual stacks removed by the gameplay operation; an empty result is explicitly no losses,
+  including when a future Cozy world rule configures a zero drop share. Continue closes the modal and resumes gameplay;
+  Back closes the modal first and leaves the pause active. Do not infer a lost-bag location or introduce death rules in
+  the presenter.
+- 2026-12-14, item catalog / ROADMAP 047. Represent the existing item IDs as authored `ItemDefinition` assets in a typed
+  `ItemCatalog`; use localized `NameKey` values and build runtime lookup with `RD.Foundation.Catalog.BuildUniqueDictionary`
+  using ordinal ID matching. Preserve every existing ID. Stack rules, icons and inventory behavior remain in ROADMAP 049–061.
+- 2026-12-15, item categories / ROADMAP 048. Keep category as typed metadata on `ItemDefinition`, with the groups
+  Resource, Tool, Weapon, Food, Seed, Equipment, Relic and Quest. Categories classify content only; they do not change
+  inventory operations. Preserve stable item IDs, and assign each existing definition to its authored group.
+- 2026-12-15, inventory / ROADMAP 049. Keep `InventoryTuning.MaxStack` as the global ceiling and author lower per-item
+  limits on `ItemDefinition` in the shared catalog. Match §22.1: existing wood, stone, resin and ember_seed stack to 20;
+  unique `bridge_part` stacks to 1; future food uses 10 and equipment/keys use 1. Adds stay all-or-nothing. Move a whole
+  stack to an empty slot or swap occupied slots; partial split, merge and inventory UI remain in ROADMAP 052 and 051.
+  For saves made before per-item limits, redistribute oversized stacks when the existing slots have room; otherwise keep
+  the bounded legacy stack intact so loading does not lose items. New additions still obey current per-item limits.
+- 2026-12-21, inventory / ROADMAP 050. Batch spending aggregates its cost once and validates it before mutation. Fractional
+  removal validates and previews all eligible stacks before committing them through one spend; round down the total share,
+  distribute fractional remainders by largest remainder, and break ties by ordinal item ID. A selector exception leaves
+  inventory unchanged. Death prepares the loot bag before spending, so a missing prefab or failed creation loses no items.
+- 2026-12-21, LD-008. Keep the current serialized P0 layout unchanged. Level Design Bible coordinates are candidates, not
+  instructions to move scene objects; do not apply a global or local coordinate adjustment from the diagram alone. Revisit
+  only after a current Unity visual/runtime review establishes a trustworthy alignment and confirms the route.
+- 2026-12-21, LD-034. Keep candidate POI IDs separate from runtime identities. Promote a candidate ID only when its
+  location is authored and needs stable persistence or lookup; reuse it only if it still identifies that location. Keep
+  quest, item, resource-placement and scene IDs in their own namespaces, and validate POI uniqueness when content is added.
 
 ## 19. P0 status
 
@@ -3023,7 +3156,8 @@ dependencies: none.
 - Map and gate: the Content §2 diagram draws the slab across the stream, while its table and prose and Level Design
   Bible §4 put it on the starting bank. The scene audit and `RoadsQuestBuilder` agree with the latter. Use the existing
   Roads footprint (96 × 96 m, edges ±48), slab `(7, −1)` and mechanism `(6.3, 3.4)` on the starting bank.
-  LD-008 will overlay the proposed layout, and LD-009 will recheck the closed crossing.
+  LD-008 later compared the candidate layout with the centered scene frame and chose to keep current positions; LD-009
+  subsequently rechecked the closed crossing (results in §19).
 - Echo: the supplementary layout proposes a route of about 28 m. `RoadsQuestBuilder` authors about 12.3 m at 1.1 m/s
   with a 4 s delay and a 3 s end pause. `EchoWalker.PassedAfter` puts the trace at about 18 s after night begins,
   of which about 14 s is visible echo time. LD-017 will measure the actual pass and trace timing in Play Mode.
@@ -3138,25 +3272,1250 @@ clip.
 - Open: sound playback was detected but not subjectively auditioned; no capture/art-direction review was performed.
   R01's owner art review remains independently BLOCKED. No design decision changed; §18 is unchanged. Next master task: 044.
 
-**2026-12-10 — ROADMAP 044, input context routing.** DONE. `EmberInput` independently enables the Gameplay map;
-`PlayerController` synchronizes it with Pause and Inventory state, clears buffered presses on context changes, and
-cancels build previews and pending interactions when gameplay input is blocked.
+**2026-12-10 — ROADMAP 044, input context routing.** DONE. `EmberInput` uses the shared `InputMapContexts` stack to
+switch between the default Gameplay+UI maps and a UI-only context; `PlayerController` synchronizes the context with Pause
+and Inventory state, clears buffered presses on changes, and cancels build previews and pending interactions when
+gameplay input is blocked.
 
-- Regression reproduction: before the fix, `PlayerDodgePlayModeTests.InventoryContextDisablesGameplayAndCancelsBuildPreview`
-  failed because `GameplayMap` remained enabled after opening Inventory. After the fix, `unity command test run --mode
+- PlayMode context verification: `PlayerDodgePlayModeTests.InventoryContextDisablesGameplayAndCancelsBuildPreview` and
+  `PlayerDodgePlayModeTests.PausedContextDisablesGameplayButKeepsPauseInputAvailable`. `unity command test run --mode
   playmode --filter Context --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` and
   `unity command test status --detail summary --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` — 2 passed,
   0 failed, 0 skipped.
 - Full suite: `unity command test run --mode all --async-tests true --project-path
   "C:\_DiskE\Projects\Unity\The Last Ember"` followed by `unity command test status --detail full --project-path
-  "C:\_DiskE\Projects\Unity\The Last Ember"` — 102 passed, 0 failed, 0 skipped or inconclusive. Compilation
-  commands `unity command script recompile` and `unity command script recompile_status` completed with no errors.
-- Console: `unity command console status` reported `compilationFailed=false`, 0 current errors and 0 current warnings;
-  `unity command console get --since 16281 --level error --project-path
-  "C:\_DiskE\Projects\Unity\The Last Ember"` returned no entries. Package/API warnings are present in the retained
-  history, but none are current.
+  "C:\_DiskE\Projects\Unity\The Last Ember"` — 102 passed, 0 failed, 0 skipped or inconclusive. Compilation via
+  `unity command script recompile` and `unity command script recompile_status` succeeded after a 645-second compiler-service
+  build and assembly reload; no project-code compile errors were reported.
+- Shared source: `..\UnityTemplates\Tools\Link-UnityTemplates.ps1` completed successfully without changes; the Input
+  module's Foundation dependency and junctions were already present.
+- Console: final `unity command console status` reported `compilationFailed=false`, 0 current errors and 0 current
+  warnings. Compilation emitted 20 warnings, all in Unity or package-cache sources, not project-owned code; final
+  `unity command console get --since 16349 --level error --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` and warning queries returned no new entries.
 - Open: synthetic keyboard/mouse input and gameplay-map state were tested; physical-device and visual review of actual
   UI clicks were not performed. §18 records the context rule; next master task: 045.
+
+**2026-12-11 — ROADMAP 045, gamepad audit.** DEFERRED; not DONE.
+
+- Status/dependencies: ROADMAP 034 is DONE, but the project-level P0 gate remains open: R01 awaits owner art review and
+  physical keyboard verification, and R06 awaits external players. GDD §11.1 places full gamepad support in Later;
+  UI Design Bible §5.2 makes it conditional on an audit and owner decision. No approval to change that scope was found.
+- Audit: `Assets/_Project/Settings/Input/DefaultInputActions.asset` has only keyboard and mouse bindings. Its UI map
+  contains `Pause` (Escape) and `Inventory` (Tab), with no `Navigate` or `Submit` actions; no gamepad bindings or
+  `InputSystemUIInputModule` references were found in project Assets. `EmberInput.CreateDefaultActionAsset` also authors
+  only keyboard/mouse controls. This is a static source review, not runtime controller verification.
+- Verification: Unity CLI `1.3.0` is current; `unity command console status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` reported 0 current errors and warnings and
+  `compilationFailed=false`. No compile or tests were run because no implementation changed and the design/P0 gates
+  prevent starting the feature. Physical gamepad and Steam Deck checks remain NOT TESTED.
+- Open/next: keep 045 active as DEFERRED until R01/R06 are resolved and the owner decides whether to accept full
+  gamepad support; then define mappings/navigation and verify the resulting end-to-end UI/gameplay flows. No §18
+  decision was added.
+
+**2026-12-11 — UI-004, P0 binding and prompt audit.** DONE for the authored default keyboard/mouse bindings.
+
+- Binding source: `Assets/_Project/Settings/Input/DefaultInputActions.asset` is assigned by
+  `Assets/_Project/Prefabs/Bootstrap/ApplicationScope.prefab` and injected into `EmberInput`. `Inventory` is bound to
+  `Tab`; no `I` action or binding exists in the authored game asset. This matches GDD §11.1. `Dodge` is `Left Shift`
+  and `Pulse` is `Space`.
+- Prompt audit: Valley and Roads HUD controls, interaction prompts (`E`/`F`), construction prompts (`B`, `1`/`2`, `R`,
+  `RMB`, `LMB`), onboarding/build-success text, and the settings binding list match the authored defaults. HUD display
+  strings for Dodge/Pulse and the settings binding rows use `GetBindingDisplayString`.
+- Verification: `unity self-update --check --format json` reported CLI `1.3.0`, current and latest. Status command
+  `unity status --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` showed Editor
+  `7000.0.0a23`, ready and not playing. Targeted command
+  `unity command test run --mode editor --filter EmberInputTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`
+  passed 6 tests, 0 failed. `unity command console status --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json`
+  reported `compilationFailed=false`, 0 errors and 20 retained warnings; error/warning queries with saved cursor 20
+  returned no new entries.
+- Scope/open: this audit verifies the authored defaults; physical Tab/I presses were NOT TESTED. Most context prompts are
+  literal defaults and do not follow saved overrides yet; rebind-aware prompts/help remain tracked by UI-032. No §18
+  design decision changed; R01/R06 remain BLOCKED and master task 045 remains deferred behind the P0 gate.
+
+**2026-12-11 — UI-005, quest/story presentation audit.** DONE for the current P0 HUD and save flow.
+
+- Quest/save review: `RoadsSaves.Apply` restores quest stages and one-time flags, then calls `QuestPresenter.Resync`;
+  `RoadsHud` renders the current objective and derives phase/form warnings from live state. `OnceFlags` and quest restore
+  do not replay one-time events or notifications. Captions are an independent atmospheric layer; objectives and warning
+  elements are not gated by the story-caption preference.
+- Caption/timing fix: `GameHud.StoryCaptionsEnabled` reads the saved preference used by Valley and Roads. `RoadsHud`
+  now ignores and clears only atmospheric captions when disabled; Valley and Roads calculate display duration with
+  `ReadingTime.Seconds` using the rendered localized text.
+- Verification: Unity CLI `1.3.0`, Editor `7000.0.0a23`; `unity command editor status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` showed ready and not playing. Targeted command
+  `unity command test run --mode editor --filter StoryCaptionsDefaultToEnabledAndHonorTheSavedPreference --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` passed 1 test; full command `unity command test run --mode editor
+  --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` passed 83/83. PlayMode command
+  `unity command test run --mode playmode --async-tests true --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`, followed by `unity command test status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`, passed 18/18. Final command `unity command console status
+  --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` reported `compilationFailed=false`, 0 current
+  errors and 0 current warnings; `unity command console get --since 41 --since-session
+  "153d98d068804f378cc98d8e75880d97" --level error --project-path "C:\_DiskE\Projects\Unity\The Last Ember"
+  --format json` and the same query with `--level warn` returned no new entries. An initial test compile error from a
+  missing `LastEmber.UI` test-assembly reference was fixed in
+  `Assets/_Project/Tests/EditMode/LastEmber.Tests.EditMode.asmdef` before these final runs.
+- Scope/open: no §18 design decision changed. R01/R06 remain BLOCKED and task 045 remains deferred behind the P0 gate;
+  rebind-aware prompts remain tracked by UI-032.
+
+**2026-12-11 — UI-006, Roads HUD state audit.** DONE for the current P0 Roads HUD.
+
+- Source review: `RoadsHud` binds the authored `RoadsHud.uxml`; form comes from `GameSession.Form.Current`, HP and the
+  bar ratio from `GameSession.Vitals`, and Day/Dusk/Night from `GameSession.Clock`. The shelter label is shown only while
+  inside the sanctuary and reads lit/out state and remaining fuel from `Sanctuary` / `FuelTank`. The pulse status is
+  shown only for Spirit and reads cooldown and display binding from `PlayerController` / `EmberInput`.
+- Form rule: the HUD reads `GameSession.Forms.IsWarning` for the grace warning; it does not calculate or maintain a
+  second grace countdown. No UI state was found that overrides the gameplay model.
+- Verification: Unity CLI `1.3.0`; Editor `7000.0.0a23`, ready and stopped in Edit Mode. Command
+  `unity command test run --mode all --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`,
+  followed by `unity command test status --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`, passed 103/103
+  EditMode and PlayMode tests. `unity command console status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` reported `compilationFailed=false`, 0 current errors and
+  warnings; `unity command console get --since 49 --since-session "153d98d068804f378cc98d8e75880d97" --level error
+  --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` and the same command with `--level warn`
+  returned no new entries.
+- Scope/open: this was a source/model audit plus regression tests; visual state-by-state and resolution review was NOT
+  TESTED and remains part of UI-011/UI-046. No §18 design decision changed; R01/R06 remain BLOCKED and task 045 remains
+  deferred behind the P0 gate.
+
+**2026-12-11 — UI-007, sanctuary/grace warning audit.** DONE for the current P0 Roads HUD.
+
+- Source review: `Sanctuary.IsProtected` requires both `PlayerInside` and a lit hearth. `FormDirector.IsWarning` is
+  derived from its authoritative exposure state; `RoadsHud.UpdatePhase` shows the warning only while that state is
+  active and selects the unprotected-exit or hearth-out message from sanctuary state. Re-entry/protection restoration
+  resets exposure, and dawn clears exposure and resolves Human form; the HUD has no parallel grace countdown.
+- Verification: Unity `7000.0.0a23`, Editor ready and stopped in Edit Mode. Command `unity command test run --mode editor
+  --filter FormDirectorTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` passed 10/10, including
+  short-exit cancellation, dying hearth, and dawn cases. `unity command console status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` reported `compilationFailed=false`, 0 current errors and
+  warnings; error and warning queries since cursor 53 returned no new entries. `git diff --check` passed with the
+  existing LF/CRLF normalization warning for `Docs/Tasks.md`.
+- Runtime evidence already recorded for ROADMAP 006/008 in this section confirms leaving/re-entering the authored
+  shelter, grace cancellation, hearth burnout, dawn form resolution, and a visible night warning; the warning frame is
+  `Artifacts/ForgottenRoads/Roadmap008_shelter_warning.png`. No new PlayMode visual sweep or resolution review was run;
+  those broader checks remain in UI-011/UI-046. No §18 design decision or gameplay source change was needed.
+
+**2026-12-11 — UI-008, Q01 interaction prompt/progress audit.** DONE for the current P0 Q01 flow.
+
+- Source review: `QuestPresenter` supplies the stage-specific objective and `RoadsHud` binds the focused prompt and
+  timed interaction progress. `QuestTrace` becomes readable only at the expected stage after the echo passes;
+  `PlayerController` labels the form restriction and refuses the action for Human. `QuestCache` reports a full bag and
+  returns before adding the bridge part or advancing the quest; a repeat after collection reports that the cache is
+  empty. `QuestRestoreSite` shows the live missing-material/cost prompt, refuses shortfall without spending, then
+  advances and spends once when the full cost is available.
+- Evidence: the saved Q01 Play Mode run recorded in this section covers the whole loop, wrong-form refusal, full-bag
+  retry, repair shortfall and restored bridge. Reviewed frames: `Artifacts/ForgottenRoads/R04/06_human_at_trace_denied.png`,
+  `Artifacts/ForgottenRoads/R04/10_cache_bag_full.png`, `Artifacts/ForgottenRoads/R04/12_repair_shortfall.png` and
+  `Artifacts/ForgottenRoads/R04/13_bridge_restored.png`. The frames show a clear stage objective/action, an explicit
+  spirit-only refusal, an inventory-full message without a success toast, and the missing-cost repair prompt.
+- Verification: Unity CLI `1.3.0` (current); Editor `7000.0.0a23`, ready and stopped in Edit Mode. Command
+  `unity command test run --mode editor --filter QuestRulesTests --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` passed 6/6. `unity command console status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` reported `compilationFailed=false`, 0 current errors and
+  warnings; error and warning queries since cursor 56 returned no new entries. The saved R04 Play Mode evidence was
+  reviewed rather than rerunning the scenario; physical keyboard input was NOT TESTED. `git diff --check` and
+  `git diff --cached --check` passed; Git reported the existing LF/CRLF normalization warning for `Docs/Tasks.md`.
+  No §18 decision or gameplay source change was needed; broader resolution/localization review remains in UI-011.
+
+**2026-12-11 — UI-009, pause/save/load safety audit.** DONE for the current Valley and Roads HUD flows.
+
+- Source review: `GameHud` and `RoadsHud` share the scene's `PauseService.SaveOperationInProgress` guard, set before
+  their first await; the pause panel is disabled during the operation, and `PauseService` ignores pause toggles while
+  busy. Both handlers report missing/load/write errors and clear the busy flag and re-enable the panel in `finally`
+  while the HUD exists. `MainMenu` guards scene entry against repeated activation and resets the guard on transition
+  failure. `PauseService` is owned by the scene `GameLifetimeScope`, so a destroyed HUD does not retain a lock in the
+  next game scene.
+- Save safety: Valley and Roads validate snapshots and existing primary files before writing. `SaveSlotRecovery`
+  preserves a damaged primary when a valid backup exists and restores that backup; when no valid copy exists, the
+  validation path refuses the write without replacing the damaged source. The targeted `SaveSlotRecoveryTests` cover
+  backup recovery and leaving healthy/unrecoverable files untouched.
+- Verification: Unity `7000.0.0a23`, Editor ready and stopped in Edit Mode. Command
+  `unity command test run --mode editor --filter SaveSlotRecoveryTests --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` passed 2/2. `unity command console status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` reported compilation successful and 0 current errors or
+  warnings; error and warning queries since cursor 59 returned no new entries. The UI guard and error/finally paths
+  were source-reviewed; actual pause-menu clicks and injected filesystem failures were NOT TESTED. No §18 decision or
+  gameplay source change was needed; UI-010 is next, while R01/R06 remain BLOCKED and task 045 remains deferred behind
+  the P0 gate.
+
+**2026-12-11 — UI-010, Pause/Inventory input isolation audit.** DONE for the current Valley and Roads P0 screens.
+
+- Source review: `PlayerController.Update` synchronizes input context before its paused early return and after an
+  inventory toggle. `EmberInput.SetGameplayEnabled` switches between Gameplay+UI and UI-only through the shared
+  `InputMapContexts` stack and clears buffered presses before and after the change. Blocking gameplay also cancels the
+  build preview and pending interaction and resets movement. Both HUDs focus Resume when pause opens; the authored bag
+  is non-interactive (`picking-mode="Ignore"`).
+- Regression evidence: existing PlayMode tests `InventoryContextDisablesGameplayAndCancelsBuildPreview` and
+  `PausedContextDisablesGameplayButKeepsPauseInputAvailable` assert the UI map remains available while Gameplay is
+  disabled, a synthetic mouse-left press does not become an Attack while UI is open, and no stale Attack remains after
+  closing Inventory or Pause. The tests also verify build-preview cancellation on Inventory entry.
+- Verification: Unity CLI `1.3.0` (current); Editor `7000.0.0a23`. Command
+  `unity command test run --mode playmode --filter Context --async-tests true --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`, followed by
+  `unity command test status --detail summary --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`, passed
+  2/2 (0 failed, skipped or inconclusive). `unity command console status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` reported `compilationFailed=false`, 0 current errors and
+  warnings; error and warning queries since cursor 62 in session `153d98d068804f378cc98d8e75880d97` returned no new
+  entries. `unity self-update --check --format json` confirmed CLI 1.3.0 is current.
+- Scope/open: synthetic Input System keyboard/mouse events and source-level focus wiring were checked; real pointer
+  clicks on the UXML buttons, physical keyboard input and visual focus review were NOT TESTED. No gameplay source or
+  §18 design decision changed; UI-012 is next, while R01/R06 remain BLOCKED and task 045 remains deferred behind the
+  P0 gate.
+
+**2026-12-11 — UI-011, Q01 locale/resolution visual check.** DONE for the stage-0 active objective and prompt.
+
+- Captured the same `Roads_P0` Play Mode Q01 stage at `1280×720` and `1920×1080` in English, Russian and Ukrainian.
+  The six frames are `Artifacts/ForgottenRoads/R04/UI011_Q01_en_720p.png`, `UI011_Q01_en_1080p.png`,
+  `UI011_Q01_ru_720p.png`, `UI011_Q01_ru_1080p.png`, `UI011_Q01_uk_720p.png` and
+  `UI011_Q01_uk_1080p.png`. Actual Game view dimensions were verified as `1280×720`/`1920×1080`; time was frozen
+  during captures to keep the tested state comparable.
+- Visual review: objective, form/health HUD, phase, interaction prompt and control strip fit in all six frames; no
+  clipping observed. The 720p control strip has a narrow right margin, especially in Ukrainian, but remains inside the
+  frame. Scope is the active stage-0 objective/prompt; all Q01 progression states were not rerun in every locale and
+  resolution. The full interaction path remains covered by the R04 evidence above and UI-008.
+- Verification: Unity CLI `1.3.0`, Editor `7000.0.0a23`; Game view captures used
+  `unity command capture game_view --width 1280 --height 720 --output-path <frame>` and
+  `unity command capture game_view --width 1920 --height 1080 --output-path <frame>`. Runtime locale changes
+  updated the objective and prompt while preserving Q01 stage 0. Console status reported `compilationFailed=false`,
+  0 current errors/warnings; error and warning queries since cursor 64 returned no entries. No automated test was run
+  for this visual-only check. Restored locale `en`, `Time.timeScale=1`, Game view `1280×720`, and the visible
+  spirit/night Q01 stage-0 state afterward; Editor remains in Play Mode.
+- The six generated PNGs are ignored by the current Git rules and were not staged. No gameplay source or §18 design
+  decision changed; UI-012 remains BLOCKED pending external players for R06, R01 remains BLOCKED, and task 045 remains
+  deferred behind the P0 gate.
+
+**2026-12-11 — UI-013, HUD visual baseline review.** DONE as approval of the initial visual direction for the current
+Roads P0 HUD.
+
+- Reviewed `Assets/_Project/UI/Hud/GameHud.uss`, `RoadsHud.uss`, `RoadsHud.uxml` and `HudPanelSettings.asset`. The HUD
+  uses the authored title/body font roles, a 1920×1080 reference resolution and screen-size scaling; day/night state
+  changes accent and form presentation without changing HUD geometry.
+- Captured and reviewed actual `Roads_P0` Play Mode Q01 stage-0 frames: `Artifacts/ForgottenRoads/R04/UI013_day_720p.png`
+  (Human/day) and `UI013_night_720p.png` (Spirit/night), both 1280×720. The objective, form/health card, interaction
+  prompt and control strip remain in-frame and readable in both; no clipping was observed. The compact footer remains
+  close to the right edge at 720p, consistent with the previously noted UI-011 margin issue.
+- Verification: Unity CLI `1.3.0`; Editor `7000.0.0a23`. Captures used `unity command capture game_view --width 1280
+  --height 720 --output-path <frame>` after setting the runtime clock/form for day and night with `unity command script
+  eval`; the original running state was restored to English, Human/day, `Time.timeScale=1`, and 1280×720. No automated
+  tests were run for this visual review. Console status reported compilation successful and 0 current errors/warnings;
+  error and warning queries since cursor 64 returned no entries.
+- Scope/open: this approves the visual direction and initial target tokens, not exact legacy USS values or quantitative
+  contrast ratios. Current `GameHud.uss`/`RoadsHud.uss` aliases still need consolidation in UI-015; formal contrast,
+  full font-glyph coverage and broader screen/state review remain in UI-046/UI-016/UI-011. The two generated PNGs are
+  ignored by Git and were not staged. UI-012 remains BLOCKED on external R06 players; UI-015 is next.
+
+**2026-12-11 — UI-014, UI asset catalog and Runtime/UI boundary.** DONE for the current authored P0 UI.
+
+- Selection: reuse the existing typed `RD.Menus.MenuAssets` catalog for reusable menu/settings templates and keep
+  game-specific layouts in `Assets/_Project/UI`, with their presenters in the existing `LastEmber.UI` assembly. The
+  current `MainMenu` binds authored UXML with `MenuView.BindAuthored`; `RoadsHud` and the legacy `GameHud` remain
+  authored and scene-owned. This is the minimal existing boundary; no files or scene hierarchies were moved and no
+  project-wide catalog was introduced.
+- Template audit: `UnityTemplates.txt` lists `Foundation` and `Modules/Presentation/Menus`; both Runtime folders are
+  junctions to `../UnityTemplates`. `Menus/README.md` documents `Foundation` as its sole source dependency and no
+  external Unity package. `MenuAssets` contains typed stylesheet and visual-tree references; the module's
+  `DefaultMenuAssets.asset` is present. The game-owned main menu uses the module stylesheet directly from UXML.
+- Reference correction: `MainMenu.uxml` previously pointed to the absent
+  `/Assets/TemplateSources/Modules/Presentation/Menus/Runtime/UI/Menus.uss`. It now points to the existing
+  `/Assets/UnityTemplates/Modules/Presentation/Menus/Runtime/UI/Menus.uss` junction. The UXML GUID
+  `c3fc0517ee0c2ce47b1a5e666fa3b2eb`, MainMenu scene's `UIDocument` reference, and PanelSettings GUID
+  `702b2b7f6fec0bd449a33504d43de1fc` were preserved.
+- Verification: `Test-Path` returned `False` for the old stylesheet path and `True` for the linked path. Unity CLI
+  `1.3.0`, Editor `7000.0.0a23`; `unity command script eval` using `AssetDatabase.LoadAssetAtPath<StyleSheet>` returned
+  `OldStyleLoaded=false`, `LinkedStyleLoaded=true`. After targeted
+  `AssetDatabase.ImportAsset` and `Wait.ForImport`, the UXML loaded and `AssetDatabase.GetDependencies` included
+  `Assets/UnityTemplates/Modules/Presentation/Menus/Runtime/UI/Menus.uss`. `unity command console status` reported
+  compilation successful and 0 current errors/warnings; error and warning queries since cursor 64 returned no entries.
+  No automated test was run because this is an authored UI reference and documentation change.
+- UI-015 is next; UI-012 remains BLOCKED pending external R06 players, R01 remains BLOCKED, and task 045 remains deferred
+  behind the P0 gate.
+
+**2026-12-11 — UI-015, shared USS tokens/base/components.** DONE for the authored P0 GameHud, RoadsHud and MainMenu.
+
+- Added `Assets/_Project/UI/Shared/DesignTokens.uss` for semantic colors, approved spacing/radius/border scales and
+  safe margins; `Base.uss` contains root typography and text utilities; `Components.uss` contains shared panel variants.
+  `GameHud.uxml`, `RoadsHud.uxml` and `MainMenu.uxml` link all three, and `HudBagSlot.uxml` uses the shared slot panel.
+  Migrated duplicated HUD/menu colors and reusable spacing/border values in `GameHud.uss`, `RoadsHud.uss` and
+  `MainMenu.uss` to semantic tokens; layout-specific sizes, positioning and font assets remain local. No scene/GUID or
+  runtime C# changes.
+- Verification: Unity CLI `1.3.0`, Editor `7000.0.0a23`; after `AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport)`,
+  a temporary `unity command script eval --file AgentScripts\UI015Check.cs --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120`
+  check returned `StylesLoaded=true`; all three VisualTreeAssets loaded and each dependency list included
+  `DesignTokens.uss`, `Base.uss` and `Components.uss`. The temporary check file was removed. Console status reported
+  `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=5`; error/warning queries since
+  cursor `69` returned no new entries. Five current warnings remain; the warning history includes package
+  analyzer/obsolete-API messages and AssetDatabase timestamp mismatches for `GameHud.uxml`, `HudBagSlot.uxml`,
+  `RoadsHud.uxml`, `RoadsHud.uss` and `MainMenu.uxml`. Warnings were not cleared. `git diff --check`
+  and `git diff --cached --check` passed; Git emitted only the existing LF/CRLF normalization notices. No automated
+  tests or visual contrast measurements were run for this stylesheet-only task.
+- UI-016 is next; UI-012 remains BLOCKED pending external R06 players, R01 remains BLOCKED, and task 045 remains deferred
+  behind the P0 gate. Quantitative contrast verification remains UI-046.
+
+**2026-12-11 — UI-016, font assets, fallback, licences and glyph coverage.** DONE.
+
+- Verified five dynamic font assets are generated from the unchanged Alegreya Sans Regular/Medium/Bold and Cormorant SC
+  SemiBold/Bold source TTFs. `UI_Title` falls back to `UI_Body`; `UI_TitleBold` falls back to `UI_BodyBold`. Both source
+  font folders contain the SIL Open Font License 1.1 text; the existing §21 registry records their source revisions and
+  licence paths. No font assets or source files needed modification; no new design decision was made for §18.
+- Verification: Unity CLI `1.3.0`, Editor `7000.0.0a23`; `unity command script eval --file AgentScripts\UI016GlyphAudit.cs --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120` loaded the actual localization catalog (234 entries, `en`/`ru`/`uk`) and checked 156 unique codepoints, including the complete Latin/Russian/Ukrainian alphabets, `ҐЄІЇ`/`ґєії`, digits and characters from all non-empty localized strings. `FontEngine` loaded each of the five source TTFs; each returned `MissingCount=0`. The title fallback lists resolved to `UI_Body` and `UI_BodyBold`. A first temporary probe using `JsonUtility` could not deserialize its eval-local DTO; the final probe used the project's installed Newtonsoft JSON package and completed successfully. `AgentScripts\UI016GlyphAudit.cs` was removed after the check.
+- Console status after the check: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=5`; error/warning queries since cursor `69` returned no new entries. The five existing warnings were not cleared. This validates source glyph availability and authored fallback references, not visual typography/layout on every screen; broader screen review remains in UI-011/UI-046. `git diff --check` and `git diff --cached --check` are recorded after the documentation update.
+- UI-017 is next; UI-012 remains BLOCKED pending external R06 players, R01 remains BLOCKED, and task 045 remains deferred
+  behind the P0 gate. Quantitative contrast verification remains UI-046.
+
+**2026-12-11 — UI-017, PanelSettings user scale and responsive settings.** DONE.
+
+- Added `UserInterfaceScale` as an app-wide VContainer service; the authored MainMenu Settings slider stores the
+  existing scale factor (0.8–1.5, default 1.0, step 0.05), and `MainMenu` shows its actual percent value. Applying the
+  setting updates the shared `Assets/_Project/UI/Hud/HudPanelSettings.asset` `PanelSettings.scale` once; its
+  `ScaleWithScreenSize` mode and 1920×1080 reference remain unchanged. `MainMenu.unity`, `Valley_P0.unity` and
+  `Hud_Roads.prefab` reference the same panel asset, so the scale is shared by menu and HUD.
+- Verification: Unity CLI `1.3.0`, Editor `7000.0.0a23`; `unity command test run --mode editor --filter UserInterfaceScaleTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` passed 7/7. Runtime checks used `unity command script eval --file AgentScripts\UI017LayoutAudit.cs --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120` and `unity command script eval --file AgentScripts\UI017ScaleLayoutAudit.cs --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120` at 1280×720 and 3840×2160. Both confirmed slider bounds 0.8–1.5, labels 80%/100%/150%, matching service and panel values, and positive scroll ranges at both endpoints. Scrollable heights were 778.125 (720p, 80%), 1409 (720p, 150%), 777.5 (4K, 80%) and 1408.6667 (4K, 150%). `unity command script eval --file AgentScripts\UI017PersistenceAudit.cs --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120` confirmed `Apply(true)` saves 1.25 and applies `PanelSettings.scale=1.25`. A fresh-start probe using `UI017SetStartupPreference.cs`, `UI017LayoutAudit.cs` and `UI017RestoreStartupPreference.cs` confirmed the saved factor loads as 125%; the original PlayerPrefs `1` and scale 1.0 were restored, with no pending settings changes.
+- Visual evidence: `unity command capture game_view --output-path Artifacts\ForgottenRoads\R04\UI017_final_720p.png --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` produced the [720p Settings frame](../../Artifacts/ForgottenRoads/R04/UI017_final_720p.png). The [4K Settings frame](../../Artifacts/ForgottenRoads/R04/UI017_camera_4k.png) was produced with `unity command capture game_view --source camera --width 3840 --height 2160 --output-path Artifacts\ForgottenRoads\R04\UI017_camera_4k.png --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`; it is a true 3840×2160 off-screen camera capture with UI overlay. `source=screen` returned 1280×720 despite runtime reporting 3840×2160, so that capture was not used as 4K evidence. The page is visibly scrollable at both resolutions.
+- A `script recompile` connection closed during domain reload (exit 6); `unity status --until-ready` then reported ready, `codeLoadCount=7`, `compiling=false`, and `compilationFailed=false`. Final Console status had 0 current errors and warnings; queries since cursor 7745 returned no new entries. Unity Editor was returned to Edit Mode at 1280×720. Temporary audit scripts were removed after verification; `git diff --check` and `git diff --cached --check` are recorded after the documentation update.
+- UI-018 is next; UI-012 remains BLOCKED pending external R06 players, R01 remains BLOCKED, and task 045 remains deferred
+  behind the P0 gate. Quantitative contrast verification remains UI-046.
+
+**2026-12-11 — UI-018, reusable UI component templates and states.** DONE.
+
+- Added game-owned `Assets/_Project/UI/Shared` templates for buttons, tabs/tab items, scrollable lists/list items,
+  modals, status, progress and tooltips, with shared semantic styling in `Components.uss`. Each template imports the
+  token/base/component styles, applies `ui-root` and exposes named binding elements. `README.md` documents state classes
+  and ownership; menu/settings
+  continue to use linked `RD.Menus` assets. Runtime-only behavior (modal focus trap, tooltip triggers, disabling busy
+  actions, and progress values) remains with the owning screen.
+- `UIComponentTemplatesTests` covers all nine UXML imports/clones, their token/base/component stylesheet dependencies,
+  root classes, modal/status/progress/tooltip binding elements, and the authored base/variant/selected/feedback
+  selectors. Verification: Unity CLI `1.3.0`,
+  Editor `7000.0.0a23`; `unity command script eval 'UnityEditor.AssetDatabase.Refresh();' --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120`, `unity status --until-ready --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`, and `unity command test run --mode editor --filter
+  UIComponentTemplatesTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` — 11/11 passed.
+- Console status after import/tests: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`,
+  `consoleWarnings=20`; no current errors and no UXML/USS warnings. Warning entries are from package/dependency
+  assemblies (including VContainer's `UAC0005` advisory); they were not cleared or modified. `git diff --check` and
+  `git diff --cached --check` passed; Git emitted existing LF/CRLF normalization notices. No live visual interaction
+  pass or screenshot was performed; the templates are not yet assembled into a screen. UI-019 is next; UI-012 remains
+  BLOCKED pending external R06 players, R01 remains BLOCKED, and task 045 remains deferred behind the P0 gate.
+  Quantitative contrast verification remains UI-046.
+
+**2026-12-11 — UI-019, shared item-slot and item-detail templates.** DONE.
+
+- Added `ItemSlotTemplate.uxml` and `ItemDetailTemplate.uxml` to `Assets/_Project/UI/Shared`, using the shared token/base/
+  component styles. The slot exposes icon and quantity bindings with empty/stacked/selected states; the detail exposes
+  icon, localized name/description and quantity, plus an empty-selection state. The assets contain no item/inventory model;
+  one slot template can serve bag, hotbar and chest views.
+- Updated `Shared/README.md` and `UIComponentTemplatesTests`; the focused Editor suite now passes 14/14, including import,
+  clone, shared stylesheet dependencies, named binding elements and authored states. Verification command:
+  `unity command test run --mode editor --filter UIComponentTemplatesTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`
+  (Unity CLI 1.3.0, Editor 7000.0.0a23). Asset import was refreshed with `unity command script eval
+  'UnityEditor.AssetDatabase.Refresh();' --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120`.
+- Console status after import/tests: `compilationFailed=false`, `compiling=false`, `consoleErrors=0` and 20 current
+  package/dependency warnings; no new error entries since cursor 7844. Unity generated `.meta` files for both assets.
+  The templates are not yet assembled into an inventory screen, so no live visual review was performed. `git diff --check`
+  is recorded after the documentation update. UI-020 is next; UI-012 and R01 remain BLOCKED, and task 045 remains
+  deferred behind the P0 gate.
+
+**2026-12-11 — UI-020, gameplay glyph set.** DONE.
+
+- Added 11 original SVG `VectorImage` assets in `Assets/_Project/UI/Icons` for interact, attack, dodge, pulse, human,
+  spirit, clear, rain, fog, snow and blizzard, with semantic classes and 40 px action / 32 px form / 24 px weather sizes
+  in `Assets/_Project/UI/Shared/Glyphs.uss`. `Assets/_Project/Editor/UI/GlyphReview.uxml` is an editor-only review sheet,
+  not wired into runtime screens. Screen owners supply localized labels/focus descriptions and actual input display
+  bindings; item icons remain real model renders for UI-021.
+- Unity imported all 11 SVGs as `VectorImage` and `UIIconGlyphsTests` passed 2/2, checking imported types, authored UXML
+  bindings, shared stylesheet dependencies and the Bible sizes. Commands: `unity command script eval
+  'UnityEditor.AssetDatabase.Refresh();' --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120`;
+  `unity command test run --mode editor --filter UIIconGlyphsTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+  UI Builder visual review: [glyph sheet](../../Artifacts/ForgottenRoads/UI020_glyph_review.png).
+- License check: `Assets/ThirdPartyAssets/kenney_game-icons/license.txt` confirms CC0 and commercial use; it was
+  evaluated but not used for this set to keep one original line style and exact project semantics. The new vectors are
+  original project artwork, so no additional third-party pack or registry entry was added. Moving the review UXML first
+  logged three transient URI errors (sequences 7911–7913) because its old relative stylesheet links no longer resolved;
+  the links were corrected to `../../UI/Shared`, then refreshed, retested and recaptured. `console get` since 7913 returned
+  no errors; final status: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=20` from
+  dependency package code. `git diff --check` and `git diff --cached --check` recorded after documentation updates.
+- UI-021 is recorded below as DONE; UI-012 and R01 remain BLOCKED, and task 045 remains deferred behind the P0 gate.
+
+**2026-12-11 — UI-021, reproducible model item icons.** DONE.
+
+- Added `ItemIconRenderCatalog` and an editor renderer under `Assets/_Project/Editor/UI`. The editable catalog stores typed
+  source-model and generated-texture references, validates unique safe stable IDs, and maps the P0 `wood` and `stone` IDs
+  to the existing `Wood_Log_Stack` and `Stone_Chunks_Large` KayKit models. `ItemIconRenderer` uses Unity's
+  `PreviewRenderUtility`, one 25° elevation / 35° azimuth orthographic camera, bounds-fit with 15% transparent margins,
+  shared ambient/key/fill lighting, 512 px render downsampled to 256×256 RGBA, and bilinear/clamped texture import with
+  alpha transparency. Its path-based source selection is editor-only; runtime screens use the saved texture references.
+- `ItemIconReview.uxml/.uss` previews the generated textures in authored 40×40 slots; UI Builder review:
+  [item icon sheet](../../Artifacts/ForgottenRoads/UI021_item_icons_40px_final.png) (UI Builder viewport zoom 43%). The
+  wooden-log bundle and stone pile remain distinguishable in the target slots. The profile currently includes these two
+  P0 model mappings; additional IDs can be added when their source-model pairing is authored. No inventory screen is wired
+  by this task.
+- `UIItemIconRendererTests` passed 4/4 on Unity `7000.0.0a23`; they cover unique/safe IDs, persisted model/texture
+  references, 256×256 dimensions, visible pixels with transparent corners, and authored 40 px review references. Commands:
+  `unity command script recompile --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`;
+  `unity command script eval 'LastEmber.Editor.ItemIconRenderer.CreateP0Catalog();' --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120`;
+  `unity command script eval 'LastEmber.Editor.ItemIconRenderer.RenderP0Catalog(true);' --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 120`;
+  `unity command test run --mode editor --filter UIItemIconRendererTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+  A second render produced byte-identical PNG SHA-256 hashes for both IDs, confirming repeatability.
+- The source pack is already registered as CC0 in §21 (`KayKit Resource Bits`), so no pack or registry entry was added.
+  Scene-based prototypes were discarded after Unity rejected activation of its unsaved/preview scenes; the final renderer
+  uses `PreviewRenderUtility` and does not change game scenes. An initial absolute USS image URI showed placeholders; the
+  stylesheet-relative links now load both imported textures. Final Console status: `compilationFailed=false`,
+  `compiling=false`, `consoleErrors=0`; `git diff --check` and staged diff check recorded after the documentation update.
+- UI-022 is DONE; UI-012 and R01 remain BLOCKED, and task 045 remains deferred behind the P0 gate.
+
+**2026-12-11 — UI-022, reusable screen stack and modal priority.** DONE.
+
+- Added `UiScreenStack` in `Assets/_Project/Runtime/UI/UiScreenStack.cs` for authored screens and a single modal layer.
+  `CloseTop` always closes the modal before popping a screen; transitions restore the initiating focus target and fall back
+  to the destination screen's initial focus when that target cannot receive focus. No UI hierarchy is constructed at runtime.
+- Wired the stack to the existing RD.Menus Home/Settings views in `MainMenu.cs` and to the authored pause/leave-confirmation
+  views in `GameHud.cs`. The roads pause screen has no nested page or modal and is unchanged. Escape/Back routing and full
+  keyboard modal trapping remain outside this task (UI-026/UI-030).
+- `UiScreenStackTests` passed 5/5; the full EditMode test run passed 119/119 on Unity `7000.0.0a23`. Coverage includes
+  screen push/pop, modal-first closure, focus restoration and fallback, root no-op, and rejected screen navigation while a
+  modal is active. Commands: `unity command script recompile --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`;
+  `unity command script recompile_status --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`;
+  `unity command test run --mode editor --filter UiScreenStackTests --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`;
+  `unity command test run --mode editor --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+- Final Console status: `unity command console status --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` reported `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=20`; `unity command console get --since 8082 --level error --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` returned no new errors. Both `git diff --check` and `git diff --cached --check` passed; Git reported only the existing LF-to-CRLF normalization warnings.
+- UI-023 is DONE (audit below); live keyboard navigation and a visible Game view focus review were not performed; the stack
+  was tested in EditMode. No design-rule change was needed for §18; R01/R06 remain BLOCKED and task 045 remains deferred
+  behind the P0 gate.
+
+**2026-12-11 — UI-023, application/session/context presenter boundaries.** DONE.
+
+- Audited the existing composition without introducing a second binding/MVVM framework. `ApplicationLifetimeScope`
+  registers app-wide settings, text, scene flow and UI scale, but no `GameSession`; `MenuLifetimeScope` hosts the app/menu
+  presenter. `GameLifetimeScope` registers one scene-local `GameSession` and injects the scene's components. The menu's
+  `MainMenu` depends on app/settings services only; gameplay HUD and presentation components consume session state within
+  their scene, while context-specific presentation remains on its owning components.
+- Cross-checked event lifecycles: `MainMenu` pairs `SettingsPage.Changed` subscriptions with removals in `OnDestroy`;
+  `GameHud`, `RoadsHud`, `PlayerFormPresenter` and `QuestPresenter` remove their session-backed event subscriptions in
+  `OnDestroy`. The Editor Boot-preview path explicitly uses `LoadSceneMode.Single`; the production path delegates to
+  `ISceneFlow`. No app singleton or menu presenter retains a `GameSession` reference; session references are held by
+  scene components injected through `GameLifetimeScope`.
+- Evidence: reviewed `ApplicationLifetimeScope.cs`, `MenuLifetimeScope.cs`, `GameLifetimeScope.cs`,
+  `ApplicationBootstrap.cs`, `MainMenu.cs`, `GameHud.cs`, `RoadsHud.cs`, `PlayerFormPresenter.cs` and
+  `QuestPresenter.cs`, plus the lifecycle rules in `Docs/UI/UI_DESIGN_BIBLE.md` §12.1. No gameplay or UI behavior changed;
+  no §18 design decision was needed. `git diff --check` passed after this documentation update.
+- Limitation: no runtime scene-transition integration test was run for this audit. UI-024 is completed below; UI-012/R01 remain
+  blocked and task 045 remains deferred behind the P0 gate.
+
+**2026-12-11 — UI-024, service-backed command availability and results.** DONE.
+
+- Added Core contracts `ActionAvailability`, `CommandResult`, `LocalizedFeedback` and signed `ItemDelta`. Context
+  interactions and alternate hearth actions expose availability/reason and return typed outcomes; `GameSession` reports
+  results to the HUDs. `PlayerController` rechecks availability when the command commits and formats the reason only for
+  display. Building preview/placement also uses typed availability/results; `Inventory.CanAddAll` predicts a full-bag
+  transfer without mutation. Successful gather, bag pickup and building results carry actual item deltas; denied commands
+  carry a localization key and arguments.
+- `GameHud` and `RoadsHud` subscribe/unsubscribe symmetrically and render result feedback through `EmberText`. Roads toast
+  refresh compares structured command results, not `Label.text`; full inventory does not report a pickup success. No UI
+  hierarchy or design rule changed, so §18 needed no new decision.
+- Evidence: Unity Editor `7000.0.0a23`; Unity CLI `1.3.0` and `unity self-update --check --format json` confirmed
+  `currentVersion=latestVersion=1.3.0`. `CommandFeedbackTests` passed `4/4`; the final full EditMode run passed `121/121`
+  using `unity command test run --mode editor --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600`
+  and `unity command test status --detail summary --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`;
+  the full PlayMode suite passed `18/18` using
+  `unity command test run --mode playmode --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600`
+  and `unity command test status --detail failures --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+  Recompile status was `completed`, `failed=false`; final Console: `compilationFailed=false`, `compiling=false`,
+  `consoleErrors=0`, `consoleWarnings=0`. `console get --since 8177 --level error` returned no entries; the 40 warnings
+  since that cursor are from VContainer, Unity 2D, URP and Pipeline package-cache sources, not project files.
+  `git diff --check` and `git diff --cached --check` passed; Git emitted the existing LF/CRLF notices.
+- Limitation: no visual Game view review or full authored-scene command-flow review was performed; automated tests do not
+  replace that integration check. UI-025 is completed below; UI-012/R01/R06 remain blocked and task 045 remains deferred
+  behind the P0 gate.
+
+**2026-12-11 — UI-025, asynchronous UI operation lifecycle.** DONE.
+
+- Added `UiAsyncOperationGate` with single-flight requests, latest-request cancellation, owner-lifetime cancellation and
+  generation checks that prevent late completions from releasing or updating a newer operation. Applied it to main-menu
+  locale changes, rebind, and scene entry; to pause-menu save/load/restart/return actions in both HUDs; and to screen
+  destruction. Busy flows disable their authored UI roots/panels; stale completions and exceptions do not mutate destroyed
+  screens. Scene-flow awaits deliberately receive no caller-destruction token; their completion/failure paths are guarded.
+- Reviewed `UnityTemplates.txt` and searched the linked template sources for async operation/cancellation gates; no suitable
+  reusable module exists. The helper remains game-owned and follows the UI lifecycle boundary in `Docs/UI/UI_DESIGN_BIBLE.md`
+  §12.1. No gameplay or visual design rule changed, so §18 needed no new decision.
+- Evidence: Unity Editor `7000.0.0a23`; Unity CLI `1.3.0`. Recompile via
+  `unity command script recompile --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` and
+  `unity command script recompile_status --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` returned
+  `completed`, `failed=false`. The focused `UiAsyncOperationGateTests` passed `4/4` via
+  `unity command test run --mode editor --filter UiAsyncOperationGateTests --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600`
+  and `unity command test status --detail summary --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+  Full EditMode passed `125/125` and PlayMode passed `18/18` via
+  `unity command test run --mode editor --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600`
+  / `unity command test status --detail summary --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` and
+  `unity command test run --mode playmode --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600`
+  / `unity command test status --detail failures --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+  Console checks `unity command console status --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json`,
+  `unity command console get --since 8231 --level error --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` and
+  `unity command console get --since 8231 --level warn --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`
+  returned `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`, no errors and 20
+  package-cache warnings. `git diff --check` and `git diff --cached --check` passed after this record was added.
+- Limitation: no live double-click, forced scene-load failure or in-flight authored-screen destruction was exercised in Game
+  view; repeat protection/cancellation are covered by gate tests and audited call sites. UI-026 is next; UI-012/R01/R06 remain
+  blocked and task 045 remains deferred behind the P0 gate.
+
+**2026-12-11 — UI-026, keyboard navigation and modal focus.** DONE.
+
+- Extended `UiScreenStack` with modal Tab/Shift+Tab cycling, visible/enabled focus filtering, an empty-modal focus fallback,
+  Escape back handling, focus restoration and `ScrollView.ScrollTo` for focused controls. `MainMenu` returns from Settings;
+  `GameHud` closes leave-confirmation before unpausing; both HUDs route pause input through the active back handler.
+  Shared focus-ring styling now covers UI Toolkit controls; Enter activation remains the authored Button default action.
+- Reviewed `UnityTemplates.txt` and the linked `Modules/Presentation/Menus` README/runtime. `RD.Menus` explicitly leaves
+  screen stacks to the consuming game and has no focus-trap component, so no additional template unit or junction was needed.
+  This implements the existing §18 direction; no new design decision was required.
+- Evidence: Unity Editor `7000.0.0a23`; Unity CLI `1.3.0`. `unity command script recompile
+  --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` followed by
+  `unity command script recompile_status --project-path "C:\_DiskE\Projects\Unity\The Last Ember"` returned
+  `completed`, `failed=false`. Focused `UiScreenStackTests` passed `9/9` via
+  `unity command test run --mode editor --filter UiScreenStackTests --async-tests true --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600` and
+  `unity command test status --detail summary --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+  Full EditMode passed `129/129` via `unity command test run --mode editor --async-tests true --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600` and `unity command test status --detail summary
+  --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`; PlayMode passed `18/18` via
+  `unity command test run --mode playmode --async-tests true --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600` and `unity command test status --detail summary
+  --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`.
+  Final Console status: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`; no errors were
+  returned after cursor `8353`. The 20 warnings recorded after cursor `8333` came from Unity package-cache sources.
+- Limitation: no physical keyboard or live Game view visual/scroll review was performed. Tab cycling, pause back-handler
+  priority, empty-modal containment and focus restoration are covered by EditMode tests; the authored Enter default and
+  scroll behavior are implemented but still need an interactive visual check. UI-027 is next; UI-012/R01/R06 remain blocked
+  and task 045 remains deferred behind the P0 gate.
+
+**2026-12-11 — UI-027, reduced motion and interface feedback.** DONE.
+
+- Added `ReducedMotionPreference` with a persisted `PlayerPrefs` setting and an authored MainMenu Toggle; applied its root
+  class to MainMenu, GameHud and RoadsHud. Shared `Components.uss` provides 120 ms ease-out button color transitions and
+  switches their duration to 0 ms when reduced motion is enabled. The setting only changes UI presentation; it does not
+  touch gameplay timing or form animation. The new localized label is available in RU/EN/UK.
+- Added `UiSoundFeedback` to bind and unbind existing UXML Buttons in MainMenu and both HUDs through `RD.Audio`. Reused the
+  authored `Sfx_UiClick` cue on `ApplicationScope.prefab` (Kenney Interface Sounds `click_001.ogg`, CC0); no new audio pack
+  or template unit was added. `MenuSoundscape` now starts its fade without awaiting it before scene flow, and resumes
+  ambience if loading fails. The decision is recorded in §18 and the existing pack is marked USED in §21.
+- Evidence: Unity Editor `7000.0.0a23`, Unity CLI `1.3.0`. `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` returned `up_to_date`. `ReducedMotionPreferenceTests` passed `2/2` via
+  `unity command test run --mode editor --filter ReducedMotionPreferenceTests --async-tests true --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600`; full EditMode passed `131/131` and PlayMode passed
+  `18/18` via the corresponding `test run` commands for `--mode editor` and `--mode playmode` and
+  `unity command test status --detail summary` / `--detail failures`.
+- Live smoke test: started Play Mode from Boot; `unity status --until-ready` reported frame `558` and active ticking.
+  `script eval` confirmed active scene `MainMenu`, 31 buttons bound, successful `AudioService.TryPlay` for the click cue,
+  and reduced-motion Toggle updating the root class. The temporary preference change was restored; Play Mode was stopped
+  and `runInBackground`/auto-tick overrides returned to `false`. Recompile status: `compilationFailed=false`,
+  `compiling=false`, current Console `0` errors/`0` warnings; 20 historical warnings were from PackageCache. `git diff
+  --check` and `git diff --cached --check` passed (Git emitted its LF/CRLF normalization notices).
+- Limitation: physical audio listening, visual Game view review and a forced scene-load failure were not exercised; fade
+  ordering and failure recovery were verified by the call paths. UI-028 is next; UI-012/R01/R06 remain blocked and task
+  045 remains deferred behind the P0 gate.
+
+**2026-12-12 — UI-028, Editor UI Lab.** DONE.
+
+- Added `UiLabWindow`, `UiLabCatalog` and an authoring menu under `Assets/_Project/Editor/UI`. The Real UXML tab selects
+  the existing MainMenu, Valley HUD and Forgotten Roads HUD; the separate Mock Snapshots tab contains ten static review
+  states (day/night/snow HUD, full inventory, craft shortage, invalid placement, long journal text, world rules, save
+  error and demo end). The Editor-only catalog stores typed UXML references; no scene or runtime hierarchy was added.
+- Checked `UnityTemplates.txt` and `EditorTools/README.md`: the linked EditorTools unit only provides a scene switcher,
+  not a suitable UI Lab, so no additional template dependency was linked. `LastEmber.Editor.asmdef` has
+  `includePlatforms: ["Editor"]`; tests also verify Lab assets remain in the Editor folder and no Lab scene is in
+  Build Settings. The decision is recorded in §18.
+- Evidence: Unity `7000.0.0a23`, Unity CLI `1.3.0`. `unity command script recompile --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`
+  completed with `failed=false` and no compiler errors;
+  `UiLabCatalogTests` passed `2/2`. `unity command console status` reported `compilationFailed=false`, `compiling=false`,
+  `consoleErrors=0`; `console get --since 96 --level error` returned no new errors. The 20 warnings since cursor 96 came
+  only from PackageCache; no warnings referenced project source. `git diff --check` and `git diff --cached --check`
+  passed; Git emitted only LF/CRLF normalization notices for pre-existing working-copy files.
+- Visually checked the real-screen selector and both tabs in the Editor window at `1283×939`. Captures:
+  [Main Menu](../../Artifacts/ForgottenRoads/UI028_ui_lab_real.png) ·
+  [Valley HUD](../../Artifacts/ForgottenRoads/UI028_ui_lab_valley.png) ·
+  [Forgotten Roads HUD](../../Artifacts/ForgottenRoads/UI028_ui_lab_roads.png) ·
+  [Mock snapshots](../../Artifacts/ForgottenRoads/UI028_ui_lab_mock.png).
+- Limitations/open issue: these are unbound UXML previews, not runtime scenes; HUD data/presenters and their PanelSettings
+  are not reproduced, and mock values are intentionally static. The Main Menu preview appears to overlap its display
+  title and first button; confirm that separately in the runtime Game view before treating it as a game-screen defect.
+  UI-029 is next; UI-012/R01/R06 remain blocked and task 045 remains deferred behind the P0 gate.
+
+**2026-12-13 — UI-033/035/036 DONE; UI-037/039 PARTIAL; UI-021 icon lighting fix; LD-010 DONE, LD-011/LD-015
+PARTIAL.** Visual pass on the Roads P0 HUD and scene, requested by the owner ahead of UI-029.
+
+- HUD: rewrote `Assets/_Project/UI/Hud/RoadsHud.uxml`/`RoadsHud.uss` and bound the new elements in
+  `Runtime/UI/RoadsHud.cs`; added `Runtime/UI/DayPhaseDial.cs` and `RadialCooldown.cs` (UXML elements drawn with
+  `Painter2D`, colours from USS custom properties, repaint only on visible change); added project-authored glyphs
+  `status-health`, `status-hearth`, `status-warning`, `phase-night` (SVG, same importer settings as UI-020) and their
+  `Glyphs.uss` classes; added string `hud.day.number` (EN/RU/UK). Resources show the UI-021 item icons with counts;
+  the objective card hides when no objective is tracked. Layout decision recorded in §18.
+- UI-021 regression: `ItemIconRenderer` rendered with the `PreviewRenderUtility` lights disabled (its direct
+  `camera.Render()` bypasses the utility's own light toggle), so wood/stone icons came out near-black. The lights are now
+  enabled while configured and ambient raised to 0.42; `RenderP0Catalog(true)` regenerated `Icons/Items/wood.png` and
+  `stone.png`.
+- Scene: added `World/Dressing` to `Assets/_Project/Scenes/Roads_P0.unity` (165 verge tufts/pebbles, 73 bank props,
+  2,422 meadow and 941 clearing tufts, 315 flowers, 132 mushrooms, 73 bushes, 7 landmark props); decor casts no
+  shadows except rocks/bushes and is batching-static. Rules and deviations are in §18.
+- Evidence (Unity `7000.0.0a23`, CLI `1.3.0`, Play Mode `Roads_P0`, `capture game_view`):
+  HUD [before](../../Artifacts/ForgottenRoads/UI033/before_day_1080p.png) ·
+  [day 1080p](../../Artifacts/ForgottenRoads/UI033/after_day_1080p.png) ·
+  [night/Spirit 1080p](../../Artifacts/ForgottenRoads/UI033/after_grace_1080p.png) ·
+  forced grace/shelter/cooldown layout [1080p](../../Artifacts/ForgottenRoads/UI033/layout_states_1080p.png) and
+  [720p](../../Artifacts/ForgottenRoads/UI033/layout_states_720p.png); scene
+  [start](../../Artifacts/ForgottenRoads/LD/start_day_1080p.png) ·
+  [bridge day](../../Artifacts/ForgottenRoads/LD/bridge_day_1080p.png) ·
+  [bridge night](../../Artifacts/ForgottenRoads/LD/bridge_night_1080p.png). In-Editor `unity command test run`:
+  EditMode `133/133` passed, PlayMode `23/23` passed. Console: `compilationFailed=false`, `0` errors; remaining warnings
+  come from PackageCache only (two RoadsHud.uss warnings were fixed).
+- Limitations: the grace band, shelter chip and pulse cooldown were captured by forcing their elements with the presenter
+  disabled, not by a real exit-at-night or hearth-out sequence, so UI-037 stays PARTIAL; UI-039 covers dodge/pulse, echo
+  does not exist yet. The compact class was not captured at 150 % user scale. The P0 geometry has no separate fork, so
+  LD-011 is limited to the house signpost; LD-015 adds framing only, bridge states are unchanged. No collision walk of
+  the new landmark colliders beyond the start and bridge frames. Generated PNGs are ignored by Git.
+  UI-029 remains next in queue order; UI-012/R01/R06 remain blocked; task 045 remains deferred behind the P0 gate.
+
+**2026-12-13 (follow-up) — UI-037/039 DONE; LD-009/011/015 DONE; UI-033 compact verified.** Closes the limitations of
+the entry above with real play sequences in `Roads_P0` (Play Mode, game state driven through `script eval`: player
+teleport, `WorldClock.Restore`, `Sanctuary.Restore`, the private `TryPulse`/`TryDodge`, `QuestRestoreSite.Interact`).
+
+- UI-037, real sequence: night inside the lit shelter shows the shelter chip with live fuel (`fuel=147`, no warning) →
+  stepping out of the door at night raises the grace band (`warn=True rem=1.98`) → returning cancels it
+  (`warn=False rem=2.00`) → emptying the hearth inside raises the hearth-out warning while the chip reads "the hearth is
+  out" (`lit=False warn=True`) → after grace the form becomes Spirit and the warning clears. Frames:
+  [shelter](../../Artifacts/ForgottenRoads/UI037/1_shelter_night.png) ·
+  [exit/grace](../../Artifacts/ForgottenRoads/UI037/2_exit_grace.png) ·
+  [return](../../Artifacts/ForgottenRoads/UI037/3_return_cancelled.png) ·
+  [hearth out](../../Artifacts/ForgottenRoads/UI037/4_hearth_out.png) ·
+  [after grace](../../Artifacts/ForgottenRoads/UI037/5_after_grace.png).
+- UI-039: a real pulse and dodge fill their rings from the model cooldowns
+  ([pulse + dodge](../../Artifacts/ForgottenRoads/UI037/6_pulse_dodge_cooldown.png),
+  [dodge](../../Artifacts/ForgottenRoads/UI037/7_dodge_cooldown.png)); keycaps come from the live bindings. The status
+  line under the rings now also lists the dodge remaining time (new string `hud.dodge.cooldown`, EN/RU/UK) and hides when
+  both are ready. Echo has no player ability in P0, so there is nothing to show for it.
+- UI-033: at `PanelSettings.scale = 1.5` on 1280×720 the root reports `hud-root--compact` (layout width 1280) and the
+  frame keeps every card inside the safe margin with the controls strip hidden
+  ([compact 150 % 720p](../../Artifacts/ForgottenRoads/UI033/compact_150_720p.png)); scale was restored to 1 and the
+  PanelSettings asset was not dirtied.
+- LD-009/011, capsule sweeps (`Physics.CapsuleCastAll`, player capsule r 0.35 h 1.8, triggers ignored): all road
+  centreline segments from the west end to the near bank are clear; road → cabin door and door → hearth are clear
+  (the shelter walls block every other side); road → each of the four resources, the mechanism and the slab are clear;
+  `World/Dressing` holds 6 colliders (landmarks only). All 81 cross-sections of the stream are blocked, the ones at the
+  bridge by `CrossingBlocker`. Spirit form uses the same capsule and layers, so the bound holds for both forms. The
+  "fork" of LD-011 is the branch from the road to the house door, marked by the signpost 1.55 m off that line.
+- LD-015: the same camera frame before and after a real repair (`Interact` at stage 2 with 3 wood, 2 stone and the
+  bridge part → `Succeeded`, stage 3, cost spent, `CrossingBlocker` inactive) shows the two states, the mechanism on the
+  near bank and the far bank in view; after the repair the near → far sweep across the bridge is clear
+  ([before](../../Artifacts/ForgottenRoads/LD/bridge_before_repair.png) ·
+  [after](../../Artifacts/ForgottenRoads/LD/bridge_after_repair.png)).
+- Checks after the RoadsHud change: in-Editor `unity command test run` EditMode `133/133` and PlayMode `23/23` passed;
+  console `compilationFailed=false`, `0` errors.
+- Remaining: no physical keyboard walk (R01 still blocked); the collision check is by sweeps, not by steering the motor
+  along every path.
+
+**Current status — UI-029, input-mode arbitration.** DONE.
+
+- Added synchronous `PauseService.PausedChanged` and `SaveOperationChanged` notifications. `PlayerController` now
+  reconciles its base Gameplay/UI-only map context immediately, including when a save/load operation was already active
+  before its input initialization. Save/load operations push an empty blocking scope; `EmberInput.PushBlockingContext`
+  clears buffered presses both entering and leaving it. The HUD scene reload/return-to-menu paths hold the same
+  disposable block for their asynchronous scene operation and restore the prior maps on completion or failure.
+- Build remains an exclusive action-dispatch mode in `PlayerController`/`BuildController`; entering UI still cancels the
+  preview and pending interaction. `UiScreenStack` continues to route modal Back before unpausing. These existing paths
+  were audited and are included in the full test suites; the linked `Modules/Core/Input` README confirms `Push()` creates
+  an empty blocking context and restores the previous context when its scope is disposed. No template unit or package
+  was added.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`; `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` followed by `unity command script recompile_status --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed with `failed=false` and `errors=[]`. Full PlayMode
+  (`unity command test run --mode playmode --async-tests true --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --timeout 600`;
+  `unity command test status --detail summary`) passed `23/23`; full EditMode with the corresponding `--mode editor`
+  command passed `133/133`.
+- Final Console ground truth: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`,
+  `consoleLogs=2`. `console get --since 19 --level error` returned no errors; `--level warn` returned 20 historical
+  entries: one generic assembly-load-context warning after reload and 19 warnings from `PackageCache`. The generic
+  warning had no stack trace; its source was not determined.
+- `git diff --check` passed; Git reported LF/CRLF notices for `PlayerDodgePlayModeTests.cs` and
+  `Packages/packages-lock.json`. `git diff --cached --check` did not pass: the existing staged batch contains extensive
+  trailing whitespace in Unity metadata/YAML; those staged files were left untouched. No pre-fix test run was captured;
+  the new PlayMode regression tests were run after implementation.
+- Open issues: physical keyboard input was not exercised. Scene-load cancellation/failure was verified through scope
+  disposal and context tests, not an end-to-end injected `ISceneFlow` failure. UI-012/R01/R06 remain blocked and task
+  045 remains deferred behind the P0 gate.
+
+**Current status — UI-030, Esc/Back and pointer capture.** DONE.
+
+- `PlayerController` now routes Back to cancel an active build preview, then close Inventory, and only otherwise toggle
+  pause. It synchronizes the input context and returns from that update frame; preview cancellation clears buffered
+  gameplay presses. `UiScreenStack` releases captures in the active visual subtree before hiding/replacing it and gives
+  pointer capture priority over its menu Back handler. Paused `GameHud` and `RoadsHud` use the same capture-before-modal
+  order through `PauseService.BackHandler`.
+- Added PlayMode regressions for Escape canceling a build preview without pausing or leaking an Attack press, Escape
+  closing Inventory without pausing, and pointer capture cancellation leaving a modal open until the next Back.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`; `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed with `failed=false` and `errors=[]`. Full EditMode + PlayMode
+  (`unity command test run --mode all --async-tests true --timeout 600 --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`; `unity command test status --detail summary`) passed `159/159`.
+- Final Console ground truth: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`,
+  `consoleLogs=2`. An intermediate test-only compile error from an unavailable `PanelSettings` property was corrected
+  before the final successful recompile. Physical keyboard input and a real pointer-drag gesture were not exercised;
+  pointer capture was verified programmatically in a PlayMode UI Toolkit panel. `UI-031` is next; UI-012/R01/R06
+  remain blocked and task 045 remains deferred behind the P0 gate.
+
+**Current status — UI-031, time policy for Inventory/map/station.** DONE.
+
+- Decision: only the explicit Pause screen calls `PauseService` to freeze scaled world time. Inventory, map and station
+  screens are live overlays; the world clock, needs, weather, enemies and station timers continue while open, including
+  in danger. This prevents a non-pause screen from becoming a free safety window. `PlayerController` already disables
+  gameplay input for Inventory without pausing, `PauseService.SetPaused` sets `Time.timeScale` to `0`/`1`, and
+  `SessionTicker` advances the session from scaled `Time.deltaTime`.
+- Added PlayMode assertions to `PlayerDodgePlayModeTests`: Inventory leaves `Time.timeScale=1`; the explicit pause
+  sets it to `0`, and unpausing restores `1`.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`; `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed (`failed=false`, `errors=[]`). Full EditMode + PlayMode
+  (`unity command test run --mode all --async-tests true --timeout 600 --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`; `unity command test status --detail summary --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --id 3a269e9846b94e5aad20ab7a6c94ee12`) passed `159/159`.
+- Console: `unity command console status --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json`
+  reported `compilationFailed=false`, not compiling, 0 current errors and 0 current warnings;
+  `unity command console get --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --since 248 --level error`
+  returned no entries. `unity command console get --project-path "C:\_DiskE\Projects\Unity\The Last Ember"
+  --since 248 --level warn` returned 19 Unity/PackageCache warnings.
+  `git diff --check` passed; Git emitted only LF/CRLF notices.
+- Open issues: map and station UI/timers are not implemented yet, so their policy is recorded for future screens rather
+  than runtime-verified. No live danger encounter was exercised; the no-safe-window rule is established by the explicit
+  live-overlay policy. UI-032 is next; UI-012/R01/R06 remain blocked and task 045 remains deferred behind the P0 gate.
+
+**Current status — UI-032, dynamic input display bindings.** DONE.
+
+- Localized action tokens in `EmberStrings.json` are resolved by `EmberInput.ResolveBindingTokens` against the current
+  `InputAction` binding display strings, including the composite movement hint. `PlayerController` resolves the final
+  contextual prompt (including any cost text); `GameHud` and `RoadsHud` resolve their control strips and build hints.
+  Interaction prompts now use distinct `hud.prompt.interact` / `hud.prompt.alternate` keys. Removed fixed-key help from
+  the HUD UXML and the static UI Lab mock; a grep found `[E]`/`[Space]` only in negative test assertions.
+- Added `LocalizedPromptsAndHelpUseCurrentBindingOverrides`, which loads actual localized strings, applies Interact and
+  Pulse overrides, and asserts updated prompt/help display strings, resolved action tokens and absence of old labels.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0` (latest). `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed (`failed=false`, `errors=[]`, generation 13; status ID
+  `51cebd33fccb418a974f470a21261717`). The initial command exceeded its 60 s request timeout during domain reload;
+  Editor log and the final `script recompile_status` confirmed successful completion. The targeted EditMode test passed
+  `1/1`; full EditMode + PlayMode (`unity command test run --mode all --async-tests true --timeout 600 --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`; status ID `82931dc8de2d49658bd3c6fe2917c653`) passed `160/160`.
+- Final Console ground truth: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`.
+  Twenty historical warnings appeared after the reload (one Unity worker shutdown notice and 19 package-cache warnings);
+  none came from project code. `git diff --check` passed with LF/CRLF notices. `git diff --cached --check` still reports
+  whitespace in the pre-existing staged Unity YAML/meta batch; it was left untouched. Physical keyboard rebinding and a
+  live Game view review were not performed; the test verifies the display response to actual `InputAction` overrides.
+- UI-040 is the next available UI task; UI-012/R01/R06 remain blocked and task 045 remains deferred behind the P0 gate.
+
+**Current status — UI-034, HP and applicable need widgets.** DONE.
+
+- Health remains visible with its model-driven value and bar in both gameplay HUDs. `GameSession.WarmthIsRelevant` is
+  true when the active `ColdProfile` has cold/storm drain or when pulse/ignition tuning has a nonzero warmth cost;
+  `GameHud` and `RoadsHud` show and update the authored warmth bar only under that condition. Roads P0 has zero cold and
+  storm rates, but `SourceTuning_Roads.IgniteWarmthCost` is 10, so warmth is still a real mechanic there and its widget
+  correctly remains applicable. No food, energy, wetness or stamina widgets are authored because those needs have no
+  current gameplay model.
+- Added `WarmthIsRelevantOnlyWhenColdOrARealActionUsesIt` to cover disabled, cold, storm, pulse-cost and ignition-cost
+  configurations, plus `GameplayHudExposesHealthAndOnlyImplementedNeedWidgets` to verify both UXML trees bind health and
+  warmth while omitting unimplemented need bars.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`. `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed successfully (Editor ready, not compiling, generation 15,
+  `compilationFailed=false`). The two focused EditMode tests passed `1/1` each. Full EditMode + PlayMode
+  (`unity command test run --mode all --async-tests true --timeout 600 --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`; status ID `b53f6ebba9664d9aab0601039e5a410e`) passed `162/162`.
+- Final Console status after the full test run: `consoleErrors=0`, `consoleWarnings=0`, `compiling=false`,
+  `compilationFailed=false`; the seven warnings observed during recompile were from `VContainer` and Unity package-cache
+  assemblies. `git diff --check` passed with LF/CRLF notices. `git diff --cached --check` reports trailing whitespace in
+  the pre-existing staged Unity asset/YAML/meta batch; it was left untouched. No live Game view visual review was done;
+  broader visual/profiler review remains in UI-046.
+
+**Current status — UI-038, current weather and known forewarning.** DONE.
+
+- Both gameplay HUDs keep current conditions separate from the forecast: `GameHud` retains the current calm state and adds
+  the localized countdown only during `Warning`; `RoadsHud` shows current weather with a separate forecast row under the
+  same condition, and shows the active storm only during `Storm`. The UI reads `WorldClock.Weather`/`WeatherRemaining`, not
+  `NextStormAt` or hidden RNG. `WeatherTuning_Roads` continues to prevent storms in Roads Demo.
+- Added `RoadsHudExposesCurrentWeatherAndKnownForecastBindings` and
+  `RoadsDemoDoesNotAnnounceWeatherBeforeTheConfiguredEvent`; the latter unlocks storms and advances the Roads clock by
+  10,000 seconds while asserting the weather remains clear. The focused `UIComponentTemplatesTests` fixture passed `17/17`.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`. `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed (`failed=false`, `errors=[]`, generation 17). Full EditMode +
+  PlayMode (`unity command test run --mode all --async-tests true --timeout 600 --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"`; status ID `e265ddc621844414962e83128984c4ec`) passed `164/164`.
+- Final Console ground truth: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`.
+  `git diff --check` passed with LF/CRLF notices. No live Game view visual review was performed; that broader HUD review
+  remains in UI-046. UI-040 remains blocked because no food gameplay model exists (see UI-034); UI-042 is next available.
+  UI-012/R01/R06 remain blocked and task 045 remains deferred behind the P0 gate.
+
+**Current status — UI-041, context prompt and interaction progress.** DONE.
+
+- `PlayerController.FindFocus` composes the primary prompt with an optional alternate action, and `InteractionSelector`
+  clears focus when no in-range, unobstructed target remains. Both authored HUDs place the prompt in a fixed screen-space
+  area, so a valid target need not be inside the camera frame; progress reads only `PlayerController.PendingProgress`.
+- Fixed a stale-prompt gap in both HUDs: prompts are cleared/hidden, and progress suppressed, while paused or inventory is
+  open. `GameHud` also hides these interaction elements during build mode. The before-fix run of
+  `GameHudHidesStalePromptWhilePausedOrInventoryIsOpen` reproduced the pause case (`expected None`, got `Flex`); both
+  `GameHudHidesStalePromptWhilePausedOrInventoryIsOpen` and `RoadsHudHidesStalePromptWhilePausedOrInventoryIsOpen` now
+  provide regression coverage.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`. `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed successfully (`failed=false`, `errors=[]`, generation 20).
+  Focused `UIComponentTemplatesTests` passed `19/19`; full EditMode + PlayMode (`unity command test run --mode all
+  --async-tests true --timeout 600 --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`; status ID
+  `ed5acaf4b670463cbdc558e3e908798a`) passed `166/166`.
+- A live Game view visual review was not performed; it remains part of UI-046. UI-040 remains blocked because food has no
+  gameplay model (UI-034); UI-043 is next available. UI-012/R01/R06 remain blocked and task 045 remains deferred behind
+  the P0 gate.
+
+**Current status — UI-042, warning/toast/story priority.** DONE.
+
+- Both HUDs keep critical danger warnings, transient quest/loot/result messages and story captions in separate authored
+  channels. Roads HUD's exposure band takes priority over its story line; the existing R04/NT09 runtime evidence shows the
+  line returns with its remaining time after protection is restored. These HUD channels use `PickingMode.Ignore` and do not
+  pause gameplay input.
+- Fixed a Valley HUD gap: `GameHud.UpdateStory` discarded an already displayed one-time story caption when weather,
+  warmth, pause, inventory or build state suppressed it. Suppression now hides the caption while preserving its reading
+  time; the same line resumes when the condition clears. Explicitly disabling captions still clears the active line.
+- Added `GameHudPausesAndResumesStoryCaptionAcrossWeatherWarning`,
+  `RoadsHudCriticalWarningSuppressesStoryWithoutPausingInput` and
+  `HudStoryWarningsAndToastChannelsDoNotCapturePointerInput`. The first test reproduced the bug before the fix (`expected
+  4.0`, actual `0.0`). Focused `UIComponentTemplatesTests` passed `22/22`; full EditMode + PlayMode passed `169/169`.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`. `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed (`failed=false`, `errors=[]`, generation 22). Full test command
+  `unity command test run --mode all --async-tests true --timeout 600 --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember"` completed with status ID `37feaf7ea9864682b9bdb09ad721bed3`.
+- Final Console ground truth: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`; query
+  `unity command console get --since 482 --level error ...` returned no entries (cursor 530). `git diff --check` passed
+  with LF/CRLF notices. `git diff --cached --check` still reports trailing spaces in the pre-existing staged Unity
+  asset/YAML/meta batch; those files were not changed. No live Game view or physical-input review was performed; broader
+  visual verification remains in UI-046. UI-040 remains blocked because no food gameplay model exists; UI-043 is next.
+
+**Current status — UI-043, grouped loot and denial feedback.** DONE.
+
+- Added `HudMessageQueue` and wired both gameplay HUDs to it. Only net-positive item deltas from succeeded commands are
+  grouped by stable item ID into localized receipts; costs and non-positive net changes never appear as loot. Identical
+  active denials (same localization key and arguments) refresh one row and its lifetime rather than adding spam.
+- Audited `UnityTemplates.txt` and the relevant kit/module READMEs: `Kits/TopDown/Starter` covers movement/camera, and
+  `Modules/Presentation/Menus` covers authored main/pause/settings screens, not gameplay feedback queues. No suitable
+  source unit exists, so no junction or link configuration was changed.
+- Preserved the authored Q01 cache receipt: when its structured grant arrives in the same frame window, the receipt is
+  folded into the active loot group instead of producing a duplicate. `GameHudGroupsReceivedItemsAndRepeatedDenials` and
+  `RoadsHudGroupsReceivedItemsAndDoesNotCountCostsAsLoot` cover sums, mixed positive/negative deltas, cache notification,
+  repeated denial and negative-cost behavior.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`. Recompile completed with `failed=false`, `errors=[]`, generation
+  24. Focused `unity command test run --mode editor --filter 'GroupsReceivedItems' --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` passed both tests. Full EditMode + PlayMode command
+  `unity command test run --mode all --async-tests true --timeout 600 --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` completed with status ID
+  `b46abec04b6143af981e4daefbff8788`: `171/171` passed, 0 failed/skipped/inconclusive.
+- Final Console: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=0`; query since cursor
+  `613` returned no errors (cursor `639`). `git diff --check` passed with LF/CRLF notices. `git diff --cached --check`
+  still reports trailing whitespace in the pre-existing staged Unity YAML/meta batch; those staged files were not edited.
+  During compilation, restored the pre-existing `LowHealthFraction = 0.3f` required by the Roads low-health USS class.
+- No live Game view or physical-input review was performed; broader visual verification remains in UI-046. UI-040 remains
+  blocked because no food gameplay model exists; UI-044 is next available. UI-012/R01/R06 remain blocked and task 045
+  remains deferred behind the P0 gate.
+
+**Current status — UI-044, story captions, one-time flags and reading settings.** DONE.
+
+- Audited both HUDs: localized captions use `ReadingTime.Seconds` (3–8 seconds), the saved story-caption preference
+  can disable atmospheric lines, and critical warnings hide the active line while preserving its remaining time without
+  pausing gameplay input. The reviewed P0 lines (`story.a.wake`, `story.c.life`, `story.awake`, `story.first_shift`)
+  stay within the 15-word narrative guideline in EN/RU/UK.
+- `GameSession.NarrateOnce` uses stable `OnceFlags`; Valley and Roads save snapshots persist `SeenStoryIds`, and load
+  clears transient caption UI without resetting those flags. Added `NarrateOnceDoesNotReplayStoryAfterProgressIsReloaded`
+  to serialize/restore progress and assert the event is emitted only once. Existing tests cover reading-time bounds,
+  the saved caption preference, and warning suppression/resumption.
+- No new §18 decision was needed; this follows Narrative 01 §2 and the existing warning/story priority rule.
+- Verification: Unity `7000.0.0a23`, Unity CLI `1.3.0`. `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` completed successfully (generation 25). Focused test
+  `unity command test run --mode editor --filter NarrateOnceDoesNotReplayStoryAfterProgressIsReloaded --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` passed; full EditMode + PlayMode run
+  `68cd27330712420a910a2107195426ee` passed `172/172` (0 failed/skipped/inconclusive).
+- Console ground truth after verification: `compilationFailed=false`, `compiling=false`, `consoleErrors=0`,
+  `consoleWarnings=0`; errors since cursor `639` were empty. The 19 new warning entries since that cursor are compiler
+  warnings from `Library/PackageCache` dependencies only. `git diff --check` passed with LF/CRLF notices.
+- No live Game view or physical-input review was performed; broader visual verification remains in UI-046. UI-040 remains
+  blocked because no food gameplay model exists; UI-045 is next available. UI-012/R01/R06 remain blocked and task 045
+  remains deferred behind the P0 gate.
+
+**Current status — UI-046, HUD measurements and change-driven updates.** DONE.
+
+- `Runtime/UI/RoadsHud.cs`: change-driven updates per the §18 entry of 2026-12-14 (UI-046); no UXML/USS changes.
+- Measurements (Unity `7000.0.0a23`, CLI `1.3.0`, Editor Play Mode `Roads_P0`, scene idle unless noted):
+  - Direct cost of `RoadsHud.Update` (2,000 calls after warm-up, `Stopwatch` and
+    `GC.GetAllocatedBytesForCurrentThread`): before `190.4 µs` and `5,504 B` per call (day, outdoors); after `14.8 µs`
+    and `0 B` (day), `17.8 µs`/`0 B` (inside the shelter at night), `17.8 µs`/`0 B` (grace warning), `21.0 µs`/`0 B`
+    (Spirit with pulse cooling).
+  - Whole frame, `ProfilerRecorder` "GC Allocated In Frame" over 120 frames, HUD enabled vs disabled: before
+    `18,684` vs `13,250 B/frame` (≈`5.4 KB` and ≈`74` allocations per frame from the HUD); after `13,759` vs
+    `13,661 B/frame` idle and `13,290` vs `13,367 B/frame` while the pulse cools — the HUD difference is within frame
+    noise. The remaining ≈`13 KB/frame` is outside the HUD (Editor loop and gameplay, e.g. `PlayerController` rebuilds
+    `FocusPrompt` every frame); not changed here. The per-script and `UIElements.UpdatePanels` profiler markers were
+    not available to `ProfilerRecorder` in the Editor, so panel layout time was not measured separately.
+  - 20 bag open/close cycles: HUD element count `105 → 105`; the first slot shows the added wood while open and the
+    later change on re-open.
+- Behaviour checks on the new code: pause → `SetLocaleAsync("ru")` → unpause re-reads form, phase, day, controls
+  and keycaps in Russian, and back to English; the pulse status text counts down in 0.1 s steps.
+  - UX-T11: nightfall outdoors gives Spirit with no grace band; nightfall inside the lit shelter keeps Human with the
+    shelter chip and no warning.
+  - UX-T12: leaving the shelter at night shows the band (`rem=1.49`); returning hides it on the next frame.
+  - UX-T13: emptying the hearth inside shows "hearth out" on the chip and the hearth-out warning band, separately.
+  - UX-T14: as Spirit, `Permit(Gather)` is refused and the toast gives the reason ("Human hands are needed…").
+  - UX-T15: remembering the night trace (stage `0 → 1`), saving to a temporary folder, rewinding the state and
+    loading restores stage `1`, Spirit form, the next objective; the trace is no longer readable and a second
+    `Interact` returns `NoChange`. The temporary save was deleted; the player's save slot was not touched.
+  - UX-T09/T10 remain covered by the UI-026/UI-030 tests in the suites below; no physical keyboard session (R01).
+  - Frames: [day](../../Artifacts/ForgottenRoads/UI046/day_1080p.png) ·
+    [night, Spirit](../../Artifacts/ForgottenRoads/UI046/night_spirit_1080p.png).
+- Tests: in-Editor `unity command test run` EditMode `146/146` passed; PlayMode `26/26` passed; console `compilationFailed=false`, `0` errors.
+- Limits: measured in the Editor, not in a player build; `PanelSettings` layout cost and the gameplay-side prompt
+  allocations are not covered.
+
+**Current status — UI-045, contextual tutorial/help.** DONE.
+
+- Changed: `Runtime/Core/TutorialHelp.cs` (`TutorialHint`, `TutorialContext`, selection rules, `TutorialHintTracker`);
+  `Runtime/UI/TutorialHelpPresenter.cs` (HUD note and help screen binding); `Runtime/UI/RoadsHud.cs` (presenter,
+  Pause → Help on the `UiScreenStack`, re-read on pause flip/load); `UI/Shared/TutorialHelp.uxml`/`.uss` (help screen,
+  empty state); `UI/Hud/RoadsHud.uxml`/`.uss` (`help-hint` label above the prompt, Help button, screen instance);
+  `Localization/EmberStrings.json` (`pause.help`, `help.title`/`empty`/`close`, seven `help.hint.*` in EN/RU/UK with
+  binding tokens); `Tests/EditMode/TutorialHelpTests.cs` (5 tests). Design rule: §18 entry of 2026-12-14 (UI-045).
+- Play Mode `Roads_P0` (Unity `7000.0.0a23`, CLI `1.3.0`, state driven through `script eval`: teleport, private
+  `OpenHelp`/`HandlePauseBack`) — PASS:
+  - start: the movement note appears and is recorded after its reading time (`tutorial.movement`); facing wood shows the
+    interaction note; inside the unlit shelter the hearth note shows above `[У] Light hearth` with the prompt in place;
+    at dusk outside the dusk note is recorded. Binding tokens resolve to the active layout's display (`У`, `Ц/Ф/Ы/В`).
+  - Pause → Help: the screen lists exactly the three read notes in topic order; a second open while it is shown is
+    ignored; flags (`story.awake,tutorial.movement,tutorial.interaction,tutorial.hearth`) and Q01 stage (`-1`) are
+    identical before and after; Back closes Help to the pause actions (`true`), the next Back returns `false` (unpause).
+  - Locale `ru` + pause flip: title, Close and notes read in Russian; locale restored to `en` afterwards.
+  - Frames: [interaction](../../Artifacts/ForgottenRoads/UI045/1_interaction_hint_1080p.png) ·
+    [hearth](../../Artifacts/ForgottenRoads/UI045/2_hearth_hint_1080p.png) ·
+    [help](../../Artifacts/ForgottenRoads/UI045/3_help_screen_1080p.png) ·
+    [help, RU](../../Artifacts/ForgottenRoads/UI045/4_help_screen_ru_1080p.png).
+- Tests: in-Editor `unity command test run` EditMode `151/151` passed (5 new `TutorialHelpTests`: order and place,
+  record only after visible reading time, a note that leaves its place returns with a fresh clock, help listing
+  changes no progress, stable IDs/keys/element names); PlayMode `26/26` passed; console `0` errors after the run.
+- NOT TESTED: trace/dawn/repair notes in Play Mode (covered by EditMode rules only); a real save → load round trip of
+  the `tutorial.*` flags (they share `SeenStoryIds`, already saved by `RoadsSaves`); physical keyboard (R01).
+- Open: an earlier draft's unwired Help button and screen instance in Valley `GameHud.uxml` were removed. Reimporting USS during Play Mode rebuilt the HUD tree without
+  rebinding (Editor live reload); restart Play Mode after USS edits. The pause title/buttons, like before, are localized
+  once at `Start`. The §18 HUD entry keeps the control strip "until contextual help (UI-045) replaces it"; the strip
+  is unchanged here, because the notes do not cover dodge, pulse, bag and hearth choice — owner decision pending.
+
+**Current status — UI-047, death and return.** DONE.
+
+- Added a blocking UI Toolkit return screen shared by `GameHud` and `RoadsHud`. The existing death path performs its one
+  respawn, clears focus/prompt/inventory input state, and reports the actual removed `ItemStack`s through
+  `GameSession.ReturnedFromDeath`; it does not fabricate a bag location. The presenter shows a localized no-loss message
+  for an empty list, opens the pause modal for non-empty or empty results, and disposes its event and button handlers.
+  Continue closes the modal before unpausing; Back closes the modal first and leaves the game paused. The player HUD
+  displays the actual item counts after respawn.
+- Authored `UI/Shared/DeathReturn.uxml`/`.uss`; wired template instances in `UI/Hud/GameHud.uxml` and
+  `UI/Hud/RoadsHud.uxml`; added EN/RU/UK title, loss and continue strings. The design decision is recorded in §18 above.
+- PlayMode verification: `Roads_P0` with its configured zero drop share respawned at checkpoint with `wood=4`, `stone=2`
+  unchanged. A runtime smoke test with a temporary 25% share showed `Lost resources: 1 × Wood, 1 × Stone`; inventory
+  afterward was `wood=3`, `stone=1`. The temporary value was restored to zero before Play Mode stopped; scene remained
+  clean. Frames: [no loss](../../Artifacts/ForgottenRoads/UI047_death_return_1920x1080_after_host.png) ·
+  [actual losses](../../Artifacts/ForgottenRoads/UI047_death_return_with_losses_1920x1080_final.png).
+- Added four `DeathReturnPresenterTests` (actual stacks, duplicate report, empty result, Back/Continue and authored
+  bindings) and two PlayMode respawn regressions (one death/one respawn with actual stacks; zero share preserves all
+  resources). Unity `7000.0.0b1`, Unity CLI `1.3.0`; full `unity command test run --mode all --async-tests true
+  --timeout 600 --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` completed `183/183`
+  (0 failed, skipped or inconclusive; run `79a1eaaddf3e4a77ad8ce0c777f65a10`). Console ground truth after verification:
+  `compilationFailed=false`, `compiling=false`, `consoleErrors=0`, `consoleWarnings=16`; `console get --since 152`
+  contained only the four test-run log entries. `Editor.log` attributes all 16 compiler warnings to `Library/PackageCache`
+  dependencies; none refer to changed project files. `git diff --check` passed; `git diff --cached --check` reports
+  standard trailing whitespace in Unity-generated `.meta` fields and staged Unity YAML, left untouched.
+- Limits/open: zero-share behavior was verified, but no runtime Cozy `WorldRules` selector/preset currently exists, so
+  mapping a real Cozy world to that tuning remains unverified. Loot-bag transaction persistence and safe placement are
+  outside this UI change and remain governed by GDD §8.3; no bag location is shown because no authoritative location
+  service is connected. Physical Continue/Back input and a post-fix 1280×720 review were not tested; visual review used
+  the two 1920×1080 frames above.
+
+**Current status — UI-048, inventory grid.** DONE.
+
+- Added the shared authored `UI/Shared/InventoryPanel.uxml`/`.uss` screen and `InventoryPanelPresenter`, wired into both
+  `GameHud` and `RoadsHud`. The grid creates exactly `Inventory.SlotCount` template slots, presents localized item names
+  and actual quantities from the inventory model, keeps each stable item ID on its slot element, and updates capacity,
+  empty and full states from model changes. Rendering does not reorder or mutate inventory data.
+- Added `InventoryPanelTests` for the template contract, both HUD references, dynamic slot count, stable IDs, localized
+  names, quantities and empty/full/capacity states. Unity `7000.0.0b1`, Unity CLI `1.3.0`: focused tests `3/3`; full
+  EditMode + PlayMode `186/186` passed (0 failed, skipped or inconclusive). Compilation succeeded; Console ground truth
+  after verification: `compilationFailed=false`, `consoleErrors=0`, `consoleWarnings=0`. `git diff --check` passed with
+  Git's normal LF/CRLF notices.
+- No new §18 decision was needed; this implements the existing S18 rule. A live Game View visual review and physical
+  Tab input were not performed. The grid currently uses localized names and quantities rather than item artwork; filter,
+  selection, detail and drag behavior remain in UI-049 onward. The next open UI task is `UI-049`.
+
+**2026-12-14 — ROADMAP 047, ItemDefinition and catalog.** PASS.
+
+- Added `ItemDefinition` (`Id`, localized `NameKey`) and `ItemCatalog`, whose runtime index uses
+  `RD.Foundation.Catalog.BuildUniqueDictionary` with ordinal ID matching. Catalog authoring rejects an empty catalog,
+  null definitions, missing required data and duplicate IDs.
+- Unity Editor created `Assets/_Project/Content/Items/ItemCatalog.asset` and five referenced definitions. The IDs remain
+  `wood`, `stone`, `resin`, `ember_seed` and `bridge_part`; their name keys resolve to existing `item.*` localization
+  entries. No runtime asset paths were introduced.
+- Verification: `unity recompile --json` — 0 errors (16 warnings are from cached packages);
+  `unity cmd script eval --code 'LastEmber.Editor.ItemCatalogAssetBuilder.CreateInitialCatalog();' --timeout 120` — PASS;
+  `unity cmd test run --mode editor --filter ItemCatalogTests --filter-type TestName` — 3/3 PASS;
+  `unity cmd test run --mode editor --filter LastEmber.Tests.EditMode --filter-type Assembly` — PASS, including
+  `ContentValidatorTests.AuthoredProjectContentPassesValidation`.
+- ROADMAP 046's subjective Game Feel review remains open and was not treated as a dependency for 047. Categories,
+  stack behavior and inventory presentation remain separate later tasks; next candidate was ROADMAP 048.
+
+**2026-12-15 — ROADMAP 048, item categories.** PASS.
+
+- Added the serialized `ItemCategory` field to `ItemDefinition` with the eight planned groups. Catalog validation rejects
+  undefined enum values as well as missing item data and duplicate IDs.
+- Authored categories on the five existing item assets without changing IDs: `wood`, `stone` and `resin` are Resource;
+  `ember_seed` is Seed; `bridge_part` is Quest. Tool, Weapon, Food, Equipment and Relic are available groups for future
+  definitions; no such current item assets were created. Categories do not yet affect inventory behavior or UI.
+- Verification on Unity `7000.0.0b1`, Unity CLI `1.3.0`: `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` returned `up_to_date`. `unity command test run
+  --project-path "C:\_DiskE\Projects\Unity\The
+  Last Ember" --mode editor --filter ItemCatalogTests --filter-type TestName --format json` — 5/5 PASS;
+  `unity command test run --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --mode editor --filter
+  LastEmber.Tests.EditMode --filter-type Assembly --format json` — exit 0, all reported tests Passed, including
+  `ContentValidatorTests.AuthoredProjectContentPassesValidation`.
+- `unity command console status --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` —
+  `compilationFailed=false`, `consoleErrors=0`, `consoleWarnings=16`; `unity command console get --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --since 294 --since-session 55349a9f2d9f41b4ad75a125a3b1bdd5
+  --level error --format json` — 0 new error entries. Scoped `git diff --check` passed; Git reported only normal
+  LF/CRLF notices.
+- ROADMAP 046 remains open and was not a dependency for 048. Next candidate: ROADMAP 049 (inventory stack sizes,
+  constraints and movement).
+
+**2026-12-15 — ROADMAP 049, inventory stack limits and slot movement.** PASS.
+
+- Added positive per-item `MaxStack` metadata and an ordinal stack-limit index to `ItemCatalog`; `InventoryTuning` now
+  holds the typed catalog reference. The global tuning cap remains 99 as the ceiling for accepted legacy stacks.
+- Authored limits on existing definitions: `wood`, `stone`, `resin` and `ember_seed` are 20; `bridge_part` is 1. No
+  future food/equipment definitions were created. Inventory additions honor the per-item cap across slots and reject
+  unknown IDs; whole-stack movement transfers into empty slots or swaps occupied slots, while split/merge remain ROADMAP
+  052 and inventory presentation remains ROADMAP 051.
+- Both Roads and P0 save validators use the inventory's restore preflight. Older over-limit stacks are redistributed
+  without changing total counts when they fit; if they do not fit, the bounded legacy stack is retained intact. Invalid
+  IDs, negative or over-ceiling counts, and mismatched slot arrays are rejected before inventory mutation.
+- Verification on Unity `7000.0.0b1`, Unity CLI `1.3.0`: `unity command script recompile --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --format json` completed with `failed=false` and no errors;
+  `unity command test run --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --mode editor --filter
+  LastEmber.Tests.EditMode --filter-type Assembly --format json` — all reported tests passed;
+  `unity command test run --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --mode playmode --filter
+  LastEmber.Tests.PlayMode --filter-type Assembly --async-tests true --format json` with `test status` — 28/28 PASS.
+- `unity command console status --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` —
+  `compilationFailed=false`, `consoleErrors=0`, `consoleWarnings=0`; `unity command console get --project-path
+  "C:\_DiskE\Projects\Unity\The Last Ember" --since 438 --since-session 55349a9f2d9f41b4ad75a125a3b1bdd5
+  --level error --format json` — 0 new error entries. Scoped `git diff --check` and `git diff --cached --check`
+  passed; Git reported only normal LF/CRLF notices.
+- Open limitation: when there is no room to reflow an older stack, it remains above its current per-item cap until used;
+  the current whole-stack movement intentionally does not split it. Next candidate: ROADMAP 050.
+
+**2026-12-21 — ROADMAP 050, atomic inventory operations.** IN PROGRESS; Unity verification BLOCKED.
+
+- `Inventory.TrySpend` now uses one aggregated cost snapshot; `PreviewFraction` selects without mutation, and
+  `TakeFraction` commits its complete plan in one spend. The preview rounds down over the total eligible quantity and
+  distributes remainders by largest remainder with ordinal item-ID tie-breaks. `PlayerController` prepares the loot bag
+  before spending, keeping inventory unchanged when the prefab is absent or spawn fails. EditMode/PlayMode tests cover
+  batch rejection, preview, distribution, selector exceptions, invalid fractions, notification count, and death-drop
+  failure cases.
+- Verification attempt: `unity command test run --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --mode editor
+  --filter TakeFractionLeavesInventoryUntouchedWhenEligibilityCheckThrows --filter-type TestName --format json` returned
+  `EDITOR_NOT_READY`. `unity command editor status` returned exit 17 although its payload reported Unity `7000.0.0b2`,
+  `Phase: ready`, and no compile/dialog; `unity status --until-ready --project-path "C:\_DiskE\Projects\Unity\The Last Ember"`
+  timed out after 120 seconds. Earlier, `unity pipeline editors` reported Pipeline 1.2.0 installed but no reachable server.
+  Scoped `git diff --check` passed with only LF/CRLF notices.
+- Template review: `RD.Inventory` provides atomic single-ID operations but no multi-ID batch spend or fraction-selector
+  operation; linking it would require a wider migration of the existing catalog, save model and consumers without
+  replacing ROADMAP 050's project-specific transaction.
+- Open issue: compile and EditMode/PlayMode tests remain unverified until the Editor Pipeline server is available. Keep
+  ROADMAP 050 open until those checks pass.
+- Current session: `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 6 because no Pipeline server is running. `unity pipeline editors --format json` showed this project's Editor `7000.0.0b2` ready, but its server unreachable; the reachable server belongs to another project and was not used. Tests were not run: `unity test` starts a batch Editor and refuses a project already open in an Editor, while the in-Editor test route requires the unavailable Pipeline connection. Do not close the user's Editor; retry compilation and EditMode/PlayMode tests after Pipeline reconnects.
+
+**2026-12-21 — Content C00, current repository map.** PASS for the static inventory; runtime movement and visual checks are NOT TESTED.
+
+| Area | Existing / reuse | Missing / deferred |
+|---|---|---|
+| P0 scene and candidate POIs | `Assets/_Project/Scenes/Roads_P0.unity` contains the `Cabin` shelter, `Bridge`, `Slab`, `Ruins`, stream banks, Q01 `EchoWalker`, `QuestTrace`, `QuestCache`, and `QuestRestoreSite`. The authored Q01 repair cost is 3 wood + 2 stone + 1 `bridge_part`; the cache grants one `bridge_part`. | `forest_*` values in `Docs/Content/05_CONTENT_CANDIDATES.json` are explicitly proposals, not runtime IDs; candidate IDs are not mapped to stable POI IDs in project content. No explicitly named `Cart`/`Fork` POI appears in `Roads_P0`; house/bridge/slab/far-bank candidates can reuse the corresponding scene objects, but still need an approved stable-ID mapping. |
+| Definitions, prefabs and scenes | `Assets/_Project/Settings/Quests/Q01_LostCrossing.asset` defines `q01`; `Assets/_Project/Content/Items/ItemCatalog.asset` references the five authored item definitions. Existing `Assets/_Project/Prefabs/Characters/Player_Roads.prefab`, `Assets/_Project/Prefabs/UI/Hud_Roads.prefab` (UI Toolkit `UIDocument`), and `Assets/_Project/Prefabs/Gameplay/LootBag.prefab` cover player, HUD and loot. `ProjectSettings/EditorBuildSettings.asset` enables `Boot`, `MainMenu`, `Valley_P0` and `Roads_P0`. | `Assets/_Project/Scenes/Labs/R01_ForgottenRoads_ArtLab.unity` is a lab scene, not a build scene. Candidate POI IDs are not substituted for the existing item, quest or resource-placement IDs. |
+| Resources and interactions | Roads has `roads.wood.01/.02` nodes (3 each) and `roads.stone.01/.02` nodes (2 each), meeting the authored minimum of 6 wood/4 stone. `Assets/_Project/Settings/Gameplay/PlayerTuning_Roads.asset` configures 4 m/s, 1.8 m interaction distance and 0.6 s gathering; `Assets/_Project/Runtime/Gameplay/Quests/EchoWalker.cs` authors the Q01 echo at 1.1 m/s. | These are serialized settings, not measured travel-time or input results. Physical movement, route timing and collision/playability remain NOT TESTED in this audit. |
+| Clock and shelter | `Assets/_Project/Settings/Gameplay/WeatherTuning_Roads.asset`: 360 s day, 240 s night, 45 s dusk and start at 270 s. `Assets/_Project/Settings/Gameplay/SanctuaryTuning_Roads.asset`: 360 s prepared fuel, 120 s per wood and 2 s exposure. | No live clock/shelter scenario was run. |
+| Saves | `Assets/_Project/Runtime/Gameplay/Persistence/RoadsSaves.cs` stores a separate `Saves/Roads/roads.json` slot with backup; `Assets/_Project/Runtime/Gameplay/Persistence/ValleySaves.cs` uses `Saves/P0/valley.json`. Both preserve separate region state. | Save/load regression was not run during this static audit. |
+| ArtLab and library | `Assets/_Project/Scenes/Labs/R01_ForgottenRoads_ArtLab.unity` contains `FormVisualProbe`; reusable local KayKit models are present under `Assets/ThirdPartyAssets`, with source/license entries in §21 (including CC0 licenses checked for Medieval Builder and Medieval Hexagon). | ArtLab key-input and owner art review remain blocked under R01. Demo POIs (berry glade, moon garden, cellar, waystone) remain deferred until the R06 gate; no new assets or scene objects were added. |
+
+- Evidence: serialized scenes and tuning assets listed above; `RoadsSaves.cs`, `ValleySaves.cs`, `ResourceNode.cs`, `QuestCache.cs`, `QuestRestoreSite.cs`, and `EchoWalker.cs`. No project assets or code were changed for this audit.
+- Unity availability check: `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned `STATUS_PIPELINE_LOAD_PENDING`; no Unity tests, playthrough, or visual review were run. Keep R01/R06 and ROADMAP 050 open; do not treat this audit as clearing their gates.
+
+**2026-12-21 — UI-001 (S01–S43), repository UI inventory.** PASS for the static audit; runtime behavior and visual acceptance are NOT TESTED.
+
+| Screen | Authored asset / binding | Static status | Gap / boundary |
+|---|---|---|---|
+| S01 Boot / loading | `Assets/_Project/Scenes/Boot.unity` | Scene present; no UI document | Startup/loading view is not authored. |
+| S02 Main menu | `Assets/_Project/Scenes/MainMenu.unity`; `Assets/_Project/UI/Menu/MainMenu.uxml`, `MainMenu.uss`; `Runtime/Bootstrap/MainMenu.cs` | P0 menu present | Menu has region entry points, not a world browser or full Demo menu flow. |
+| S03 World list | No dedicated runtime screen found | Not authored | World list, selection and management remain absent. |
+| S04 Create world | No dedicated runtime screen found | Not authored | Name, preset and seed creation flow remains absent. |
+| S05 Advanced world rules | No dedicated runtime screen found | Not authored | Multi-tab world-rules editor remains absent. |
+| S06 Application settings | Settings state in `UI/Menu/MainMenu.uxml`; bound by `MainMenu.cs` | Partial | Authored controls cover current settings only; full settings persistence/runtime review is outside this audit. |
+| S07 Graphics | `MainMenu.uxml` display-mode, resolution, VSync and frame-rate fields | Partial settings section | No separate screen or runtime mode-confirmation evidence in this audit. |
+| S08 Audio | `MainMenu.uxml` master-volume field | Partial settings section | No per-category audio controls or runtime verification recorded here. |
+| S09 Controls / rebind | `MainMenu.uxml` controls rows; `MainMenu.cs` | Rebind UI present | Physical rebind/focus behavior is not established by this static inventory. |
+| S10 Language / accessibility | `MainMenu.uxml` locale, captions, reduced-motion and UI-scale fields | Partial settings section | Only the authored options are represented; no broader accessibility screen. |
+| S11 Credits / licenses | No dedicated runtime screen found | Not authored | Credits view remains absent. |
+| S12 Loading region | `MainMenu.cs` uses `ISceneFlow`; no loading UXML found | Transition service present, screen absent | No authored loading/progress view. |
+| S13 Game HUD | `UI/Hud/GameHud.uxml` and `RoadsHud.uxml`; `Runtime/UI/GameHud.cs`, `RoadsHud.cs`; `Valley_P0.unity`, `Hud_Roads.prefab` | P0 HUDs authored | Runtime/visual validation was not part of this audit. |
+| S14 Context action / progress | `GameHud.uxml`, `RoadsHud.uxml`; `GameHud.cs`, `RoadsHud.cs` | P0 prompt/progress layers present | No new interaction or binding behavior is claimed here. |
+| S15 Notifications / story | `HudMessage.uxml`; HUD roots; `HudMessageQueue.cs` and HUD presenters | P0 feedback layers present | This inventory does not re-test priorities, timing or localized runtime output. |
+| S16 Pause | Pause roots in `GameHud.uxml` and `RoadsHud.uxml`; corresponding HUD presenters | P0 pause panels present | Valley and Roads have different authored actions; no broader navigation audit. |
+| S17 Save / load / recovery | Save/load controls and status in HUD UXML; `ValleySaves.cs`, `RoadsSaves.cs` | Partial | No world-slot browser or authored recovery screen found. |
+| S18 Inventory | `UI/Shared/InventoryPanel.uxml`/`.uss`; `InventoryPanelPresenter.cs`; both HUD roots | P0 grid present (`UI-048`) | Filters, selection, detail and drag remain later tasks (`UI-049+`). |
+| S19 Equipment | No dedicated runtime screen found | Not authored | Equipment view and real comparison data remain future scope. |
+| S20 Hotbar | No hotbar UXML found; settings only expose slot 1/2 bindings | Not authored | No visible hotbar or assignment UI. |
+| S21 Container / chest | No general container screen found | Not authored | Q01 cache interaction does not provide a reusable container panel. |
+| S22 Stack pickup / distribution | `InventoryPanel` shows current stacks | Partial inventory base | Split, transfer and quantity distribution dialogs are absent. |
+| S23 Crafting | No recipe/crafting screen found | Not authored | Recipe catalog and craft command UI remain absent. |
+| S24 Cooking | No cooking screen found | Not authored | Station-specific cooking UI remains absent. |
+| S25 Build catalog | HUD build feedback only; `BuildController.cs` | Partial gameplay feedback | No authored building catalog screen. |
+| S26 Build preview | `BuildController.cs`; `GameHud.uxml` build label | Partial gameplay feedback | World ghost exists in gameplay code; dedicated authored preview controls/status screen are absent. |
+| S27 Building management | Generic context prompt in HUD roots | Partial interaction layer | No dedicated repair, furniture or dismantle management screen. |
+| S28 Hearth / shelter / rest | `RoadsHud.uxml` shelter, fuel and exposure widgets; `RoadsHud.cs` | P0 shelter status present | No separate bed/rest screen; runtime behavior is not re-verified here. |
+| S29 Farm / harvest | No farm screen found | Not authored | Planting, growth and harvest UI remain future scope. |
+| S30 Spirit states | `RoadsHud.uxml` form glyph/label; `PlayerFormPresenter.cs` | Form indicator present | No dedicated aspect-selection/card screen. |
+| S31 Quest journal | HUD objective; `QuestPresenter` and `QuestStageView.cs` | Current objective only | No journal screen; Q01 optional `quest.q01.journal` is tagged P0 in Narrative while UI Bible stages S31 at Demo, so resolve that boundary before adding a view. |
+| S32 Notes / memories | No notes screen found | Not authored | Reading and journal history UI remain absent. |
+| S33 Region map | No map screen found | Not authored | Map, discovery markers and navigation view remain absent. |
+| S34 Almanac | No almanac screen found | Not authored | Discovery catalog remains absent. |
+| S35 Calendar / forecast | `RoadsHud.uxml` day/phase and weather forecast widgets | Partial HUD layer | No calendar screen; forecast is limited to the authored HUD layer. |
+| S36 Combat / effects / danger | HUD health, pulse/dodge and warning layers; `RadialCooldown.cs` | Partial HUD layer | No full enemy/food-effect status screen; runtime readability is not assessed. |
+| S37 Death / return | `UI/Shared/DeathReturn.uxml`/`.uss`; `DeathReturnPresenter.cs`; both HUD roots | Return panel present (`UI-047`), although the Bible stages S37 at Demo | Confirm whether this implementation is intentionally ahead of the target stage before expanding it; visual and physical-input checks remain outside this audit. |
+| S38 Chapter / Demo end | Valley `GameHud.uxml` result labels | Partial result overlay | No Q03/Demo boundary flow or Demo CTA found. |
+| S39 Finale / continue | No dedicated runtime screen found | Not authored | Full finale remains future scope. |
+| S40 Demo-to-Full import | No import screen found | Not authored | Import preview/commit flow remains future scope. |
+| S41 Unavailable content / DLC | No runtime screen found | Intentionally absent | Do not expose a DLC/unavailable-content screen without approved content. |
+| S42 Common confirmation / errors | Specific leave-confirmation and status labels in menu/HUD; shared `ModalTemplate.uxml` | Partial reusable pieces | No evidence that all screens use a common modal/error flow; coverage is not claimed. |
+| S43 Dev UI / UI Lab | `Assets/_Project/Editor/UI/UiLabWindow.cs`, `UiLabCatalog.asset`, editor UXML/USS | Editor-only tooling present (`UI-028`) | Excluded from runtime/release UI; mock snapshots are distinct from live screens. |
+
+- Runtime asset inventory — 19 UXML: `UI/Hud/{GameHud,HudBagSlot,HudMessage,RoadsHud}.uxml`, `UI/Menu/MainMenu.uxml`, and `UI/Shared/{ButtonTemplate,DeathReturn,InventoryPanel,ItemDetailTemplate,ItemSlotTemplate,ListItemTemplate,ListTemplate,ModalTemplate,ProgressTemplate,StatusTemplate,TabTemplate,TabsTemplate,TooltipTemplate,TutorialHelp}.uxml`. Ten USS: `UI/Hud/{GameHud,RoadsHud}.uss`, `UI/Menu/MainMenu.uss`, and `UI/Shared/{Base,Components,DeathReturn,DesignTokens,Glyphs,InventoryPanel,TutorialHelp}.uss`. Shared button/list/modal/progress/status/tab/tooltip and item templates exist, but their presence does not imply each future screen is implemented. Shared theme: `UI/Themes/LastEmberRuntimeTheme.tss`; `PanelSettings`: `UI/Hud/HudPanelSettings.asset`; fonts: `UI/Fonts/{UI_Body,UI_BodyBold,UI_BodyMedium,UI_Title,UI_TitleBold}.asset`.
+- Runtime hosts and scenes: `MainMenu.unity` and `Valley_P0.unity` serialize `UIDocument`; `Roads_P0.unity` contains the authored `Hud_Roads.prefab` instance. The project scene inventory is `Boot.unity`, `MainMenu.unity`, `Valley_P0.unity`, `Roads_P0.unity` and `Labs/R01_ForgottenRoads_ArtLab.unity`; the UI Lab is editor-only. Runtime UI files: `AtmospherePresenter.cs`, `DayPhaseDial.cs`, `DeathReturnPresenter.cs`, `GameHud.cs`, `HudMessageQueue.cs`, `InventoryPanelPresenter.cs`, `PlayerFormPresenter.cs`, `QuestStageView.cs`, `RadialCooldown.cs`, `ReducedMotionPreference.cs`, `RoadsHud.cs`, `SnowMaskPresenter.cs`, `TutorialHelpPresenter.cs`, `UiAsyncOperationGate.cs`, `UiScreenStack.cs`, `UiSoundFeedback.cs` and `UserInterfaceScale.cs`; bindings also use `Runtime/Bootstrap/MainMenu.cs` and `Runtime/Gameplay/Quests/QuestPresenter.cs`.
+- Editor UI inventory: four editor-only UXML/USS pairs (`GlyphReview`, `ItemIconReview`, `UiLabMockSnapshots`, `UiLabWindow`), `UiLabWindow.cs`, `UiLabCatalog.cs`/builder and its authored catalog; icon review/rendering uses `ItemIconRenderer.cs` and `ItemIconRenderCatalog.cs`/asset.
+- UI and adjacent test files present: EditMode `CommandFeedbackTests`, `ContentValidatorTests`, `DeathReturnPresenterTests`, `InventoryPanelTests`, `ReducedMotionPreferenceTests`, `TutorialHelpTests`, `UIComponentTemplatesTests`, `UIIconGlyphsTests`, `UIItemIconRendererTests`, `UiAsyncOperationGateTests`, `UiLabCatalogTests`, `UiScreenStackTests` and `UserInterfaceScaleTests`; PlayMode `UiScreenStackPointerCapturePlayModeTests`. No dedicated MainMenu/settings end-to-end test appears in this inventory. This audit inventories test sources only; it does not claim a new test run.
+- Narrative cross-check: Narrative README describes `05_LOCALIZATION_CATALOG.json` as a script catalog, not a runtime system, and `04_UI_AND_RULES_TEXTS.md` says proposed key names are tentative and unsupported settings/actions must not be shown. Runtime lookup is through injected `EmberText`/`EmberStrings.json`; current P0 UI entries such as `ui.action.remember` and `ui.quest.updated` exist there, but `ui.menu.journal`, `ui.demo.end_title` and `quest.q01.journal` are not in the runtime table. Do not treat script strings as screens or live localizations.
+- Evidence: UI Bible §2 screen map and GDD §11.1; Narrative README, Quest Bible Q01 and UI/rules text specification; serialized `UIDocument` references and scene/prefab content; authored UXML/USS, runtime presenters and test paths above. `unity pipeline editors --format json` reported Editor `7000.0.0b2` ready but its Pipeline server unreachable; no runtime, visual or automated tests were run. The S31 P0/Demo journal-text mismatch and the S37 implementation/Demo-stage mismatch remain open for design review; this static inventory does not clear R01/R06, UI-002/003 or the ROADMAP 050 verification blocker. No §18 design decision was made.
+
+**2026-12-21 — LD-003, P0 POI-to-scene mapping.** PASS for the static inventory; spatial/runtime alignment and scene transitions are NOT TESTED.
+
+| Bible POI / role | Serialized `Roads_P0` content | Static finding |
+|---|---|---|
+| `forest_house` | `World/Q01_LostCrossing/Cabin` | Semantic house match; no stable `forest_house` ID is serialized. |
+| `forest_bridge` | `World/Q01_LostCrossing/Bridge`; sibling `Mechanism` has `QuestRestoreSite` for Q01 | Bridge is serialized inactive and is stage-controlled by `QuestStageView`; repair cost is 3 wood + 2 stone + 1 `bridge_part`. This confirms authored wiring only, not physical passage. |
+| `forest_slab` / cache | `World/Q01_LostCrossing/Slab` has `QuestCache` | The cache is attached to the slab and grants one `bridge_part` at Q01's `remembered` stage; no stable `forest_slab` ID is serialized. |
+| Q01 trace | `NightTrace` has `QuestTrace`, linked to `GhostTraveller` (`EchoWalker`) | The authored trace references the Q01 echo; route and stage data are serialized, but visibility/readability were not tested. |
+| Region transition | No inter-scene transition POI is authored in `Roads_P0` | The Bible's `forest_exit_valley` is a Full candidate after Q03, not a P0 transition. The bridge is the authored intra-scene crossing. |
+
+- `Docs/Content/05_CONTENT_CANDIDATES.json` declares `proposal_not_runtime`; its `forest_*` values remain candidate IDs, not runtime POI IDs. The actual Q01 and item IDs (`q01`, `bridge_part`) were not changed or renamed.
+- Evidence: Level Design Bible §§2–4.2 and 5.1–5.2; serialized `Assets/_Project/Scenes/Roads_P0.unity`; `Assets/_Project/Settings/Quests/Q01_LostCrossing.asset`; candidate catalog above. The scene's serialized positions do not directly match the Bible's candidate coordinates; no coordinate remap was established. `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned `STATUS_PIPELINE_LOAD_PENDING`; no Unity hierarchy inspection, collision/route playthrough, visual check or scene-transition test was run. No scene/code changes or §18 design decision were made.
+
+**2026-12-21 — LD-004, local asset inventory.** PASS for the static inventory; visual/style review, animation playback and runtime collision coverage are NOT TESTED.
+
+| Area | Existing / reusable | Missing / limit |
+|---|---|---|
+| Nature, bridge and materials | KayKit Forest Nature FBXs are referenced in project content; KayKit Medieval Builder `bridge.fbx` is referenced by `Roads_P0` and `R01_ForgottenRoads_ArtLab`. Game-owned `M_Roads_KayKitForest.mat` and `M_Roads_KayKitDungeon.mat` bind atlas textures. These provide reusable forest/rock and bridge/ruin material sources without replacing the authored scene. | This static pass does not judge palette, silhouette, scale or visual fit; owner art review remains part of R01. |
+| Character and animation | `Human_Wanderer.prefab` references KayKit `Rogue_Hooded.fbx`, overrides its material and adds an `Animator` using `AC_Human`; root motion is disabled. `Assets/_Project/Art/Animations/Human` contains authored idle, walk, run, attack, dodge, gather and hurt clips. The KayKit Adventurers and Character Animations packs have local CC0 license files. | Animation transitions, retargeting quality and the character presentation were not evaluated in runtime or art review. |
+| Collision | Representative Forest, Rogue, Character Animations, Medieval Builder bridge and Quaternius Cart FBX importer metadata all set `addColliders: 0`. The player prefab has an explicit `CapsuleCollider` (radius 0.35 m, height 1.8 m); `Roads_P0` also serializes explicit collider components. | Render meshes must not be assumed to provide collision. Per-prop collider fit, bridge passage and route coverage remain unverified in Unity. |
+| Quaternius | Local Ultimate Modular Ruins, Ultimate Fantasy RTS, Nature Crops and Ultimate Food packs include `License.txt` stating CC0; their raw models are available as candidates for ruins/props, crops and food. | The sampled `Cart.fbx` has no serialized reference under `Assets/_Project`; availability is not integration or approval. `Textured Fantasy Nature - Mar 2017` has no local license file and remains NOT VERIFIED. |
+| License gaps | Local license files confirm CC0 for the inspected KayKit Forest Nature, Resource Bits, Adventurers, Character Animations, Medieval Builder, Medieval Hexagon and Dungeon packs, and the listed Quaternius packs. | `KayKit_Holiday_Bits_1.0_FREE` has no local `License.txt`; its license and the Textured Fantasy Nature license remain NOT VERIFIED. Do not select either for use until confirmed; see §21. |
+
+- Evidence: serialized asset references in `Roads_P0.unity`, `R01_ForgottenRoads_ArtLab.unity`, `Human_Wanderer.prefab` and `Player_Roads.prefab`; source importer metadata in the referenced FBXs; `AC_Human.controller`; game-owned materials and animation clips; local pack `License.txt` files and the existing registry in §21. No scene, model, material or animation assets were changed.
+- No Unity runtime/visual review was run. Art fit remains NOT TESTED; separate collider authoring exists, but physical coverage and playability still require Editor validation. No new packs were added and no §18 design decision was made.
+
+**2026-12-21 — LD-005, gameplay contracts and dependencies.** PASS for the static source/dependency audit; runtime composition and end-to-end behavior are NOT TESTED.
+
+| Contract | Actual ownership and dependencies | Limits / open risk |
+|---|---|---|
+| Forms and sanctuary | `EmberTuning` supplies `FormTuning` and `SanctuaryTuning`; session-scoped `GameSession` owns `PlayerFormState`, `Sanctuary`, and a `FormDirector` only when the rule set is Roads. `SessionTicker` advances clock, form transition, hearth fuel, and clock/shelter-driven form resolution. `SanctuaryZone` sets `PlayerInside` from its authored footprint and the injected `PlayerController`; `ShelterHearth` uses that state, inventory, and `FormDirector`. `PlayerController.Permit` enforces capability checks; `PlayerFormPresenter` is presentation-only. | Valley uses the Legacy form rule set and has no `FormDirector`. Footprint, ordering, and nighttime behavior were not runtime-tested. |
+| Quest state and restore | Session-owned `QuestLog` stores stable quest IDs/stages and emits synchronous `Advanced` events; `QuestDefinition` assets provide stage keys. `QuestRestoreSite` has typed serialized quest/cost fields and injects `GameSession`/`EmberText`; it depends on `Inventory` affordability/spend and `QuestLog.TryAdvance`. `QuestPresenter` observes stage events and resolves current objectives/toasts. | `QuestRestoreSite` calls `TryAdvance` before `Inventory.TrySpend`; a failed spend or throwing synchronous event handler has no rollback. Current source shows `QuestPresenter` as the runtime subscriber; treat the order as a transactional risk, not a runtime-reproduced bug. |
+| Saves | Session-scoped `RoadsSaves` depends on `GameSession`/`PlayerController`, and snapshots form, clock, hearth, quest/one-time flags, inventory, and resource-node state to the Roads slot. `ValleySaves` additionally depends on `BuildController`; its snapshot includes valley progress, heat, gate, resources, placed heat sources, and loot. HUDs trigger Continue/save/load. Both are registered in `GameLifetimeScope`, but use separate `Saves/Roads/roads` and `Saves/P0/valley` paths; each validates before applying its snapshot. | Game code owns DTO schema, validation, version compatibility and scene-state application; `RD.Save` does not schedule autosaves or restore game objects. No focused gameplay integration test for either save adapter was found in the reviewed test sources. |
+| Building | `BuildController` requires the player root, injects `GameSession`, `EmberText`, and `IPrefabInstantiator`, and reads authored `BuildableDefinition[]`/ghost material. It validates world bounds, range, overlaps and inventory before spending; spawn failure attempts to refund. `ValleySaves` uses its definitions and `SpawnBuilding` to reconstruct saved placements. | Physics placement and refund behavior were not runtime-tested; the existing PlayMode test covers lifecycle, not placement acceptance. |
+| Scene flow | `UnityTemplates.txt` links `Modules/Core/SceneFlow`; source/package version is `1.0.1`, depending on Foundation `1.0.0`. `ApplicationLifetimeScope` constructs one application-wide `SceneFlow` from the serialized `SceneCatalog` and exposes `ISceneFlow`; catalog IDs are `boot`, `menu`, `valley`, `roads`. `ApplicationBootstrap` leaves Boot for Menu; `MainMenu` requests Valley/Roads. | Current composition uses the catalog-only constructor: no transition visual or operation scope is wired. SceneFlow does not load Addressables, display loading UI, or restore saves; Editor-only lab entry loads by path outside the runtime catalog. |
+| Save module | `UnityTemplates.txt` also links `Modules/Core/Save`; source/package version is `1.0.1`, depending on Foundation `1.0.0`. Game adapters use `FileSaveStorage`, `UnityJsonSaveSerializer`, and `SaveStore` for typed snapshots and backup handling. | Module guarantees do not replace game-specific validation or migrations; the two adapters own different data contracts. |
+
+- Evidence: `GameSession.cs`, `PlayerForms.cs`, `Sanctuary.cs`, `SessionServices.cs`, `SanctuaryZone.cs`, `ShelterHearth.cs`, `PlayerController.cs`, `PlayerFormPresenter.cs`, `FormTuning_P0.asset`, `FormTuning_Roads.asset`; `QuestLog.cs`, `QuestDefinition.cs`, `QuestRestoreSite.cs`, `QuestPresenter.cs`; `RoadsSaves.cs`, `ValleySaves.cs`, `BuildController.cs`, both HUD save callers; application/game lifetime scopes and `SceneCatalog.asset`; linked module README/package manifests and `UnityTemplates.txt`.
+- Relevant test sources reviewed: `FormDirectorTests`, `FormRulesTests`, `QuestRulesTests`, `BuildControllerLifecyclePlayModeTests`, and `SaveSlotRecoveryTests`. The test-source audit found no focused `QuestRestoreSite`, `RoadsSaves`/`ValleySaves`, or game-level SceneFlow integration fixture; tests, compilation, and Play Mode were not run for this source audit. `git diff --check -- Docs\Tasks.md Docs\Design\GDD.md` and `git diff --cached --check -- Docs\Tasks.md Docs\Design\GDD.md` passed; the only output was the standard LF/CRLF warning. No code/assets changed and no design decision was made for §18.
+
+**2026-12-21 — LD-006 attempt.** BLOCKED; the task remains open and no completion evidence was saved.
+
+- `unity self-update --check --format json` reported Unity CLI `1.4.0`, current. `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned exit 6 / `STATUS_PIPELINE_LOAD_PENDING`. `unity pipeline editors --format json` reported the project's Editor `7000.0.0b2` as `ready`, not compiling or in Safe Mode, but its Pipeline server was unreachable; the other reachable Editor belongs to a different project and was not used.
+- `unity commands --grep 'capture' --format json` found no connected Editor and returned no capture commands. No PNGs were found under `Artifacts`; no screenshot or saved Git-change list was created. `git status --short` had already shown extensive staged and unstaged changes, which were left untouched.
+- Retry LD-006 after this project's Pipeline server is reachable; then capture real project screenshots and preserve a Git-change list without copying scenes. No §18 design decision was made.
+
+**2026-12-21 — LD-007 attempt.** BLOCKED; the task remains open because its acceptance requires current in-game measurements.
+
+- `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned exit 6 / `STATUS_PIPELINE_LOAD_PENDING`. `unity pipeline editors --format json` reported this project's Editor `7000.0.0b2` ready, not compiling and not in Safe Mode, but its Pipeline server was unreachable; the reachable Editor was for a different project and was not used.
+- No movement, camera, interaction or time-of-day measurements were made. Retry after this project's Pipeline server is available; do not replace these with tuning values and call them measured results.
+
+**2026-12-21 — LD-008, P0 blockout overlay.** PASS for static coordinate comparison and the preserve-current-layout decision; visual/runtime confirmation is NOT TESTED.
+
+| Bible candidate | Bible X,Z | Candidate in centered scene frame (X−48,Z−48) | Current authored anchor | Static finding |
+|---|---:|---:|---|
+| Cart / start | (15,15) | (−33,−33) | `PlayerRoot` (0.5,1.2); no runtime Cart anchor | Not the same start position or a one-to-one object mapping. |
+| Fork | (28,35) | (−20,−13) | No separate Fork object; the authored branch is road-to-house with a signpost | Candidate POI has no direct runtime anchor. |
+| House | (25,60) | (−23,12) | `Cabin` (−7.2,5) | Offset from candidate frame: (+15.8,−7). |
+| Slab | (53,58) | (5,10) | `Slab` (7,−1) | Offset: (+2,−11). |
+| Bridge | (65,60) | (17,12) | `Bridge` (10.3,2.3) | Offset: (−6.7,−9.7). |
+| Mechanism | (57,58), from bridge's local (−8,−2) point | (9,10) | `Mechanism` (6.3,3.4) | Offset: (−2.7,−6.6). |
+| Far bank | (82,60) | (34,12) | `Ruins` center (18,−3.2); no separate FarBank anchor | Approximate visual landmark only; offset (−16,−15.2), not an ID match. |
+
+- The candidate map spans `[0,96] × [0,96]`; the current scene footprint is 96 × 96 m with edges ±48, so subtracting `(48,48)` is a useful comparison frame, not a verified scene remap. The anchor offsets do not agree, and Cart/Fork/FarBank are not authored runtime IDs. Keep existing scene positions; do not bulk-move POIs or rename IDs from this overlay.
+- Evidence: Level Design Bible §§3, 4.1 and 10.4; current `RoadsSliceBuilder.cs` (96 × 96 m footprint), `RoadsArtLabBuilder.cs`, `RoadsQuestBuilder.cs` and serialized `Roads_P0.unity` transforms. The 2026-12-13 LD-009/011/015 Play Mode/sweep results above are historical and were not re-run against the currently staged scene. No scene/assets changed; no current visual or runtime check was possible while Pipeline was unreachable.
+- No Unity tests were run: this was a documentation-only coordinate audit. `git status` showed pre-existing staged scene and generator changes; staging was not altered.
+
+**2026-12-21 — LD-014 attempt.** BLOCKED; the task remains open. Static authoring contains the required resource totals, but the first-day economy acceptance was not run.
+
+- `Roads_P0.unity` serializes four active `ResourceNode` objects with enabled `ResourceNode` components and `BoxCollider`s: `roads.wood.01` and `.02` each yield 3 wood; `roads.stone.01` and `.02` each yield 2 stone. Their local positions and shared `World` parent match the near-bank placements in `RoadsSliceBuilder.cs` (`BuildResourceNodes`); the resulting static total is 6 wood and 4 stone. `ShelterHearth` calls `TryLightPrepared` before its later refuel path, which spends one wood, so the authored prepared hearth does not require a separate 2/2 kit.
+- Evidence: `Docs/Content/01_WORLD_LAYOUT.md` §2, `Docs/Design/GDD.md` §22.3, `RoadsSliceBuilder.cs`, `Roads_P0.unity`, `ResourceNode.cs` and `ShelterHearth.cs`. GDD §22.3 requires the manual new-world sequence (free hearth light → night/track → dawn → cache → bridge); static serialization does not establish that the resources and route are usable in play.
+- `unity self-update --check --format json` reported CLI `1.4.0`, current. `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned exit 6 / `STATUS_PIPELINE_LOAD_PENDING`; `unity pipeline editors --format json` showed this project's Editor `7000.0.0b2` ready, not compiling and not in Safe Mode, but its Pipeline endpoint unreachable. The reachable Editor belongs to `EveryLifeIsDifferent` and was not used. No gameplay test was run; retry after this project's Pipeline server is reachable.
+
+**2026-12-21 — ROADMAP 046 attempt.** BLOCKED; the task remains open because responsiveness and feedback require an in-game review.
+
+- `unity status --until-ready --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exceeded 180 seconds and was terminated without output. `unity pipeline editors --format json` reported this project's Editor `7000.0.0b2` ready, not compiling and not in Safe Mode, but Pipeline `1.2.0` was unreachable; the reachable server belongs to `EveryLifeIsDifferent` and was not used.
+- No movement, dodge, pulse or other game-feel review was performed. The nearest remaining P0 alternatives require runtime validation (`ROADMAP 050`, `UI-002/003`, `LD-012` and later); `C01` depends on R02/R03, while `C02`/`UI-012` require the blocked R06 playtest. No eligible open task with a static-only acceptance remained. Retry after the `The Last Ember` Editor Pipeline server is reachable; no code/assets were changed.
+
+**2026-12-21 — LD-034, stable location IDs.** PASS for the static ID audit; no runtime POI IDs were assigned.
+
+- `Docs/Content/05_CONTENT_CANDIDATES.json` declares `proposal_not_runtime` and contains 18 distinct POI IDs across P0, Demo and Full (`forest_*`, `valley_*`, `north_*`). An exact candidate-ID search under `Assets` found no serialized or code references; no runtime POI/location ID type was found. The P0 semantic mapping and its limits are already recorded under LD-003; the remaining candidate locations have no current runtime mapping.
+- Existing `ResourceNodeIds` are persisted resource-placement IDs, `SceneIds` identify scenes, and `q01`/item IDs belong to quest and item data; none is a POI ID. Do not alias or rename these to fill the gap. No new location IDs are needed until an authored POI has a stable persistence or lookup consumer.
+- Evidence: `05_CONTENT_CANDIDATES.json`, `01_WORLD_LAYOUT.md` §2, Level Design Bible §§4.1 and 5.1, `ResourceNodeIds.cs`, `SceneIds.cs`, `RoadsSaves.cs`, `ValleySaves.cs`, and the serialized P0 scenes. No code, scene or asset changed. This was a documentation-only audit; Unity tests/runtime were not required or run. `git diff --check` and `git diff --cached --check` were run for `Docs/Tasks.md` and this file; staging was not changed.
+
+**2026-12-21 — LD-012 attempt.** BLOCKED; the task remains open because house access must be verified in Unity runtime.
+
+- `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 6 with `STATUS_PIPELINE_LOAD_PENDING`: the Editor lists the Pipeline package, but no Pipeline server is running. The task requires confirming usable access to the door, hearth, sanctuary footprint and work sides; no runtime check was possible, so acceptance is NOT TESTED.
+- The next P0 checks also require runtime (`LD-013`, `LD-016` onward, `UI-002` menu launch and `UI-003` scene reference checks); `UI-012`/`N00` depend on the blocked R06/R-task, and Demo/Full tasks remain behind their documented gates. No eligible open task with verifiable acceptance was found. No code, scene, asset or design decision changed; retry after this project's Pipeline server is reachable.
+
+**2026-12-21 — ROADMAP 051 attempt.** BLOCKED; the inventory UI does not yet satisfy its icon/description acceptance.
+
+- `InventoryPanelPresenter` binds and updates the item name and quantity only. `ItemSlotTemplate.uxml` has an `item-icon` element but no presenter binding; `ItemDefinition` has no icon or description reference/key; `InventoryPanel.uxml` does not instantiate the authored `ItemDetailTemplate.uxml`. `ItemIconRenderCatalog.asset` currently contains only editor-rendered wood and stone icons and is not a runtime item catalog. `InventoryPanelTests` covers the current name/quantity and empty/full states, not icon or description rendering.
+- Evidence: `Assets/_Project/Runtime/UI/InventoryPanelPresenter.cs`, `Assets/_Project/Runtime/Core/ItemDefinition.cs`, `Assets/_Project/UI/Shared/{InventoryPanel,ItemSlotTemplate,ItemDetailTemplate}.uxml`, `Assets/_Project/Editor/UI/ItemIconRenderCatalog.asset`, and `Assets/_Project/Tests/EditMode/InventoryPanelTests.cs`. No code/assets were changed and Unity tests were not run.
+- `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 6 with `STATUS_PIPELINE_LOAD_PENDING`. `unity pipeline editors --format json` showed this project's Editor `7000.0.0b2` ready, not compiling and not in Safe Mode, but its Pipeline endpoint unreachable; the reachable endpoint belongs to `EveryLifeIsDifferent` and was not used. Retry after this project's Pipeline reconnects; do not mark 051 DONE until the authored icon/description path and its Unity tests are verified.
+
+**2026-12-21 — UI-003 attempt.** BLOCKED; the task remains open because runtime scene checks for null references were unavailable.
+
+- Static authoring check: `Valley_P0.unity` has `GameHud` and a `UIDocument` referencing `GameHud.uxml`; `Hud_Roads.prefab` has `RoadsHud`, `QuestPresenter` and a `UIDocument` referencing `RoadsHud.uxml`. The presenter query names match the corresponding authored UXML elements; the Valley legacy HUD remains assigned. Existing EditMode tests cover selected HUD elements, shared inventory instances and the nested death-return template, but do not establish that both authored scenes start without runtime null references.
+- Evidence: `GameHud.cs`, `RoadsHud.cs`, `GameHud.uxml` and `RoadsHud.uxml` plus their `.meta` GUIDs, `Valley_P0.unity`, `Hud_Roads.prefab`, `GameLifetimeScope.cs`, `UIComponentTemplatesTests.cs`, `InventoryPanelTests.cs` and `DeathReturnPresenterTests.cs`. No runtime or scene changes were made.
+- `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 6 with `STATUS_PIPELINE_LOAD_PENDING`; `unity pipeline editors --format json` showed this project's Editor `7000.0.0b2` ready and not in Safe Mode, but its Pipeline endpoint unreachable. No compile, EditMode test or scene launch was run. UI-003 can be resumed once this project's Pipeline server is available; UI-002 and the remaining eligible P0 checks also require runtime, while R01/R06 and post-P0 gates remain unresolved. No eligible open audit-only task was identified after C00, UI-001 and LD-034.
+
+**2026-12-21 — UI-002 attempt.** BLOCKED; the task remains open because the authored menu cannot currently be verified in Unity.
+
+- Static composition is present: `ApplicationBootstrap` routes Boot to the menu through `ISceneFlow`; `ApplicationLifetimeScope` registers the `SceneFlow` singleton/interface and shared `SettingsPage`; `MenuLifetimeScope` is a child scope that registers `MainMenu`; `MainMenu` binds authored `MenuView` and `SettingsPageView`. The serialized `MainMenu` scene contains the menu scope, `MainMenu`, and a `UIDocument` referencing `MainMenu.uxml`.
+- `UnityTemplates.txt` lists `Modules/Presentation/Menus`. Its source README/package manifest documents `Menu`, `SettingsPage`, `MenuView.BindAuthored`, and `SettingsPageView.BindAuthored` at RD Menus `1.0.1` (Unity `6000.0f1`); the linked SceneFlow source is `1.0.1`. In this project, `Assets/UnityTemplates/Modules/Presentation/Menus` contains only `Runtime.meta`, while `MainMenu.uxml` references the absent `Runtime/UI/Menus.uss`. Restore the unit using the UnityTemplates junction workflow with Unity closed before attempting the menu launch.
+- `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 6 (`STATUS_PIPELINE_LOAD_PENDING`); `unity pipeline editors --format json` showed this Editor ready but its Pipeline endpoint unreachable. No menu launch or runtime verification was performed. Revisit UI-002 after restoring the module link and reconnecting this project's Pipeline; do not mark it DONE on static evidence alone. R01/R06 still gate human/external review, and remaining eligible P0 alternatives require runtime, so no other open task with satisfied dependencies and verifiable acceptance was available.
+
+**2026-12-22 — build restored; ROADMAP 050 verified.** PASS.
+
+- Cause 1: `Assets/RD/DependencyInjection/Foundation` was a junction to a folder removed from the sibling
+  `RD.DependencyInjection`; the dangling link stopped MSBuild from expanding `Assets/**/*.csproj`. Removed the junction,
+  its `.meta` and its `.gitignore` line.
+- Cause 2: `com.unity.pipeline` 1.2.0 no longer depends on `com.unity.test-framework`, so the test assemblies lost NUnit.
+  Added `com.unity.test-framework` 1.9.0 to `Packages/manifest.json`.
+- Unity `7000.0.0b2`, batch mode `-runTests -testPlatform <EditMode|PlayMode> -assemblyNames LastEmber.Tests.<mode>`:
+  EditMode 176/176, PlayMode 29/29. No manual Game view or physical-input check.
+- ROADMAP 050 (atomic inventory operations): the tests listed in the 2026-12-21 entry now compile and pass.
 
 ## 20. P0 task queue
 
@@ -3208,7 +4567,7 @@ available asset with the stated license. NOT VERIFIED entries require confirmati
 | Pack / file                                                                                             | Author / source                                                                                                                | License                                                                     | Status           | Purpose                                                                                                  |
 |---------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|------------------|----------------------------------------------------------------------------------------------------------|
 | kenney_impact-sounds                                                                                    | Kenney                                                                                                                         | CC0                                                                         | AVAILABLE        | hits, gathering, building                                                                                |
-| kenney_interface-sounds                                                                                 | Kenney                                                                                                                         | CC0                                                                         | AVAILABLE        | interface                                                                                                |
+| kenney_interface-sounds                                                                                 | Kenney                                                                                                                         | CC0                                                                         | USED             | UI button click feedback (`click_001.ogg`)                                                              |
 | kenney_ui-audio                                                                                         | Kenney                                                                                                                         | CC0                                                                         | AVAILABLE        | interface                                                                                                |
 | kenney_rpg-audio                                                                                        | Kenney                                                                                                                         | CC0                                                                         | AVAILABLE        | footsteps, items                                                                                         |
 | legit_audio_fire_staff_-_free                                                                           | LEGIT Audio                                                                                                                    | **NOT VERIFIED** — no license file                                          | NOT VERIFIED     | fire, pulse                                                                                              |

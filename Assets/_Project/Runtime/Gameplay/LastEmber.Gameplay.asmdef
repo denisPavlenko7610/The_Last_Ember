@@ -3,7 +3,7 @@
   "rootNamespace": "LastEmber.Gameplay",
   "references": [
     "LastEmber.Core",
-    "VContainer",
+    "RD.DependencyInjection",
     "Unity.InputSystem",
     "RD.Input",
     "Unity.RenderPipelines.Core.Runtime",

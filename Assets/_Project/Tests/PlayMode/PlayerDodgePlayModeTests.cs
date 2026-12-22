@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using LastEmber.Core;
 using LastEmber.Gameplay;
@@ -14,7 +15,9 @@ namespace LastEmber.Tests.PlayMode
 		private GameObject _playerRoot;
 		private GameObject _wall;
 		private GameObject _preview;
+		private GameObject _lootBagPrefabObject;
 		private EmberTuning _tuning;
+		private ItemCatalog _itemCatalog;
 		private InputActionAsset _sourceAsset;
 		private GameSession _session;
 		private PauseService _pause;
@@ -30,6 +33,10 @@ namespace LastEmber.Tests.PlayMode
 			if (_preview != null)
 			{
 				Object.Destroy(_preview);
+			}
+			if (_lootBagPrefabObject != null)
+			{
+				Object.Destroy(_lootBagPrefabObject);
 			}
 			if (_playerRoot != null)
 			{
@@ -116,6 +123,7 @@ namespace LastEmber.Tests.PlayMode
 			Assert.IsTrue(_player.InventoryOpen);
 			Assert.IsFalse(_player.Input.GameplayMap.enabled);
 			Assert.IsTrue(_player.Input.UIMap.enabled);
+			Assert.AreEqual(1f, Time.timeScale, "Inventory must not pause world time.");
 			Assert.IsFalse(build.IsActive);
 
 			Press(mouse.leftButton);
@@ -147,6 +155,7 @@ namespace LastEmber.Tests.PlayMode
 			Assert.IsTrue(_pause.IsPaused);
 			Assert.IsFalse(_player.Input.GameplayMap.enabled);
 			Assert.IsTrue(_player.Input.UIMap.enabled);
+			Assert.AreEqual(0f, Time.timeScale, "Only explicit PauseService pause freezes world time.");
 
 			Press(mouse.leftButton);
 			yield return null;
@@ -160,7 +169,131 @@ namespace LastEmber.Tests.PlayMode
 
 			Assert.IsFalse(_pause.IsPaused);
 			Assert.IsTrue(_player.Input.GameplayMap.enabled);
+			Assert.AreEqual(1f, Time.timeScale);
 			Assert.IsFalse(_player.Input.Consume(_player.Input.Attack));
+		}
+
+		[UnityTest]
+		public IEnumerator PauseServiceChangesInputMapsImmediately()
+		{
+			CreatePlayer();
+			yield return null;
+
+			_pause.SetPaused(true);
+
+			Assert.IsFalse(_player.Input.GameplayMap.enabled);
+			Assert.IsTrue(_player.Input.UIMap.enabled);
+
+			_pause.SetPaused(false);
+
+			Assert.IsTrue(_player.Input.GameplayMap.enabled);
+			Assert.IsTrue(_player.Input.UIMap.enabled);
+		}
+
+		[UnityTest]
+		public IEnumerator SaveOperationBlocksAllInputAndRestoresThePausedContext()
+		{
+			CreatePlayer();
+			yield return null;
+			_pause.SetPaused(true);
+			yield return null;
+
+			_pause.SaveOperationInProgress = true;
+
+			Assert.IsFalse(_player.Input.GameplayMap.enabled);
+			Assert.IsFalse(_player.Input.UIMap.enabled);
+
+			_pause.SaveOperationInProgress = false;
+
+			Assert.IsFalse(_player.Input.GameplayMap.enabled);
+			Assert.IsTrue(_player.Input.UIMap.enabled);
+		}
+
+		[UnityTest]
+		public IEnumerator SaveOperationStartedBeforePlayerInputInitializationBlocksInput()
+		{
+			CreatePlayer();
+			_pause.SaveOperationInProgress = true;
+			yield return null;
+
+			Assert.IsFalse(_player.Input.GameplayMap.enabled);
+			Assert.IsFalse(_player.Input.UIMap.enabled);
+
+			_pause.SaveOperationInProgress = false;
+
+			Assert.IsTrue(_player.Input.GameplayMap.enabled);
+			Assert.IsTrue(_player.Input.UIMap.enabled);
+		}
+
+		[UnityTest]
+		public IEnumerator DeathWithoutLootBagPrefabPreservesInventoryAndReportsNoLoss()
+		{
+			CreatePlayer();
+			_tuning.DeathDropFraction = 0.25f;
+			Assert.IsTrue(_session.Inventory.TryAdd(ItemIds.Wood, 4));
+			Assert.IsTrue(_session.Inventory.TryAdd(ItemIds.Stone, 3));
+			var returned = new List<IReadOnlyList<ItemStack>>();
+			int deaths = 0;
+			_session.ReturnedFromDeath += returned.Add;
+			_session.Vitals.Died += () => deaths++;
+			yield return null;
+
+			Vector3 checkpoint = _session.Progress.Checkpoint;
+			_session.Vitals.ApplyDamage(_session.Vitals.Health);
+			yield return null;
+
+			Assert.AreEqual(1, deaths);
+			Assert.AreEqual(1, returned.Count);
+			Assert.AreEqual(checkpoint, _playerRoot.transform.position);
+			Assert.IsFalse(_session.Vitals.IsDead);
+			Assert.AreEqual(4, _session.Inventory.Count(ItemIds.Wood));
+			Assert.AreEqual(3, _session.Inventory.Count(ItemIds.Stone));
+			Assert.IsEmpty(returned[0]);
+		}
+
+		[UnityTest]
+		public IEnumerator FailedLootBagCreationPreservesInventoryAndReportsNoLoss()
+		{
+			CreatePlayer();
+			_tuning.DeathDropFraction = 0.25f;
+			Assert.IsTrue(_session.Inventory.TryAdd(ItemIds.Wood, 4));
+			_lootBagPrefabObject = new GameObject("LootBagPrefab");
+			LootBag lootBagPrefab = _lootBagPrefabObject.AddComponent<LootBag>();
+			new GameObject("Visual").transform.SetParent(_lootBagPrefabObject.transform, false);
+			typeof(PlayerController).GetField("_lootBagPrefab", BindingFlags.Instance | BindingFlags.NonPublic)
+				.SetValue(_player, lootBagPrefab);
+			IReadOnlyList<ItemStack> returned = null;
+			_session.ReturnedFromDeath += stacks => returned = stacks;
+			yield return null;
+
+			_session.Vitals.ApplyDamage(_session.Vitals.Health);
+			yield return null;
+
+			Assert.IsNotNull(returned);
+			Assert.IsEmpty(returned);
+			Assert.AreEqual(4, _session.Inventory.Count(ItemIds.Wood));
+			Assert.IsFalse(_session.Vitals.IsDead);
+		}
+
+		[UnityTest]
+		public IEnumerator ZeroDropFractionRespawnPreservesAllResources()
+		{
+			CreatePlayer();
+			_tuning.DeathDropFraction = 0f;
+			Assert.IsTrue(_session.Inventory.TryAdd(ItemIds.Wood, 4));
+			Assert.IsTrue(_session.Inventory.TryAdd(ItemIds.Stone, 3));
+			IReadOnlyList<ItemStack> returned = null;
+			_session.ReturnedFromDeath += stacks => returned = stacks;
+			yield return null;
+
+			_session.Vitals.ApplyDamage(_session.Vitals.Health);
+			yield return null;
+
+			Assert.IsNotNull(returned);
+			Assert.IsEmpty(returned);
+			Assert.AreEqual(4, _session.Inventory.Count(ItemIds.Wood));
+			Assert.AreEqual(3, _session.Inventory.Count(ItemIds.Stone));
+			Assert.IsFalse(_session.Vitals.IsDead);
 		}
 
 		private void CreatePlayer()
@@ -176,6 +309,9 @@ namespace LastEmber.Tests.PlayMode
 			_tuning.Forms.Value = new FormTuningSettings { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human };
 			_tuning.Sanctuary = ScriptableObject.CreateInstance<SanctuaryTuning>();
 			_tuning.Inventory = ScriptableObject.CreateInstance<InventoryTuning>();
+			_itemCatalog = ScriptableObject.CreateInstance<ItemCatalog>();
+			_itemCatalog.Items = new[] { CreateItem(ItemIds.Wood), CreateItem(ItemIds.Stone) };
+			_tuning.Inventory.ItemCatalog = _itemCatalog;
 			_session = new GameSession(_tuning);
 			_pause = new PauseService();
 			_sourceAsset = EmberInput.CreateDefaultActionAsset();
@@ -207,8 +343,24 @@ namespace LastEmber.Tests.PlayMode
 			Object.Destroy(_tuning.Enemy);
 			Object.Destroy(_tuning.Forms);
 			Object.Destroy(_tuning.Sanctuary);
+			if (_itemCatalog != null)
+			{
+				foreach (ItemDefinition item in _itemCatalog.Items)
+				{
+					Object.Destroy(item);
+				}
+				Object.Destroy(_itemCatalog);
+			}
 			Object.Destroy(_tuning.Inventory);
 			Object.Destroy(_tuning);
+		}
+
+		private static ItemDefinition CreateItem(string id)
+		{
+			ItemDefinition item = ScriptableObject.CreateInstance<ItemDefinition>();
+			item.Id = id;
+			item.NameKey = $"item.{id}";
+			return item;
 		}
 	}
 }

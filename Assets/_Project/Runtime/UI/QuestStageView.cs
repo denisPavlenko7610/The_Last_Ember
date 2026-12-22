@@ -1,7 +1,7 @@
 using System;
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.UI
 {

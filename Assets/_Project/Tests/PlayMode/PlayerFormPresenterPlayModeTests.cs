@@ -12,6 +12,7 @@ namespace LastEmber.Tests.PlayMode
 	{
 		private GameObject _playerRoot;
 		private EmberTuning _tuning;
+		private ItemCatalog _itemCatalog;
 
 		[UnityTearDown]
 		public IEnumerator TearDown()
@@ -30,6 +31,14 @@ namespace LastEmber.Tests.PlayMode
 				Object.Destroy(_tuning.Enemy);
 				Object.Destroy(_tuning.Forms);
 				Object.Destroy(_tuning.Sanctuary);
+				if (_itemCatalog != null)
+				{
+					foreach (ItemDefinition item in _itemCatalog.Items)
+					{
+						Object.Destroy(item);
+					}
+					Object.Destroy(_itemCatalog);
+				}
 				Object.Destroy(_tuning.Inventory);
 				Object.Destroy(_tuning);
 			}
@@ -81,6 +90,12 @@ namespace LastEmber.Tests.PlayMode
 			_tuning.Forms.Value = new FormTuningSettings { Rules = FormRuleSet.Roads, StartForm = PlayerForm.Human };
 			_tuning.Sanctuary = ScriptableObject.CreateInstance<SanctuaryTuning>();
 			_tuning.Inventory = ScriptableObject.CreateInstance<InventoryTuning>();
+			_itemCatalog = ScriptableObject.CreateInstance<ItemCatalog>();
+			ItemDefinition wood = ScriptableObject.CreateInstance<ItemDefinition>();
+			wood.Id = ItemIds.Wood;
+			wood.NameKey = "item.wood";
+			_itemCatalog.Items = new[] { wood };
+			_tuning.Inventory.ItemCatalog = _itemCatalog;
 			return new GameSession(_tuning);
 		}
 

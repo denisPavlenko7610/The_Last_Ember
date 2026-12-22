@@ -136,6 +136,81 @@ namespace LastEmber.Tests
 		}
 
 		[Test]
+		public void RestoreSlotsRejectsInvalidDataWithoutChangingInventory()
+		{
+			var inventory = new Inventory(2, 2);
+			inventory.TryAdd(ItemIds.Wood, 1);
+
+			Assert.Throws<System.ArgumentException>(() => inventory.RestoreSlots(new[]
+			{
+				new ItemStack(ItemIds.Stone, 3),
+				new ItemStack(null, 0)
+			}));
+			Assert.Throws<System.ArgumentException>(() => inventory.RestoreSlots(new[]
+			{
+				new ItemStack(ItemIds.Stone, -1),
+				new ItemStack(null, 0)
+			}));
+			Assert.Throws<System.ArgumentException>(() => inventory.RestoreSlots(new[]
+			{
+				new ItemStack(null, 1),
+				new ItemStack(null, 0)
+			}));
+			Assert.Throws<System.ArgumentException>(() => inventory.RestoreSlots(new[]
+			{
+				new ItemStack(ItemIds.Stone, 1)
+			}));
+			Assert.That(inventory.Count(ItemIds.Wood), Is.EqualTo(1));
+			Assert.That(inventory.Count(ItemIds.Stone), Is.Zero);
+		}
+
+		[Test]
+		public void TryAddSplitsItemsAcrossSlotsWithinTheStackLimit()
+		{
+			var inventory = new Inventory(3, 4);
+
+			Assert.IsTrue(inventory.TryAdd(ItemIds.Wood, 9));
+			Assert.That(inventory.GetSlot(0).Count, Is.EqualTo(4));
+			Assert.That(inventory.GetSlot(1).Count, Is.EqualTo(4));
+			Assert.That(inventory.GetSlot(2).Count, Is.EqualTo(1));
+			Assert.IsFalse(inventory.TryAdd(ItemIds.Wood, 4));
+			Assert.That(inventory.Count(ItemIds.Wood), Is.EqualTo(9));
+		}
+
+		[Test]
+		public void TryMoveSlotMovesWholeStackAndRejectsInvalidMoves()
+		{
+			var inventory = new Inventory(3, 5);
+			inventory.TryAdd(ItemIds.Wood, 3);
+			int changes = 0;
+			inventory.Changed += () => changes++;
+
+			Assert.IsTrue(inventory.TryMoveSlot(0, 1));
+			Assert.That(inventory.GetSlot(0).Count, Is.Zero);
+			Assert.That(inventory.GetSlot(1).Id, Is.EqualTo(ItemIds.Wood));
+			Assert.That(inventory.GetSlot(1).Count, Is.EqualTo(3));
+			Assert.IsFalse(inventory.TryMoveSlot(0, 2));
+			Assert.IsFalse(inventory.TryMoveSlot(1, 1));
+			Assert.IsFalse(inventory.TryMoveSlot(-1, 0));
+			Assert.IsFalse(inventory.TryMoveSlot(1, 3));
+			Assert.That(changes, Is.EqualTo(1));
+		}
+
+		[Test]
+		public void TryMoveSlotSwapsOccupiedStacks()
+		{
+			var inventory = new Inventory(2, 5);
+			inventory.TryAdd(ItemIds.Wood, 3);
+			inventory.TryAdd(ItemIds.Stone, 2);
+
+			Assert.IsTrue(inventory.TryMoveSlot(0, 1));
+			Assert.That(inventory.GetSlot(0).Id, Is.EqualTo(ItemIds.Stone));
+			Assert.That(inventory.GetSlot(0).Count, Is.EqualTo(2));
+			Assert.That(inventory.GetSlot(1).Id, Is.EqualTo(ItemIds.Wood));
+			Assert.That(inventory.GetSlot(1).Count, Is.EqualTo(3));
+		}
+
+		[Test]
 		public void I04_FuelCapacityKeepsExtraWood()
 		{
 			var tank = new FuelTank(360f, 0f);
@@ -148,15 +223,111 @@ namespace LastEmber.Tests
 		}
 
 		[Test]
+		public void TryAddAllRejectsEntireBatchWhenAnyStackDoesNotFit()
+		{
+			var inventory = new Inventory(2, 2);
+			inventory.TryAdd(ItemIds.Wood, 1);
+			int changes = 0;
+			inventory.Changed += () => changes++;
+
+			Assert.IsFalse(inventory.TryAddAll(new[]
+			{
+				new ItemStack(ItemIds.Stone, 2),
+				new ItemStack(ItemIds.Resin, 2)
+			}));
+			Assert.That(inventory.Count(ItemIds.Wood), Is.EqualTo(1));
+			Assert.That(inventory.Count(ItemIds.Stone), Is.Zero);
+			Assert.That(inventory.Count(ItemIds.Resin), Is.Zero);
+			Assert.That(changes, Is.Zero);
+		}
+
+		[Test]
+		public void PreviewFractionPlansEligibleItemsWithoutChangingInventory()
+		{
+			var inventory = new Inventory(2, 5);
+			inventory.TryAdd(ItemIds.Wood, 4);
+			inventory.TryAdd(ItemIds.EmberSeed, 1);
+			int changes = 0;
+			inventory.Changed += () => changes++;
+
+			var preview = inventory.PreviewFraction(0.25f, ItemIds.IsOrdinary);
+
+			Assert.That(preview, Has.Count.EqualTo(1));
+			Assert.That(preview[0].Id, Is.EqualTo(ItemIds.Wood));
+			Assert.That(preview[0].Count, Is.EqualTo(1));
+			Assert.That(inventory.Count(ItemIds.Wood), Is.EqualTo(4));
+			Assert.That(inventory.Count(ItemIds.EmberSeed), Is.EqualTo(1));
+			Assert.That(changes, Is.Zero);
+		}
+
+		[Test]
+		public void PreviewFractionRoundsDownByTotalAndBreaksRemainderTiesByItemId()
+		{
+			var smallInventory = new Inventory(2, 5);
+			smallInventory.TryAdd(ItemIds.Wood, 1);
+			smallInventory.TryAdd(ItemIds.Stone, 1);
+			Assert.IsEmpty(smallInventory.PreviewFraction(0.25f, ItemIds.IsOrdinary));
+
+			var inventory = new Inventory(2, 5);
+			inventory.TryAdd(ItemIds.Wood, 3);
+			inventory.TryAdd(ItemIds.Stone, 3);
+			var preview = inventory.PreviewFraction(0.25f, ItemIds.IsOrdinary);
+
+			Assert.That(preview, Has.Count.EqualTo(1));
+			Assert.That(preview[0].Id, Is.EqualTo(ItemIds.Stone));
+			Assert.That(preview[0].Count, Is.EqualTo(1));
+		}
+
+		[Test]
 		public void DeathDropTakesQuarterOfOrdinaryItemsOnly()
 		{
 			var inventory = new Inventory(16, 99);
 			inventory.TryAdd(ItemIds.Wood, 8);
 			inventory.TryAdd(ItemIds.EmberSeed, 1);
+			int changes = 0;
+			inventory.Changed += () => changes++;
+
 			var dropped = inventory.TakeFraction(0.25f, ItemIds.IsOrdinary);
 			Assert.That(dropped, Has.Count.EqualTo(1));
 			Assert.That(inventory.Count(ItemIds.Wood), Is.EqualTo(6));
 			Assert.That(inventory.Count(ItemIds.EmberSeed), Is.EqualTo(1));
+			Assert.That(changes, Is.EqualTo(1));
+		}
+
+		[TestCase(-0.1f)]
+		[TestCase(1.1f)]
+		[TestCase(float.NaN)]
+		[TestCase(float.PositiveInfinity)]
+		public void TakeFractionRejectsInvalidFractionsWithoutChangingInventory(float fraction)
+		{
+			var inventory = new Inventory(2, 5);
+			inventory.TryAdd(ItemIds.Wood, 4);
+
+			Assert.Throws<System.ArgumentOutOfRangeException>(() => inventory.TakeFraction(fraction, ItemIds.IsOrdinary));
+			Assert.That(inventory.Count(ItemIds.Wood), Is.EqualTo(4));
+		}
+
+		[Test]
+		public void TakeFractionLeavesInventoryUntouchedWhenEligibilityCheckThrows()
+		{
+			var inventory = new Inventory(2, 5);
+			inventory.TryAdd(ItemIds.Wood, 4);
+			inventory.TryAdd(ItemIds.Stone, 2);
+			int changes = 0;
+			inventory.Changed += () => changes++;
+
+			Assert.Throws<System.InvalidOperationException>(() => inventory.TakeFraction(0.5f, id =>
+			{
+				if (id == ItemIds.Stone)
+				{
+					throw new System.InvalidOperationException("Selector failed.");
+				}
+				return ItemIds.IsOrdinary(id);
+			}));
+
+			Assert.That(inventory.Count(ItemIds.Wood), Is.EqualTo(4));
+			Assert.That(inventory.Count(ItemIds.Stone), Is.EqualTo(2));
+			Assert.That(changes, Is.Zero);
 		}
 	}
 
@@ -185,6 +356,38 @@ namespace LastEmber.Tests
 			session.Advance(0f);
 			Assert.That(session.Clock.Elapsed, Is.EqualTo(0f));
 			EmberTuningTestFactory.Destroy(tuning);
+		}
+
+		[Test]
+		public void WarmthIsRelevantOnlyWhenColdOrARealActionUsesIt()
+		{
+			var tuning = EmberTuningTestFactory.Create();
+			try
+			{
+				tuning.World.ActiveProfile = ColdProfileId.A_Original;
+				tuning.World.ProfileA.ColdRate = 0f;
+				tuning.World.ProfileA.StormRate = 0f;
+				tuning.Player.ImpulseCostWarmth = 0f;
+				tuning.Sources.IgniteWarmthCost = 0f;
+				var session = new GameSession(tuning);
+
+				Assert.IsFalse(session.WarmthIsRelevant);
+				tuning.World.ProfileA.ColdRate = 1f;
+				Assert.IsTrue(session.WarmthIsRelevant);
+				tuning.World.ProfileA.ColdRate = 0f;
+				tuning.World.ProfileA.StormRate = 1f;
+				Assert.IsTrue(session.WarmthIsRelevant);
+				tuning.World.ProfileA.StormRate = 0f;
+				tuning.Player.ImpulseCostWarmth = 1f;
+				Assert.IsTrue(session.WarmthIsRelevant);
+				tuning.Player.ImpulseCostWarmth = 0f;
+				tuning.Sources.IgniteWarmthCost = 1f;
+				Assert.IsTrue(session.WarmthIsRelevant);
+			}
+			finally
+			{
+				EmberTuningTestFactory.Destroy(tuning);
+			}
 		}
 
 		[Test]

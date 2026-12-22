@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <ui:Button name="item-slot" class="ui-root ui-item-slot ui-item-slot--empty">
+        <ui:VisualElement name="item-icon" class="ui-item-slot__icon" picking-mode="Ignore" />
+        <ui:Label name="item-name" class="ui-item-slot__name" picking-mode="Ignore" />
+        <ui:Label name="item-quantity" class="ui-item-slot__quantity" picking-mode="Ignore" />
+    </ui:Button>
+</ui:UXML>

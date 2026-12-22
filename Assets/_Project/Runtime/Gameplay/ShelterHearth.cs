@@ -1,12 +1,12 @@
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
 	/// <summary>
-	/// The prepared hearth of the P0 shelter. [E] lights it once for free, then takes one log at a time;
-	/// [F] at night is the conscious form choice (GDD §3.1). State lives in <see cref="Sanctuary"/>.
+	/// The prepared hearth of the P0 shelter. Interact lights it once for free, then takes one log at a time;
+	/// Alternate at night is the conscious form choice (GDD §3.1). State lives in <see cref="Sanctuary"/>.
 	/// </summary>
 	public sealed class ShelterHearth : MonoBehaviour, IInteractable, IAlternateInteractable
 	{
@@ -22,6 +22,39 @@ namespace LastEmber.Gameplay
 		public PlayerAction Action => PlayerAction.Hearth;
 		public PlayerAction AlternateAction => PlayerAction.Hearth;
 		public float InteractSeconds => 0f;
+		public ActionAvailability Availability
+		{
+			get
+			{
+				Sanctuary sanctuary = _session.Sanctuary;
+				if (!sanctuary.PlayerInside || !sanctuary.EverLit)
+				{
+					return ActionAvailability.Available;
+				}
+				if (!sanctuary.Hearth.CanAdd(sanctuary.WoodFuelSeconds))
+				{
+					return ActionAvailability.Unavailable(new LocalizedFeedback("interaction.hearth.full",
+						Mathf.CeilToInt(sanctuary.Hearth.Seconds)));
+				}
+				return _session.Inventory.Count(ItemIds.Wood) > 0
+					? ActionAvailability.Available
+					: ActionAvailability.Unavailable(new LocalizedFeedback("interaction.wood.need"));
+			}
+		}
+		public ActionAvailability AlternateAvailability
+		{
+			get
+			{
+				if (_session.Forms == null || !_session.Clock.IsNight || !_session.Sanctuary.PlayerInside)
+				{
+					return ActionAvailability.Available;
+				}
+				return _session.Form.Current == PlayerForm.Spirit && !_session.Sanctuary.IsProtected
+					? ActionAvailability.Unavailable(new LocalizedFeedback(_session.Sanctuary.IsLit
+						? "ui.error.sanctuary_required" : "interaction.hearth.out"))
+					: ActionAvailability.Available;
+			}
+		}
 
 		[Inject]
 		public void Construct(GameSession session, EmberText text)
@@ -83,50 +116,43 @@ namespace LastEmber.Gameplay
 			int left = Mathf.CeilToInt(sanctuary.Hearth.Seconds);
 			if (!sanctuary.EverLit)
 			{
-				prompt = _text.Get("hud.prompt.e", _text.Get("ui.action.ignite"));
+				prompt = _text.Get("hud.prompt.interact", _text.Get("ui.action.ignite"));
 			}
 			else if (!sanctuary.IsLit)
 			{
 				prompt = _text.Get("interaction.hearth.relight", Mathf.RoundToInt(sanctuary.WoodFuelSeconds));
 			}
-			else if (sanctuary.Hearth.CanAdd(sanctuary.WoodFuelSeconds))
-			{
-				prompt = _text.Get("interaction.hearth.fuel", Mathf.RoundToInt(sanctuary.WoodFuelSeconds), left);
-			}
 			else
 			{
-				prompt = _text.Get("interaction.hearth.full", left);
+				prompt = _text.Get("interaction.hearth.fuel", Mathf.RoundToInt(sanctuary.WoodFuelSeconds), left);
 			}
 			return true;
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			Sanctuary sanctuary = _session.Sanctuary;
 			if (!sanctuary.PlayerInside)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
 			if (sanctuary.TryLightPrepared())
 			{
-				_session.Notify(_text.Get("event.hearth.lit"));
-				return;
+				return CommandResult.Succeeded(new LocalizedFeedback("event.hearth.lit"));
 			}
-			if (!sanctuary.Hearth.CanAdd(sanctuary.WoodFuelSeconds))
+			ActionAvailability availability = Availability;
+			if (!availability.CanExecute)
 			{
-				_session.Notify(_text.Get("interaction.hearth.full", Mathf.CeilToInt(sanctuary.Hearth.Seconds)));
-				return;
+				return CommandResult.Denied(availability.Reason);
 			}
 			// Spend and refuel as one operation: check the wood first, then commit both.
-			if (_session.Inventory.Count(ItemIds.Wood) < 1)
-			{
-				_session.Notify(_text.Get("interaction.wood.need"));
-				return;
-			}
 			if (sanctuary.TryAddWood())
 			{
-				_session.Inventory.TryRemove(ItemIds.Wood, 1);
+				return _session.Inventory.TryRemove(ItemIds.Wood, 1)
+					? CommandResult.Succeeded(default, new ItemDelta(ItemIds.Wood, -1))
+					: CommandResult.NoChange();
 			}
+			return CommandResult.NoChange();
 		}
 
 		public bool TryGetAlternatePrompt(out string prompt)
@@ -137,32 +163,26 @@ namespace LastEmber.Gameplay
 				return false;
 			}
 			bool human = _session.Form.Current == PlayerForm.Human;
-			if (!human && !_session.Sanctuary.IsProtected)
-			{
-				prompt = _text.Get(_session.Sanctuary.IsLit ? "ui.error.sanctuary_required" : "interaction.hearth.out");
-				return true;
-			}
-			prompt = _text.Get("hud.prompt.f", _text.Get(human ? "ui.action.spirit" : "ui.action.human"));
+			prompt = _text.Get("hud.prompt.alternate", _text.Get(human ? "ui.action.spirit" : "ui.action.human"));
 			return true;
 		}
 
-		public void InteractAlternate()
+		public CommandResult InteractAlternate()
 		{
 			if (_session.Forms == null)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
 			PlayerForm target = _session.Form.Current == PlayerForm.Human ? PlayerForm.Spirit : PlayerForm.Human;
 			FormRequest result = _session.Forms.Request(target, _session.Clock.IsNight, _session.Sanctuary.IsProtected);
-			switch (result)
+			return result switch
 			{
-				case FormRequest.DeniedByDay:
-					_session.Notify(_text.Get("interaction.hearth.day"));
-					break;
-				case FormRequest.DeniedUnprotected:
-					_session.Notify(_text.Get(_session.Sanctuary.IsLit ? "ui.error.sanctuary_required" : "interaction.hearth.out"));
-					break;
-			}
+				FormRequest.DeniedByDay => CommandResult.Denied(new LocalizedFeedback("interaction.hearth.day")),
+				FormRequest.DeniedUnprotected => CommandResult.Denied(new LocalizedFeedback(_session.Sanctuary.IsLit
+					? "ui.error.sanctuary_required" : "interaction.hearth.out")),
+				FormRequest.AlreadyInForm => CommandResult.NoChange(),
+				_ => CommandResult.Succeeded()
+			};
 		}
 	}
 }

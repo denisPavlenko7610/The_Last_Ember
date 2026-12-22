@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -114,6 +114,23 @@ namespace LastEmber.Gameplay
 		}
 
 		public PlayerAction Action => PlayerAction.Gather;
+		public ActionAvailability Availability
+		{
+			get
+			{
+				if (!_available)
+				{
+					return ActionAvailability.Unavailable(new LocalizedFeedback("ui.error.already_taken"));
+				}
+				if (IsFrozen)
+				{
+					return ActionAvailability.Unavailable(new LocalizedFeedback("interaction.frozen", _text.Item(_itemId)));
+				}
+				return _session.Inventory.CanAdd(_itemId, _yield)
+					? ActionAvailability.Available
+					: ActionAvailability.Unavailable(new LocalizedFeedback("interaction.full"));
+			}
+		}
 
 		public bool TryGetPrompt(out string prompt)
 		{
@@ -122,27 +139,24 @@ namespace LastEmber.Gameplay
 				prompt = null;
 				return false;
 			}
-			prompt = IsFrozen
-				? _text.Get("interaction.frozen", _text.Item(_itemId))
-				: _text.Get("interaction.gather", _text.Item(_itemId), _yield);
+			prompt = _text.Get("interaction.gather", _text.Item(_itemId), _yield);
 			return true;
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			if (!_available)
 			{
-				return;
+				return CommandResult.NoChange();
 			}
-			if (IsFrozen)
+			ActionAvailability availability = Availability;
+			if (!availability.CanExecute)
 			{
-				_session.Notify(_text.Get("interaction.frozen", _text.Item(_itemId)));
-				return;
+				return CommandResult.Denied(availability.Reason);
 			}
 			if (!_session.Inventory.TryAdd(_itemId, _yield))
 			{
-				_session.Notify(_text.Get("interaction.full"));
-				return;
+				return CommandResult.Denied(new LocalizedFeedback("interaction.full"));
 			}
 			if (_itemId == ItemIds.Resin)
 			{
@@ -150,6 +164,9 @@ namespace LastEmber.Gameplay
 			}
 			SetAvailable(false);
 			Gathered?.Invoke();
+			string actualAmount = $"{_yield} × {_text.Item(_itemId)}";
+			return CommandResult.Succeeded(new LocalizedFeedback("event.item.got", actualAmount),
+				new ItemDelta(_itemId, _yield));
 		}
 
 		private void SetAvailable(bool available)

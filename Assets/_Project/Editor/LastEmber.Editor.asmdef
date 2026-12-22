@@ -7,7 +7,7 @@
     "LastEmber.Bootstrap",
     "LastEmber.ArtLab",
     "LastEmber.UI",
-    "VContainer",
+    "RD.DependencyInjection",
     "RD.Audio",
     "RD.TopDownCharacter",
     "RD.MapCamera",

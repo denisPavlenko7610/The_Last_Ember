@@ -21,7 +21,7 @@ namespace LastEmber.Core
 			Heat = new HeatGrid(tuning.WorldSize.x, tuning.WorldSize.y, Vector2.zero, 1f,
 				tuning.Heat.ThawSeconds, tuning.Heat.RefreezeSeconds);
 			Clock = new WorldClock(tuning.Weather);
-			Inventory = new Inventory(tuning.InventorySlots, tuning.MaxStack);
+			Inventory = new Inventory(tuning.InventorySlots, tuning.MaxStack, tuning.Inventory.ItemCatalog);
 			Vitals = new PlayerVitals(tuning.Player);
 			Form = new PlayerFormState(tuning.Forms.Value);
 			Sanctuary = new Sanctuary(tuning.Sanctuary);
@@ -37,6 +37,8 @@ namespace LastEmber.Core
 		}
 
 		public event Action<string> Notified;
+		public event Action<CommandResult> CommandReported;
+		public event Action<IReadOnlyList<ItemStack>> ReturnedFromDeath;
 
 		/// <summary>Atmospheric line by text key: non-blocking, below warnings (Narrative 01 §2).</summary>
 		public event Action<string> Narrated;
@@ -58,11 +60,22 @@ namespace LastEmber.Core
 		public IReadOnlyList<GateLatch> Gates => _gates;
 		public ColdProfileId Profile { get; set; }
 		public ColdProfile ActiveProfile => Tuning.GetProfile(Profile);
+		public bool WarmthIsRelevant => ActiveProfile.ColdRate > 0f || ActiveProfile.StormRate > 0f
+			|| Tuning.Player.ImpulseCostWarmth > 0f || Tuning.Sources.IgniteWarmthCost > 0f;
 		public bool IsStorm => Clock.Weather == WeatherState.Storm;
 
 		public void RegisterGate(GateLatch gate) => _gates.Add(gate);
 
 		public void Notify(string message) => Notified?.Invoke(message);
+
+		public void ReportReturnedFromDeath(IReadOnlyList<ItemStack> dropped) =>
+			ReturnedFromDeath?.Invoke(dropped ?? Array.Empty<ItemStack>());
+
+		public CommandResult ReportCommand(CommandResult result)
+		{
+			CommandReported?.Invoke(result);
+			return result;
+		}
 
 		/// <summary>Show a one-time story line once per save: the flag is the key itself.</summary>
 		public void NarrateOnce(string key)

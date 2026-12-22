@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using LastEmber.Core;
 using UnityEngine;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace LastEmber.Gameplay
 {
@@ -31,6 +31,9 @@ namespace LastEmber.Gameplay
 		}
 
 		public PlayerAction Action => PlayerAction.Pickup;
+		public ActionAvailability Availability => _session.Inventory.CanAddAll(_stacks)
+			? ActionAvailability.Available
+			: ActionAvailability.Unavailable(new LocalizedFeedback("interaction.full"));
 
 		public bool TryGetPrompt(out string prompt)
 		{
@@ -38,15 +41,22 @@ namespace LastEmber.Gameplay
 			return _stacks.Count > 0;
 		}
 
-		public void Interact()
+		public CommandResult Interact()
 		{
 			if (!_session.Inventory.TryAddAll(_stacks))
 			{
-				_session.Notify(_text.Get("interaction.full"));
-				return;
+				return CommandResult.Denied(new LocalizedFeedback("interaction.full"));
 			}
+			var itemDeltas = new ItemDelta[_stacks.Count];
+			for (int i = 0; i < _stacks.Count; i++)
+			{
+				itemDeltas[i] = new ItemDelta(_stacks[i].Id, _stacks[i].Count);
+			}
+			CommandResult result = CommandResult.Succeeded(
+				new LocalizedFeedback("event.item.got", _text.Stacks(_stacks)), itemDeltas);
 			_stacks.Clear();
 			Destroy(gameObject);
+			return result;
 		}
 
 		private void Update() => transform.GetChild(0).localRotation = Quaternion.Euler(0f, Time.time * 40f, 0f);

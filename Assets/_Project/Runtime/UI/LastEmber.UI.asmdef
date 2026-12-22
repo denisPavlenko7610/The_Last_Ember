@@ -7,7 +7,7 @@
     "Unity.RenderPipelines.Core.Runtime",
     "RD.Audio",
     "RD.SceneFlow",
-    "VContainer"
+    "RD.DependencyInjection"
   ],
   "autoReferenced": true
 }

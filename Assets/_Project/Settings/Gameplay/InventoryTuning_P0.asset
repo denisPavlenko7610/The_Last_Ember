@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.InventoryTuning
   Slots: 16
   MaxStack: 99
+  ItemCatalog: {fileID: 11400000, guid: d8d608e46e2539847bcf822f8f43882e, type: 2}
   DeathDropFraction: 0.25
   PlacementMaxDistance: 3

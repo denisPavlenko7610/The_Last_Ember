@@ -52,7 +52,6 @@ namespace LastEmber.Editor.Generation
 			scopeGo.SetActive(false);
 			var scope = scopeGo.AddComponent<GameLifetimeScope>();
 			Set(scope, "_tuning", tuning);
-			Bootstrap.BootSceneBuilder.ParentToApplication(scope);
 
 			Light sun = BuildSun();
 			sun.transform.rotation = Quaternion.Euler(38f, 105f, 0f);

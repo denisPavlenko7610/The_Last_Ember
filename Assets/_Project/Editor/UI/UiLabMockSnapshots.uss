@@ -1,0 +1,93 @@
+.ui-lab-mock-gallery {
+    padding: var(--ui-space-3);
+}
+
+.ui-lab-mock-notice {
+    padding: var(--ui-space-2);
+    margin-bottom: var(--ui-space-3);
+    border-color: var(--ui-color-status-warning);
+}
+
+.ui-lab-mock-notice__text {
+    color: var(--ui-color-status-warning);
+    white-space: normal;
+}
+
+.ui-lab-mock-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.ui-lab-mock-card {
+    width: 300px;
+    min-height: 180px;
+    padding: var(--ui-space-3);
+    margin-right: var(--ui-space-2);
+    margin-bottom: var(--ui-space-2);
+}
+
+.ui-lab-mock-card .ui-text-secondary {
+    white-space: normal;
+}
+
+.ui-lab-mock-tag {
+    color: var(--ui-color-accent-spirit);
+    font-size: 14px;
+    margin-bottom: var(--ui-space-1);
+}
+
+.ui-lab-mock-heading {
+    color: var(--ui-color-text-primary);
+    font-size: 21px;
+    margin-bottom: var(--ui-space-1);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/UI_Title.asset");
+}
+
+.ui-lab-mock-objective,
+.ui-lab-mock-long-copy {
+    white-space: normal;
+    margin-top: var(--ui-space-2);
+}
+
+.ui-lab-mock-meter {
+    color: var(--ui-color-accent-verdant);
+    margin-top: var(--ui-space-2);
+}
+
+.ui-lab-mock-good {
+    color: var(--ui-color-status-good);
+}
+
+.ui-lab-mock-warning {
+    color: var(--ui-color-status-warning);
+}
+
+.ui-lab-mock-danger {
+    color: var(--ui-color-status-danger);
+}
+
+.ui-lab-mock-slots,
+.ui-lab-mock-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: var(--ui-space-2);
+}
+
+.ui-lab-mock-slot {
+    min-width: 100px;
+    padding: var(--ui-space-1);
+    margin-right: var(--ui-space-1);
+    margin-bottom: var(--ui-space-1);
+    background-color: var(--ui-color-surface-slot);
+    border-width: var(--ui-border-width);
+    border-color: var(--ui-color-border-muted);
+}
+
+.ui-lab-mock-slot--full {
+    color: var(--ui-color-status-warning);
+}
+
+.ui-lab-mock-actions .ui-button {
+    flex-grow: 1;
+    margin-right: var(--ui-space-1);
+}

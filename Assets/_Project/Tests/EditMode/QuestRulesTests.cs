@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using LastEmber.Core;
+using LastEmber.UI;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -60,12 +61,65 @@ namespace LastEmber.Tests.EditMode
 		}
 
 		[Test]
+		public void NarrateOnceDoesNotReplayStoryAfterProgressIsReloaded()
+		{
+			EmberTuning tuning = EmberTuningTestFactory.Create();
+			try
+			{
+				var session = new GameSession(tuning);
+				int narrated = 0;
+				session.Narrated += _ => narrated++;
+				session.NarrateOnce(StoryEventIds.RoadsAwake);
+
+				GameProgress savedProgress = JsonUtility.FromJson<GameProgress>(JsonUtility.ToJson(session.Progress));
+				var reloaded = new GameSession(tuning);
+				reloaded.Progress.SeenStoryIds = savedProgress.SeenStoryIds;
+				reloaded.Narrated += _ => narrated++;
+				reloaded.NarrateOnce(StoryEventIds.RoadsAwake);
+
+				Assert.AreEqual(1, narrated);
+				Assert.AreEqual(1, reloaded.Progress.SeenStoryIds.Length);
+			}
+			finally
+			{
+				EmberTuningTestFactory.Destroy(tuning);
+			}
+		}
+
+		[Test]
 		public void ReadingTimeFollowsTheNarrativeRule()
 		{
 			Assert.AreEqual(3f, ReadingTime.Seconds("Ночь."), 1e-4f);
 			Assert.AreEqual(3f, ReadingTime.Seconds("one two three four five six"), 1e-4f);
 			Assert.AreEqual(5f, ReadingTime.Seconds(string.Join(" ", Enumerable.Repeat("w", 12))), 1e-4f);
 			Assert.AreEqual(8f, ReadingTime.Seconds(string.Join(" ", Enumerable.Repeat("w", 60))), 1e-4f);
+		}
+
+		[Test]
+		public void StoryCaptionsDefaultToEnabledAndHonorTheSavedPreference()
+		{
+			bool hadPreference = PlayerPrefs.HasKey(GameHud.StoryPreference);
+			int previousPreference = PlayerPrefs.GetInt(GameHud.StoryPreference, 1);
+			try
+			{
+				PlayerPrefs.DeleteKey(GameHud.StoryPreference);
+				Assert.IsTrue(GameHud.StoryCaptionsEnabled);
+				PlayerPrefs.SetInt(GameHud.StoryPreference, 0);
+				Assert.IsFalse(GameHud.StoryCaptionsEnabled);
+				PlayerPrefs.SetInt(GameHud.StoryPreference, 1);
+				Assert.IsTrue(GameHud.StoryCaptionsEnabled);
+			}
+			finally
+			{
+				if (hadPreference)
+				{
+					PlayerPrefs.SetInt(GameHud.StoryPreference, previousPreference);
+				}
+				else
+				{
+					PlayerPrefs.DeleteKey(GameHud.StoryPreference);
+				}
+			}
 		}
 
 		[Test]

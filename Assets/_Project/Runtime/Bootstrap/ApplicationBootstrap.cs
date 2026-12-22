@@ -4,7 +4,7 @@ using LastEmber.Gameplay;
 using RD.SceneFlow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using VContainer.Unity;
+using RD.DependencyInjection;
 
 namespace LastEmber.Bootstrap
 {

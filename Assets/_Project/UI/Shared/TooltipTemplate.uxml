@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesignTokens.uss" />
+    <Style src="Base.uss" />
+    <Style src="Components.uss" />
+    <ui:VisualElement name="tooltip" class="ui-root ui-tooltip">
+        <ui:Label name="tooltip-text" class="ui-tooltip__text" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -124,6 +124,25 @@ namespace LastEmber.Tests.EditMode
 			Assert.AreEqual("<Keyboard>/e", _input.Interact.bindings[0].effectivePath);
 		}
 
+		[Test]
+		public void LocalizedPromptsAndHelpUseCurrentBindingOverrides()
+		{
+			_input.Interact.ApplyBindingOverride(0, "<Keyboard>/q");
+			_input.Pulse.ApplyBindingOverride(0, "<Keyboard>/x");
+			TextAsset strings = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Localization/EmberStrings.json");
+			using var text = new EmberText(strings);
+
+			string prompt = _input.ResolveBindingTokens(text.Get("hud.prompt.interact", text.Get("ui.action.inspect")));
+			string controls = _input.ResolveBindingTokens(text.Get("hud.roads.controls"));
+
+			StringAssert.StartsWith($"[{_input.GetBindingDisplayString("Interact", 0)}]", prompt);
+			StringAssert.Contains(_input.GetBindingDisplayString("Pulse", 0), controls);
+			StringAssert.Contains(_input.GetBindingDisplayString("Pause", 0), controls);
+			StringAssert.DoesNotContain("<binding:", prompt + controls);
+			StringAssert.DoesNotContain("[E]", prompt + controls);
+			StringAssert.DoesNotContain("[Space]", prompt + controls);
+		}
+
 		private void AssertGameplayAction(InputAction action) => Assert.AreSame(_input.GameplayMap, action.actionMap);
 
 		private static void AssertBinding(InputAction action, string path) =>
