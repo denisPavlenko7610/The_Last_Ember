@@ -194,6 +194,10 @@ namespace LastEmber.Editor
 			{
 				report.Add(label, "WorldSize dimensions must be positive.");
 			}
+			if (!tuning.HasValidRegionBounds)
+			{
+				report.Add(label, "RegionBounds must have finite coordinates and positive dimensions.");
+			}
 			if (!Enum.IsDefined(typeof(ColdProfileId), tuning.ActiveProfile))
 			{
 				report.Add(label, "ActiveProfile is not a defined ColdProfileId.");

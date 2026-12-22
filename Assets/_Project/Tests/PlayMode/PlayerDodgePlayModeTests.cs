@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Reflection;
+using System.Threading;
 using LastEmber.Core;
 using LastEmber.Gameplay;
 using NUnit.Framework;
@@ -16,6 +19,9 @@ namespace LastEmber.Tests.PlayMode
 		private GameObject _wall;
 		private GameObject _preview;
 		private GameObject _lootBagPrefabObject;
+		private GameObject _savedLootBagObject;
+		private string _saveDirectory;
+		private TestPrefabInstantiator _prefabInstantiator;
 		private EmberTuning _tuning;
 		private ItemCatalog _itemCatalog;
 		private InputActionAsset _sourceAsset;
@@ -38,6 +44,20 @@ namespace LastEmber.Tests.PlayMode
 			{
 				Object.Destroy(_lootBagPrefabObject);
 			}
+			if (_savedLootBagObject != null)
+			{
+				Object.Destroy(_savedLootBagObject);
+			}
+			if (_prefabInstantiator != null)
+			{
+				foreach (GameObject instance in _prefabInstantiator.Instances)
+				{
+					if (instance != null)
+					{
+						Object.Destroy(instance);
+					}
+				}
+			}
 			if (_playerRoot != null)
 			{
 				Object.Destroy(_playerRoot);
@@ -48,6 +68,10 @@ namespace LastEmber.Tests.PlayMode
 			if (_sourceAsset != null)
 			{
 				Object.Destroy(_sourceAsset);
+			}
+			if (!string.IsNullOrEmpty(_saveDirectory) && Directory.Exists(_saveDirectory))
+			{
+				Directory.Delete(_saveDirectory, true);
 			}
 			DestroyTuning();
 		}
@@ -296,6 +320,64 @@ namespace LastEmber.Tests.PlayMode
 			Assert.IsFalse(_session.Vitals.IsDead);
 		}
 
+		[UnityTest]
+		public IEnumerator RoadsSaveRestoresPreDeathInventoryAndLootWithoutDuplicates()
+		{
+			CreatePlayer();
+			_tuning.DeathDropFraction = 0.25f;
+			_prefabInstantiator = new TestPrefabInstantiator();
+			_player.Construct(_session, _pause, _prefabInstantiator, null, _sourceAsset);
+			CreateLootBagPrefab();
+			Assert.IsTrue(_session.Inventory.TryAdd(ItemIds.Wood, 4));
+			LootBag savedLootBag = CreateSavedLootBag();
+			_saveDirectory = Path.Combine(Path.GetTempPath(), "LastEmberRoadsLoot_" + System.Guid.NewGuid().ToString("N"));
+
+			return SaveDeathAndLoad();
+
+			async Awaitable SaveDeathAndLoad()
+			{
+				await Awaitable.NextFrameAsync();
+				var saves = new RoadsSaves(_session, _player, _saveDirectory);
+				await saves.SaveAsync(CancellationToken.None);
+
+				_session.Vitals.ApplyDamage(_session.Vitals.Health);
+				await Awaitable.NextFrameAsync();
+				Assert.AreEqual(3, _session.Inventory.Count(ItemIds.Wood));
+				Assert.AreEqual(2, CurrentLootBags().Length);
+
+				await saves.LoadAsync(CancellationToken.None);
+
+				LootBag[] restoredBags = CurrentLootBags();
+				Assert.AreEqual(4, _session.Inventory.Count(ItemIds.Wood));
+				Assert.AreEqual(1, restoredBags.Length);
+				Assert.AreEqual(savedLootBag.InstanceId, restoredBags[0].InstanceId);
+				Assert.AreEqual(ItemIds.Stone, restoredBags[0].Stacks[0].Id);
+				Assert.AreEqual(2, restoredBags[0].Stacks[0].Count);
+			}
+		}
+
+		private void CreateLootBagPrefab()
+		{
+			_lootBagPrefabObject = new GameObject("LootBagPrefab");
+			new GameObject("Visual").transform.SetParent(_lootBagPrefabObject.transform, false);
+			LootBag lootBagPrefab = _lootBagPrefabObject.AddComponent<LootBag>();
+			_lootBagPrefabObject.SetActive(false);
+			typeof(PlayerController).GetField("_lootBagPrefab", BindingFlags.Instance | BindingFlags.NonPublic)
+				.SetValue(_player, lootBagPrefab);
+		}
+
+		private LootBag CreateSavedLootBag()
+		{
+			_savedLootBagObject = new GameObject("SavedLootBag");
+			new GameObject("Visual").transform.SetParent(_savedLootBagObject.transform, false);
+			LootBag bag = _savedLootBagObject.AddComponent<LootBag>();
+			bag.SetContents(new[] { new ItemStack(ItemIds.Stone, 2) });
+			return bag;
+		}
+
+		private LootBag[] CurrentLootBags() => Object.FindObjectsByType<LootBag>()
+			.Where(bag => bag.gameObject.scene == _playerRoot.scene).ToArray();
+
 		private void CreatePlayer()
 		{
 			_tuning = ScriptableObject.CreateInstance<EmberTuning>();
@@ -361,6 +443,27 @@ namespace LastEmber.Tests.PlayMode
 			item.Id = id;
 			item.NameKey = $"item.{id}";
 			return item;
+		}
+
+		private sealed class TestPrefabInstantiator : IPrefabInstantiator
+		{
+			public readonly List<GameObject> Instances = new();
+
+			public GameObject Instantiate(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent = null)
+			{
+				GameObject instance = Object.Instantiate(prefab, position, rotation, parent);
+				instance.SetActive(true);
+				Instances.Add(instance);
+				return instance;
+			}
+
+			public T Instantiate<T>(T prefab, Vector3 position, Quaternion rotation, Transform parent = null) where T : MonoBehaviour
+			{
+				T instance = Object.Instantiate(prefab, position, rotation, parent);
+				instance.gameObject.SetActive(true);
+				Instances.Add(instance.gameObject);
+				return instance;
+			}
 		}
 	}
 }

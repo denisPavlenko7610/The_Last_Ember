@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="168" result="Passed" total="168" passed="168" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="10.0.10" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="1.3611747">
+  <test-suite type="TestSuite" id="1000" name="The Last Ember" fullname="The Last Ember" runstate="Runnable" testcasecount="168" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="1.361175" total="168" passed="168" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1205" name="LastEmber.Tests.EditMode" fullname="LastEmber.Tests.EditMode" runstate="Runnable" testcasecount="168" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="1.350710" total="168" passed="168" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_APPDOMAIN" value="DefaultDomain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1206" name="LastEmber" fullname="LastEmber" runstate="Runnable" testcasecount="168" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="1.350353" total="168" passed="168" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1207" name="Tests" fullname="LastEmber.Tests" runstate="Runnable" testcasecount="168" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="1.350218" total="168" passed="168" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1208" name="EditMode" fullname="LastEmber.Tests.EditMode" runstate="Runnable" testcasecount="124" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="1.285444" total="124" passed="124" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1054" name="CommandFeedbackTests" fullname="LastEmber.Tests.EditMode.CommandFeedbackTests" classname="LastEmber.Tests.EditMode.CommandFeedbackTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.044452" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1055" name="AvailabilityCarriesReasonKeyAndArguments" fullname="LastEmber.Tests.EditMode.CommandFeedbackTests.AvailabilityCarriesReasonKeyAndArguments" methodname="AvailabilityCarriesReasonKeyAndArguments" classname="LastEmber.Tests.EditMode.CommandFeedbackTests" runstate="Runnable" seed="1113252289" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.012163" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="CanAddAllPredictsWholeBagWithoutMutatingInventory" fullname="LastEmber.Tests.EditMode.CommandFeedbackTests.CanAddAllPredictsWholeBagWithoutMutatingInventory" methodname="CanAddAllPredictsWholeBagWithoutMutatingInventory" classname="LastEmber.Tests.EditMode.CommandFeedbackTests" runstate="Runnable" seed="2036278499" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.002327" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="CommandIdentityUsesStructuredFeedbackRatherThanRenderedText" fullname="LastEmber.Tests.EditMode.CommandFeedbackTests.CommandIdentityUsesStructuredFeedbackRatherThanRenderedText" methodname="CommandIdentityUsesStructuredFeedbackRatherThanRenderedText" classname="LastEmber.Tests.EditMode.CommandFeedbackTests" runstate="Runnable" seed="1350327709" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="CommandResultPreservesStatusAndActualItemDeltas" fullname="LastEmber.Tests.EditMode.CommandFeedbackTests.CommandResultPreservesStatusAndActualItemDeltas" methodname="CommandResultPreservesStatusAndActualItemDeltas" classname="LastEmber.Tests.EditMode.CommandFeedbackTests" runstate="Runnable" seed="190624655" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001373" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1059" name="ContentValidatorTests" fullname="LastEmber.Tests.EditMode.ContentValidatorTests" classname="LastEmber.Tests.EditMode.ContentValidatorTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.413935" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1060" name="AuthoredProjectContentPassesValidation" fullname="LastEmber.Tests.EditMode.ContentValidatorTests.AuthoredProjectContentPassesValidation" methodname="AuthoredProjectContentPassesValidation" classname="LastEmber.Tests.EditMode.ContentValidatorTests" runstate="Runnable" seed="264246395" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.406259" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="DuplicateBuildableIdsAndMissingLocalizationKeysAreReported" fullname="LastEmber.Tests.EditMode.ContentValidatorTests.DuplicateBuildableIdsAndMissingLocalizationKeysAreReported" methodname="DuplicateBuildableIdsAndMissingLocalizationKeysAreReported" classname="LastEmber.Tests.EditMode.ContentValidatorTests" runstate="Runnable" seed="1259874396" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001943" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="DuplicateQuestAndStageIdsAndIncompleteStagesAreReported" fullname="LastEmber.Tests.EditMode.ContentValidatorTests.DuplicateQuestAndStageIdsAndIncompleteStagesAreReported" methodname="DuplicateQuestAndStageIdsAndIncompleteStagesAreReported" classname="LastEmber.Tests.EditMode.ContentValidatorTests" runstate="Runnable" seed="268952085" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000911" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1062" name="InvalidTuningRangesAreReported" fullname="LastEmber.Tests.EditMode.ContentValidatorTests.InvalidTuningRangesAreReported" methodname="InvalidTuningRangesAreReported" classname="LastEmber.Tests.EditMode.ContentValidatorTests" runstate="Runnable" seed="836363397" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001335" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="MissingRequiredTuningReferencesAreReported" fullname="LastEmber.Tests.EditMode.ContentValidatorTests.MissingRequiredTuningReferencesAreReported" methodname="MissingRequiredTuningReferencesAreReported" classname="LastEmber.Tests.EditMode.ContentValidatorTests" runstate="Runnable" seed="1369431479" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000471" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1065" name="DeathReturnPresenterTests" fullname="LastEmber.Tests.EditMode.DeathReturnPresenterTests" classname="LastEmber.Tests.EditMode.DeathReturnPresenterTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.095936" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1069" name="AuthoredScreenContainsReturnAndLossBindings" fullname="LastEmber.Tests.EditMode.DeathReturnPresenterTests.AuthoredScreenContainsReturnAndLossBindings" methodname="AuthoredScreenContainsReturnAndLossBindings" classname="LastEmber.Tests.EditMode.DeathReturnPresenterTests" runstate="Runnable" seed="1203163649" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.081575" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="BackClosesDeathModalWithoutResumingGameplay" fullname="LastEmber.Tests.EditMode.DeathReturnPresenterTests.BackClosesDeathModalWithoutResumingGameplay" methodname="BackClosesDeathModalWithoutResumingGameplay" classname="LastEmber.Tests.EditMode.DeathReturnPresenterTests" runstate="Runnable" seed="1190086525" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.004539" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="DroppedStacksOpenOneModalWithActualLossesAndContinueResumes" fullname="LastEmber.Tests.EditMode.DeathReturnPresenterTests.DroppedStacksOpenOneModalWithActualLossesAndContinueResumes" methodname="DroppedStacksOpenOneModalWithActualLossesAndContinueResumes" classname="LastEmber.Tests.EditMode.DeathReturnPresenterTests" runstate="Runnable" seed="1319007022" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.003991" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="EmptyDropExplainsThatNoItemsWereLost" fullname="LastEmber.Tests.EditMode.DeathReturnPresenterTests.EmptyDropExplainsThatNoItemsWereLost" methodname="EmptyDropExplainsThatNoItemsWereLost" classname="LastEmber.Tests.EditMode.DeathReturnPresenterTests" runstate="Runnable" seed="1437479577" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.002123" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1070" name="DodgeStateTests" fullname="LastEmber.Tests.EditMode.DodgeStateTests" classname="LastEmber.Tests.EditMode.DodgeStateTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.005430" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1071" name="DodgeConsumesItsDistanceAndBlocksUntilCooldownExpires" fullname="LastEmber.Tests.EditMode.DodgeStateTests.DodgeConsumesItsDistanceAndBlocksUntilCooldownExpires" methodname="DodgeConsumesItsDistanceAndBlocksUntilCooldownExpires" classname="LastEmber.Tests.EditMode.DodgeStateTests" runstate="Runnable" seed="624179894" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001478" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1076" name="InvalidTuningCannotStartDodge" fullname="LastEmber.Tests.EditMode.DodgeStateTests.InvalidTuningCannotStartDodge" classname="LastEmber.Tests.EditMode.DodgeStateTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000935" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1073" name="InvalidTuningCannotStartDodge(0.0f,0.25f,2.0f)" fullname="LastEmber.Tests.EditMode.DodgeStateTests.InvalidTuningCannotStartDodge(0.0f,0.25f,2.0f)" methodname="InvalidTuningCannotStartDodge" classname="LastEmber.Tests.EditMode.DodgeStateTests" runstate="Runnable" seed="434876745" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000149" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1074" name="InvalidTuningCannotStartDodge(2.0f,0.0f,2.0f)" fullname="LastEmber.Tests.EditMode.DodgeStateTests.InvalidTuningCannotStartDodge(2.0f,0.0f,2.0f)" methodname="InvalidTuningCannotStartDodge" classname="LastEmber.Tests.EditMode.DodgeStateTests" runstate="Runnable" seed="1589536677" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000190" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1075" name="InvalidTuningCannotStartDodge(2.0f,0.25f,-1.0f)" fullname="LastEmber.Tests.EditMode.DodgeStateTests.InvalidTuningCannotStartDodge(2.0f,0.25f,-1.0f)" methodname="InvalidTuningCannotStartDodge" classname="LastEmber.Tests.EditMode.DodgeStateTests" runstate="Runnable" seed="1964043253" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000053" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1072" name="RestoredCooldownDoesNotResumeAnInProgressDodge" fullname="LastEmber.Tests.EditMode.DodgeStateTests.RestoredCooldownDoesNotResumeAnInProgressDodge" methodname="RestoredCooldownDoesNotResumeAnInProgressDodge" classname="LastEmber.Tests.EditMode.DodgeStateTests" runstate="Runnable" seed="1057318087" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000294" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1077" name="EmberInputTests" fullname="LastEmber.Tests.EditMode.EmberInputTests" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.097936" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1083" name="BindingOverridesPersistAcrossInstancesAndCanBeReset" fullname="LastEmber.Tests.EditMode.EmberInputTests.BindingOverridesPersistAcrossInstancesAndCanBeReset" methodname="BindingOverridesPersistAcrossInstancesAndCanBeReset" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" seed="896915976" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.018229" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="DisablingOneMapDoesNotDisableTheOther" fullname="LastEmber.Tests.EditMode.EmberInputTests.DisablingOneMapDoesNotDisableTheOther" methodname="DisablingOneMapDoesNotDisableTheOther" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" seed="857879686" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000796" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="DodgeUsesItsOwnBindingAndKeepsPulseOnSpace" fullname="LastEmber.Tests.EditMode.EmberInputTests.DodgeUsesItsOwnBindingAndKeepsPulseOnSpace" methodname="DodgeUsesItsOwnBindingAndKeepsPulseOnSpace" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" seed="1427699425" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001078" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="ExistingKeyboardAndMouseBindingsArePreserved" fullname="LastEmber.Tests.EditMode.EmberInputTests.ExistingKeyboardAndMouseBindingsArePreserved" methodname="ExistingKeyboardAndMouseBindingsArePreserved" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" seed="670814001" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000735" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="GameplayAndUiActionsBelongToSeparateEnabledMaps" fullname="LastEmber.Tests.EditMode.EmberInputTests.GameplayAndUiActionsBelongToSeparateEnabledMaps" methodname="GameplayAndUiActionsBelongToSeparateEnabledMaps" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" seed="1797636055" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000859" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="LocalizedPromptsAndHelpUseCurrentBindingOverrides" fullname="LastEmber.Tests.EditMode.EmberInputTests.LocalizedPromptsAndHelpUseCurrentBindingOverrides" methodname="LocalizedPromptsAndHelpUseCurrentBindingOverrides" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" seed="1362956587" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.072601" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="SerializedDefaultActionsContainSeparatePulseAndDodgeBindings" fullname="LastEmber.Tests.EditMode.EmberInputTests.SerializedDefaultActionsContainSeparatePulseAndDodgeBindings" methodname="SerializedDefaultActionsContainSeparatePulseAndDodgeBindings" classname="LastEmber.Tests.EditMode.EmberInputTests" runstate="Runnable" seed="2075538727" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000938" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1085" name="FormDirectorTests" fullname="LastEmber.Tests.EditMode.FormDirectorTests" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.014812" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1095" name="ClockReportsDuskAndStartsWhereTuned" fullname="LastEmber.Tests.EditMode.FormDirectorTests.ClockReportsDuskAndStartsWhereTuned" methodname="ClockReportsDuskAndStartsWhereTuned" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="2050914908" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.006930" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="DawnReturnsTheHumanEvenInsideAndMidTransformation" fullname="LastEmber.Tests.EditMode.FormDirectorTests.DawnReturnsTheHumanEvenInsideAndMidTransformation" methodname="DawnReturnsTheHumanEvenInsideAndMidTransformation" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="2065631886" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000688" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="DayIsHumanAndNightOnTheRoadTransformsAtOnce" fullname="LastEmber.Tests.EditMode.FormDirectorTests.DayIsHumanAndNightOnTheRoadTransformsAtOnce" methodname="DayIsHumanAndNightOnTheRoadTransformsAtOnce" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="1484052745" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000430" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="HearthChoicesFollowTheRules" fullname="LastEmber.Tests.EditMode.FormDirectorTests.HearthChoicesFollowTheRules" methodname="HearthChoicesFollowTheRules" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="1284583081" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000484" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="LongExitOrDyingHearthBecomesTheSpirit" fullname="LastEmber.Tests.EditMode.FormDirectorTests.LongExitOrDyingHearthBecomesTheSpirit" methodname="LongExitOrDyingHearthBecomesTheSpirit" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="1212764393" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000277" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="NightInsideABurningShelterKeepsTheHuman" fullname="LastEmber.Tests.EditMode.FormDirectorTests.NightInsideABurningShelterKeepsTheHuman" methodname="NightInsideABurningShelterKeepsTheHuman" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="1066586811" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000206" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="PreparedHearthLightsOnceAndBurnsOut" fullname="LastEmber.Tests.EditMode.FormDirectorTests.PreparedHearthLightsOnceAndBurnsOut" methodname="PreparedHearthLightsOnceAndBurnsOut" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="1977580329" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000809" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="ResolveSnapsWithoutGraceOrEffect" fullname="LastEmber.Tests.EditMode.FormDirectorTests.ResolveSnapsWithoutGraceOrEffect" methodname="ResolveSnapsWithoutGraceOrEffect" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="730990995" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001094" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="ShortExitIsCancelledWithoutFlicker" fullname="LastEmber.Tests.EditMode.FormDirectorTests.ShortExitIsCancelledWithoutFlicker" methodname="ShortExitIsCancelledWithoutFlicker" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="3044229" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000303" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="SpiritEnteringTheShelterChangesOnlyByChoice" fullname="LastEmber.Tests.EditMode.FormDirectorTests.SpiritEnteringTheShelterChangesOnlyByChoice" methodname="SpiritEnteringTheShelterChangesOnlyByChoice" classname="LastEmber.Tests.EditMode.FormDirectorTests" runstate="Runnable" seed="1442715350" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000223" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1096" name="FormRulesTests" fullname="LastEmber.Tests.EditMode.FormRulesTests" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.008666" total="25" passed="25" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1122" name="ItemTransactionsAreBlockedDuringFormTransition" fullname="LastEmber.Tests.EditMode.FormRulesTests.ItemTransactionsAreBlockedDuringFormTransition" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000820" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1119" name="ItemTransactionsAreBlockedDuringFormTransition(Pickup)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ItemTransactionsAreBlockedDuringFormTransition(Pickup)" methodname="ItemTransactionsAreBlockedDuringFormTransition" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1987787029" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000245" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1120" name="ItemTransactionsAreBlockedDuringFormTransition(Hearth)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ItemTransactionsAreBlockedDuringFormTransition(Hearth)" methodname="ItemTransactionsAreBlockedDuringFormTransition" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="224084614" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000155" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1121" name="ItemTransactionsAreBlockedDuringFormTransition(UseItem)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ItemTransactionsAreBlockedDuringFormTransition(UseItem)" methodname="ItemTransactionsAreBlockedDuringFormTransition" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1808586896" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000063" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1117" name="LegacyValleyKeepsEveryAbility" fullname="LastEmber.Tests.EditMode.FormRulesTests.LegacyValleyKeepsEveryAbility" methodname="LegacyValleyKeepsEveryAbility" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1846269493" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1107" name="PulseAndTracesAreSpiritOnly" fullname="LastEmber.Tests.EditMode.FormRulesTests.PulseAndTracesAreSpiritOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000556" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1105" name="PulseAndTracesAreSpiritOnly(Pulse)" fullname="LastEmber.Tests.EditMode.FormRulesTests.PulseAndTracesAreSpiritOnly(Pulse)" methodname="PulseAndTracesAreSpiritOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="2090661772" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000123" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1106" name="PulseAndTracesAreSpiritOnly(RememberTrace)" fullname="LastEmber.Tests.EditMode.FormRulesTests.PulseAndTracesAreSpiritOnly(RememberTrace)" methodname="PulseAndTracesAreSpiritOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="25573697" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000161" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1124" name="RestoreSnapsWithoutEffect" fullname="LastEmber.Tests.EditMode.FormRulesTests.RestoreSnapsWithoutEffect" methodname="RestoreSnapsWithoutEffect" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1646494448" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000470" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1116" name="SharedActionsWorkInBothForms" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001288" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1108" name="SharedActionsWorkInBothForms(Move)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(Move)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1768495513" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000158" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="SharedActionsWorkInBothForms(Pickup)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(Pickup)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="2052363191" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000167" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1110" name="SharedActionsWorkInBothForms(Interact)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(Interact)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="530584825" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000072" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1111" name="SharedActionsWorkInBothForms(Hearth)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(Hearth)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1445093873" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000066" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1112" name="SharedActionsWorkInBothForms(Rest)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(Rest)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1754361789" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000063" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1113" name="SharedActionsWorkInBothForms(Save)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(Save)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="990234857" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000063" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="SharedActionsWorkInBothForms(UseItem)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(UseItem)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="783350829" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000063" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1115" name="SharedActionsWorkInBothForms(Dodge)" fullname="LastEmber.Tests.EditMode.FormRulesTests.SharedActionsWorkInBothForms(Dodge)" methodname="SharedActionsWorkInBothForms" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="654109054" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000063" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1125" name="SwitchingFormsKeepsSharedHealthItemsAndClock" fullname="LastEmber.Tests.EditMode.FormRulesTests.SwitchingFormsKeepsSharedHealthItemsAndClock" methodname="SwitchingFormsKeepsSharedHealthItemsAndClock" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1703914521" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001261" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1104" name="ToolsAndWeaponsAreHumanOnly" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001112" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1097" name="ToolsAndWeaponsAreHumanOnly(Gather)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly(Gather)" methodname="ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="782605947" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000141" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1098" name="ToolsAndWeaponsAreHumanOnly(Craft)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly(Craft)" methodname="ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="483333906" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000151" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1099" name="ToolsAndWeaponsAreHumanOnly(Build)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly(Build)" methodname="ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1202387600" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000069" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1100" name="ToolsAndWeaponsAreHumanOnly(Plant)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly(Plant)" methodname="ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="1288273879" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000062" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="ToolsAndWeaponsAreHumanOnly(OpenCache)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly(OpenCache)" methodname="ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="554795301" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000060" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1102" name="ToolsAndWeaponsAreHumanOnly(Restore)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly(Restore)" methodname="ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="847680026" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000060" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="ToolsAndWeaponsAreHumanOnly(WeaponAttack)" fullname="LastEmber.Tests.EditMode.FormRulesTests.ToolsAndWeaponsAreHumanOnly(WeaponAttack)" methodname="ToolsAndWeaponsAreHumanOnly" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="789333665" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000060" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1118" name="TransformationBlocksOnlyTransactionsUntilItEnds" fullname="LastEmber.Tests.EditMode.FormRulesTests.TransformationBlocksOnlyTransactionsUntilItEnds" methodname="TransformationBlocksOnlyTransactionsUntilItEnds" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="860200475" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000240" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="TransformToSameFormDoesNothing" fullname="LastEmber.Tests.EditMode.FormRulesTests.TransformToSameFormDoesNothing" methodname="TransformToSameFormDoesNothing" classname="LastEmber.Tests.EditMode.FormRulesTests" runstate="Runnable" seed="872208007" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000211" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1126" name="HumanAnimatorTests" fullname="LastEmber.Tests.EditMode.HumanAnimatorTests" classname="LastEmber.Tests.EditMode.HumanAnimatorTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.042914" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1127" name="ControllerMapsLocomotionAndOneShotActionsToAuthoredClips" fullname="LastEmber.Tests.EditMode.HumanAnimatorTests.ControllerMapsLocomotionAndOneShotActionsToAuthoredClips" methodname="ControllerMapsLocomotionAndOneShotActionsToAuthoredClips" classname="LastEmber.Tests.EditMode.HumanAnimatorTests" runstate="Runnable" seed="721807094" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.041054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1128" name="HumanMovementTests" fullname="LastEmber.Tests.EditMode.HumanMovementTests" classname="LastEmber.Tests.EditMode.HumanMovementTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.005015" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1129" name="AcceleratesToConfiguredSpeedWithoutExceedingIt" fullname="LastEmber.Tests.EditMode.HumanMovementTests.AcceleratesToConfiguredSpeedWithoutExceedingIt" methodname="AcceleratesToConfiguredSpeedWithoutExceedingIt" classname="LastEmber.Tests.EditMode.HumanMovementTests" runstate="Runnable" seed="1189887830" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001341" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1130" name="BrakesToRestWhenInputIsReleased" fullname="LastEmber.Tests.EditMode.HumanMovementTests.BrakesToRestWhenInputIsReleased" methodname="BrakesToRestWhenInputIsReleased" classname="LastEmber.Tests.EditMode.HumanMovementTests" runstate="Runnable" seed="1030517405" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000698" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1132" name="DiagonalInputDoesNotExceedConfiguredTopSpeed" fullname="LastEmber.Tests.EditMode.HumanMovementTests.DiagonalInputDoesNotExceedConfiguredTopSpeed" methodname="DiagonalInputDoesNotExceedConfiguredTopSpeed" classname="LastEmber.Tests.EditMode.HumanMovementTests" runstate="Runnable" seed="1029844498" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000333" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1131" name="TurnsTowardNewDirectionAtConfiguredRate" fullname="LastEmber.Tests.EditMode.HumanMovementTests.TurnsTowardNewDirectionAtConfiguredRate" methodname="TurnsTowardNewDirectionAtConfiguredRate" classname="LastEmber.Tests.EditMode.HumanMovementTests" runstate="Runnable" seed="302013283" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000492" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1133" name="InventoryPanelTests" fullname="LastEmber.Tests.EditMode.InventoryPanelTests" classname="LastEmber.Tests.EditMode.InventoryPanelTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.014372" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1135" name="BothGameplayHudDocumentsUseTheSharedInventoryPanel" fullname="LastEmber.Tests.EditMode.InventoryPanelTests.BothGameplayHudDocumentsUseTheSharedInventoryPanel" methodname="BothGameplayHudDocumentsUseTheSharedInventoryPanel" classname="LastEmber.Tests.EditMode.InventoryPanelTests" runstate="Runnable" seed="1882305143" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.006964" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="InventoryPanelRendersModelSlotsStableIdsAndEmptyFullStates" fullname="LastEmber.Tests.EditMode.InventoryPanelTests.InventoryPanelRendersModelSlotsStableIdsAndEmptyFullStates" methodname="InventoryPanelRendersModelSlotsStableIdsAndEmptyFullStates" classname="LastEmber.Tests.EditMode.InventoryPanelTests" runstate="Runnable" seed="1169351593" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.004645" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="InventoryPanelTemplateExposesDynamicGridAndCapacityStates" fullname="LastEmber.Tests.EditMode.InventoryPanelTests.InventoryPanelTemplateExposesDynamicGridAndCapacityStates" methodname="InventoryPanelTemplateExposesDynamicGridAndCapacityStates" classname="LastEmber.Tests.EditMode.InventoryPanelTests" runstate="Runnable" seed="1924065994" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000584" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1137" name="ItemCatalogTests" fullname="LastEmber.Tests.EditMode.ItemCatalogTests" classname="LastEmber.Tests.EditMode.ItemCatalogTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.007183" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1138" name="AuthoredCatalogPreservesLegacyIdsAndLocalizedNameKeys" fullname="LastEmber.Tests.EditMode.ItemCatalogTests.AuthoredCatalogPreservesLegacyIdsAndLocalizedNameKeys" methodname="AuthoredCatalogPreservesLegacyIdsAndLocalizedNameKeys" classname="LastEmber.Tests.EditMode.ItemCatalogTests" runstate="Runnable" seed="2136623221" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000776" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1140" name="BuildIndexRejectsDuplicateIds" fullname="LastEmber.Tests.EditMode.ItemCatalogTests.BuildIndexRejectsDuplicateIds" methodname="BuildIndexRejectsDuplicateIds" classname="LastEmber.Tests.EditMode.ItemCatalogTests" runstate="Runnable" seed="1938452661" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001426" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1142" name="BuildIndexRejectsMissingDefinitionsAndRequiredData" fullname="LastEmber.Tests.EditMode.ItemCatalogTests.BuildIndexRejectsMissingDefinitionsAndRequiredData" methodname="BuildIndexRejectsMissingDefinitionsAndRequiredData" classname="LastEmber.Tests.EditMode.ItemCatalogTests" runstate="Runnable" seed="1219668042" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000808" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1141" name="BuildIndexRejectsUndefinedCategory" fullname="LastEmber.Tests.EditMode.ItemCatalogTests.BuildIndexRejectsUndefinedCategory" methodname="BuildIndexRejectsUndefinedCategory" classname="LastEmber.Tests.EditMode.ItemCatalogTests" runstate="Runnable" seed="729380590" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000370" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="CategoriesCoverEveryPlannedItemGroup" fullname="LastEmber.Tests.EditMode.ItemCatalogTests.CategoriesCoverEveryPlannedItemGroup" methodname="CategoriesCoverEveryPlannedItemGroup" classname="LastEmber.Tests.EditMode.ItemCatalogTests" runstate="Runnable" seed="626371215" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.000188" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1143" name="InventoryUsesItemSpecificLimitsAndMigratesLegacyStacksWithoutLoss" fullname="LastEmber.Tests.EditMode.ItemCatalogTests.InventoryUsesItemSpecificLimitsAndMigratesLegacyStacksWithoutLoss" methodname="InventoryUsesItemSpecificLimitsAndMigratesLegacyStacksWithoutLoss" classname="LastEmber.Tests.EditMode.ItemCatalogTests" runstate="Runnable" seed="638004462" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:11Z" duration="0.001075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1144" name="PlayerVitalsTests" fullname="LastEmber.Tests.EditMode.PlayerVitalsTests" classname="LastEmber.Tests.EditMode.PlayerVitalsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="0.002296" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1145" name="ApplyDamageRaisesDamagedOnlyForPositiveDamage" fullname="LastEmber.Tests.EditMode.PlayerVitalsTests.ApplyDamageRaisesDamagedOnlyForPositiveDamage" methodname="ApplyDamageRaisesDamagedOnlyForPositiveDamage" classname="LastEmber.Tests.EditMode.PlayerVitalsTests" runstate="Runnable" seed="1941067992" result="Passed" start-time="2026-12-16 17:30:11Z" end-time="2026-12-16 17:30:12Z" duration="0.000632" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1146" name="QuestRulesTests" fullname="LastEmber.Tests.EditMode.QuestRulesTests" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.019525" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1150" name="NarrateOnceDoesNotReplayStoryAfterProgressIsReloaded" fullname="LastEmber.Tests.EditMode.QuestRulesTests.NarrateOnceDoesNotReplayStoryAfterProgressIsReloaded" methodname="NarrateOnceDoesNotReplayStoryAfterProgressIsReloaded" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" seed="144869477" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001484" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="OnceFlagsMarkOnlyOnce" fullname="LastEmber.Tests.EditMode.QuestRulesTests.OnceFlagsMarkOnlyOnce" methodname="OnceFlagsMarkOnlyOnce" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" seed="1208904663" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000160" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1151" name="ReadingTimeFollowsTheNarrativeRule" fullname="LastEmber.Tests.EditMode.QuestRulesTests.ReadingTimeFollowsTheNarrativeRule" methodname="ReadingTimeFollowsTheNarrativeRule" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" seed="1319763894" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000535" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="RestoreRaisesNoEventsAndRoundTrips" fullname="LastEmber.Tests.EditMode.QuestRulesTests.RestoreRaisesNoEventsAndRoundTrips" methodname="RestoreRaisesNoEventsAndRoundTrips" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" seed="1719894792" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.004329" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1147" name="StagesMoveOnlyForwardFromTheExactStage" fullname="LastEmber.Tests.EditMode.QuestRulesTests.StagesMoveOnlyForwardFromTheExactStage" methodname="StagesMoveOnlyForwardFromTheExactStage" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" seed="149283073" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000606" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="StoryCaptionsDefaultToEnabledAndHonorTheSavedPreference" fullname="LastEmber.Tests.EditMode.QuestRulesTests.StoryCaptionsDefaultToEnabledAndHonorTheSavedPreference" methodname="StoryCaptionsDefaultToEnabledAndHonorTheSavedPreference" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" seed="732496907" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001002" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1153" name="StringTableHasUniqueIdsAllLanguagesAndMatchingTokens" fullname="LastEmber.Tests.EditMode.QuestRulesTests.StringTableHasUniqueIdsAllLanguagesAndMatchingTokens" methodname="StringTableHasUniqueIdsAllLanguagesAndMatchingTokens" classname="LastEmber.Tests.EditMode.QuestRulesTests" runstate="Runnable" seed="1983421580" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.009234" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1154" name="SaveSlotRecoveryTests" fullname="LastEmber.Tests.EditMode.SaveSlotRecoveryTests" classname="LastEmber.Tests.EditMode.SaveSlotRecoveryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.012805" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1155" name="DamagedPrimaryIsKeptAsideAndBackupRestored" fullname="LastEmber.Tests.EditMode.SaveSlotRecoveryTests.DamagedPrimaryIsKeptAsideAndBackupRestored" methodname="DamagedPrimaryIsKeptAsideAndBackupRestored" classname="LastEmber.Tests.EditMode.SaveSlotRecoveryTests" runstate="Runnable" seed="694552021" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.007413" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1156" name="HealthyOrUnrecoverableSlotsAreLeftAlone" fullname="LastEmber.Tests.EditMode.SaveSlotRecoveryTests.HealthyOrUnrecoverableSlotsAreLeftAlone" methodname="HealthyOrUnrecoverableSlotsAreLeftAlone" classname="LastEmber.Tests.EditMode.SaveSlotRecoveryTests" runstate="Runnable" seed="953633310" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.003313" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1157" name="StableIdsTests" fullname="LastEmber.Tests.EditMode.StableIdsTests" classname="LastEmber.Tests.EditMode.StableIdsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.002781" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1158" name="ExistingIdsKeepTheirSerializedValuesAndAreUnique" fullname="LastEmber.Tests.EditMode.StableIdsTests.ExistingIdsKeepTheirSerializedValuesAndAreUnique" methodname="ExistingIdsKeepTheirSerializedValuesAndAreUnique" classname="LastEmber.Tests.EditMode.StableIdsTests" runstate="Runnable" seed="1030698432" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000982" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1159" name="UIComponentTemplatesTests" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.098869" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1180" name="GameHudGroupsReceivedItemsAndRepeatedDenials" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.GameHudGroupsReceivedItemsAndRepeatedDenials" methodname="GameHudGroupsReceivedItemsAndRepeatedDenials" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="1256129227" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.010751" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1175" name="GameHudHidesStalePromptWhilePausedOrInventoryIsOpen" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.GameHudHidesStalePromptWhilePausedOrInventoryIsOpen" methodname="GameHudHidesStalePromptWhilePausedOrInventoryIsOpen" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="2028484148" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.004181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1177" name="GameHudPausesAndResumesStoryCaptionAcrossWeatherWarning" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.GameHudPausesAndResumesStoryCaptionAcrossWeatherWarning" methodname="GameHudPausesAndResumesStoryCaptionAcrossWeatherWarning" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="2141302613" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.002276" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1174" name="GameplayHudExposesHealthAndOnlyImplementedNeedWidgets" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.GameplayHudExposesHealthAndOnlyImplementedNeedWidgets" methodname="GameplayHudExposesHealthAndOnlyImplementedNeedWidgets" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="157113633" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001831" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1179" name="HudStoryWarningsAndToastChannelsDoNotCapturePointerInput" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.HudStoryWarningsAndToastChannelsDoNotCapturePointerInput" methodname="HudStoryWarningsAndToastChannelsDoNotCapturePointerInput" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="177050136" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001612" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1173" name="ItemSlotAndDetailTemplatesExposePresentationBindingsAndEmptyStates" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.ItemSlotAndDetailTemplatesExposePresentationBindingsAndEmptyStates" methodname="ItemSlotAndDetailTemplatesExposePresentationBindingsAndEmptyStates" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="820313173" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000634" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1172" name="ModalStatusProgressAndTooltipExposeNamedBindingElements" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.ModalStatusProgressAndTooltipExposeNamedBindingElements" methodname="ModalStatusProgressAndTooltipExposeNamedBindingElements" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="1234672541" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000599" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1183" name="RoadsDemoDoesNotAnnounceWeatherBeforeTheConfiguredEvent" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.RoadsDemoDoesNotAnnounceWeatherBeforeTheConfiguredEvent" methodname="RoadsDemoDoesNotAnnounceWeatherBeforeTheConfiguredEvent" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="2072870988" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000516" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1178" name="RoadsHudCriticalWarningSuppressesStoryWithoutPausingInput" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.RoadsHudCriticalWarningSuppressesStoryWithoutPausingInput" methodname="RoadsHudCriticalWarningSuppressesStoryWithoutPausingInput" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="1272863823" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001274" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1182" name="RoadsHudExposesCurrentWeatherAndKnownForecastBindings" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.RoadsHudExposesCurrentWeatherAndKnownForecastBindings" methodname="RoadsHudExposesCurrentWeatherAndKnownForecastBindings" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="641463736" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000904" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1181" name="RoadsHudGroupsReceivedItemsAndDoesNotCountCostsAsLoot" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.RoadsHudGroupsReceivedItemsAndDoesNotCountCostsAsLoot" methodname="RoadsHudGroupsReceivedItemsAndDoesNotCountCostsAsLoot" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="147496595" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.002391" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1176" name="RoadsHudHidesStalePromptWhilePausedOrInventoryIsOpen" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.RoadsHudHidesStalePromptWhilePausedOrInventoryIsOpen" methodname="RoadsHudHidesStalePromptWhilePausedOrInventoryIsOpen" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="571593490" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001399" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1184" name="SharedStylesDefineInteractiveAndFeedbackStates" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.SharedStylesDefineInteractiveAndFeedbackStates" methodname="SharedStylesDefineInteractiveAndFeedbackStates" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="502518362" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.006196" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1171" name="TemplateImportsClonesAndReferencesSharedStyles" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.059549" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1160" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;ButtonTemplate.uxml&quot;,&quot;button&quot;,&quot;ui-button&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;ButtonTemplate.uxml&quot;,&quot;button&quot;,&quot;ui-button&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="493298313" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005695" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1161" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;TabsTemplate.uxml&quot;,&quot;tabs&quot;,&quot;ui-tabs&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;TabsTemplate.uxml&quot;,&quot;tabs&quot;,&quot;ui-tabs&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="56945278" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005466" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1162" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;TabTemplate.uxml&quot;,&quot;tab&quot;,&quot;ui-tab&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;TabTemplate.uxml&quot;,&quot;tab&quot;,&quot;ui-tab&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="858498696" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.004916" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1163" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;ListTemplate.uxml&quot;,&quot;list&quot;,&quot;ui-list&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;ListTemplate.uxml&quot;,&quot;list&quot;,&quot;ui-list&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="961923262" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005126" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1164" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;ListItemTemplate.uxml&quot;,&quot;list-item&quot;,&quot;ui-list-item&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;ListItemTemplate.uxml&quot;,&quot;list-item&quot;,&quot;ui-list-item&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="2094861418" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005461" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1165" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;ModalTemplate.uxml&quot;,&quot;modal&quot;,&quot;ui-modal&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;ModalTemplate.uxml&quot;,&quot;modal&quot;,&quot;ui-modal&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="60405879" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005512" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1166" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;StatusTemplate.uxml&quot;,&quot;status&quot;,&quot;ui-status&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;StatusTemplate.uxml&quot;,&quot;status&quot;,&quot;ui-status&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="1878797060" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.004991" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1167" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;ProgressTemplate.uxml&quot;,&quot;progress&quot;,&quot;ui-progress&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;ProgressTemplate.uxml&quot;,&quot;progress&quot;,&quot;ui-progress&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="632541077" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1168" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;TooltipTemplate.uxml&quot;,&quot;tooltip&quot;,&quot;ui-tooltip&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;TooltipTemplate.uxml&quot;,&quot;tooltip&quot;,&quot;ui-tooltip&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="1000446070" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.004856" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1169" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;ItemSlotTemplate.uxml&quot;,&quot;item-slot&quot;,&quot;ui-item-slot&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;ItemSlotTemplate.uxml&quot;,&quot;item-slot&quot;,&quot;ui-item-slot&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="517499219" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.004936" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1170" name="TemplateImportsClonesAndReferencesSharedStyles(&quot;ItemDetailTemplate.uxml&quot;,&quot;item-detail&quot;,&quot;ui-item-detail&quot;)" fullname="LastEmber.Tests.EditMode.UIComponentTemplatesTests.TemplateImportsClonesAndReferencesSharedStyles(&quot;ItemDetailTemplate.uxml&quot;,&quot;item-detail&quot;,&quot;ui-item-detail&quot;)" methodname="TemplateImportsClonesAndReferencesSharedStyles" classname="LastEmber.Tests.EditMode.UIComponentTemplatesTests" runstate="Runnable" seed="1502191467" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005298" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1185" name="UIIconGlyphsTests" fullname="LastEmber.Tests.EditMode.UIIconGlyphsTests" classname="LastEmber.Tests.EditMode.UIIconGlyphsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.006305" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1186" name="GameplayGlyphsImportAsVectorImages" fullname="LastEmber.Tests.EditMode.UIIconGlyphsTests.GameplayGlyphsImportAsVectorImages" methodname="GameplayGlyphsImportAsVectorImages" classname="LastEmber.Tests.EditMode.UIIconGlyphsTests" runstate="Runnable" seed="753042575" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000562" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1187" name="ReviewUxmlReferencesEveryGlyphAndUsesTheBibleSizes" fullname="LastEmber.Tests.EditMode.UIIconGlyphsTests.ReviewUxmlReferencesEveryGlyphAndUsesTheBibleSizes" methodname="ReviewUxmlReferencesEveryGlyphAndUsesTheBibleSizes" classname="LastEmber.Tests.EditMode.UIIconGlyphsTests" runstate="Runnable" seed="124603447" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.003702" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1188" name="UIItemIconRendererTests" fullname="LastEmber.Tests.EditMode.UIItemIconRendererTests" classname="LastEmber.Tests.EditMode.UIItemIconRendererTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.133098" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1190" name="CatalogRejectsDuplicateIdsUnsafeFileNamesAndMissingModels" fullname="LastEmber.Tests.EditMode.UIItemIconRendererTests.CatalogRejectsDuplicateIdsUnsafeFileNamesAndMissingModels" methodname="CatalogRejectsDuplicateIdsUnsafeFileNamesAndMissingModels" classname="LastEmber.Tests.EditMode.UIItemIconRendererTests" runstate="Runnable" seed="1272306474" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001328" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1189" name="P0CatalogMapsStableIdsToRealModelsAndGeneratedTextures" fullname="LastEmber.Tests.EditMode.UIItemIconRendererTests.P0CatalogMapsStableIdsToRealModelsAndGeneratedTextures" methodname="P0CatalogMapsStableIdsToRealModelsAndGeneratedTextures" classname="LastEmber.Tests.EditMode.UIItemIconRendererTests" runstate="Runnable" seed="1320679501" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000696" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1191" name="RendererFitsTheModelAndLeavesTransparentPadding" fullname="LastEmber.Tests.EditMode.UIItemIconRendererTests.RendererFitsTheModelAndLeavesTransparentPadding" methodname="RendererFitsTheModelAndLeavesTransparentPadding" classname="LastEmber.Tests.EditMode.UIItemIconRendererTests" runstate="Runnable" seed="173094277" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.126041" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1192" name="ReviewSheetReferencesGeneratedIconsAtFortyPixels" fullname="LastEmber.Tests.EditMode.UIItemIconRendererTests.ReviewSheetReferencesGeneratedIconsAtFortyPixels" methodname="ReviewSheetReferencesGeneratedIconsAtFortyPixels" classname="LastEmber.Tests.EditMode.UIItemIconRendererTests" runstate="Runnable" seed="1584079717" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.003002" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1193" name="UiLabCatalogTests" fullname="LastEmber.Tests.EditMode.UiLabCatalogTests" classname="LastEmber.Tests.EditMode.UiLabCatalogTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.021941" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1194" name="CatalogKeepsAuthoredScreensAndMockGallerySeparate" fullname="LastEmber.Tests.EditMode.UiLabCatalogTests.CatalogKeepsAuthoredScreensAndMockGallerySeparate" methodname="CatalogKeepsAuthoredScreensAndMockGallerySeparate" classname="LastEmber.Tests.EditMode.UiLabCatalogTests" runstate="Runnable" seed="1342366626" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.016564" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1195" name="LabAssetsAndAssemblyAreEditorOnlyAndNoLabSceneIsInBuildSettings" fullname="LastEmber.Tests.EditMode.UiLabCatalogTests.LabAssetsAndAssemblyAreEditorOnlyAndNoLabSceneIsInBuildSettings" methodname="LabAssetsAndAssemblyAreEditorOnlyAndNoLabSceneIsInBuildSettings" classname="LastEmber.Tests.EditMode.UiLabCatalogTests" runstate="Runnable" seed="758765984" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1196" name="UserInterfaceScaleTests" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.234969" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1204" name="NonFiniteScaleIsRejectedWithoutChangingCurrentScale" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.NonFiniteScaleIsRejectedWithoutChangingCurrentScale" methodname="NonFiniteScaleIsRejectedWithoutChangingCurrentScale" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" seed="1901543243" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.071601" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1203" name="ScaleSelectedBeforePanelIsAttachedIsAppliedOnAttach" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.ScaleSelectedBeforePanelIsAttachedIsAppliedOnAttach" methodname="ScaleSelectedBeforePanelIsAttachedIsAppliedOnAttach" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" seed="937088065" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.033863" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1202" name="SetScaleAppliesOneClampedFactorToPanel" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.SetScaleAppliesOneClampedFactorToPanel" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.127375" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1197" name="SetScaleAppliesOneClampedFactorToPanel(0.5f,0.8f)" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.SetScaleAppliesOneClampedFactorToPanel(0.5f,0.8f)" methodname="SetScaleAppliesOneClampedFactorToPanel" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" seed="671974896" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.022012" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1198" name="SetScaleAppliesOneClampedFactorToPanel(0.8f,0.8f)" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.SetScaleAppliesOneClampedFactorToPanel(0.8f,0.8f)" methodname="SetScaleAppliesOneClampedFactorToPanel" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" seed="230869429" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.022331" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1199" name="SetScaleAppliesOneClampedFactorToPanel(1.0f,1.0f)" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.SetScaleAppliesOneClampedFactorToPanel(1.0f,1.0f)" methodname="SetScaleAppliesOneClampedFactorToPanel" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" seed="395717672" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.035967" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1200" name="SetScaleAppliesOneClampedFactorToPanel(1.5f,1.5f)" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.SetScaleAppliesOneClampedFactorToPanel(1.5f,1.5f)" methodname="SetScaleAppliesOneClampedFactorToPanel" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" seed="821299287" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.025568" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1201" name="SetScaleAppliesOneClampedFactorToPanel(2.0f,1.5f)" fullname="LastEmber.Tests.EditMode.UserInterfaceScaleTests.SetScaleAppliesOneClampedFactorToPanel(2.0f,1.5f)" methodname="SetScaleAppliesOneClampedFactorToPanel" classname="LastEmber.Tests.EditMode.UserInterfaceScaleTests" runstate="Runnable" seed="337425579" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.020332" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1001" name="HeatGridTests" fullname="LastEmber.Tests.HeatGridTests" classname="LastEmber.Tests.HeatGridTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.008541" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="H01_PermanentSourceWarmsCenterButNotBeyondReach" fullname="LastEmber.Tests.HeatGridTests.H01_PermanentSourceWarmsCenterButNotBeyondReach" methodname="H01_PermanentSourceWarmsCenterButNotBeyondReach" classname="LastEmber.Tests.HeatGridTests" runstate="Runnable" seed="842277528" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.002108" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="H02_OverlapUsesMaxAndRemovalRecomputes" fullname="LastEmber.Tests.HeatGridTests.H02_OverlapUsesMaxAndRemovalRecomputes" methodname="H02_OverlapUsesMaxAndRemovalRecomputes" classname="LastEmber.Tests.HeatGridTests" runstate="Runnable" seed="424906708" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000715" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="H03_WarmStateHasHysteresis" fullname="LastEmber.Tests.HeatGridTests.H03_WarmStateHasHysteresis" methodname="H03_WarmStateHasHysteresis" classname="LastEmber.Tests.HeatGridTests" runstate="Runnable" seed="1956236275" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000665" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="H04_SourceWithoutFuelStopsWarming" fullname="LastEmber.Tests.HeatGridTests.H04_SourceWithoutFuelStopsWarming" methodname="H04_SourceWithoutFuelStopsWarming" classname="LastEmber.Tests.HeatGridTests" runstate="Runnable" seed="392925110" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="H05_PulseThawsGroundButNeverCountsAsStationaryHeat" fullname="LastEmber.Tests.HeatGridTests.H05_PulseThawsGroundButNeverCountsAsStationaryHeat" methodname="H05_PulseThawsGroundButNeverCountsAsStationaryHeat" classname="LastEmber.Tests.HeatGridTests" runstate="Runnable" seed="1414802744" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000535" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="H06_PulseDoesNotOpenGateStationaryHeatDoesForever" fullname="LastEmber.Tests.HeatGridTests.H06_PulseDoesNotOpenGateStationaryHeatDoesForever" methodname="H06_PulseDoesNotOpenGateStationaryHeatDoesForever" classname="LastEmber.Tests.HeatGridTests" runstate="Runnable" seed="965610758" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001702" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1008" name="InventoryTests" fullname="LastEmber.Tests.InventoryTests" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.005872" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1016" name="DeathDropTakesQuarterOfOrdinaryItemsOnly" fullname="LastEmber.Tests.InventoryTests.DeathDropTakesQuarterOfOrdinaryItemsOnly" methodname="DeathDropTakesQuarterOfOrdinaryItemsOnly" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="934720509" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001400" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="I01_InsufficientOrDuplicateCostSpendsNothing" fullname="LastEmber.Tests.InventoryTests.I01_InsufficientOrDuplicateCostSpendsNothing" methodname="I01_InsufficientOrDuplicateCostSpendsNothing" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="680031655" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000529" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="I03_FullInventoryRejectsGatherWhole" fullname="LastEmber.Tests.InventoryTests.I03_FullInventoryRejectsGatherWhole" methodname="I03_FullInventoryRejectsGatherWhole" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="1527305720" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000150" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="I04_FuelCapacityKeepsExtraWood" fullname="LastEmber.Tests.InventoryTests.I04_FuelCapacityKeepsExtraWood" methodname="I04_FuelCapacityKeepsExtraWood" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="1317563979" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000168" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="RestoreSlotsRejectsInvalidDataWithoutChangingInventory" fullname="LastEmber.Tests.InventoryTests.RestoreSlotsRejectsInvalidDataWithoutChangingInventory" methodname="RestoreSlotsRejectsInvalidDataWithoutChangingInventory" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="2034849216" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000668" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="TryAddSplitsItemsAcrossSlotsWithinTheStackLimit" fullname="LastEmber.Tests.InventoryTests.TryAddSplitsItemsAcrossSlotsWithinTheStackLimit" methodname="TryAddSplitsItemsAcrossSlotsWithinTheStackLimit" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="1423555562" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000194" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="TryMoveSlotMovesWholeStackAndRejectsInvalidMoves" fullname="LastEmber.Tests.InventoryTests.TryMoveSlotMovesWholeStackAndRejectsInvalidMoves" methodname="TryMoveSlotMovesWholeStackAndRejectsInvalidMoves" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="1671483860" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000431" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="TryMoveSlotSwapsOccupiedStacks" fullname="LastEmber.Tests.InventoryTests.TryMoveSlotSwapsOccupiedStacks" methodname="TryMoveSlotSwapsOccupiedStacks" classname="LastEmber.Tests.InventoryTests" runstate="Runnable" seed="890498708" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1022" name="MusicSchedulerTests" fullname="LastEmber.Tests.MusicSchedulerTests" classname="LastEmber.Tests.MusicSchedulerTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.007213" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="M01_SessionStartsWithPureAmbienceThenCalmMusic" fullname="LastEmber.Tests.MusicSchedulerTests.M01_SessionStartsWithPureAmbienceThenCalmMusic" methodname="M01_SessionStartsWithPureAmbienceThenCalmMusic" classname="LastEmber.Tests.MusicSchedulerTests" runstate="Runnable" seed="1775737607" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001991" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="M02_CalmMusicIsCutAndFollowedByANewSilence" fullname="LastEmber.Tests.MusicSchedulerTests.M02_CalmMusicIsCutAndFollowedByANewSilence" methodname="M02_CalmMusicIsCutAndFollowedByANewSilence" classname="LastEmber.Tests.MusicSchedulerTests" runstate="Runnable" seed="292096930" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000616" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="M03_EventThemePlaysOnceAndInterruptsCalm" fullname="LastEmber.Tests.MusicSchedulerTests.M03_EventThemePlaysOnceAndInterruptsCalm" methodname="M03_EventThemePlaysOnceAndInterruptsCalm" classname="LastEmber.Tests.MusicSchedulerTests" runstate="Runnable" seed="1505504700" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001907" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="M04_EventDoesNotInterruptAnotherEvent" fullname="LastEmber.Tests.MusicSchedulerTests.M04_EventDoesNotInterruptAnotherEvent" methodname="M04_EventDoesNotInterruptAnotherEvent" classname="LastEmber.Tests.MusicSchedulerTests" runstate="Runnable" seed="1110694131" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000229" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="M05_StormStopsMusicAndDropsStaleEvents" fullname="LastEmber.Tests.MusicSchedulerTests.M05_StormStopsMusicAndDropsStaleEvents" methodname="M05_StormStopsMusicAndDropsStaleEvents" classname="LastEmber.Tests.MusicSchedulerTests" runstate="Runnable" seed="247975081" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000195" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="M06_SilenceRestartsAfterSuppression" fullname="LastEmber.Tests.MusicSchedulerTests.M06_SilenceRestartsAfterSuppression" methodname="M06_SilenceRestartsAfterSuppression" classname="LastEmber.Tests.MusicSchedulerTests" runstate="Runnable" seed="950766723" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1029" name="ReducedMotionPreferenceTests" fullname="LastEmber.Tests.ReducedMotionPreferenceTests" classname="LastEmber.Tests.ReducedMotionPreferenceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.003511" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1032" name="PreferencePersistsAndAppliesOnlyToUiRoot" fullname="LastEmber.Tests.ReducedMotionPreferenceTests.PreferencePersistsAndAppliesOnlyToUiRoot" classname="LastEmber.Tests.ReducedMotionPreferenceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001894" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1030" name="PreferencePersistsAndAppliesOnlyToUiRoot(True)" fullname="LastEmber.Tests.ReducedMotionPreferenceTests.PreferencePersistsAndAppliesOnlyToUiRoot(True)" methodname="PreferencePersistsAndAppliesOnlyToUiRoot" classname="LastEmber.Tests.ReducedMotionPreferenceTests" runstate="Runnable" seed="687068729" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001104" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="PreferencePersistsAndAppliesOnlyToUiRoot(False)" fullname="LastEmber.Tests.ReducedMotionPreferenceTests.PreferencePersistsAndAppliesOnlyToUiRoot(False)" methodname="PreferencePersistsAndAppliesOnlyToUiRoot" classname="LastEmber.Tests.ReducedMotionPreferenceTests" runstate="Runnable" seed="1196249781" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000493" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1017" name="SessionTests" fullname="LastEmber.Tests.SessionTests" classname="LastEmber.Tests.SessionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.021317" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1018" name="IncompleteTuningReportsTheMissingAsset" fullname="LastEmber.Tests.SessionTests.IncompleteTuningReportsTheMissingAsset" methodname="IncompleteTuningReportsTheMissingAsset" classname="LastEmber.Tests.SessionTests" runstate="Runnable" seed="801370254" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000349" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="StormNeedsFirstResinThenWarns" fullname="LastEmber.Tests.SessionTests.StormNeedsFirstResinThenWarns" methodname="StormNeedsFirstResinThenWarns" classname="LastEmber.Tests.SessionTests" runstate="Runnable" seed="2074732596" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.014419" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="W03_ZeroDeltaChangesNothing" fullname="LastEmber.Tests.SessionTests.W03_ZeroDeltaChangesNothing" methodname="W03_ZeroDeltaChangesNothing" classname="LastEmber.Tests.SessionTests" runstate="Runnable" seed="257637373" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.003656" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="WarmthIsRelevantOnlyWhenColdOrARealActionUsesIt" fullname="LastEmber.Tests.SessionTests.WarmthIsRelevantOnlyWhenColdOrARealActionUsesIt" methodname="WarmthIsRelevantOnlyWhenColdOrARealActionUsesIt" classname="LastEmber.Tests.SessionTests" runstate="Runnable" seed="1158089766" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000921" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1033" name="TutorialHelpTests" fullname="LastEmber.Tests.TutorialHelpTests" classname="LastEmber.Tests.TutorialHelpTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.007740" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1038" name="EveryNoteHasStableIdTextAndAuthoredElement" fullname="LastEmber.Tests.TutorialHelpTests.EveryNoteHasStableIdTextAndAuthoredElement" methodname="EveryNoteHasStableIdTextAndAuthoredElement" classname="LastEmber.Tests.TutorialHelpTests" runstate="Runnable" seed="469176810" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000970" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="HintsFollowTheFirstEveningOrderAndOnlyWhereTheyApply" fullname="LastEmber.Tests.TutorialHelpTests.HintsFollowTheFirstEveningOrderAndOnlyWhereTheyApply" methodname="HintsFollowTheFirstEveningOrderAndOnlyWhereTheyApply" classname="LastEmber.Tests.TutorialHelpTests" runstate="Runnable" seed="1401598825" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000963" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="NoteIsRecordedOnlyAfterItsVisibleReadingTime" fullname="LastEmber.Tests.TutorialHelpTests.NoteIsRecordedOnlyAfterItsVisibleReadingTime" methodname="NoteIsRecordedOnlyAfterItsVisibleReadingTime" classname="LastEmber.Tests.TutorialHelpTests" runstate="Runnable" seed="1039208134" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000665" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="NoteThatLeavesItsPlaceIsNotRecordedAndReturnsWithAFreshClock" fullname="LastEmber.Tests.TutorialHelpTests.NoteThatLeavesItsPlaceIsNotRecordedAndReturnsWithAFreshClock" methodname="NoteThatLeavesItsPlaceIsNotRecordedAndReturnsWithAFreshClock" classname="LastEmber.Tests.TutorialHelpTests" runstate="Runnable" seed="713005408" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000295" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="ReadingTheHelpScreenListsSeenNotesWithoutChangingProgress" fullname="LastEmber.Tests.TutorialHelpTests.ReadingTheHelpScreenListsSeenNotesWithoutChangingProgress" methodname="ReadingTheHelpScreenListsSeenNotesWithoutChangingProgress" classname="LastEmber.Tests.TutorialHelpTests" runstate="Runnable" seed="529211172" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.001573" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1039" name="UiAsyncOperationGateTests" fullname="LastEmber.Tests.UiAsyncOperationGateTests" classname="LastEmber.Tests.UiAsyncOperationGateTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.003094" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1042" name="BeginLatest_CancelsPreviousRequestAndKeepsNewestCurrent" fullname="LastEmber.Tests.UiAsyncOperationGateTests.BeginLatest_CancelsPreviousRequestAndKeepsNewestCurrent" methodname="BeginLatest_CancelsPreviousRequestAndKeepsNewestCurrent" classname="LastEmber.Tests.UiAsyncOperationGateTests" runstate="Runnable" seed="1865935562" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000714" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="Cancel_CancelsRequestAndIgnoresItsLateCompletion" fullname="LastEmber.Tests.UiAsyncOperationGateTests.Cancel_CancelsRequestAndIgnoresItsLateCompletion" methodname="Cancel_CancelsRequestAndIgnoresItsLateCompletion" classname="LastEmber.Tests.UiAsyncOperationGateTests" runstate="Runnable" seed="1396332035" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000163" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="OwnerCancellationInvalidatesRequest" fullname="LastEmber.Tests.UiAsyncOperationGateTests.OwnerCancellationInvalidatesRequest" methodname="OwnerCancellationInvalidatesRequest" classname="LastEmber.Tests.UiAsyncOperationGateTests" runstate="Runnable" seed="655442695" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000178" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="TryBegin_RejectsConcurrentWorkUntilTheCurrentRequestCompletes" fullname="LastEmber.Tests.UiAsyncOperationGateTests.TryBegin_RejectsConcurrentWorkUntilTheCurrentRequestCompletes" methodname="TryBegin_RejectsConcurrentWorkUntilTheCurrentRequestCompletes" classname="LastEmber.Tests.UiAsyncOperationGateTests" runstate="Runnable" seed="576025025" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000149" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1044" name="UiScreenStackTests" fullname="LastEmber.Tests.UiScreenStackTests" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.006765" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1047" name="CloseTop_AtRootReturnsFalse" fullname="LastEmber.Tests.UiScreenStackTests.CloseTop_AtRootReturnsFalse" methodname="CloseTop_AtRootReturnsFalse" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="413353532" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000485" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="CloseTop_ClosesModalBeforePoppingScreenAndRestoresFocusAtEachLayer" fullname="LastEmber.Tests.UiScreenStackTests.CloseTop_ClosesModalBeforePoppingScreenAndRestoresFocusAtEachLayer" methodname="CloseTop_ClosesModalBeforePoppingScreenAndRestoresFocusAtEachLayer" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="535342857" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000659" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="CloseTop_ReturnsToPreviousScreenAndRestoresInitiatingFocus" fullname="LastEmber.Tests.UiScreenStackTests.CloseTop_ReturnsToPreviousScreenAndRestoresInitiatingFocus" methodname="CloseTop_ReturnsToPreviousScreenAndRestoresInitiatingFocus" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="331460391" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000351" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="CloseTop_UsesPreviousScreenDefaultWhenInitiatingControlCannotFocus" fullname="LastEmber.Tests.UiScreenStackTests.CloseTop_UsesPreviousScreenDefaultWhenInitiatingControlCannotFocus" methodname="CloseTop_UsesPreviousScreenDefaultWhenInitiatingControlCannotFocus" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="370013155" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000229" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="MoveModalFocus_CyclesForwardAndBackwardSkippingUnavailableControls" fullname="LastEmber.Tests.UiScreenStackTests.MoveModalFocus_CyclesForwardAndBackwardSkippingUnavailableControls" methodname="MoveModalFocus_CyclesForwardAndBackwardSkippingUnavailableControls" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="125844666" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000809" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="MoveModalFocus_EmptyModalKeepsFocusInsideTheModal" fullname="LastEmber.Tests.UiScreenStackTests.MoveModalFocus_EmptyModalKeepsFocusInsideTheModal" methodname="MoveModalFocus_EmptyModalKeepsFocusInsideTheModal" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="997043658" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000390" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="MoveModalFocus_WithoutModalDoesNotMoveFocus" fullname="LastEmber.Tests.UiScreenStackTests.MoveModalFocus_WithoutModalDoesNotMoveFocus" methodname="MoveModalFocus_WithoutModalDoesNotMoveFocus" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="1137871260" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000535" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1053" name="PauseInput_ClosesModalBeforeUnpausing" fullname="LastEmber.Tests.UiScreenStackTests.PauseInput_ClosesModalBeforeUnpausing" methodname="PauseInput_ClosesModalBeforeUnpausing" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="37991040" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000564" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="PushScreen_WhileModalIsOpenThrowsWithoutChangingCurrentLayer" fullname="LastEmber.Tests.UiScreenStackTests.PushScreen_WhileModalIsOpenThrowsWithoutChangingCurrentLayer" methodname="PushScreen_WhileModalIsOpenThrowsWithoutChangingCurrentLayer" classname="LastEmber.Tests.UiScreenStackTests" runstate="Runnable" seed="1665215014" result="Passed" start-time="2026-12-16 17:30:12Z" end-time="2026-12-16 17:30:12Z" duration="0.000398" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:\_DiskE\Projects\Unity\The Last Ember\RDDependencyInjection-EditMode-6.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

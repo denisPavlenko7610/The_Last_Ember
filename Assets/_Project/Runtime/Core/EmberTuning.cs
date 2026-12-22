@@ -105,6 +105,10 @@ namespace LastEmber.Core
 			{
 				throw new InvalidOperationException($"{nameof(EmberTuning)} requires a {missing} asset.");
 			}
+			if (!World.HasValidRegionBounds)
+			{
+				throw new InvalidOperationException("World.RegionBounds must have finite coordinates and positive dimensions.");
+			}
 		}
 
 		public ColdProfile GetProfile(ColdProfileId id) => id == ColdProfileId.B_Experiment ? ProfileB : ProfileA;

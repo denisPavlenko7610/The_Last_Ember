@@ -139969,10 +139969,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 628718f514d997a4aad2683b88a99e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastEmber.Bootstrap::LastEmber.Bootstrap.GameLifetimeScope
-  parentReference:
-    TypeName: LastEmber.Bootstrap.ApplicationLifetimeScope
-  autoRun: 1
-  autoInjectGameObjects: []
+  _autoBuild: 1
+  _parent: {fileID: 0}
+  _parentType: 
+  _injectHierarchy: 1
   _tuning: {fileID: 11400000, guid: 380a43d96a5a47d49a52816f736a829b, type: 2}
 --- !u!4 &706476682
 Transform:
@@ -139986,7 +139986,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4679113913585526802}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &708418739
@@ -428890,7 +428891,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 706476682}
     m_Modifications:
     - target: {fileID: 643854143531787547, guid: 39454065f4e62e34fbbc8816d9269976, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].repeatInterval
@@ -428930,7 +428931,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7731219358855635389, guid: 39454065f4e62e34fbbc8816d9269976, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7731219358855635389, guid: 39454065f4e62e34fbbc8816d9269976, type: 3}
       propertyPath: m_LocalRotation.y
@@ -428938,7 +428939,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7731219358855635389, guid: 39454065f4e62e34fbbc8816d9269976, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7731219358855635389, guid: 39454065f4e62e34fbbc8816d9269976, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -429028,7 +429029,6 @@ SceneRoots:
   - {fileID: 2135885950}
   - {fileID: 151574770}
   - {fileID: 1390860933}
-  - {fileID: 4679113913585526801}
   - {fileID: 2476206788631893475}
   - {fileID: 1609973597}
   - {fileID: 8235066518834592121}

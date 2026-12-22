@@ -14,6 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastEmber.Core::LastEmber.Core.WorldTuning
   WorldSeed: 42
   WorldSize: {x: 64, y: 64}
+  RegionBounds:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 64
+    height: 64
   ActiveProfile: 1
   ProfileA:
     ColdRate: 1

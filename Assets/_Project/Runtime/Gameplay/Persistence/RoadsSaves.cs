@@ -19,10 +19,10 @@ namespace LastEmber.Gameplay
 	/// </summary>
 	public sealed class RoadsSaves
 	{
-		private const int SchemaVersion = 1;
+		private const int SchemaVersion = 2;
+		private const int MaxLootBags = 4096;
 		private const string Region = RegionIds.RoadsP0;
 		private const string Slot = "roads";
-		private const float WorldHalf = 60f;
 
 		private readonly GameSession _session;
 		private readonly PlayerController _player;
@@ -48,6 +48,12 @@ namespace LastEmber.Gameplay
 			|| File.Exists(Path.Combine(SaveDirectory, Slot + ".json.bak"));
 		/// <summary>Set by the main menu's Continue entry; the Roads HUD loads the slot once on scene start.</summary>
 		public static bool ContinueRequested { get; set; }
+
+		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+		private static void ResetContinueRequested()
+		{
+			ContinueRequested = false;
+		}
 
 		public async Awaitable SaveAsync(CancellationToken cancellation)
 		{
@@ -111,12 +117,38 @@ namespace LastEmber.Gameplay
 				Flags = (string[])_session.Progress.SeenStoryIds.Clone(),
 				Resources = SceneObjects<ResourceNode>().OrderBy(node => node.PlacementId, StringComparer.Ordinal)
 					.Select(node => new ResourceSnapshot { PlacementId = node.PlacementId, RespawnRemaining = node.RespawnRemaining })
-					.ToArray()
+					.ToArray(),
+				Loot = SceneObjects<LootBag>().Where(bag => bag.Stacks.Count > 0).Select(bag => new LootSnapshot
+				{
+					InstanceId = bag.InstanceId,
+					Position = bag.transform.position,
+					Stacks = bag.Stacks.ToArray()
+				}).ToArray()
 			};
 		}
 
 		private void Apply(RoadsSnapshot snapshot)
 		{
+			LootBag[] oldBags = SceneObjects<LootBag>().Where(bag => bag.gameObject.activeSelf).ToArray();
+			var newBags = new List<LootBag>();
+			try
+			{
+				foreach (LootSnapshot data in snapshot.Loot ?? Array.Empty<LootSnapshot>())
+				{
+					LootBag bag = _player.SpawnLoot(data.Position, data.Stacks);
+					newBags.Add(bag);
+					bag.InstanceId = data.InstanceId;
+				}
+			}
+			catch
+			{
+				foreach (LootBag bag in newBags)
+				{
+					Retire(bag);
+				}
+				throw;
+			}
+
 			// World first (clock, hearth, quests, items), then the body, then the form (GDD §3.5).
 			_session.Clock.Restore(snapshot.ClockElapsed, WeatherState.Clear, 0f, false, 0f);
 			_session.Sanctuary.Restore(snapshot.HearthEverLit, snapshot.HearthFuel);
@@ -141,6 +173,10 @@ namespace LastEmber.Gameplay
 			{
 				presenter.Resync();
 			}
+			foreach (LootBag bag in oldBags)
+			{
+				Retire(bag);
+			}
 		}
 
 		private bool IsValidPayload(string payload)
@@ -158,7 +194,8 @@ namespace LastEmber.Gameplay
 
 		private void Validate(RoadsSnapshot snapshot)
 		{
-			Require(snapshot != null && snapshot.SchemaVersion == SchemaVersion && snapshot.RegionId == Region,
+			Migrate(snapshot);
+			Require(snapshot.SchemaVersion == SchemaVersion && snapshot.RegionId == Region,
 				"Unsupported Roads save version or region.");
 			Require(snapshot.WorldSeed == _session.Tuning.WorldSeed, "Save belongs to another world seed.");
 			PlayerSnapshot player = snapshot.Player;
@@ -180,23 +217,63 @@ namespace LastEmber.Gameplay
 			Require(snapshot.Flags == null || (snapshot.Flags.Length <= 256
 				&& snapshot.Flags.All(id => !string.IsNullOrWhiteSpace(id) && id.Length <= 96)), "Invalid one-time flags.");
 			Dictionary<string, ResourceNode> nodes = SceneObjects<ResourceNode>().ToDictionary(node => node.PlacementId);
-			// Older saves may list fewer nodes than the scene (sources added later start full); unknown or repeated IDs fail.
+			// Older saves may list fewer nodes than the scene (sources added later start full); repeated IDs fail.
 			Require(snapshot.Resources != null && snapshot.Resources.Length <= nodes.Count
-				&& snapshot.Resources.Select(data => data.PlacementId).Distinct(StringComparer.Ordinal).Count() == snapshot.Resources.Length
-				&& snapshot.Resources.All(data => data.PlacementId != null && nodes.TryGetValue(data.PlacementId, out ResourceNode node)
-					&& InRange(data.RespawnRemaining, node.RespawnSeconds)), "Invalid resource nodes.");
+				&& snapshot.Resources.Select(data => data.PlacementId).Distinct(StringComparer.Ordinal).Count() == snapshot.Resources.Length,
+				"Invalid resource nodes.");
+			foreach (ResourceSnapshot data in snapshot.Resources)
+			{
+				SaveContentCompatibility.RequireKnownResourcePlacement(data.PlacementId, nodes);
+				Require(InRange(data.RespawnRemaining, nodes[data.PlacementId].RespawnSeconds),
+					$"Invalid respawn timer for resource placement ID '{data.PlacementId}'.");
+			}
+
+			LootSnapshot[] loot = snapshot.Loot ?? Array.Empty<LootSnapshot>();
+			Require(loot.Length <= MaxLootBags && (loot.Length == 0 || _player.CanSpawnLoot), "Invalid loot count.");
+			var instanceIds = new HashSet<string>(StringComparer.Ordinal);
+			foreach (LootSnapshot data in loot)
+			{
+				Require(Guid.TryParseExact(data.InstanceId, "N", out _) && instanceIds.Add(data.InstanceId)
+					&& InWorld(data.Position) && data.Stacks != null && data.Stacks.Length > 0
+					&& data.Stacks.Length <= _session.Inventory.SlotCount && data.Stacks.All(ValidStack), "Invalid loot bag.");
+			}
+		}
+
+		private static void Migrate(RoadsSnapshot snapshot)
+		{
+			Require(snapshot != null, "Invalid Roads save.");
+			switch (snapshot.SchemaVersion)
+			{
+				case 1:
+					snapshot.Loot ??= Array.Empty<LootSnapshot>();
+					snapshot.SchemaVersion = SchemaVersion;
+					return;
+				case SchemaVersion:
+					return;
+				default:
+					Require(false, "Unsupported Roads save version.");
+					return;
+			}
 		}
 
 		private T[] SceneObjects<T>() where T : MonoBehaviour =>
 			Object.FindObjectsByType<T>(FindObjectsInactive.Include)
 				.Where(component => component.gameObject.scene == _player.gameObject.scene).ToArray();
 
-		private static bool InWorld(Vector3 position) => float.IsFinite(position.x) && float.IsFinite(position.y)
-			&& float.IsFinite(position.z) && Mathf.Abs(position.x) < WorldHalf && Mathf.Abs(position.z) < WorldHalf
-			&& Mathf.Abs(position.y) < 10f;
+		private bool InWorld(Vector3 position) => float.IsFinite(position.x) && float.IsFinite(position.y)
+			&& float.IsFinite(position.z) && Mathf.Abs(position.y) < 10f
+			&& _session.Tuning.World.ContainsWorldXZ(position);
 
 		private static bool InRange(float value, float max = float.MaxValue) =>
 			float.IsFinite(value) && value >= 0f && value <= max;
+
+		private static bool ValidStack(ItemStack stack) => ItemIds.IsOrdinary(stack.Id) && stack.Count > 0;
+
+		private static void Retire(LootBag bag)
+		{
+			bag.gameObject.SetActive(false);
+			Object.Destroy(bag.gameObject);
+		}
 
 		private static void Require(bool condition, string message)
 		{
@@ -222,5 +299,6 @@ namespace LastEmber.Gameplay
 		public QuestEntry[] Quests;
 		public string[] Flags;
 		public ResourceSnapshot[] Resources;
+		public LootSnapshot[] Loot;
 	}
 }

@@ -1,0 +1,14 @@
+{
+  "SchemaVersion": 1,
+  "RegionId": "roads_p0",
+  "WorldSeed": 5011,
+  "TuningVersion": "roads-p0-r04",
+  "Player": {},
+  "ClockElapsed": 123.5,
+  "Form": 0,
+  "HearthEverLit": true,
+  "HearthFuel": 60.0,
+  "Quests": [],
+  "Flags": [],
+  "Resources": []
+}

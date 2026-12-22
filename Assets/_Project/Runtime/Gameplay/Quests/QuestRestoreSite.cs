@@ -87,11 +87,11 @@ namespace LastEmber.Gameplay
 			{
 				return CommandResult.Denied(new LocalizedFeedback("build.need", shortfall));
 			}
-			if (!_session.Inventory.CanAfford(_cost) || !_session.Quests.TryAdvance(_quest.Id, _repairStage, _repairStage + 1))
+			if (!_session.Inventory.CanAfford(_cost) || !_session.Inventory.TrySpend(_cost))
 			{
 				return CommandResult.NoChange();
 			}
-			if (!_session.Inventory.TrySpend(_cost))
+			if (!_session.Quests.TryAdvance(_quest.Id, _repairStage, _repairStage + 1))
 			{
 				return CommandResult.NoChange();
 			}

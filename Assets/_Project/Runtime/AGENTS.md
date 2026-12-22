@@ -1,6 +1,6 @@
 # Runtime code
 
-- Use the Planet_IO layout as the project grows. Put VContainer scopes in `Bootstrap/LifetimeScopes`, rules in `Core`,
+- Use the Planet_IO layout as the project grows. Put RD.DependencyInjection lifetime scopes in `Bootstrap/LifetimeScopes`, rules in `Core`,
   use cases in `Application`, Unity gameplay components in `Gameplay`, external adapters in `Infrastructure`, and
   runtime presenters in `UI`. Add assemblies as actual dependency boundaries emerge.
 - Register session state in the relevant scene or session scope. Keep project-wide services in the application scope

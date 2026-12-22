@@ -28,7 +28,7 @@ namespace LastEmber.Editor.Generation
 	{
 		public const string SliceScenePath = "Assets/_Project/Scenes/Roads_P0.unity";
 		public const string RoadsTuningPath = "Assets/_Project/Settings/Gameplay/EmberTuning_Roads.asset";
-		private const float WorldHalf = 48f;
+		internal const float WorldHalf = 48f;
 		private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Characters/Player_Roads.prefab";
 		private const string CameraPrefabPath = "Assets/_Project/Prefabs/Gameplay/RoadsCamera.prefab";
 		private const string HudPrefabPath = "Assets/_Project/Prefabs/UI/Hud_Roads.prefab";

@@ -45,6 +45,12 @@ namespace LastEmber.Gameplay
 			|| File.Exists(Path.Combine(SaveDirectory, Slot + ".json.bak"));
 		public static bool ContinueRequested { get; set; }
 
+		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+		private static void ResetContinueRequested()
+		{
+			ContinueRequested = false;
+		}
+
 		public async Awaitable SaveAsync(CancellationToken cancellation)
 		{
 			ValleySnapshot snapshot = Capture();
@@ -288,9 +294,10 @@ namespace LastEmber.Gameplay
 			var resourceIds = new HashSet<string>(StringComparer.Ordinal);
 			foreach (ResourceSnapshot data in snapshot.Resources)
 			{
-				Require(!string.IsNullOrEmpty(data.PlacementId) && resourceIds.Add(data.PlacementId)
-					&& nodes.TryGetValue(data.PlacementId, out ResourceNode node)
-					&& InRange(data.RespawnRemaining, node.RespawnSeconds), "Invalid or duplicate resource node.");
+				Require(resourceIds.Add(data.PlacementId), "Invalid or duplicate resource node.");
+				SaveContentCompatibility.RequireKnownResourcePlacement(data.PlacementId, nodes);
+				Require(InRange(data.RespawnRemaining, nodes[data.PlacementId].RespawnSeconds),
+					$"Invalid respawn timer for resource placement ID '{data.PlacementId}'.");
 			}
 
 			Require(snapshot.Buildings != null && snapshot.Buildings.Length <= MaxObjects
@@ -327,7 +334,7 @@ namespace LastEmber.Gameplay
 
 		private bool InWorld(Vector3 position) => float.IsFinite(position.x) && float.IsFinite(position.z)
 			&& float.IsFinite(position.y) && Mathf.Abs(position.y) < 10f
-			&& _session.Heat.TryGetCell(WorldXZ.Of(position), out _, out _);
+			&& _session.Tuning.World.ContainsWorldXZ(position);
 
 		private static bool InRange(float value, float max = float.MaxValue) =>
 			float.IsFinite(value) && value >= 0f && value <= max;

@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using LastEmber.Core;
+using LastEmber.Gameplay;
 using LastEmber.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace LastEmber.Tests.EditMode
@@ -48,6 +51,54 @@ namespace LastEmber.Tests.EditMode
 			Assert.AreEqual(2, loaded.StageOf(Q01));
 			Assert.AreEqual(0, events, "NT07: no toasts or rewards replayed on load");
 			Assert.IsFalse(loaded.TryAdvance(Q01, 1, 2), "NT07: the part cannot be taken again after load");
+		}
+
+		[Test]
+		public void RestoreSpendsBeforeAdvancingQuest()
+		{
+			EmberTuning tuning = EmberTuningTestFactory.Create();
+			QuestDefinition quest = ScriptableObject.CreateInstance<QuestDefinition>();
+			quest.Id = Q01;
+			var siteObject = new GameObject("quest-restore-site-test");
+			EmberText text = null;
+			try
+			{
+				var session = new GameSession(tuning);
+				var cost = new[] { new ItemStack(ItemIds.Wood, 1) };
+				Assert.IsTrue(session.Inventory.TryAdd(ItemIds.Wood, 1));
+				session.Quests.Restore(new[] { new QuestEntry { Id = Q01, Stage = 2 } });
+				text = new EmberText(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Localization/EmberStrings.json"));
+
+				QuestRestoreSite site = siteObject.AddComponent<QuestRestoreSite>();
+				typeof(QuestRestoreSite).GetField("_quest", BindingFlags.Instance | BindingFlags.NonPublic)
+					.SetValue(site, quest);
+				typeof(QuestRestoreSite).GetField("_cost", BindingFlags.Instance | BindingFlags.NonPublic)
+					.SetValue(site, cost);
+				site.Construct(session, text);
+
+				bool competingSpendSucceeded = false;
+				session.Quests.Advanced += (id, _, stage) =>
+				{
+					if (id == Q01 && stage == 3)
+					{
+						competingSpendSucceeded = session.Inventory.TrySpend(cost);
+					}
+				};
+
+				CommandResult result = site.Interact();
+
+				Assert.AreEqual(CommandResultStatus.Succeeded, result.Status);
+				Assert.IsFalse(competingSpendSucceeded, "The cost must be spent before advancement observers run.");
+				Assert.AreEqual(3, session.Quests.StageOf(Q01));
+				Assert.AreEqual(0, session.Inventory.Count(ItemIds.Wood));
+			}
+			finally
+			{
+				text?.Dispose();
+				Object.DestroyImmediate(siteObject);
+				Object.DestroyImmediate(quest);
+				EmberTuningTestFactory.Destroy(tuning);
+			}
 		}
 
 		[Test]

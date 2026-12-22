@@ -24,6 +24,8 @@ namespace LastEmber.Editor.Generation
 		{
 			EmberTuning tuning = GetOrCreate(SettingsPath + assetName + ".asset", ScriptableObject.CreateInstance<EmberTuning>);
 			tuning.TuningVersion = roads ? "roads-p0-r04" : "p0-08-v1";
+			string worldPath = SettingsPath + "WorldTuning_" + profileId + ".asset";
+			bool newWorldTuning = tuning.World == null && AssetDatabase.LoadAssetAtPath<WorldTuning>(worldPath) == null;
 			tuning.World = Group(tuning.World, "WorldTuning", profileId);
 			tuning.Player = Group(tuning.Player, "PlayerTuning", profileId);
 			tuning.Heat = Group(tuning.Heat, "HeatTuning", profileId);
@@ -45,6 +47,13 @@ namespace LastEmber.Editor.Generation
 			}
 			tuning.World.WorldSeed = roads ? 5011 : 42;
 			tuning.World.WorldSize = new Vector2Int(64, 64);
+			if (newWorldTuning)
+			{
+				float half = RoadsArtLabBuilder.WorldHalf;
+				tuning.World.RegionBounds = roads
+					? new Rect(-half, -half, half * 2f, half * 2f)
+					: new Rect(0f, 0f, tuning.World.WorldSize.x, tuning.World.WorldSize.y);
+			}
 			tuning.World.ActiveProfile = roads ? ColdProfileId.A_Original : ColdProfileId.B_Experiment;
 			if (roads)
 			{

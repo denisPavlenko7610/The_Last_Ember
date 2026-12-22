@@ -115,7 +115,7 @@ namespace LastEmber.Tests.EditMode
 			try
 			{
 				PlayerController player = playerObject.AddComponent<PlayerController>();
-				SetPrivateField(player, "<FocusPrompt>k__BackingField", "[E] Inspect");
+				SetFocusPrompt(player, "[E] Inspect");
 				var prompt = new Label { name = "prompt" };
 				prompt.style.display = DisplayStyle.Flex;
 				var hud = hudObject.AddComponent<GameHud>();
@@ -154,7 +154,7 @@ namespace LastEmber.Tests.EditMode
 			try
 			{
 				PlayerController player = playerObject.AddComponent<PlayerController>();
-				SetPrivateField(player, "<FocusPrompt>k__BackingField", "[E] Inspect");
+				SetFocusPrompt(player, "[E] Inspect");
 				var prompt = new Label { name = "prompt" };
 				prompt.style.display = DisplayStyle.Flex;
 				var hud = hudObject.AddComponent<RoadsHud>();
@@ -424,6 +424,17 @@ namespace LastEmber.Tests.EditMode
 			FieldInfo field = instance.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
 			Assert.That(field, Is.Not.Null, name);
 			field.SetValue(instance, value);
+		}
+
+		private static void SetFocusPrompt(PlayerController player, string prompt)
+		{
+			var interactionType = typeof(PlayerController).Assembly.GetType("LastEmber.Gameplay.PlayerInteractionController");
+			Assert.That(interactionType, Is.Not.Null);
+			ConstructorInfo[] constructors = interactionType.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+			Assert.That(constructors.Length, Is.EqualTo(1));
+			object interaction = constructors[0].Invoke(new object[] { null, null, null, player.transform, null, null, null, null });
+			SetPrivateField(player, "_interaction", interaction);
+			SetPrivateField(interaction, "<FocusPrompt>k__BackingField", prompt);
 		}
 
 		private static T GetPrivateField<T>(object instance, string name)

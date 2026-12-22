@@ -46,8 +46,8 @@ namespace LastEmber.Bootstrap
 				Lifetime.Scoped
 			);
 			builder.Register<GameSession>(Lifetime.Singleton);
-			builder.Register<ValleySaves>(Lifetime.Singleton);
-			builder.Register<RoadsSaves>(Lifetime.Singleton);
+			builder.Register<ValleySaves>(Lifetime.Scoped);
+			builder.Register<RoadsSaves>(Lifetime.Scoped);
 			builder.Register<PauseService>(Lifetime.Singleton);
 			builder.RegisterEntryPoint<SessionTicker>();
 			builder.RegisterFactory<AudioService>(_ => new AudioService(transform, new AudioServiceOptions(maxVoiceCount: 24, prewarmVoiceCount: 8)),

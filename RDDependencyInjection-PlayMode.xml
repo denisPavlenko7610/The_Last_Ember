@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="28" result="Passed" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="10.0.10" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:52Z" duration="3.5088475">
+  <test-suite type="TestSuite" id="1043" name="The Last Ember" fullname="The Last Ember" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:52Z" duration="3.508848" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1081" name="LastEmber.Tests.PlayMode" fullname="LastEmber.Tests.PlayMode" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:52Z" duration="3.498299" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_APPDOMAIN" value="DefaultDomain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1082" name="LastEmber" fullname="LastEmber" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:52Z" duration="3.497686" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1083" name="Tests" fullname="LastEmber.Tests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:52Z" duration="3.497386" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1084" name="PlayMode" fullname="LastEmber.Tests.PlayMode" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:52Z" duration="3.497061" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1044" name="BuildControllerLifecyclePlayModeTests" fullname="LastEmber.Tests.PlayMode.BuildControllerLifecyclePlayModeTests" classname="LastEmber.Tests.PlayMode.BuildControllerLifecyclePlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.035878" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1045" name="DisablingControllerDestroysOwnedBuildPreview" fullname="LastEmber.Tests.PlayMode.BuildControllerLifecyclePlayModeTests.DisablingControllerDestroysOwnedBuildPreview" methodname="DisablingControllerDestroysOwnedBuildPreview" classname="LastEmber.Tests.PlayMode.BuildControllerLifecyclePlayModeTests" runstate="Runnable" seed="1432440267" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.018500" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1046" name="CameraOcclusionPlayModeTests" fullname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests" classname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.032542" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1047" name="MarkedObstructionHidesRenderersWithoutDisablingPhysicsAndRestoresWhenClear" fullname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests.MarkedObstructionHidesRenderersWithoutDisablingPhysicsAndRestoresWhenClear" methodname="MarkedObstructionHidesRenderersWithoutDisablingPhysicsAndRestoresWhenClear" classname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests" runstate="Runnable" seed="1377112188" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.018299" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1049" name="OrthographicCameraHidesOnlyObstructionsAtThePlayersScreenPosition" fullname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests.OrthographicCameraHidesOnlyObstructionsAtThePlayersScreenPosition" methodname="OrthographicCameraHidesOnlyObstructionsAtThePlayersScreenPosition" classname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests" runstate="Runnable" seed="137297153" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.003194" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1050" name="ShelterCutawayKeepsItsShadowsWhileTheCameraObstructionRemains" fullname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests.ShelterCutawayKeepsItsShadowsWhileTheCameraObstructionRemains" methodname="ShelterCutawayKeepsItsShadowsWhileTheCameraObstructionRemains" classname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests" runstate="Runnable" seed="251249189" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.003726" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1048" name="UnmarkedTriggerIsIgnoredAndDisablingPresenterRestoresOcclusion" fullname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests.UnmarkedTriggerIsIgnoredAndDisablingPresenterRestoresOcclusion" methodname="UnmarkedTriggerIsIgnoredAndDisablingPresenterRestoresOcclusion" classname="LastEmber.Tests.PlayMode.CameraOcclusionPlayModeTests" runstate="Runnable" seed="491041691" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.003546" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1051" name="EmberInputPlayModeTests" fullname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" classname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.134518" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1056" name="BlockingContextClearsPressesAndRestoresUnderlyingMaps" fullname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests.BlockingContextClearsPressesAndRestoresUnderlyingMaps" classname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.063850" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1054" name="BlockingContextClearsPressesAndRestoresUnderlyingMaps(True)" fullname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests.BlockingContextClearsPressesAndRestoresUnderlyingMaps(True)" methodname="BlockingContextClearsPressesAndRestoresUnderlyingMaps" classname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" runstate="Runnable" seed="587179340" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.058252" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1055" name="BlockingContextClearsPressesAndRestoresUnderlyingMaps(False)" fullname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests.BlockingContextClearsPressesAndRestoresUnderlyingMaps(False)" methodname="BlockingContextClearsPressesAndRestoresUnderlyingMaps" classname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" runstate="Runnable" seed="1842358661" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.004981" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1053" name="DodgeAndPulseAreBufferedOnSeparateButtons" fullname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests.DodgeAndPulseAreBufferedOnSeparateButtons" methodname="DodgeAndPulseAreBufferedOnSeparateButtons" classname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" runstate="Runnable" seed="64726556" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.003716" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="InteractiveRebindPersistsToTheNextInputInstance" fullname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests.InteractiveRebindPersistsToTheNextInputInstance" methodname="InteractiveRebindPersistsToTheNextInputInstance" classname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" runstate="Runnable" seed="576143263" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.040944" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="MovementStaysContinuousWhileButtonPressesAreBuffered" fullname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests.MovementStaysContinuousWhileButtonPressesAreBuffered" methodname="MovementStaysContinuousWhileButtonPressesAreBuffered" classname="LastEmber.Tests.PlayMode.EmberInputPlayModeTests" runstate="Runnable" seed="1018052644" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.008773" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1058" name="InteractionSelectorPlayModeTests" fullname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests" classname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.028132" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1060" name="CursorTargetOutranksNearerTarget" fullname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests.CursorTargetOutranksNearerTarget" methodname="CursorTargetOutranksNearerTarget" classname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests" runstate="Runnable" seed="1577810517" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.014372" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="NearestVisibleTargetWinsAndLosesHighlightWhenOutOfRange" fullname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests.NearestVisibleTargetWinsAndLosesHighlightWhenOutOfRange" methodname="NearestVisibleTargetWinsAndLosesHighlightWhenOutOfRange" classname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests" runstate="Runnable" seed="156803073" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.006634" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1062" name="SolidObstaclePreventsFocusThroughWall" fullname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests.SolidObstaclePreventsFocusThroughWall" methodname="SolidObstaclePreventsFocusThroughWall" classname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests" runstate="Runnable" seed="1788481069" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.002076" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="SolidObstacleSkipsNearTargetAndSelectsVisibleAlternative" fullname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests.SolidObstacleSkipsNearTargetAndSelectsVisibleAlternative" methodname="SolidObstacleSkipsNearTargetAndSelectsVisibleAlternative" classname="LastEmber.Tests.PlayMode.InteractionSelectorPlayModeTests" runstate="Runnable" seed="954214036" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.001462" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1063" name="PlayerBackInputPlayModeTests" fullname="LastEmber.Tests.PlayMode.PlayerBackInputPlayModeTests" classname="LastEmber.Tests.PlayMode.PlayerBackInputPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.019046" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1064" name="EscapeCancelsBuildPreviewWithoutPausingOrLeakingGameplayPresses" fullname="LastEmber.Tests.PlayMode.PlayerBackInputPlayModeTests.EscapeCancelsBuildPreviewWithoutPausingOrLeakingGameplayPresses" methodname="EscapeCancelsBuildPreviewWithoutPausingOrLeakingGameplayPresses" classname="LastEmber.Tests.PlayMode.PlayerBackInputPlayModeTests" runstate="Runnable" seed="296942934" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.011968" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1065" name="EscapeClosesInventoryWithoutPausing" fullname="LastEmber.Tests.PlayMode.PlayerBackInputPlayModeTests.EscapeClosesInventoryWithoutPausing" methodname="EscapeClosesInventoryWithoutPausing" classname="LastEmber.Tests.PlayMode.PlayerBackInputPlayModeTests" runstate="Runnable" seed="740952412" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.004124" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1066" name="PlayerDodgePlayModeTests" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:51Z" duration="2.796254" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1074" name="DeathRespawnsAtCheckpointAndReportsOnlyActuallyLostStacks" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.DeathRespawnsAtCheckpointAndReportsOnlyActuallyLostStacks" methodname="DeathRespawnsAtCheckpointAndReportsOnlyActuallyLostStacks" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="1433325722" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:48Z" duration="0.029552" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="DodgeMovesInBothFormsAndKeepsItsCooldownWhenFormChanges" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.DodgeMovesInBothFormsAndKeepsItsCooldownWhenFormChanges" methodname="DodgeMovesInBothFormsAndKeepsItsCooldownWhenFormChanges" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="1490077291" result="Passed" start-time="2026-12-16 17:30:48Z" end-time="2026-12-16 17:30:51Z" duration="2.359006" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="DodgeStopsAtAStaticWall" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.DodgeStopsAtAStaticWall" methodname="DodgeStopsAtAStaticWall" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="1521484529" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.357829" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1069" name="InventoryContextDisablesGameplayAndCancelsBuildPreview" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.InventoryContextDisablesGameplayAndCancelsBuildPreview" methodname="InventoryContextDisablesGameplayAndCancelsBuildPreview" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="1240024914" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.010874" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="PausedContextDisablesGameplayButKeepsPauseInputAvailable" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.PausedContextDisablesGameplayButKeepsPauseInputAvailable" methodname="PausedContextDisablesGameplayButKeepsPauseInputAvailable" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="16904962" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.009565" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="PauseServiceChangesInputMapsImmediately" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.PauseServiceChangesInputMapsImmediately" methodname="PauseServiceChangesInputMapsImmediately" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="912402533" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.005653" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="SaveOperationBlocksAllInputAndRestoresThePausedContext" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.SaveOperationBlocksAllInputAndRestoresThePausedContext" methodname="SaveOperationBlocksAllInputAndRestoresThePausedContext" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="1175475515" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.005964" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="SaveOperationStartedBeforePlayerInputInitializationBlocksInput" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.SaveOperationStartedBeforePlayerInputInitializationBlocksInput" methodname="SaveOperationStartedBeforePlayerInputInitializationBlocksInput" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="1815638565" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.005756" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="ZeroDropFractionRespawnPreservesAllResources" fullname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests.ZeroDropFractionRespawnPreservesAllResources" methodname="ZeroDropFractionRespawnPreservesAllResources" classname="LastEmber.Tests.PlayMode.PlayerDodgePlayModeTests" runstate="Runnable" seed="2028775438" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.006542" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1076" name="PlayerFormPresenterPlayModeTests" fullname="LastEmber.Tests.PlayMode.PlayerFormPresenterPlayModeTests" classname="LastEmber.Tests.PlayMode.PlayerFormPresenterPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.011714" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1078" name="AnimatedChangeUpdatesPresenterAndRestoreSnapsImmediately" fullname="LastEmber.Tests.PlayMode.PlayerFormPresenterPlayModeTests.AnimatedChangeUpdatesPresenterAndRestoreSnapsImmediately" methodname="AnimatedChangeUpdatesPresenterAndRestoreSnapsImmediately" classname="LastEmber.Tests.PlayMode.PlayerFormPresenterPlayModeTests" runstate="Runnable" seed="175913445" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.006056" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="StartSnapsToRestoredFormWithoutPlayingTransition" fullname="LastEmber.Tests.PlayMode.PlayerFormPresenterPlayModeTests.StartSnapsToRestoredFormWithoutPlayingTransition" methodname="StartSnapsToRestoredFormWithoutPlayingTransition" classname="LastEmber.Tests.PlayMode.PlayerFormPresenterPlayModeTests" runstate="Runnable" seed="758891356" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:51Z" duration="0.002424" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1079" name="UiScreenStackPointerCapturePlayModeTests" fullname="LastEmber.Tests.PlayMode.UiScreenStackPointerCapturePlayModeTests" classname="LastEmber.Tests.PlayMode.UiScreenStackPointerCapturePlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:52Z" duration="0.437411" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1080" name="ClosingModalReleasesItsCapturedPointer" fullname="LastEmber.Tests.PlayMode.UiScreenStackPointerCapturePlayModeTests.ClosingModalReleasesItsCapturedPointer" methodname="ClosingModalReleasesItsCapturedPointer" classname="LastEmber.Tests.PlayMode.UiScreenStackPointerCapturePlayModeTests" runstate="Runnable" seed="532259900" result="Passed" start-time="2026-12-16 17:30:51Z" end-time="2026-12-16 17:30:52Z" duration="0.434180" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:\_DiskE\Projects\Unity\The Last Ember\RDDependencyInjection-PlayMode.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -2,9 +2,11 @@
   "name": "LastEmber.Tests.PlayMode",
   "rootNamespace": "LastEmber.Tests.PlayMode",
   "references": [
+    "LastEmber.Bootstrap",
     "LastEmber.Core",
     "LastEmber.Gameplay",
     "LastEmber.UI",
+    "RD.DependencyInjection",
     "RD.Audio",
     "Unity.InputSystem",
     "Unity.InputSystem.TestFramework",

@@ -1,1084 +1,1138 @@
 # Tasks — The Forgotten Roads
 
-Промежуточная консолидация незавершённого backlog и профильных level-design, UI/UX, content и narrative ID. Завершённые пункты удалены из очереди; текущее реализованное состояние описано в GDD §19, а профильные библии остаются спецификациями. Content и Narrative сверяются с доступными версиями `HEAD`; отсутствующие исходные task-файлы не восстанавливать по догадке.
+The single task list. Verified results and evidence live in [GDD §19](Design/GDD.md#19-p0-status), approved design
+changes in [GDD §18](Design/GDD.md#18-design-change-log).
 
-## С чего начать
+## How to pick the next task
 
-1. Начинайте с открытых `R01` и `R06`, если они не BLOCKED. Если ближайшая задача заблокирована, оставляйте её открытой и продолжайте с самой ранней открытой задачей, чьи явные зависимости выполнены; не отменяйте её критерии приёмки и gates.
-2. Соблюдайте зависимости между master, LD, UI, C и N ID; профильные списки конкретизируют master-задачи, не создавая вторых очередей.
-3. До R06 — только утверждённая P0-работа; Demo/Full/Later начинаются по gate, записанному в соответствующих секциях.
+1. Start with R01 and R06. If the nearest task is blocked, leave it open and take the earliest open task whose stated
+   dependencies are met. Never waive acceptance criteria or gates.
+2. Until R06 closes, only approved P0 work and the maintenance audit (AU) below are allowed. AU tasks fix, verify or
+   clean what exists; they add no gameplay scope. Demo, Full and Later start only at their recorded gates.
+3. LD, UI, C and N IDs detail the master and R/D/F tasks. They are not separate queues.
 
-## Очереди и спецификации
-
-| Раздел задач | Спецификация / правило |
+| Section | Specification |
 |---|---|
-| Master backlog и P0 | [GDD](Design/GDD.md) — дизайн-правила и проверенные результаты; очередь полностью в этом файле |
-| Level design | [Level Design Bible](Design/LEVEL_DESIGN_BIBLE.md) |
-| UI/UX | [UI Design Bible](UI/UI_DESIGN_BIBLE.md) |
-| Content | [Content README](Content/00_README.md) и связанные спецификации |
-| Narrative | [Narrative README](Narrative/00_README.md), Quest Bible и localization catalog |
+| P0, audit, master backlog | [GDD](Design/GDD.md) |
+| [Level design](#level-design-tasks) | [Level Design Bible](Design/LEVEL_DESIGN_BIBLE.md) |
+| [UI/UX](#ui-ux-tasks) | [UI Design Bible](UI/UI_DESIGN_BIBLE.md) |
+| [Content](#content-tasks) | [Content README](Content/00_README.md) |
+| [Narrative](#narrative-tasks) | [Narrative README](Narrative/00_README.md) |
 
-## Правила ведения
+## Task rules
 
-- Задачи, критерии, зависимости и статусы ведутся в этом файле; не создавайте параллельные task/backlog документы.
-- Записывайте согласованные изменения дизайна в [GDD, §18](Design/GDD.md#18-design-change-log), а выполненные проверки,
-  команды, evidence и открытые вопросы — в [GDD, §19](Design/GDD.md#19-p0-status).
-- Перед работой следуйте [AGENTS.md](../AGENTS.md), проверьте Git status и продолжайте только текущую разрешённую
-  задачу.
+- Keep tasks, criteria, dependencies and statuses here only.
+- Check the real repository before changing anything; do not rewrite working systems without a reason.
+- Reuse RD.DependencyInjection, UI Toolkit and the linked UnityTemplates modules. Keep stable IDs, save compatibility
+  and original third-party assets.
+- Buying assets, paid services, publishing, Steamworks access, scope changes and final approval need the owner.
+- Task statuses: DONE, PARTIAL, BLOCKED, NOT STARTED, DEFERRED. Check results: PASS, FAIL, NOT TESTED. Compilation is
+  not a playthrough; an art review needs real frames and the owner.
+- Mark a task done only after its acceptance criterion holds, record evidence in GDD §19, then remove it from here.
 
 <a id="p0-r01-r06"></a>
 
-## Current open P0 queue — R01 and R06
+## Current P0 queue
 
-| ID | Задача | Критерий приёмки |
-|---|---|---|
-| R01 | Закрыть оставшиеся проверки ArtLab | Вручную проверить клавиши формы и пресета. Получить review силуэтов, следа и палитры по сохранённым кадрам. |
-| R06 | Внешний плейтест | Записать, понял ли игрок превращение, самостоятельно нашёл след, вернулся утром и хочет ли выйти снова; проверить сценарий пропущенной ночи; выбрать гипотезу из §17. |
+| ID | Task | Acceptance | Status |
+|---|---|---|---|
+| R01 | Finish the ArtLab checks | Form and preset keys checked by hand; owner review of silhouettes, trace and palette from saved frames. | BLOCKED: physical keyboard check, owner review |
+| R06 | External playtest | Record whether players understood the transformation, found the trace unaided, returned in the morning and want to go out again; check the missed-night case; choose a hypothesis from GDD §17. | BLOCKED: external players |
 
-**Статус на 2026-12-11:** R01 BLOCKED — нужны физическая проверка клавиатуры и review владельца; R06 BLOCKED — нужны внешние игроки. ROADMAP 044 DONE — Pause/Inventory input context проверен, детали в GDD §19. UI-004 DONE — аудит Tab/I и P0 prompts завершён (GDD §19); отображение prompts после rebinding остаётся в UI-032. UI-005 DONE — цель/флаги восстанавливаются при загрузке, story captions учитывают настройку и ReadingTime (GDD §19). UI-006 DONE — Roads HUD читает форму, HP, фазу, fuel и pulse из игровых моделей; детали и проверка в GDD §19. UI-007 DONE — предупреждение grace привязано к модели; выход, погасший очаг, отмена grace и рассвет проверены (GDD §19). UI-008 DONE — Q01 prompts, отказы и полный инвентарь проверены (GDD §19). UI-009 DONE — аудит pause/save/load и восстановления сейва записан в GDD §19. UI-010 DONE — изоляция gameplay-ввода для bag/pause и очистка буфера проверены (GDD §19). UI-011 DONE — Q01 stage 0 локаль/разрешение проверены в EN/RU/UK, кадры и scope в GDD §19. UI-012 BLOCKED — внешний плейтест R06. UI-013 DONE — визуальное направление токенов, сетки и шрифтов утверждено по дневному/ночному HUD кадрам (GDD §18–19). UI-014 DONE — выбран RD.Menus MenuAssets для общих menu/settings templates, сохранены authored screens и LastEmber.UI; исправлена ссылка на Menus.uss (GDD §18–19). UI-015 DONE — общие USS tokens/base/components и единый источник цветов/отступов подключены к HUD и MainMenu (GDD §18–19). UI-016 DONE — проверены font assets, fallback, OFL 1.1 и покрытие EN/RU/UK, включая ҐЄІЇ и цифры (GDD §19). UI-017 DONE — масштаб 80–150%, единое применение PanelSettings, прокрутка и запуск с сохранённой настройкой проверены (GDD §18–19). UI-018–UI-025 DONE — см. детализацию в очереди и GDD §19; следующая UI-задача — UI-026. 2026-12-13: UI-033/035/036 DONE, UI-037/039 PARTIAL, LD-010 DONE, LD-011/LD-015 PARTIAL — визуальный проход HUD и декора Roads P0 (GDD §18–19); очередная по порядку UI-задача — UI-029. Позже 2026-12-13: UI-037/039 DONE (реальные ночь/выход/возврат/погасший очаг и pulse/dodge cooldown; echo в P0 нет), LD-009/011/015 DONE (capsule sweep дороги, двери, ресурсов, 81 пересечения реки и моста до/после ремонта), compact HUD при 150 % снят (GDD §19). 2026-12-14: UI-046 DONE — RoadsHud обновляется только при изменениях: 190 → 15–21 µs и 5,5 КБ → 0 Б на вызов, проверки UX-T11–T15 (GDD §18–19). UI-045 DONE — подсказки по месту (движение → … → ремонт) на моделях Roads, экран Help из паузы только читает one-time flags; EditMode 151/151, PlayMode 26/26 (GDD §18–19). Master-задача 045 остаётся за P0 gate.
+**Implemented P0 state.** Human and Spirit share one root and capsule; a form change keeps position, HP and inventory.
+The shared clock drives dusk and night; hearth and return state drive the form. The trace survives the night, the part
+is granted once, the repaired bridge is passable in both forms. Save slots restore progress; pause and inventory block
+gameplay input only.
 
-### Реализованное состояние P0
+**Already done** (evidence in GDD §19): master 001–044, 047–050, 341–342; LD-003–006, 008–011, 015, 034; UI-001–011,
+013–039, 041–048; content C00.
 
-- Human и Spirit используют общий корневой объект и capsule; смена presentation сохраняет позицию, HP и инвентарь, а доступность действий проверяется по возможностям формы.
-- Общие часы управляют сумерками и ночью; состояние очага и возврата определяет переход формы. У очага Spirit может выбирать аспект.
-- Сюжетный P0-путь сохраняет след после ночи, выдаёт деталь один раз и открывает проходимый обеими формами мост после ремонта.
-- Слоты сохранения и ручная загрузка восстанавливают прогресс пути; Pause и Inventory блокируют игровые команды, не блокируя интерфейс.
+<a id="audit-tasks"></a>
+
+## Project audit — AU (maintenance, allowed before R06)
+
+Found by a static audit on 2026-12-22. Unity execution results are recorded in [GDD §19](Design/GDD.md#19-p0-status).
+
+### Bugs and risks
+
+- [ ] **AU-005. Scene load failure feedback.** `MainMenu` only logs a failed scene change. Show a localized message and
+  keep a retry path (UI-119, UI-120).
+
+### Verification gaps
+
+- [ ] **AU-010. Retry Pipeline-blocked tasks.** Complete the remaining checks: 046, 051 and LD-007/012/014/016. UI-002,
+  UI-003 and LD-006 passed this Editor session; see GDD §19. Keep AU-010 open until the remaining gates pass.
+- [ ] **AU-015. Physical input pass.** Keyboard and mouse in a focused Player build for every binding, including rebinding.
+- [ ] **AU-016. Fresh Windows build check.** Build from the current commit; record build report, size and errors.
+
+### Code health
+
+- [ ] **AU-018. Split `RoadsHud`** (~710 lines) into presenters per panel, following `InventoryPanelPresenter`.
+- [ ] **AU-019. Shared HUD code.** List duplication between `GameHud` and `RoadsHud` and move it into shared presenters.
+- [ ] **AU-020. One type per concern in `SessionServices.cs`.** `SessionTicker`, `PauseService` and the interaction
+  interfaces go to their own files.
+- [ ] **AU-021. Allocations in combat.** `TryAttack` and `TryPulse` copy `FrostMote.Active` on each use; profile first.
+- [ ] **AU-022. Scene searches.** Replace `FindObjectsByType`/`FindAnyObjectByType` in `FrostMote` with registries
+  supplied by the scope; reuse one helper in both save classes (master 501).
+- [ ] **AU-024. Content validation gate.** `ContentValidator` is opt-in; run it from an EditMode test and before a build.
+
+### Project hygiene
+
+- [ ] **AU-025. Product identity.** `productName` is "The Last Ember", the menu title matches it, `companyName` is
+  `DefaultCompany`, the game is "The Forgotten Roads". Owner confirms the names; check the save path impact first (the
+  change moves `persistentDataPath`).
+- [ ] **AU-026. Winter valley decision.** `Valley_P0` is still in the build list and main menu. Owner decides keep,
+  dev-only or remove; Demo must not ship it (LD-080, UI-134).
+- [ ] **AU-027. Unused packages.** Check `com.unity.feature.2d`, `com.unity.ugui` and unused modules in the manifest;
+  remove only what recompile, tests and a build prove unnecessary.
+- [ ] **AU-028. Local output cleanup.** `Artifacts/` (~1.7 GB), `Builds/` (~0.8 GB), root `RDDependencyInjection-*.xml`
+  and empty `AgentScripts/`. Owner approves deletion; ignore test result files.
+- [ ] **AU-029. Git LFS coverage.** Only four files use LFS; the pack is ~330 MB. Add patterns for new binaries; any
+  history rewrite needs the owner.
+- [ ] **AU-030. CI.** There is none. Add a local or hosted script that compiles, runs tests and validates content.
+- [ ] **AU-031. Unverified licenses.** Resolve or exclude every NOT VERIFIED entry in GDD §21 (master 302, 563).
+
+### Documentation
+
+- [ ] **AU-032. Translate the Level Design Bible** to English; keep IDs, numbers and anchors.
+- [ ] **AU-033. Translate the UI Design Bible** to English; keep screen IDs and test IDs.
+- [ ] **AU-034. Remaining Russian in GDD and Narrative.** Translate explanatory prose; keep RU game lines as
+  localization content.
+- [ ] **AU-035. Slim the GDD.** §19 is most of a ~470 KB file. Move old evidence to a dated archive under `Docs/` and keep
+  current status per task; update AGENTS.md links.
+- [ ] **AU-036. Bible drift.** Compare both bibles with the implemented UI and scenes and mark what is built, changed or
+  not started.
+- [ ] **AU-037. Text catalogs.** Check `05_LOCALIZATION_CATALOG.json` against `EmberStrings.json` for drifted P0 keys
+  (the old N00 mapping is in git history: `Docs/Narrative/N00_LOCALIZATION_AUDIT.md`).
 
 <a id="after-p0"></a>
 
-## After P0 — D00–D11/F00–F04/L00
+## After P0 — D00–D11, F00–F04, L00
 
-Не начинать до закрытия или явного пересмотра R01–R06. Каждая задача привязана к существующим системам и ограниченному результату; после аудита выбирать имена типов и файлов, существующие компоненты проверять вместо дублирования.
+Do not start until R01–R06 are closed or explicitly revised.
 
-| ID | Задача | Критерий приёмки |
+| ID | Task | Acceptance |
 |---|---|---|
-| D00 | Playtest review | Выбрать одну проблему первой ночи, записать изменения и повторный прогон. |
-| D01 | Дневные задачи дома | Верстак, сундук и готовка; ночью у человека есть осмысленная деятельность, дух получает ясный отказ. |
-| D02 | Ферма с одной культурой | Посадка, рост, сбор, семена и сохранение; рост не зависит от паузы/перезапуска. |
-| D03 | Лунный сад и второй квест | Предвестник, ночная метка, утренние семена и применение дома; пропуск не блокирует. |
-| D04 | Verdant | Новый облик и измеримый бонус следа, общий инвентарь; Ember проходит тот же квест. |
-| D05 | Бой и погода | Один часовой и второй профиль погоды; читаемая атака, уклонение, отсутствие бесконечной погони. |
-| D06 | Дом и строительные модули | Расширить готовый дом либо сделать минимальную проверенную сетку; форма учитывает sanctuary, мебель сохраняется. |
-| D07 | Сложность и потребности | Cozy/Standard, Custom Lite и отключение еды/врагов без блокировки сюжета; snapshot мира. |
-| D08 | Первый регион | Законченный маршрут, 3–5 цепочек/находок, читаемая карта и проверенная плотность POI. |
-| D09 | Audio/art/UX | Лицензированные треки, читаемые следы, три языка, реальный прогон 720p/1080p. |
-| D10 | Demo build | Отдельный набор контента без Full-сцен, рабочие сохранения и продолжение игры после главы. |
-| D11 | Steam preparation | App ID предоставляет владелец; отдельные release-проверки, страница и трейлер по реальной игре. |
-| F00 | Full plan | Оценка по фактическому Demo; подтвердить три региона или сократить объём. |
-| F01 | Amber Valley | Два маршрута, мельница, новые культуры, глава II. |
-| F02 | Northern Outpost | Тепло и метель, Stone, безопасные маршруты, финальная глава. |
-| F03 | Full systems | Hard/Merciless, расширенные правила и дополнительные здания только при подтверждённой пользе. |
-| F04 | Completion | Финал, свободная жизнь, импорт Demo, регрессия, производительность и лицензии. |
-| L00 | DLC decision | Только после фактических данных релиза; не реализовывать все четыре обязательных дополнения. |
-
-После каждой задачи фиксировать в §19 фактически изменённые файлы, команды, результаты PASS/FAIL/BLOCKED/NOT TESTED, артефакты, ошибки и следующий шаг. Не выдавать компиляцию за прохождение, не считать art review завершённым без реальных кадров и проверки владельца; не расширять scope при исправлении ошибки.
+| D00 | Playtest review | One first-night problem chosen, change recorded, rerun. |
+| D01 | Daytime home tasks | Workbench, chest, cooking; the night has a meaningful human activity, the spirit gets a clear refusal. |
+| D02 | One-crop farm | Plant, grow, harvest, seeds, save; growth ignores pause and restart. |
+| D03 | Moon garden and second quest | Forewarning, night mark, morning seeds, home use; a skip does not block. |
+| D04 | Verdant | New look and measurable trace bonus, shared inventory; Ember completes the same quest. |
+| D05 | Combat and weather | One sentry and a second weather profile; readable attack, dodge, no endless chase. |
+| D06 | House and building modules | Extend the ready house or a minimal verified grid; sanctuary respects shape, furniture persists. |
+| D07 | Difficulty and needs | Cozy/Standard, Custom Lite, food and enemies off without blocking story; world snapshot. |
+| D08 | First region | Finished route, 3–5 chains or finds, readable map, checked POI density. |
+| D09 | Audio, art, UX | Licensed tracks, readable traces, three languages, real 720p/1080p run. |
+| D10 | Demo build | Separate content set without Full scenes, working saves, play continues after the chapter. |
+| D11 | Steam preparation | Owner provides App ID; release checks, page and trailer from the real game. |
+| F00 | Full plan | Estimate from the real Demo; confirm three regions or cut. |
+| F01 | Amber Valley | Two routes, mill, new crops, chapter II. |
+| F02 | Northern Outpost | Heat and blizzard, Stone, safe routes, final chapter. |
+| F03 | Full systems | Hard/Merciless, extended rules and extra buildings only with proven value. |
+| F04 | Completion | Finale, free life, Demo import, regression, performance, licenses. |
+| L00 | DLC decision | Only after real release data. |
 
 <a id="content-tasks"></a>
 
-## Контент и игровые системы — перенесено из C00–C09
+## Content and game systems — C01–C09
 
-### Общие правила
+C tasks detail R/D/F. Do not start D/F before R06 or an explicit owner decision. Read GDD 0.6, Narrative 0.6.1 and the
+content specifications, check `git status` and existing systems first. Do not change Unity, packages, DI, stable IDs or
+the winter slot; add no dependencies or paid assets. Report BLOCKED when a check is unavailable. Do not extend P0.
 
-Читайте актуальные GDD 0.6, Narrative 0.6.1 и контентные спецификации; сначала проверяйте `git status`, инструкции проекта, текущие статусы и существующие системы. C-задачи детализируют R/D/F, но не создают новую очередь. Не начинать D/F до закрытия R06 или отдельного решения владельца. Не считать отчёт от 5 декабря доказательством текущего состояния. Не менять Unity/packages/DI, стабильные ID или зимний слот; не добавлять зависимости и платные ассеты. При недоступной проверке указывать BLOCKED.
+- **C01 — road, house, bridge (R04 after R02/R03).** Adapt the current scene per World Layout §2: one authored shelter,
+  slab, bridge, static trace, ghost path if present; guaranteed resources, visible bank. Keep Q01 stages. No farm, combat,
+  weather scheduler or biome generation. Acceptance: the first route there and back in both forms without console grants
+  or restart; closed bridge cannot be bypassed; before/after frames and measured time.
+- **C02 — runs and the game's promise (R05/R06, then D00).** Saves at four Q01 stages; skipped first night, staying home,
+  short exit and return, dawn, full inventory, double press. Both forms without HP or item loss; winter slot untouched.
+  Propose a 5–8 person test and record observations; never pose as external players. Change one factor at a time.
+- **C03 — night at home and economy (D01).** Existing workbench and container; a later Q04 chest is an upgrade only after
+  agreement. Candidate fuel 120 s per wood; three cycles, dead hearth, spirit exit, rest, fuel save. The spirit uses the
+  container, not tools. No automation. Acceptance: a night at home has a useful activity, not waiting.
+- **C04 — root and moon garden (D02 → D03 → D04, separately).** One crop and bed, seed return, cooking, game-time growth;
+  then Q02 with guaranteed bloom, ripeness kept in the morning, full inventory keeps the harvest; then Verdant, with base
+  Ember still completing Q02. No more crops until one example passes. Acceptance: full seed → harvest → food cycle, load
+  at every stage, access with events off, measured Verdant bonus.
+- **C05 — patrol and forecast (D05).** One Skeleton with readable wind-up, bypass, pulse and retreat; one extra weather
+  profile. No dependence on music. The enemy never blocks a mandatory trace, passes a closed door or spawns inside the
+  player; off with Enemies Off. No raids. A second enemy only after testing the first.
+- **C06 — expandable house and world rules (D06/D07).** Check real meshes; prefer the ready hut with extensions over
+  rewriting the scene. Sanctuary is separate from safe rest. Check door, roof, dead fire, load. Connect Cozy/Standard/
+  Custom Lite to supported fields only and save the snapshot. Acceptance: two worlds with different rules, no leaking.
+- **C07 — first full area (D08).** After the bridge: garden, waymarker, cellar if possible, side route, renewable food.
+  Blockout and timing first; no large empty map. Q03 ends the chapter, Q04 optional. Check 3–5 seeds, blockers, trace
+  readability, both forms. No layout change for saved worlds without migration.
+- **C08 — polish and Demo build (D09–D11).** Existing AudioService, MusicScheduler, Narrative localization, approved
+  licenses. Compare 720p/1080p frames with ArtLab; night brightness, trace contrast, home state. Demo contains no Full
+  scenes or spoilers. No automatic publishing; Steam checks need the owner's App ID and a real test.
+- **C09 — valley, outpost, life after the finale (F00–F04).** After Demo evaluation: map the valley's two routes, then the
+  northern posts and warmth. Q05–Q12 per Narrative, Q06–Q08 optional. Measure real times. No DLC. Check transitions,
+  regional saves and the campaign on base Ember with extra needs and enemies off.
 
-Продолжая работу, сначала сопоставляйте пакет Content с GDD и Narrative; выполняйте текущую R-задачу, используя C00 как аудит, а C01 — только при достижении R04. Не расширяйте P0. После R06 используйте C03–C09 как конкретизацию D/F; если задача уже завершена, проверяйте реальные артефакты и не повторяйте её. Обновляйте существующий статус, не создавайте параллельную базу задач, не покупайте ассеты и не начинайте DLC.
+### Content check matrix
 
-### Задачи
-
-- **C00 — карта фактического контента (аудит текущей задачи).** Найти сцены, префабы, definitions, фактические скорость, часы, взаимодействия, сохранения, ArtLab и библиотеку; сопоставить candidate IDs. Не добавлять объекты R02 для будущих квестов и не перестраивать ArtLab, если R01 выполнена. Результат — краткая таблица existing/reuse/missing/deferred со ссылками на файлы. Пригодные существующие модели принять; не менять все материалы только ради документа. **Статус: DONE 2026-12-21 — актуальный статический аудит в GDD §19; runtime/visual checks остаются NOT TESTED.**
-- **C01 — дорога, дом и мост (R04 после R02/R03).** По World Layout §2 адаптировать текущую сцену, не строить вторую систему: один авторский shelter, slab, bridge, static track, ghost path при наличии; гарантировать ресурсы и видимый берег. Проверить путь туда/обратно обеими формами; закрытый мост нельзя обойти, открытый должен быть достижим. Сохранить стадии Q01. Не добавлять ферму, бой, scheduler погоды и генерацию биомов. Acceptance: первый игровой маршрут без консольной выдачи предметов и перезапуска, кадры до/после и измеренное время.
-- **C02 — прогоны и проверка обещания игры (R05/R06, затем D00).** Сохранения на четырёх стадиях Q01; пропуск первой ночи, остаться дома в первую ночь, короткий выход/возврат, рассвет, полный инвентарь и двойное нажатие. Проверить обе формы без потери HP/предметов, сохранить winter slot. Предложить тест 5–8 людям и записать наблюдения; не выдавать себя за внешних игроков. Не менять одновременно время, урон, стоимость и визуал: после обнаружения проблемы изолировать один фактор и повторить сценарий.
-- **C03 — ночь дома и экономика (D01).** Использовать готовые workbench/container. Если Q04 позже даёт сундук, базовый контейнер уже доступен; upgrade/decorative вариант требует согласования. Проверить кандидат топлива 120 s/wood, три цикла, погасший очаг, выход духом, отдых и сейв топлива. Дух использует контейнер, но не инструменты; не делать automation. Acceptance: полезная деятельность дома ночью вместо ожидания.
-- **C04 — корень и лунный сад (D02→D03→D04 отдельно).** Сначала одна культура, один container/bed, возврат семян, готовка и рост только по игровому времени; затем Q02, гарантированное цветение, сохранение зрелости утром и full inventory без потери урожая; затем Verdant после работающей цепочки, базовый Ember проходит Q02. Не добавлять другие культуры, пока один полный пример не проходит проверки. Acceptance: полный seed→harvest→food/infusion цикл, load на стадиях, доступ при Events Off, измеренный бонус Verdant.
-- **C05 — patrol и forecast (D05).** Один доступный Skeleton с читаемым wind-up, обходом, pulse и отступлением; один дополнительный weather profile. Поведение не зависит от включённой музыки. Enemy не блокирует mandatory track, не проходит закрытую дверь и не появляется внутри игрока; отключается при Enemies Off. Без raids. Второй enemy для D08 — только после теста первого и если он действительно нужен.
-- **C06 — расширяемый дом и world rules (D06/D07).** Проверить пригодность реальных meshes; при плохих модулях предпочесть готовый hut с extensions переписыванию сцены. Sanctuary отдельно от safe rest. Проверить дверь, крышу, dead fire и load; связать Cozy/Standard/Custom Lite с реально поддерживаемыми полями и сохранить snapshot. Не показывать неработающие настройки; обязательные события доступны при выключенных random nights, enemies и food. Acceptance: два мира с разными правилами без утечки настроек.
-- **C07 — первая полная область (D08).** После моста добавить garden, waymarker, cellar если возможно, боковой маршрут и renewable food. Сначала blockout и измерения, затем композиции; не делать пустую большую карту. Q03 завершает главу, Q04 optional; не добавлять mandatory quests. Проверить 3–5 seeds, blockers, track readability и обе формы. Не менять layout сохранённого мира без версии/migration. Acceptance: завершение главы и продолжение жизни после неё.
-- **C08 — polish и Demo build (D09–D11).** Использовать существующие AudioService/MusicScheduler, Narrative localization и одобренные лицензии. Сравнить реальные кадры 720p/1080p с ArtLab baseline, ночную яркость, track contrast и состояние дома. Проверить состав сборки: Demo не содержит Full-сцены, спойлеры и недоступные данные. Не публиковать автоматически. Steam App ID/проверки — только от владельца; не заявлять проверку Cloud/ownership без реального теста.
-- **C09 — долина, застава и жизнь после финала (F00–F04).** После оценки Demo составить карту двух маршрутов долины, затем северную цепочку постов и тепла. Q05–Q12 по Narrative, Q06–Q08 optional. Измерять фактическое время; не переносить числа без проверки. Для repeatable encounters оценить один кандидат. Full завершает историю и оставляет мир доступным; DLC не реализовывать. Проверить переходы, региональные сохранения и кампанию на базовом Ember с дополнительными потребностями/enemies Off.
-
-### Проверочная матрица контента
-
-| ID | Сценарий | Успех | Этап |
+| ID | Scenario | Success | Stage |
 |---|---|---|---|
-| CT01 | Мост закрыт/открыт | Нет обхода до ремонта, проход после | R04 |
-| CT02 | Призрак исчез до подхода | След доступен, повтор не дублирует ключ | R04 |
-| CT03 | Пропущена первая ночь | Следующая ночь доступна | R04–06 |
-| CT04 | Погасший очаг, открытая дверь | Форма и безопасность вычисляются отдельно | R03/D06 |
-| CT05 | Полный инвентарь у тайника/урожая | Предмет не теряется, повтор не дублирует | R05/D02 |
-| CT06 | Сохранение в сумерках | Назначенный профиль не меняется | D03/D05 |
-| CT07 | Moonleaf при Events Off | Есть гарантированное окно, урожай сохраняется утром | D03 |
-| CT08 | Три дня еды/топлива | Записаны затраты и время, нет soft-lock | D01–07 |
-| CT09 | Enemies disabled | Mandatory path доступен | D07 |
-| CT10 | Ночь без звука | Предупреждение, след и угроза видны | D09 |
-| CT11 | Второй маршрут долины | Ремонт одного не закрывает другой | F01 |
-| CT12 | Север при cold Off | Доступны все сюжетные цели | F02 |
-| CT13 | После финала | Квесты/база остаются, новые ordinary events | F04 |
-| CT14 | Demo import | Исходный слот сохранён, копия совместима | F04 |
+| CT01 | Bridge closed/open | No bypass before repair, passage after | R04 |
+| CT02 | Ghost gone before approach | Trace available, no duplicate key | R04 |
+| CT03 | First night skipped | Next night available | R04–06 |
+| CT04 | Dead hearth, open door | Form and safety computed separately | R03/D06 |
+| CT05 | Full inventory at cache or harvest | Nothing lost or duplicated | R05/D02 |
+| CT06 | Save at dusk | Assigned profile unchanged | D03/D05 |
+| CT07 | Moonleaf with events off | Guaranteed window, harvest stays in the morning | D03 |
+| CT08 | Three days of food and fuel | Costs and time recorded, no soft-lock | D01–07 |
+| CT09 | Enemies off | Mandatory path available | D07 |
+| CT10 | Night without sound | Warning, trace and threat visible | D09 |
+| CT11 | Second valley route | Repairing one does not close the other | F01 |
+| CT12 | North with cold off | All story goals reachable | F02 |
+| CT13 | After the finale | Quests and base persist, ordinary events continue | F04 |
+| CT14 | Demo import | Original slot kept, copy compatible | F04 |
 
-Отчёт по контентной задаче: task/commit, фактические файлы, команды и PASS/FAIL/BLOCKED/NOT TESTED, кадры/логи/измеренные времена, соответствие GDD, противоречия, решение по следующей задаче. Не ставить PASS art review только по компиляции; новые данные и локализованные ключи добавлять в существующие источники.
+Report for content tasks: task and commit, files, commands with results, frames, logs, measured times, GDD fit,
+contradictions, next task.
 
 <a id="narrative-tasks"></a>
 
-## Сюжет и локализация — перенесено из N00–N06
+## Story and localization — N00–N06
 
-Источник механик — GDD, источник новых формулировок — narrative catalog. Сначала аудит текущей локализации и статусов R01–R06. Не создавать отдельную story infrastructure, dialogue framework, quest graph, scripting language, voice-over, save system или story project. Сохранять текущие сцены, стабильные ID, UI Toolkit, VContainer, PlayerRoot, saves и The Long Night code; импортировать только P0-строки текущей задачи, не загружать весь JSON со спойлерами в публичную сборку.
+Mechanics come from the GDD, new wording from the narrative catalog. No separate story, dialogue or quest-graph
+framework, scripting language, voice-over or save system. Keep scenes, stable IDs, UI Toolkit, PlayerRoot and saves.
+Import only the lines the current task uses; never ship the whole JSON with spoilers.
 
-- **N00 — сверка локализации внутри ближайшей R-задачи.** Найти реальные таблицы, уведомления и journal/objective UI; сначала проверить статусы R01–R06 и наличие систем в репозитории, не считать компонент существующим только по его имени в документации. Сопоставить восемь `story.*` ключей GDD §2.3, существующие функциональные строки и новые keys; сохранить old/new→actual ID mapping, не менять ID молча. Читать catalog как UTF-8 и проверить keys, languages, argument sets, stages и contexts. Импортировать только строки P0, используемые текущей задачей; для разовой проверки достаточно небольшой таблицы/имеющегося метода, не писать генератор или importer без повторяющейся потребности. Не включать полный JSON с `context`/Full spoilers в публичную сборку и не использовать `Resources` как универсальный каталог. Записать подключённые/неподключённые строки и продолжить только текущую R-задачу, не переписывая очередь.
-- **N01 — R02/R03: форма и ясные подсказки.** По готовности механик подключать `story.awake`, `story.first_shift`, `ui.warn.dusk`, `ui.warn.unprotected`, `ui.warn.hearth_out`, `ui.info.sanctuary`, `ui.info.spirit`, подсказки Human/Spirit и причины отказа. Выбрать одну реплику первого превращения, не выводить все атмосферные строки одновременно. Погасший огонь и выход — одно авторитетное grace-period состояние; при отмене скрывать устаревшее предупреждение. Open door влияет на врагов, не на определение оболочки по GDD; не менять правила ради текста. Acceptance: игрок различает день/ночь/форму, понимает укрытие и Spirit; запрет объясняет причину; язык не сбрасывает состояние; Verdant/Stone не видны до unlock.
-- **N02 — R04: Q01 от следа до моста.** Реализовать только Q01 из Quest Bible и реальные IDs/state `available`/`remembered`/`part_obtained`/`restored`. След остаётся после ухода ghost и повторяется при пропущенной ночи; mark сохраняется на рассвете; goal указывает место без чтения lore; подсказки slab до следа, получения детали и ремонта соответствуют фактическому этапу; bridge проходим только после ремонта. Не показывать конец Demo после P0-моста и не делать Q02–Q12. Acceptance: полный loop, пропущенная ночь, неверная форма, повторный тайник, нехватка материалов, full inventory; без двойных наград и преждевременного спойлера. Если Human находится в допустимой зоне ночью и может взаимодействовать, результат определяют правила формы, а не принудительное ожидание утра.
-- **N03 — R05/R06: сохранения и плейтест.** Сохранять уникальные факты/one-time flags, memory, текущие задания и награды, не готовые локализованные строки/toast queue; не воспроизводить историю при load; отдельный Roads slot, зимний slot не менять; UI пересобирается из состояния. На плейтесте без объяснений спросить, зачем нужна ночная форма, где след, что делать утром, зачем нужен дом и что игрок хочет делать после моста. Записать ответы, сколько игроков нашли и использовали след без lore, сколько захотели следующую ночь и сколько пропустили captions; не делать статистических выводов из малой выборки и не добавлять десятки записок вместо исправления неясной цели.
-- **N04 — после R06, D01–D04.** Подключить домашние наблюдения, фермерские строки, Q02 и описания предметов вместе с соответствующими механиками. Moon bloom не исчезает утром, есть гарантированные окна; Verdant strings только после D04; Q03/Q04 — в D08 после утверждения scope. Разместить несколько бытовых находок существующими объектами, сделать одну простую страницу/вкладку journal без отдельного UI для одной записки и повторно проверить ночные события и их повторяемость.
-- **N05 — D08–D11: Demo и редактура.** Подключить выбранные Demo keys, проверить реальное состояние конца главы и CTA только при действующей ссылке/доступном Steam context; игрок остаётся в лесу. Исключить Full/DLC спойлеры, тестовые записи и локализацию недоступных механик; проверить фактический состав сборки, ссылки на journal и только существующие chapters/signposts. Проверить три языка и accessibility; переводы не считать release-proofread.
-- **N06 — F01/F02/F04: полная история.** Q05–Q12, региональные находки, мини-истории, три поста, финальная сцена; обязательная цепочка доступна при врагах/случайной погоде Off. Не раскрывать identity spoiler до Q12 remembered. После финала основная история завершена, герой остаётся духом ночью, доступны обе формы и свободный мир, повторяемые события работают, освобождённые персонажи не повторяют старый маршрут. DLC только после L00.
+- **N00 — localization check inside the nearest R task.** Find the real tables, notifications and objective UI. Map the
+  eight `story.*` keys of GDD §2.3 and new keys to actual IDs; never rename silently. Check keys, languages, arguments,
+  stages and contexts. No importer until there is a recurring need. Record connected and unconnected strings.
+- **N01 — R02/R03 form and hints.** `story.awake`, `story.first_shift`, `ui.warn.dusk/unprotected/hearth_out`,
+  `ui.info.sanctuary/spirit`, form hints and refusal reasons. One line for the first transformation. Dead fire and leaving
+  are one grace state; cancel hides the stale warning. An open door affects enemies, not the form. Acceptance: day, night
+  and form are clear; refusals explain why; language change keeps state; Verdant/Stone hidden until unlocked.
+- **N02 — R04 Q01 from trace to bridge.** Only Q01, states `available/remembered/part_obtained/restored`. The trace stays
+  after the ghost and repeats after a missed night; the mark survives dawn; the objective names the place; hints match the
+  stage. No demo-end screen. Acceptance: full loop, missed night, wrong form, repeat cache, no materials, full inventory;
+  no double reward or early spoiler.
+- **N03 — R05/R06 saves and playtest.** Save facts, one-time flags, tasks and rewards, not localized strings or toasts; no
+  story replay on load; Roads slot only. Ask players without explanation why the night form matters, where the trace is,
+  what to do in the morning, why the home matters and what they want next. Record who found the trace without lore, wanted
+  another night or skipped captions. No statistics from a small sample; fix unclear goals with landmarks before notes.
+- **N04 — after R06, D01–D04.** Home observations, farm lines, Q02 and item descriptions with their mechanics. Moon bloom
+  persists into morning; Verdant lines only after D04; Q03/Q04 at D08. A few everyday finds, one simple journal page.
+- **N05 — D08–D11 Demo and editing.** Demo keys, real chapter end, CTA only with a valid link and Steam context; the player
+  stays in the forest. No Full/DLC spoilers or test entries. Check three languages and accessibility; translations are not
+  release-proofread.
+- **N06 — F01/F02/F04 full story.** Q05–Q12, regional finds, three posts, final scene; the mandatory chain works with
+  enemies and random weather off; no identity spoiler before Q12 is remembered. After the finale both forms and the free
+  world remain, events repeat, freed travellers do not walk their old route. DLC only after L00.
 
-### Проверочная матрица narrative
+### Narrative check matrix
 
-| ID | Сценарий | Ожидание |
+| ID | Scenario | Expected |
 |---|---|---|
-| NT01 | Переключение RU/EN/UK при активной цели | Корректный текст/аргументы, состояние не меняется |
-| NT02 | Повторный импорт каталога | Нет duplicate keys и потери ручных изменений |
-| NT03 | Пропуск ночи | Q01 track гарантирован в следующем цикле |
-| NT04 | Dawn до следа/после remembered | Верная цель, mark не теряется |
-| NT05 | Human читает след / Spirit ремонтирует мост | Понятный отказ, состояние неизменно |
-| NT06 | Full inventory при выдаче детали | Уникальный предмет сохранён, нет ложного успеха |
-| NT07 | Save на каждой Q01 стадии | Нет повторных тостов, наград или предметов после load |
-| NT08 | Очаг гаснет, выход и возврат | Старое предупреждение отменяется, нет спама |
-| NT09 | Опасность во время story line | Опасность важнее, управление не блокируется |
-| NT10 | Звук и атмосферные captions отключены | Главная цель визуально понятна и выполнима |
-| NT11 | 720p/1080p, большой UI, RU/EN/UK | Текст не обрезан, fallback/tokens корректны |
-| NT12 | RandomNightEvents Off + Q02 | Moon garden доступен, урожай переживает рассвет |
-| NT13 | Enemies Off + Q08 | Возможна активация без боя |
-| NT14 | Demo build | Нет Q05–Q12 и Full spoilers, CTA соответствует продукту |
-| NT15 | Финал, когда игрок в другом месте | Completion сохранён, повтор scene не даёт награду |
-| NT16 | После финала | Обе формы, дом, ферма и обычные ночи работают |
+| NT01 | Switch RU/EN/UK with an active objective | Correct text and arguments, state unchanged |
+| NT02 | Re-import the catalog | No duplicate keys, manual edits kept |
+| NT03 | Night skipped | Q01 trace guaranteed next cycle |
+| NT04 | Dawn before the trace / after remembered | Correct objective, mark kept |
+| NT05 | Human reads trace / Spirit repairs bridge | Clear refusal, state unchanged |
+| NT06 | Full inventory on part grant | Unique item kept, no false success |
+| NT07 | Save at each Q01 stage | No repeated toasts, rewards or items |
+| NT08 | Hearth dies, exit and return | Stale warning cancelled, no spam |
+| NT09 | Danger during a story line | Danger wins, input not blocked |
+| NT10 | Sound and atmosphere captions off | Main objective still clear |
+| NT11 | 720p/1080p, large UI, three languages | No clipping, fallback and tokens correct |
+| NT12 | Random night events off + Q02 | Moon garden available, harvest survives dawn |
+| NT13 | Enemies off + Q08 | Activation possible without combat |
+| NT14 | Demo build | No Q05–Q12 or Full spoilers, CTA matches the product |
+| NT15 | Finale while the player is elsewhere | Completion saved, replay gives no reward |
+| NT16 | After the finale | Both forms, home, farm and ordinary nights work |
 
-Не ставить fake PASS для отсутствующих систем; статусы PASS/FAIL/BLOCKED/NOT TESTED/DEFERRED. Для этапа записывать файлы, команды, логи, кадры/видео, сценарий, ограничения и следующий шаг; ручная языковая вычитка и арт-review остаются отдельными критериями.
+Manual proofreading and art review are separate criteria. No PASS for missing systems.
 
-## Основной backlog ROADMAP — 045–198
+## Master backlog — 045–594
 
-Статусы, зависимости и проверки устанавливать только по реальному репозиторию. Незакрытые задачи остаются в очереди; DONE удалять из активного списка только после подтверждения и сохранять результат в GDD §19.
+Set statuses from the real repository only. Items overlapping UI, LD or C IDs close together with them.
 
-### Управление и персонаж
+### Controls and character
 
-- [ ] **045. Геймпад.** Управление и навигация; зависит от 034 (DONE). **Status: DEFERRED** — P0 gate R01/R06 remains open, and UI Bible §5.2 requires an owner decision before accepting gamepad support.
-- [ ] **046. Game Feel.** Проверить отзывчивость и обратную связь. **Status: BLOCKED 2026-12-21** — недоступен Unity Pipeline server проекта; оценка в runtime не проводилась.
+- [ ] **045. Gamepad.** Controls and navigation. DEFERRED: P0 gate open; UI Bible §5.2 needs an owner decision.
+- [ ] **046. Game feel.** Check responsiveness and feedback. PARTIAL: input response observed; full feedback and movement
+  measurements remain (AU-010).
 
-### Предметы и инвентарь
+### Items and inventory
 
-- [x] **048. Категории.** Ресурсы, инструменты, оружие, еда, семена, экипировка, реликвии и квестовые предметы.
-- [x] **049. Inventory.** Лимиты стаков предметов и перемещение целых стаков; split/merge остаются в 052.
-- [x] **050. Atomic operations.** Rule out partial execution. **Status: DONE 2026-12-22 — EditMode 176/176, PlayMode 29/29 (GDD §19).**
-- [ ] **051. UI инвентаря.** Иконки, количество и описание. **Status: BLOCKED 2026-12-22 — presenter отображает имя/количество, но не связывает иконку и описание; `ItemDefinition` не содержит соответствующих authored references. Проверка Unity CLI подтвердила, что Pipeline endpoint проекта недоступен (`STATUS_NO_INSTANCES`), поэтому интеграцию и acceptance проверить нельзя.**
-- [ ] **052. Drag & Drop.** Перемещение, разделение и объединение.
-- [ ] **053. Выбрасывание.** Сохраняемые объекты добычи.
-- [ ] **054. Быстрые слоты.** Расходники и инструменты.
-- [ ] **055. Экипировка.** Оружие, инструмент, одежда, фонарь, рюкзак и аксессуар.
-- [ ] **056. Расходники.** Еда, лечение и эффекты.
-- [ ] **057. Визуальная экипировка.** Модели KayKit и крепления.
-- [ ] **058. Квестовые предметы.** Защита от потери и расходования.
-- [ ] **059. Хранилища.** Сохраняемые контейнеры.
-- [ ] **060. Рендер иконок.** Единая камера, свет и фон.
-- [ ] **061. Тесты инвентаря.** Заполнение, обмен, смерть, форма и загрузка.
+- [ ] **051. Inventory UI.** Icons, count, description. OPEN: `ItemDefinition` has no icon or description references; the
+  presenter binds name and count only; author the data/UI feature before verification (AU-010).
+- [ ] **052. Drag and drop.** Move, split, merge.
+- [ ] **053. Dropping.** Persistent loot objects.
+- [ ] **054. Quick slots.** Consumables and tools.
+- [ ] **055. Equipment.** Weapon, tool, clothing, lantern, backpack, accessory.
+- [ ] **056. Consumables.** Food, healing, effects.
+- [ ] **057. Visual equipment.** KayKit models and attachments.
+- [ ] **058. Quest items.** Protected from loss and consumption.
+- [ ] **059. Storage.** Persistent containers.
+- [ ] **060. Icon rendering.** One camera, light and background.
+- [ ] **061. Inventory tests.** Filling, swapping, death, form, load.
 
-### Добыча и крафт
+### Gathering and crafting
 
-- [ ] **062. ResourceNode.** Типы, время, требования и награды.
-- [ ] **063. Древесина.** Ветки, деревья и топоры.
-- [ ] **064. Камень.** Залежи и кирки.
-- [ ] **065. Растения.** Ягоды, травы, грибы и семена.
-- [ ] **066. Инструменты.** Требования и эффективность.
-- [ ] **067. Возобновление ресурсов.** По игровому времени.
-- [ ] **068. RecipeDefinition.** Ингредиенты, результат, станция и открытие.
-- [ ] **069. CraftingService.** Атомарный крафт.
-- [ ] **070. Ручной крафт.** Первые инструменты и костёр.
-- [ ] **071. Верстак.** Сложные предметы.
-- [ ] **072. Разблокировка рецептов.** Находки, квесты и сооружения.
-- [ ] **073. Меню крафта.** Категории, фильтры и требования.
-- [ ] **074. Начальные рецепты.** Топор, кирка, меч, фонарь, сундук, верстак и строительство.
-- [ ] **075. Эффекты добычи.** Звук и частицы.
-- [ ] **076. Ресурсная экономика.** Исключить исчерпание обязательных ресурсов.
+- [ ] **062. ResourceNode.** Types, time, requirements, rewards.
+- [ ] **063. Wood.** Branches, trees, axes.
+- [ ] **064. Stone.** Deposits and pickaxes.
+- [ ] **065. Plants.** Berries, herbs, mushrooms, seeds.
+- [ ] **066. Tools.** Requirements and efficiency.
+- [ ] **067. Resource renewal.** By game time.
+- [ ] **068. RecipeDefinition.** Ingredients, result, station, unlock.
+- [ ] **069. CraftingService.** Atomic crafting.
+- [ ] **070. Hand crafting.** First tools and campfire.
+- [ ] **071. Workbench.** Complex items.
+- [ ] **072. Recipe unlocks.** Finds, quests, structures.
+- [ ] **073. Crafting menu.** Categories, filters, requirements.
+- [ ] **074. Starting recipes.** Axe, pickaxe, sword, lantern, chest, workbench, building.
+- [ ] **075. Gathering effects.** Sound and particles.
+- [ ] **076. Resource economy.** Mandatory resources never run out.
 
-### Выживание
+### Survival
 
-- [ ] **077. PlayerVitals.** Независимые потребности.
-- [ ] **078. Питание.** Насыщение и голод.
-- [ ] **079. Здоровье.** Урон, лечение и регенерация.
-- [ ] **080. Температура.** Адаптация под биомы.
-- [ ] **081. Духовные способности.** Отделить стоимость от температуры.
-- [ ] **082. Топливо.** Запас, предупреждения и множители.
-- [ ] **083. Отдых.** Восстановление в безопасных местах.
-- [ ] **084. Кровать.** Отдых и точка возрождения.
-- [ ] **085. Временные эффекты.** Лечение, тепло и бонусы еды.
-- [ ] **086. Смерть.** Потери, форма и квестовые предметы.
-- [ ] **087. Возвращение вещей.** Сохраняемые мешки.
-- [ ] **088. Защита от softlock.** Возможность продолжить игру.
-- [ ] **089. Баланс первых суток.** Питание, топливо, строительство и приключения.
+- [ ] **077. PlayerVitals.** Independent needs.
+- [ ] **078. Food.** Satiety and hunger.
+- [ ] **079. Health.** Damage, healing, regeneration.
+- [ ] **080. Temperature.** Adapt to biomes.
+- [ ] **081. Spirit abilities.** Separate cost from temperature.
+- [ ] **082. Fuel.** Stock, warnings, multipliers.
+- [ ] **083. Rest.** Recovery in safe places.
+- [ ] **084. Bed.** Rest and respawn point.
+- [ ] **085. Timed effects.** Healing, warmth, food bonuses.
+- [ ] **086. Death.** Losses, form, quest items.
+- [ ] **087. Recovering belongings.** Persistent bags.
+- [ ] **088. Softlock protection.** Play can always continue.
+- [ ] **089. First-day balance.** Food, fuel, building, adventure.
 
-### Строительство
+### Building
 
-- [ ] **090. BuildController.** Убрать обязательный HeatEmitter.
-- [ ] **091. BuildableDefinition.** Footprint, категория, стоимость, prefab и условия.
-- [ ] **092. Сетка.** Размеры и поворот.
-- [ ] **093. Занятость клеток.** Конструкции и препятствия.
-- [ ] **094. Preview.** Допустимое и недопустимое размещение.
-- [ ] **095. Поверхности.** Высота, уклон, пол и земля.
-- [ ] **096. Полы.** Деревянные и каменные модули.
-- [ ] **097. Стены.** Границы клеток.
-- [ ] **098. Двери.** Открытие и доступ врагов.
-- [ ] **099. Окна.** Варианты стен.
-- [ ] **100. Крыши.** Одноэтажные помещения.
-- [ ] **101. Помещения.** Замкнутый контур и крыша.
-- [ ] **102. Sanctuary.** Несколько убежищ и очагов.
-- [ ] **103. Превращения в доме.** Сохранение человеческой формы ночью.
-- [ ] **104. Безопасность отдыха.** Отделить от защищённости формы.
-- [ ] **105. Скрытие крыш.** Видимость интерьера.
-- [ ] **106. Демонтаж.** Возврат ресурсов и последствия.
-- [ ] **107. Перемещение мебели.** Переобустройство.
-- [ ] **108. Заборы и ворота.** Защита участка.
-- [ ] **109. Дорожки.** Декор.
-- [ ] **110. Мебель.** Столы, стулья, кровати, полки, сундуки и шкафы.
-- [ ] **111. Освещение.** Фонари, свечи и светильники.
-- [ ] **112. Производственные постройки.** Верстак и котелок.
-- [ ] **113. Меню строительства.** Категории, стоимость и иконки.
-- [ ] **114. Композиции домов.** Поселения и тестовые сцены.
-- [ ] **115. Сохранение построек.** Контейнеры, двери, мебель и очаги.
-- [ ] **116. Плейтест строительства.** Удобство и интерес.
+- [ ] **090. BuildController.** Drop the mandatory HeatEmitter (`SpawnBuilding` assumes one).
+- [ ] **091. BuildableDefinition.** Footprint, category, cost, prefab, conditions.
+- [ ] **092. Grid.** Sizes and rotation.
+- [ ] **093. Cell occupancy.** Structures and obstacles.
+- [ ] **094. Preview.** Valid and invalid placement.
+- [ ] **095. Surfaces.** Height, slope, floor, ground.
+- [ ] **096. Floors.** Wood and stone modules.
+- [ ] **097. Walls.** Cell edges.
+- [ ] **098. Doors.** Opening and enemy access.
+- [ ] **099. Windows.** Wall variants.
+- [ ] **100. Roofs.** Single-storey rooms.
+- [ ] **101. Rooms.** Closed outline and roof.
+- [ ] **102. Sanctuary.** Several shelters and hearths.
+- [ ] **103. Form at home.** Stay human at night.
+- [ ] **104. Rest safety.** Separate from form protection.
+- [ ] **105. Roof hiding.** Interior visibility.
+- [ ] **106. Dismantling.** Refunds and consequences.
+- [ ] **107. Moving furniture.** Rearranging.
+- [ ] **108. Fences and gates.** Protect the plot.
+- [ ] **109. Paths.** Decor.
+- [ ] **110. Furniture.** Tables, chairs, beds, shelves, chests, cabinets.
+- [ ] **111. Lighting.** Lanterns, candles, lamps.
+- [ ] **112. Production structures.** Workbench, pot.
+- [ ] **113. Building menu.** Categories, cost, icons.
+- [ ] **114. House compositions.** Settlements and test scenes.
+- [ ] **115. Building saves.** Containers, doors, furniture, hearths.
+- [ ] **116. Building playtest.** Comfort and interest.
 
-### Фермерство
+### Farming
 
-- [ ] **117. PlantDefinition.** Стадии, климат, урожай и семена.
-- [ ] **118. Грядки.** Размещение, посадка, сбор и сохранение.
-- [ ] **119. Стадии роста.** Quaternius Crops.
-- [ ] **120. Рост.** Игровое время и загрузка.
-- [ ] **121. Семена.** Возобновление культур.
-- [ ] **122. Светокорень.** Базовая культура.
-- [ ] **123. Ягоды.** Возобновляемая пища.
-- [ ] **124. Лунолист.** Ночное цветение.
-- [ ] **125. Погода.** Модификаторы роста.
-- [ ] **126. Температура.** Климатические требования.
-- [ ] **127. Приготовление пищи.** Общие рецепты и станции.
-- [ ] **128. Блюда.** Корень, ягоды, похлёбка и настой.
-- [ ] **129. UI приготовления.** Ингредиенты, эффекты и время.
-- [ ] **130. Эффекты фермы.** Рост, сбор и звук.
-- [ ] **131. Экономика фермы.** Уменьшение рутины поиска еды.
-- [ ] **132. Формы.** Человек выращивает, дух обнаруживает ночные культуры.
+- [ ] **117. PlantDefinition.** Stages, climate, yield, seeds.
+- [ ] **118. Garden beds.** Place, plant, harvest, save.
+- [ ] **119. Growth stages.** Quaternius Crops.
+- [ ] **120. Growth.** Game time and load.
+- [ ] **121. Seeds.** Crop renewal.
+- [ ] **122. Lightroot.** Base crop.
+- [ ] **123. Berries.** Renewable food.
+- [ ] **124. Moonleaf.** Night bloom.
+- [ ] **125. Weather.** Growth modifiers.
+- [ ] **126. Temperature.** Climate requirements.
+- [ ] **127. Cooking.** Shared recipes and stations.
+- [ ] **128. Dishes.** Root, berries, stew, infusion.
+- [ ] **129. Cooking UI.** Ingredients, effects, time.
+- [ ] **130. Farm effects.** Growth, harvest, sound.
+- [ ] **131. Farm economy.** Less food-search routine.
+- [ ] **132. Forms.** Human grows, spirit finds night crops.
 
-### Бой
+### Combat
 
-- [ ] **133. Получение урона.** Убрать прямую зависимость от FrostMote.
-- [ ] **134. EnemyDefinition.** Параметры, атаки, награды и поведение.
-- [ ] **135. Боевые состояния.** Idle, patrol, chase, attack, recovery, retreat и dead.
-- [ ] **136. Навигация.** Обход препятствий.
-- [ ] **137. Обнаружение.** Дистанция, видимость и преследование.
-- [ ] **138. Атака человека.** Анимация, направление и окно попадания.
-- [ ] **139. Оружие.** Параметры и визуал из конфигураций.
-- [ ] **140. Духовный импульс.** Урон, отталкивание и cooldown.
-- [ ] **141. Уклонение.** Согласовать движение и урон.
-- [ ] **142. Попадания.** Звук, частицы и реакция.
-- [ ] **143. Телеграфирование.** Читаемые предупреждения атак.
-- [ ] **144. Скелет-дозорный.** KayKit Skeletons.
-- [ ] **145. Блуждающая тень.** Быстрый дух.
-- [ ] **146. Количество атакующих.** Ограничить окружение.
-- [ ] **147. Спавн.** Ночь, регион, дистанция и правила.
-- [ ] **148. Прекращение преследования.** Ограничить погоню.
-- [ ] **149. Убежища.** Стены и двери препятствуют врагам.
-- [ ] **150. Добыча врагов.** Конфигурации без дублирования.
-- [ ] **151. Мирное прохождение.** Квесты без врагов.
-- [ ] **152. Плейтест боя.** Читаемость, сложность и удовольствие.
+- [ ] **133. Damage intake.** Remove the direct FrostMote dependency (`PlayerController` iterates `FrostMote.Active`).
+- [ ] **134. EnemyDefinition.** Stats, attacks, rewards, behavior.
+- [ ] **135. Combat states.** Idle, patrol, chase, attack, recovery, retreat, dead.
+- [ ] **136. Navigation.** Obstacle avoidance.
+- [ ] **137. Detection.** Range, line of sight, pursuit.
+- [ ] **138. Human attack.** Animation, direction, hit window.
+- [ ] **139. Weapons.** Stats and visuals from definitions.
+- [ ] **140. Spirit pulse.** Damage, knockback, cooldown.
+- [ ] **141. Dodge.** Align movement and damage.
+- [ ] **142. Hits.** Sound, particles, reaction.
+- [ ] **143. Telegraphing.** Readable attack warnings.
+- [ ] **144. Skeleton sentry.** KayKit Skeletons.
+- [ ] **145. Wandering shadow.** Fast spirit.
+- [ ] **146. Attacker count.** Limit surrounding.
+- [ ] **147. Spawning.** Night, region, distance, rules.
+- [ ] **148. Disengage.** Limit chases.
+- [ ] **149. Shelters.** Walls and doors stop enemies.
+- [ ] **150. Enemy loot.** Definitions without duplication.
+- [ ] **151. Peaceful play.** Quests without enemies.
+- [ ] **152. Combat playtest.** Readability, difficulty, fun.
 
-### Время, погода и дух
+### Time, weather and spirit
 
-- [ ] **153. WorldClock.** Единое время регионов.
-- [ ] **154. Фазы суток.** Dawn, Day, Dusk и Night.
-- [ ] **155. Освещение.** Плавные переходы, туман и тени.
-- [ ] **156. WeatherDefinition.** Вероятность, длительность и модификаторы.
-- [ ] **157. Расписание погоды.** Отвязать от старого зимнего квеста.
-- [ ] **158. Ясная погода.** Базовый профиль.
-- [ ] **159. Дождь.** Частицы, звук и свет.
-- [ ] **160. Туман.** Видимость и атмосфера.
-- [ ] **161. Прогноз.** Предупреждения.
-- [ ] **162. NightEventDefinition.** Условия, вероятность и содержимое.
-- [ ] **163. Расписание ночей.** Детерминированный выбор и сохранение.
-- [ ] **164. Обычная ночь.** Стандартное исследование.
-- [ ] **165. Ночь отголосков.** Путешественники и следы.
-- [ ] **166. Лунная ночь.** Редкие растения.
-- [ ] **167. Предвестники.** Небо, звук и сообщения.
-- [ ] **168. Календарь.** День, фаза, погода и события.
-- [ ] **169. Повторяемость.** Пропуск не блокирует сюжет.
-- [ ] **170. Комбинации.** Проверить погоду и ночные события.
-- [ ] **171. SpiritAspectDefinition.** Конфигурации состояний.
-- [ ] **172. Ember.** Импульс и тепло.
-- [ ] **173. Эхо-взгляд.** Обнаружение скрытого.
-- [ ] **174. Скрытые следы.** Форма, событие и прогресс.
-- [ ] **175. Духовные находки.** Воспоминания, семена и реликвии.
-- [ ] **176. Verdant.** Природные следы и меньшая сила импульса.
-- [ ] **177. Визуальные различия.** Ядро, геометрия, частицы и звук.
-- [ ] **178. Открытие состояний.** Исследование и сюжет.
-- [ ] **179. Выбор у очага.** Сохранять выбор.
-- [ ] **180. Меню способностей.** Преимущества и условия.
-- [ ] **181. Баланс.** Исключить очевидно лучшее состояние.
-- [ ] **182. Плейтест ночи.** Новые возможности вместо одних ограничений.
+- [ ] **153. WorldClock.** One time across regions.
+- [ ] **154. Day phases.** Dawn, Day, Dusk, Night.
+- [ ] **155. Lighting.** Smooth transitions, fog, shadows.
+- [ ] **156. WeatherDefinition.** Probability, duration, modifiers.
+- [ ] **157. Weather schedule.** Detach from the old winter quest.
+- [ ] **158. Clear weather.** Base profile.
+- [ ] **159. Rain.** Particles, sound, light.
+- [ ] **160. Fog.** Visibility and mood.
+- [ ] **161. Forecast.** Warnings.
+- [ ] **162. NightEventDefinition.** Conditions, probability, content.
+- [ ] **163. Night schedule.** Deterministic choice and save.
+- [ ] **164. Ordinary night.** Standard exploration.
+- [ ] **165. Echo night.** Travellers and traces.
+- [ ] **166. Moon night.** Rare plants.
+- [ ] **167. Omens.** Sky, sound, messages.
+- [ ] **168. Calendar.** Day, phase, weather, events.
+- [ ] **169. Repeatability.** A skip never blocks story.
+- [ ] **170. Combinations.** Check weather with night events.
+- [ ] **171. SpiritAspectDefinition.** Aspect configurations.
+- [ ] **172. Ember.** Pulse and warmth.
+- [ ] **173. Echo sight.** Reveal hidden things.
+- [ ] **174. Hidden traces.** Form, event, progress.
+- [ ] **175. Spirit finds.** Memories, seeds, relics.
+- [ ] **176. Verdant.** Nature traces, weaker pulse.
+- [ ] **177. Visual differences.** Core, geometry, particles, sound.
+- [ ] **178. Unlocking aspects.** Exploration and story.
+- [ ] **179. Hearth choice.** Persist the choice.
+- [ ] **180. Abilities menu.** Benefits and conditions.
+- [ ] **181. Balance.** No obviously best aspect.
+- [ ] **182. Night playtest.** New options, not only limits.
 
-### Сложность и сюжет
+### Difficulty
 
-- [ ] **183. WorldRules.** Сохраняемые параметры мира.
-- [ ] **184. Cozy.** Спокойная игра.
-- [ ] **185. Standard.** Основной баланс.
-- [ ] **186. Множители.** Урон, топливо, рост, ресурсы и потребности.
-- [ ] **187. Отключение механик.** Питание, враги, события и погода.
-- [ ] **188. Новый мир.** Название, сложность и seed.
-- [ ] **189. Custom Lite.** Параметры демо.
-- [ ] **190. Вкладка «Выживание».** Потребности и расход.
-- [ ] **191. Вкладка «Мир и погода».** Сутки и события.
-- [ ] **192. Вкладка «Противники».** Частота и урон.
-- [ ] **193. Вкладка «Ресурсы и ферма».** Добыча и рост.
-- [ ] **194. Вкладка «Сохранения».** Ручные записи и потери.
-- [ ] **195. Вкладка «Помощь».** Подсказки и маркеры.
-- [ ] **196. Изменение правил.** Подтверждение и безопасное применение.
-- [ ] **197. Сохранение правил.** Пресеты не меняют старые миры.
-- [ ] **198. Граничные комбинации.** Сюжет при отключённых механиках.
+- [ ] **183. WorldRules.** Persistent world settings.
+- [ ] **184. Cozy.** Calm play.
+- [ ] **185. Standard.** Main balance.
+- [ ] **186. Multipliers.** Damage, fuel, growth, resources, needs.
+- [ ] **187. Disabling mechanics.** Food, enemies, events, weather.
+- [ ] **188. New world.** Name, difficulty, seed.
+- [ ] **189. Custom Lite.** Demo settings.
+- [ ] **190. Survival tab.** Needs and drain.
+- [ ] **191. World and weather tab.** Day length and events.
+- [ ] **192. Enemies tab.** Frequency and damage.
+- [ ] **193. Resources and farm tab.** Yield and growth.
+- [ ] **194. Saves tab.** Manual saves and losses.
+- [ ] **195. Help tab.** Hints and markers.
+- [ ] **196. Changing rules.** Confirmation and safe apply.
+- [ ] **197. Saving rules.** Presets do not change old worlds.
+- [ ] **198. Edge combinations.** Story with mechanics off.
 
-### Сюжет, мир и Шепчущий лес
+### Quests and story
 
-- [ ] **199. QuestDefinition и QuestLog.** Условия, открытие и отслеживание.
-- [ ] **200. Стабильные стадии.** Миграции.
-- [ ] **201. Награды.** Исключить повторную выдачу.
-- [ ] **202. Журнал.** Активные, завершённые и необязательные задания.
-- [ ] **203. Отслеживаемая цель.** Выбор цели в HUD.
-- [ ] **204. Сюжетные находки.** Предметы, записки и указатели.
-- [ ] **205. Атмосферные реплики.** Не блокировать управление.
-- [ ] **206. Очередь уведомлений.** Приоритет критических сообщений.
-- [ ] **207. Реплики отголосков.** Без диалоговых деревьев.
-- [ ] **208. Повторное чтение.** Журнал записей.
-- [ ] **209. Альманах.** Растения, враги, реликвии и места.
-- [ ] **210. Narrative Localization Catalog.** Существующий EmberText.
-- [ ] **211. Q01 Потерянная переправа.** Довести до готовности.
-- [ ] **212. Q02 Лунный сад.** Семена, Verdant и выращивание.
-- [ ] **213. Q03 Знак у дороги.** Веха и завершение главы.
-- [ ] **214. Q04 Пустой подвал.** Подземелье, тайник и чертёж.
-- [ ] **215. Дом, где ждали.** Предметы и записки.
-- [ ] **216. Истории путников.** Narrative 0.6.1.
-- [ ] **217. Главы.** Названия и постановка.
-- [ ] **218. Локализация RU/EN/UK.** Ключи, шрифты и переполнение.
-- [ ] **219. RegionDefinition.** ID, сцена, границы, климат, ресурсы и музыка.
-- [ ] **220. Гибридная генерация.** Авторская география и процедурный декор.
-- [ ] **221. Seed.** Повторяемое размещение.
-- [ ] **222. ID объектов.** Стабильность между версиями.
-- [ ] **223. Биомы.** Плотность и ресурсы.
-- [ ] **224. Леса.** Рощи и поляны.
-- [ ] **225. Камни.** Скопления и залежи.
-- [ ] **226. Растительность.** Трава, цветы, кусты и грибы.
-- [ ] **227. Environment Composer.** Переиспользуемые композиции.
-- [ ] **228. Дороги.** Маршруты и ориентиры.
-- [ ] **229. Водоёмы.** Реки, озёра и берега.
-- [ ] **230. POI.** ID, доступность и состояния.
-- [ ] **231. Проходимость.** Обязательные дороги и подходы.
-- [ ] **232. Запрет строительства.** Квестовые зоны.
-- [ ] **233. Карта.** Открытые территории и ориентиры.
-- [ ] **234. Маркеры.** Дом, ресурсы и места.
-- [ ] **235. Переходы.** Загрузка, часы, инвентарь и позиция.
-- [ ] **236. Производительность региона.** Измерить до внедрения стриминга.
-- [ ] **237. Шепчущий лес: география.** Content 0.6.2 и плейтест.
-- [ ] **238. Старт.** Повозка, дорога и ресурсы.
-- [ ] **239. Дом у развилки.** Интерьер, топливо и история.
-- [ ] **240. Ягодная поляна.** Пища и боковой маршрут.
-- [ ] **241. Старый мост.** Состояния до и после ремонта.
-- [ ] **242. Лунный сад.** Руины и ночное цветение.
-- [ ] **243. Подвал.** Вход, подземелье и награда.
-- [ ] **244. Дорожная веха.** Завершение главы.
-- [ ] **245. Придорожные находки.** Привалы, сундуки и секреты.
-- [ ] **246. Заброшенные постройки.** KayKit.
-- [ ] **247. Ночные маршруты.** Призраки и следы.
-- [ ] **248. Противники.** Безопасные пути.
-- [ ] **249. Фермерские площадки.** Места базы.
-- [ ] **250. Ориентиры.** Деревья, башни и руины.
-- [ ] **251. Размер территории.** Исключить длинные пустые переходы.
-- [ ] **252. Плотность контента.** Регулярные открытия.
-- [ ] **253. Плейтест леса.** История, дом, ферма и ночь.
-- [ ] **254. Входы в подземелья.** Существующий SceneFlow.
-- [ ] **255. Dungeon kit.** Модульные стены, полы, двери и колонны.
-- [ ] **256. Взаимодействия подземелий.** Рычаги, ключи, сундуки и печати.
-- [ ] **257. Загадки.** Ночные наблюдения и дневные действия.
-- [ ] **258. Условные проходы.** Безопасный выход обеих форм.
-- [ ] **259. Награды подземелий.** Реликвии, чертежи и находки.
-- [ ] **260. Сохранение подземелий.** Двери, сундуки, враги и загадки.
-- [ ] **261. Первое подземелье.** Законченная локация.
-- [ ] **262. Проверка подземелья.** Вход, выход, смерть, рассвет и загрузка.
+- [ ] **199. QuestDefinition and QuestLog.** Conditions, unlock, tracking.
+- [ ] **200. Stable stages.** Migrations.
+- [ ] **201. Rewards.** No double grants.
+- [ ] **202. Journal.** Active, completed, optional.
+- [ ] **203. Tracked objective.** HUD selection.
+- [ ] **204. Story finds.** Items, notes, signs.
+- [ ] **205. Atmosphere lines.** Never block control.
+- [ ] **206. Notification queue.** Critical messages first.
+- [ ] **207. Echo lines.** No dialogue trees.
+- [ ] **208. Rereading.** Journal records.
+- [ ] **209. Almanac.** Plants, enemies, relics, places.
+- [ ] **210. Narrative localization catalog.** Existing EmberText.
+- [ ] **211. Q01 Lost Crossing.** Bring to completion.
+- [ ] **212. Q02 Moon Garden.** Seeds, Verdant, growing.
+- [ ] **213. Q03 Roadside Sign.** Waymarker and chapter end.
+- [ ] **214. Q04 Empty Cellar.** Dungeon, cache, blueprint.
+- [ ] **215. The house that waited.** Items and notes.
+- [ ] **216. Traveller stories.** Narrative 0.6.1.
+- [ ] **217. Chapters.** Titles and staging.
+- [ ] **218. RU/EN/UK.** Keys, fonts, overflow.
 
-### Графика, аудио и UI
+### World
 
-- [ ] **263. ArtLab.** Утвердить палитру, пропорции и свет.
-- [ ] **264. KayKit.** Унифицировать материалы без изменения оригиналов.
-- [ ] **265. Quaternius Crops.** Согласовать стиль.
-- [ ] **266. Материалы природы.** Трава, земля, камни, вода и дерево.
-- [ ] **267. Сезонные варианты.** Зелёные, осенние и снежные деревья.
-- [ ] **268. Ветер.** Недорогая анимация растительности.
-- [ ] **269. Вода.** Цвет, отражения и движение.
-- [ ] **270. Дом.** Тёплое освещение.
-- [ ] **271. Костёр.** Пламя, искры и дым.
-- [ ] **272. Дух.** Ядро, след, импульс и превращение.
-- [ ] **273. Призраки.** Прозрачность, свечение и исчезновение.
-- [ ] **274. Погода.** Дождь, туман, снег и метель.
-- [ ] **275. Добыча.** Щепки, пыль и растения.
-- [ ] **276. Строительство.** Preview, установка и демонтаж.
-- [ ] **277. Бой.** Удары, урон, уклонение и гибель.
-- [ ] **278. Открытие сооружений.** Мост, вехи и механизмы.
-- [ ] **279. Постобработка.** Bloom и цветокоррекция.
-- [ ] **280. Интенсивность эффектов.** Вспышки и тряска.
-- [ ] **281. Скриншоты.** Фиксированные ракурсы для сравнения.
-- [ ] **282. Визуальный аудит.** Убрать placeholder и несогласованность.
-- [ ] **283. AudioService.** Расширить RD.Audio.
-- [ ] **284. Громкость.** Master, Music, Ambient, SFX и UI.
-- [ ] **285. SoundscapeProfile.** Регионы и состояния.
-- [ ] **286. Дневной лес.** Птицы, ветер и листья.
-- [ ] **287. Ночь.** Тишина и загадочные звуки.
-- [ ] **288. Дом.** Огонь и уют.
-- [ ] **289. Подземелья.** Эхо, капли и ветер.
-- [ ] **290. Погода.** Дождь, снег и метель.
-- [ ] **291. Шаги.** Поверхности и формы.
-- [ ] **292. Инструменты.** Добыча и ремесло.
-- [ ] **293. Ферма.** Посадка и сбор.
-- [ ] **294. Бой.** Удары, промахи и предупреждения.
-- [ ] **295. Мотив превращения.** Узнаваемое событие.
-- [ ] **296. Мотив путников.** Короткая тема.
-- [ ] **297. MusicScheduler.** Дом, исследование, ночь, опасность и открытия.
-- [ ] **298. Паузы музыки.** Не играть непрерывно.
-- [ ] **299. Переходы аудио.** Приоритеты и плавность.
-- [ ] **300. Музыка меню.** Подходящая композиция.
-- [ ] **301. Зацикливание.** Громкость и отсутствие щелчков.
-- [ ] **302. Лицензии аудио.** Источники и авторство.
-- [ ] **303. Аудиоплейтест.** Полная игровая сессия.
-- [ ] **304. UI Design System.** Цвета, шрифты, отступы и компоненты.
-- [ ] **305. Главное меню.** Фон, музыка и оформление.
-- [ ] **306. HUD.** Характеристики, форма и время.
-- [ ] **307. Потребности.** Скрывать выключенные механики.
-- [ ] **308. Индикатор формы.** Human, Spirit и состояние.
-- [ ] **309. Индикатор очага.** Топливо и защищённость.
-- [ ] **310. Закат.** Визуальное и звуковое предупреждение.
-- [ ] **311. Погода UI.** Условия и прогноз.
-- [ ] **312. Tooltips.** Назначение и требования.
-- [ ] **313. Уведомления.** Предметы, рецепты, квесты и способности.
-- [ ] **314. Карта и журнал.** Связанные вкладки.
-- [ ] **315. Пауза.** Продолжение, сохранение, настройки и выход.
-- [ ] **316. Графика UI.** Разрешение, качество, тени, FPS и VSync.
-- [ ] **317. Доступность.** Масштаб, контраст, эффекты и реплики.
-- [ ] **318. Загрузка.** Прогресс и подсказки.
-- [ ] **319. Ошибки UI.** Понятные сообщения.
-- [ ] **320. Подтверждения.** Удаление, выход и сброс.
-- [ ] **321. Разрешения.** 720p, 1080p, 1440p и 4K.
-- [ ] **322. Управление UI.** Мышь, клавиатура и геймпад.
-- [ ] **323. Обучение.** Через действия и окружение.
+- [ ] **219. RegionDefinition.** ID, scene, bounds, climate, resources, music.
+- [ ] **220. Hybrid generation.** Authored geography, procedural decor.
+- [ ] **221. Seed.** Repeatable placement.
+- [ ] **222. Object IDs.** Stable across versions.
+- [ ] **223. Biomes.** Density and resources.
+- [ ] **224. Forests.** Groves and clearings.
+- [ ] **225. Rocks.** Clusters and deposits.
+- [ ] **226. Vegetation.** Grass, flowers, bushes, mushrooms.
+- [ ] **227. Environment composer.** Reusable compositions.
+- [ ] **228. Roads.** Routes and landmarks.
+- [ ] **229. Water.** Rivers, lakes, banks.
+- [ ] **230. POI.** IDs, availability, states.
+- [ ] **231. Traversal.** Mandatory roads and approaches.
+- [ ] **232. Build exclusion.** Quest zones.
+- [ ] **233. Map.** Discovered areas and landmarks.
+- [ ] **234. Markers.** Home, resources, places.
+- [ ] **235. Transitions.** Loading, clock, inventory, position.
+- [ ] **236. Region performance.** Measure before streaming.
 
-### Сохранения и инструменты
+### Whispering Forest
 
-- [ ] **324. RoadsSaves.** Сохранить RD.Save и резервные копии.
-- [ ] **325. Схема мира.** Версия, seed, регион и WorldRules.
-- [ ] **326. Несколько миров.** Отдельные ID и файлы.
-- [ ] **327. Метаданные.** Название, сложность, время, регион и дата.
-- [ ] **328. Выбор сохранения.** Продолжить, загрузить и создать.
-- [ ] **329. Удаление мира.** Подтверждение и резервная копия.
-- [ ] **330. Игрок в сейве.** Позиция, форма, состояние, экипировка, потребности и cooldown.
-- [ ] **331. Региональный сейв.** Ресурсы, POI и сооружения.
-- [ ] **332. Постройки в сейве.** ID, позиция, поворот, топливо и содержимое.
-- [ ] **333. Ферма в сейве.** Рост, урожай и грядки.
-- [ ] **334. Погода и ночи в сейве.** Расписание, таймеры и награды.
-- [ ] **335. Добыча в сейве.** Мешки, сундуки и значимые враги.
-- [ ] **336. Квесты в сейве.** Стадии, флаги, записи и награды.
-- [ ] **337. Автосохранение.** Интервалы и события.
-- [ ] **338. Ручное сохранение.** Правила сложности.
-- [ ] **339. Сохранение при выходе.** Учесть аварийное завершение.
-- [ ] **340. Атомарная запись.** Временный файл, backup и замена.
-- [ ] **341. Миграции.** Совместимость версий.
-- [ ] **342. Неизвестные ID.** Не удалять данные молча.
-- [ ] **343. Границы RoadsSaves.** Использовать конфигурацию региона.
-- [ ] **344. Порядок восстановления.** Данные, объекты, игрок и presentation.
-- [ ] **345. Повторные загрузки.** Исключить накопление объектов и подписок.
-- [ ] **346. Повреждённые файлы.** Backup и несовместимые версии.
-- [ ] **347. Комплексный тест.** Все механики демо после перезапуска.
-- [ ] **348. Dev Menu.** Только Editor и Development Build.
-- [ ] **349. Время в Dev Menu.** День, закат и ночь.
-- [ ] **350. Погода в Dev Menu.** Принудительный профиль.
-- [ ] **351. Ночные события в Dev Menu.** Запуск конкретной встречи.
-- [ ] **352. Предметы в Dev Menu.** Выдача для тестов.
-- [ ] **353. Потребности в Dev Menu.** Управление характеристиками.
-- [ ] **354. Квесты в Dev Menu.** Тестовые стадии через реальные системы.
-- [ ] **355. Телепортация в Dev Menu.** Только существующие POI.
-- [ ] **356. Строительная сетка.** Визуализация клеток и помещений.
-- [ ] **357. AI tools.** Маршруты и обнаружение.
-- [ ] **358. HeatGrid tools.** Визуализация тепла.
-- [ ] **359. Prefab Builder.** Типовые объекты.
-- [ ] **360. Material Variant Tool.** Цвет и сезон.
-- [ ] **361. Creature Variant Tool.** Враги и дух.
-- [ ] **362. POI tools.** ID и окружение.
-- [ ] **363. Проверка локализации.** Отсутствующие и неиспользуемые ключи.
-- [ ] **364. Тестовый мир.** Фиксированный seed.
-- [ ] **365. Документация контента.** Предметы, рецепты, растения, враги, здания, регионы и задания.
-- [ ] **366. Проверка производства.** Добавить предмет, растение и постройку без изменения ядра.
+- [ ] **237. Geography.** Content 0.6.2 and playtest.
+- [ ] **238. Start.** Cart, road, resources.
+- [ ] **239. House at the fork.** Interior, fuel, story.
+- [ ] **240. Berry clearing.** Food and side route.
+- [ ] **241. Old bridge.** Before and after states.
+- [ ] **242. Moon garden.** Ruins and night bloom.
+- [ ] **243. Cellar.** Entrance, dungeon, reward.
+- [ ] **244. Waymarker.** Chapter end.
+- [ ] **245. Roadside finds.** Camps, chests, secrets.
+- [ ] **246. Abandoned buildings.** KayKit.
+- [ ] **247. Night routes.** Ghosts and traces.
+- [ ] **248. Enemies.** Safe paths.
+- [ ] **249. Farm plots.** Base sites.
+- [ ] **250. Landmarks.** Trees, towers, ruins.
+- [ ] **251. Area size.** No long empty walks.
+- [ ] **252. Content density.** Regular discoveries.
+- [ ] **253. Forest playtest.** Story, home, farm, night.
 
-### Demo и Steam
+### Dungeons
 
-- [ ] **367. EditionConfig.** Доступность контента и функций.
-- [ ] **368. Один Unity-проект.** Общие системы и репозиторий.
-- [ ] **369. Demo Build Profile.** Windows.
-- [ ] **370. Full Build Profile.** Базовые регионы.
-- [ ] **371. Development Build Profile.** Диагностика.
-- [ ] **372. Boot.** Инициализация редакции.
-- [ ] **373. SceneCatalog.** Доступные регионы.
-- [ ] **374. Состав демо.** Лес, формы, первая глава и свободная игра.
-- [ ] **375. Границы демо.** Объяснение и страница игры.
-- [ ] **376. Завершение демо.** Продолжение жизни в лесу.
-- [ ] **377. Без таймера.** Не прерывать сессию.
-- [ ] **378. Разделение данных.** Исключить Full-only контент.
-- [ ] **379. Зависимости издания.** Проверить Resources, сцены и prefab.
-- [ ] **380. Пути сохранений.** Раздельные Demo/Full.
-- [ ] **381. Demo → Full.** Импорт с сохранением оригинала.
-- [ ] **382. Совместимость импорта.** Схема и контент.
-- [ ] **383. UI демо.** Маркировка, завершение главы и магазин.
-- [ ] **384. Исключение ArtLab.** Убрать тестовые сцены из релиза.
-- [ ] **385. Автоматическая сборка.** Версия, редакция, сцены и отчёт.
-- [ ] **386. Standalone Demo/Full.** Запуск без Editor.
-- [ ] **387. Требования Steamworks.** Проверить актуальную документацию.
-- [ ] **388. Название.** Проверить The Forgotten Roads.
-- [ ] **389. App ID.** Реальные идентификаторы предоставляет владелец.
-- [ ] **390. Steam API.** Минимальная интеграция без собственной DRM.
-- [ ] **391. Fallback.** Работа без Steam API.
-- [ ] **392. Overlay.** Магазин и пауза.
-- [ ] **393. Steam Cloud.** После проверки локальных сохранений.
-- [ ] **394. Облачные конфликты.** Offline, разные ПК и версии.
-- [ ] **395. Depots.** Отдельная доставка Demo/Full.
-- [ ] **396. Закрытая ветка.** Тестирование.
-- [ ] **397. Steam Playtest.** При необходимости.
-- [ ] **398. Описание магазина.** Жанр, особенности и локализация.
-- [ ] **399. Скриншоты магазина.** Реальный геймплей.
-- [ ] **400. Графика магазина.** Капсулы, логотип и фон.
-- [ ] **401. Трейлер.** Показать человека и духа.
-- [ ] **402. Системные требования.** Фактические измерения.
-- [ ] **403. Титры и лицензии.** Сторонние материалы.
-- [ ] **404. AI disclosure.** Фактическое использование и требования платформы.
-- [ ] **405. Чистая система.** Установка и прохождение.
-- [ ] **406. Закрытый тест.** Отзывы игроков.
-- [ ] **407. Исправления демо.** Управление, понятность и стабильность.
-- [ ] **408. Страница основной игры.** Публиковать при готовности материалов.
-- [ ] **409. Публичное демо.** Проверка и одобрение владельца.
-- [ ] **410. Next Fest.** Актуальные условия и сроки.
-- [ ] **411. Результаты демо.** Отзывы, проблемы и интерес к покупке.
+- [ ] **254. Entrances.** Existing SceneFlow.
+- [ ] **255. Dungeon kit.** Walls, floors, doors, columns.
+- [ ] **256. Interactions.** Levers, keys, chests, seals.
+- [ ] **257. Puzzles.** Night observation, day action.
+- [ ] **258. Conditional passages.** Safe exit in both forms.
+- [ ] **259. Rewards.** Relics, blueprints, finds.
+- [ ] **260. Dungeon saves.** Doors, chests, enemies, puzzles.
+- [ ] **261. First dungeon.** A finished location.
+- [ ] **262. Dungeon check.** Entry, exit, death, dawn, load.
 
-### Full и регионы
+### Art
 
-- [ ] **412. Отзывы.** Выделить сильные стороны и проблемы.
-- [ ] **413. Игровой цикл.** Определить интересные механики.
-- [ ] **414. Баланс.** Добыча, питание, строительство, бой и ночь.
-- [ ] **415. Объём Full.** Подтвердить три региона или сократить.
-- [ ] **416. Каталог предметов.** Только полезные предметы.
-- [ ] **417. Каталог построек.** База, производство и мебель.
-- [ ] **418. Каталог врагов.** Отличающиеся поведения.
-- [ ] **419. Сюжетные цепочки.** Narrative 0.6.1.
-- [ ] **420. График.** По фактической скорости разработки демо.
-- [ ] **421. Визуальный профиль Янтарной долины.** Осенние деревья и поселения.
-- [ ] **422. География долины.** Маршруты, мельница и сады.
-- [ ] **423. Переход из леса.** Сохранение обоих регионов.
-- [ ] **424. Деревня.** KayKit Medieval и Furniture.
-- [ ] **425. Караван.** Повозки, ящики и следы.
-- [ ] **426. Мельница.** Восстановление и рецепты.
-- [ ] **427. Переработка урожая.** Продукты и блюда.
-- [ ] **428. Старый сад.** Редкие культуры.
-- [ ] **429. Растения долины.** Солнцелист и утверждённые культуры.
-- [ ] **430. Материалы.** Расширение строительства.
-- [ ] **431. Q05 Пропавший караван.** Восстановление маршрута.
-- [ ] **432. Q06 Молчаливая мельница.** Технология.
-- [ ] **433. Q07 Старый сад.** Семена.
-- [ ] **434. Q08 Каменная печать.** Stone.
-- [ ] **435. Q09 Последний привал.** Подготовка к северу.
-- [ ] **436. Stone.** Защита, скорость и печати.
-- [ ] **437. Каменный страж.** Медленные сильные атаки.
-- [ ] **438. Звёздная ночь.** Магические материалы.
-- [ ] **439. Туманная ночь.** Встречи и находки.
-- [ ] **440. Подземелья долины.** Модульные ассеты.
-- [ ] **441. Записи главы.** Мельник, садовник, караван и ворота.
-- [ ] **442. Музыка долины.** Собственный характер региона.
-- [ ] **443. Плейтест долины.** Прогрессия между регионами.
-- [ ] **444. Зимняя долина.** Переиспользовать HeatGrid, снег и лёд.
-- [ ] **445. Визуальный профиль севера.** Горы, озёра и убежища.
-- [ ] **446. Маршруты севера.** Расстояния между очагами.
-- [ ] **447. Оттаивание.** Локальное исследование.
-- [ ] **448. Метели.** Предупреждения, видимость и тепло.
-- [ ] **449. Убежища севера.** Промежуточный отдых.
-- [ ] **450. Тёплая экипировка.** Снижение охлаждения.
-- [ ] **451. Ember.** Оттаивание и бонусы в холоде.
-- [ ] **452. Морозные грибы.** Культуры и рецепты.
-- [ ] **453. Северный дозорный.** Подходящее поведение.
-- [ ] **454. FrostMote.** Взаимодействие с теплом.
-- [ ] **455. Морозная ночь.** Холод и находки.
-- [ ] **456. Первый пост.** Начало цепочки хранителей.
-- [ ] **457. Второй и третий посты.** Маршруты и инфраструктура.
-- [ ] **458. Q10 Замёрзший пост.** Восстановление убежища.
-- [ ] **459. Q11 Обход хранителя.** Связь вех.
-- [ ] **460. Последнее святилище.** Главная локация.
-- [ ] **461. Q12 Последняя дорога.** Финал истории.
-- [ ] **462. Происхождение героя.** Записи и окружение.
-- [ ] **463. Финальная постановка.** Свет, музыка и призраки.
-- [ ] **464. После финала.** Обе формы и свободная игра.
-- [ ] **465. Плейтест севера.** Холод, способности и сюжет.
+- [ ] **263. ArtLab.** Approve palette, proportions, light.
+- [ ] **264. KayKit.** Unify materials without editing originals.
+- [ ] **265. Quaternius Crops.** Match style.
+- [ ] **266. Nature materials.** Grass, ground, rock, water, wood.
+- [ ] **267. Seasonal variants.** Green, autumn, snowy trees.
+- [ ] **268. Wind.** Cheap vegetation animation.
+- [ ] **269. Water.** Color, reflection, motion.
+- [ ] **270. House.** Warm lighting.
+- [ ] **271. Campfire.** Flame, sparks, smoke.
+- [ ] **272. Spirit.** Core, trail, pulse, transformation.
+- [ ] **273. Ghosts.** Transparency, glow, fade.
+- [ ] **274. Weather.** Rain, fog, snow, blizzard.
+- [ ] **275. Gathering.** Chips, dust, plants.
+- [ ] **276. Building.** Preview, place, dismantle.
+- [ ] **277. Combat.** Hits, damage, dodge, death.
+- [ ] **278. Structure reveals.** Bridge, waymarkers, mechanisms.
+- [ ] **279. Post-processing.** Bloom and grading.
+- [ ] **280. Effect intensity.** Flashes and shake.
+- [ ] **281. Screenshots.** Fixed angles for comparison.
+- [ ] **282. Visual audit.** Remove placeholders and inconsistencies.
 
-### Full-системы и DLC
+### Audio
 
-- [ ] **466. Усталость.** Дополнительная потребность.
-- [ ] **467. Влажность.** Дождь, одежда и охлаждение.
-- [ ] **468. Порча пищи.** Срок хранения партий.
-- [ ] **469. Хранение пищи.** Сушка и рецепты.
-- [ ] **470. Hard.** Суровая экономика.
-- [ ] **471. Merciless.** Максимальная сложность.
-- [ ] **472. Custom.** Параметры GDD §12.1.
-- [ ] **473. Экипировка.** Улучшенные инструменты, оружие, одежда, фонари и рюкзаки.
-- [ ] **474. Станции.** Только новые игровые возможности.
-- [ ] **475. Очаги.** Автономность базы.
-- [ ] **476. Строительство.** Материалы, мебель и декор.
-- [ ] **477. Фермерство.** Утверждённые культуры.
-- [ ] **478. Кулинария.** Блюда для экспедиций.
-- [ ] **479. Восстановленные дороги.** Удобное перемещение.
-- [ ] **480. Редкие находки.** Повторяемые события.
-- [ ] **481. Альманах.** Полный контент.
-- [ ] **482. Долгосрочные цели.** Коллекции, база и испытания.
-- [ ] **483. События после финала.** Существующие системы.
-- [ ] **484. Свободная игра.** Без сюжетного прогресса.
-- [ ] **485. Долгосрочная экономика.** Исключить рутину и бесполезность ресурсов.
-- [ ] **486. ID контента.** Базовый и дополнительный.
-- [ ] **487. Content Catalog.** Регистрация регионов и конфигураций.
-- [ ] **488. Необязательные пакеты.** База не требует DLC.
-- [ ] **489. Доступность DLC.** Владение, установка и совместимость.
-- [ ] **490. DLC-сохранения.** Не уничтожать отсутствующие данные.
-- [ ] **491. Недоступный регион.** Безопасный выход без перезаписи оригинала.
-- [ ] **492. Доставка DLC.** Документация App ID, depots и пакетов.
-- [ ] **493. Совместимость DLC.** Дополнения не ломают мир.
-- [ ] **494. Тест расширения.** Новый регион/предметы без изменения ядра.
-- [ ] **495. Планы DLC.** Roots Below, Sleeping Canopy, Frozen Sea, Land of Fire; не реализовывать до релиза.
+- [ ] **283. AudioService.** Extend RD.Audio.
+- [ ] **284. Volume.** Master, Music, Ambient, SFX, UI.
+- [ ] **285. SoundscapeProfile.** Regions and states.
+- [ ] **286. Day forest.** Birds, wind, leaves.
+- [ ] **287. Night.** Quiet and mysterious sounds.
+- [ ] **288. Home.** Fire and comfort.
+- [ ] **289. Dungeons.** Echo, drips, wind.
+- [ ] **290. Weather.** Rain, snow, blizzard.
+- [ ] **291. Footsteps.** Surfaces and forms.
+- [ ] **292. Tools.** Gathering and crafting.
+- [ ] **293. Farm.** Planting and harvest.
+- [ ] **294. Combat.** Hits, misses, warnings.
+- [ ] **295. Transformation motif.** Recognizable cue.
+- [ ] **296. Traveller motif.** Short theme.
+- [ ] **297. MusicScheduler.** Home, exploration, night, danger, discovery.
+- [ ] **298. Music pauses.** Not continuous.
+- [ ] **299. Transitions.** Priorities and smoothness.
+- [ ] **300. Menu music.** A fitting track.
+- [ ] **301. Looping.** Level and no clicks.
+- [ ] **302. Audio licenses.** Sources and attribution.
+- [ ] **303. Audio playtest.** A full session.
 
-### Производительность, тестирование и выпуск
+### UI and UX (see also the UI queue)
 
-- [ ] **496. Целевые показатели.** Минимальное оборудование и разрешение.
-- [ ] **497. CPU Profiler.** Логика, AI, UI и мир.
-- [ ] **498. GPU Profiler.** Свет, тени, вода и частицы.
-- [ ] **499. Память.** Сцены, текстуры, модели и звук.
-- [ ] **500. Update.** Оптимизировать измеренные горячие участки.
-- [ ] **501. Поиск объектов.** Частые FindObjectsByType.
-- [ ] **502. Бой.** Аллокации и лишние проверки.
-- [ ] **503. Ресурсы и растения.** Пакетные обновления.
-- [ ] **504. HeatGrid.** Стоимость больших территорий.
-- [ ] **505. Освещение.** Динамические тени и источники.
-- [ ] **506. Материалы.** SRP Batcher и инстансинг.
-- [ ] **507. Окружение.** LOD, culling и плотность.
-- [ ] **508. Частицы.** Ограничить лишние эффекты.
-- [ ] **509. Аудио.** Голоса и импорт.
-- [ ] **510. UI Toolkit.** Не обновлять неизменившиеся элементы.
-- [ ] **511. Загрузка сцен.** Асинхронность и переходы.
-- [ ] **512. Сохранения.** Большие миры без зависаний.
-- [ ] **513. Утечки.** Меню, регионы и загрузки.
-- [ ] **514. Длительный тест.** Несколько суток.
-- [ ] **515. Большая база.** Постройки, контейнеры, растения и свет.
-- [ ] **516. Слабое оборудование.** Тестировать не только на RTX 5070 Ti.
-- [ ] **517. Steam Deck.** При наличии возможности.
-- [ ] **518. Отчёт производительности.** Измерения до и после.
-- [ ] **519. Test Plan.** Системы и взаимодействия.
-- [ ] **520. EditMode.** Инвентарь, формулы, крафт, время и прогресс.
-- [ ] **521. PlayMode.** Объекты, формы, сцены, UI и сохранения.
-- [ ] **522. Рецепты.** Стоимость, открытие и результаты.
-- [ ] **523. Предметы.** Иконки, описания и использование.
-- [ ] **524. Постройки.** Размещение, демонтаж и помещения.
-- [ ] **525. Растения.** Рост, урожай и семена.
-- [ ] **526. Враги.** Навигация, атаки, смерть и награды.
-- [ ] **527. Квесты.** Стадии, награды и повторные взаимодействия.
-- [ ] **528. Подземелья.** Входы, выходы и загадки.
-- [ ] **529. Ночные события.** Расписание и повторяемость.
-- [ ] **530. Погода.** Потребности, растения и видимость.
-- [ ] **531. Состояния духа.** Способности и переключения.
-- [ ] **532. Сложность.** Проходимость каждого пресета.
-- [ ] **533. Custom.** Конфликтующие комбинации.
-- [ ] **534. Переходы регионов.** Инвентарь, время, форма и состояние.
-- [ ] **535. Загрузка при превращении.** Без повторных наград.
-- [ ] **536. Смерть в квестах.** Сохранность прогресса.
-- [ ] **537. Строительство возле POI.** Не блокировать сюжет.
-- [ ] **538. Demo → Full.** Разные стадии и база.
-- [ ] **539. Несовместимые сейвы.** Сообщение и сохранность оригинала.
-- [ ] **540. Offline.** Запуск и локальные сохранения.
-- [ ] **541. Steam Cloud и Overlay.** Реальные App ID.
-- [ ] **542. Локализация.** RU, EN и UK.
-- [ ] **543. Доступность.** Читаемость и управление.
-- [ ] **544. Сквозное прохождение.** Без Dev Menu.
-- [ ] **545. После финала.** Дом, ферма и ночь.
-- [ ] **546. Внешний тест Full.** Новые игроки.
-- [ ] **547. Критические ошибки.** Исправлять без расширения scope.
-- [ ] **548. Регрессия.** Повторная проверка после исправлений.
-- [ ] **549. Первые пять минут.** Сформировать интерес.
-- [ ] **550. Первая трансформация.** Запоминающийся момент.
-- [ ] **551. Первое ночное открытие.** Объяснить уникальную механику.
-- [ ] **552. Первый мост.** Эмоциональная награда.
-- [ ] **553. Дом.** Уют и персонализация.
-- [ ] **554. Регионы.** Собственная атмосфера.
-- [ ] **555. Сюжетные моменты.** Постановка без длинных диалогов.
-- [ ] **556. Финал.** Завершённость и кульминация.
-- [ ] **557. Визуальные артефакты.** Пересечения, мерцание и материалы.
-- [ ] **558. Аудиоартефакты.** Щелчки, повторы и громкость.
-- [ ] **559. Временный UI.** Убрать debug и тестовые панели.
-- [ ] **560. Placeholder.** Заменить незаконченные элементы.
-- [ ] **561. Тексты.** Термины, грамотность и переводы.
-- [ ] **562. Иконки.** Читаемость и соответствие.
-- [ ] **563. Титры.** Авторы и лицензии.
-- [ ] **564. Steam Achievements.** История, исследования и строительство.
-- [ ] **565. Выдача достижений.** Загрузка и offline.
-- [ ] **566. Steam Cloud.** Финальные пути и конфликты.
-- [ ] **567. Релизный depot.** Исключить тестовый контент.
-- [ ] **568. Beta-ветка.** Финальное тестирование.
-- [ ] **569. Release Candidate.** Зафиксированные код и контент.
-- [ ] **570. Состав RC.** Регионы, квесты, предметы и лицензии.
-- [ ] **571. Debug Tools.** Исключить из публичной сборки.
-- [ ] **572. Версионирование.** Версия, commit и build report.
-- [ ] **573. Финальный трейлер.** Реальный геймплей.
-- [ ] **574. Скриншоты.** Лучшие реальные сцены.
-- [ ] **575. Описание.** Фактические возможности.
-- [ ] **576. Графика Steam.** Актуальные требования.
-- [ ] **577. Локализованные страницы.** EN, RU и UK.
-- [ ] **578. Цена.** Актуальный рынок и решение владельца.
-- [ ] **579. Отличия Demo/Full.** Ясное описание.
-- [ ] **580. Обновление демо.** Исправления и совместимость.
-- [ ] **581. FAQ.** Управление, сложность, сохранения и производительность.
-- [ ] **582. Баг-репорты.** Версия, лог и описание.
-- [ ] **583. Известные проблемы.** Существенные ограничения.
-- [ ] **584. Поддержка.** Сейвы, Cloud и настройки.
-- [ ] **585. Откат.** Предыдущая стабильная сборка.
-- [ ] **586. Требования Steamworks.** Анкеты, лицензии и декларации.
-- [ ] **587. Проверка Steam.** Отправлять после одобрения владельца.
-- [ ] **588. Установка через Steam.** Проверить реальную сборку.
-- [ ] **589. Финальное прохождение RC.** От начала до финала.
-- [ ] **590. Заморозка функциональности.** Только исправления.
-- [ ] **591. Релизное объявление.** Описание и трейлер.
-- [ ] **592. Первый патч.** Процесс исправления критических проблем.
-- [ ] **593. Одобрение владельца.** Качество и готовность магазина.
-- [ ] **594. Выпуск The Forgotten Roads.** Публикация утверждённой версии.
+- [ ] **304. Design system.** Colors, fonts, spacing, components; check against UI-013–018.
+- [ ] **305. Main menu.** Background, music, styling.
+- [ ] **306. HUD.** Stats, form, time.
+- [ ] **307. Needs.** Hide disabled mechanics.
+- [ ] **308. Form indicator.** Human, Spirit, state.
+- [ ] **309. Hearth indicator.** Fuel and protection.
+- [ ] **310. Sunset.** Visual and audio warning.
+- [ ] **311. Weather UI.** Conditions and forecast.
+- [ ] **312. Tooltips.** Purpose and requirements.
+- [ ] **313. Notifications.** Items, recipes, quests, abilities.
+- [ ] **314. Map and journal.** Linked tabs.
+- [ ] **315. Pause.** Resume, save, settings, exit.
+- [ ] **316. Graphics UI.** Resolution, quality, shadows, FPS, VSync.
+- [ ] **317. Accessibility.** Scale, contrast, effects, captions.
+- [ ] **318. Loading.** Progress and hints.
+- [ ] **319. UI errors.** Clear messages.
+- [ ] **320. Confirmations.** Delete, exit, reset.
+- [ ] **321. Resolutions.** 720p, 1080p, 1440p, 4K.
+- [ ] **322. UI control.** Mouse, keyboard, gamepad.
+- [ ] **323. Teaching.** Through actions and environment.
+
+### Saves and tools
+
+- [ ] **324. RoadsSaves.** Keep RD.Save and backups.
+- [ ] **325. World schema.** Version, seed, region, WorldRules.
+- [ ] **326. Multiple worlds.** Separate IDs and files.
+- [ ] **327. Metadata.** Name, difficulty, time, region, date.
+- [ ] **328. Save selection.** Continue, load, create.
+- [ ] **329. World deletion.** Confirmation and backup.
+- [ ] **330. Player in save.** Position, form, state, equipment, needs, cooldowns.
+- [ ] **331. Region in save.** Resources, POI, structures.
+- [ ] **332. Buildings in save.** ID, position, rotation, fuel, contents.
+- [ ] **333. Farm in save.** Growth, yield, beds.
+- [ ] **334. Weather and nights in save.** Schedule, timers, rewards.
+- [ ] **335. Loot in save.** Bags, chests, notable enemies.
+- [ ] **336. Quests in save.** Stages, flags, records, rewards.
+- [ ] **337. Autosave.** Intervals and events.
+- [ ] **338. Manual save.** Difficulty rules.
+- [ ] **339. Save on exit.** Handle abnormal termination.
+- [ ] **340. Atomic write.** Temp file, backup, replace.
+- [ ] **343. RoadsSaves bounds.** Use region configuration.
+- [ ] **344. Restore order.** Data, objects, player, presentation.
+- [ ] **345. Repeated loads.** No object or subscription build-up.
+- [ ] **346. Damaged files.** Backup and incompatible versions.
+- [ ] **347. End-to-end save test.** All Demo mechanics after restart.
+- [ ] **348. Dev menu.** Editor and Development builds only.
+- [ ] **349. Dev: time.** Day, dusk, night.
+- [ ] **350. Dev: weather.** Force a profile.
+- [ ] **351. Dev: night events.** Start a chosen encounter.
+- [ ] **352. Dev: items.** Grant for tests.
+- [ ] **353. Dev: needs.** Edit stats.
+- [ ] **354. Dev: quests.** Stages through real systems.
+- [ ] **355. Dev: teleport.** Existing POI only.
+- [ ] **356. Building grid view.** Cells and rooms.
+- [ ] **357. AI tools.** Routes and detection.
+- [ ] **358. HeatGrid tools.** Heat view.
+- [ ] **359. Prefab builder.** Common objects.
+- [ ] **360. Material variant tool.** Color and season.
+- [ ] **361. Creature variant tool.** Enemies and spirit.
+- [ ] **362. POI tools.** IDs and surroundings.
+- [ ] **363. Localization check.** Missing and unused keys.
+- [ ] **364. Test world.** Fixed seed.
+- [ ] **365. Content documentation.** Items, recipes, plants, enemies, buildings, regions, quests.
+- [ ] **366. Production check.** Add an item, plant and building without core changes.
+
+### Demo and Steam
+
+- [ ] **367. EditionConfig.** Content and feature availability.
+- [ ] **368. One Unity project.** Shared systems and repository.
+- [ ] **369. Demo build profile.** Windows.
+- [ ] **370. Full build profile.** Base regions.
+- [ ] **371. Development build profile.** Diagnostics.
+- [ ] **372. Boot.** Edition initialization.
+- [ ] **373. SceneCatalog.** Available regions.
+- [ ] **374. Demo content.** Forest, forms, first chapter, free play.
+- [ ] **375. Demo boundary.** Explanation and store page.
+- [ ] **376. Demo ending.** Life continues in the forest.
+- [ ] **377. No timer.** Never cut a session.
+- [ ] **378. Data separation.** Exclude Full-only content.
+- [ ] **379. Edition dependencies.** Check Resources, scenes, prefabs.
+- [ ] **380. Save paths.** Separate Demo and Full.
+- [ ] **381. Demo → Full.** Import keeping the original.
+- [ ] **382. Import compatibility.** Schema and content.
+- [ ] **383. Demo UI.** Badge, chapter end, store.
+- [ ] **384. Exclude ArtLab.** No test scenes in release.
+- [ ] **385. Automated build.** Version, edition, scenes, report.
+- [ ] **386. Standalone Demo/Full.** Runs without Editor.
+- [ ] **387. Steamworks requirements.** Check current documentation.
+- [ ] **388. Title.** Clear "The Forgotten Roads".
+- [ ] **389. App ID.** Owner provides real IDs.
+- [ ] **390. Steam API.** Minimal, no custom DRM.
+- [ ] **391. Fallback.** Works without Steam API.
+- [ ] **392. Overlay.** Store and pause.
+- [ ] **393. Steam Cloud.** After local saves are verified.
+- [ ] **394. Cloud conflicts.** Offline, several PCs and versions.
+- [ ] **395. Depots.** Separate Demo/Full delivery.
+- [ ] **396. Closed branch.** Testing.
+- [ ] **397. Steam Playtest.** If needed.
+- [ ] **398. Store description.** Genre, features, localization.
+- [ ] **399. Store screenshots.** Real gameplay.
+- [ ] **400. Store art.** Capsules, logo, background.
+- [ ] **401. Trailer.** Show human and spirit.
+- [ ] **402. System requirements.** Measured.
+- [ ] **403. Credits and licenses.** Third-party material.
+- [ ] **404. AI disclosure.** Actual use and platform rules.
+- [ ] **405. Clean system.** Install and play through.
+- [ ] **406. Closed test.** Player feedback.
+- [ ] **407. Demo fixes.** Controls, clarity, stability.
+- [ ] **408. Full game page.** Publish when materials are ready.
+- [ ] **409. Public demo.** Check and owner approval.
+- [ ] **410. Next Fest.** Current terms and dates.
+- [ ] **411. Demo results.** Feedback, problems, purchase interest.
+
+### Full and regions
+
+- [ ] **412. Feedback.** Strengths and problems.
+- [ ] **413. Game loop.** Pick the interesting mechanics.
+- [ ] **414. Balance.** Gathering, food, building, combat, night.
+- [ ] **415. Full scope.** Confirm three regions or cut.
+- [ ] **416. Item catalog.** Useful items only.
+- [ ] **417. Building catalog.** Base, production, furniture.
+- [ ] **418. Enemy catalog.** Distinct behaviors.
+- [ ] **419. Story chains.** Narrative 0.6.1.
+- [ ] **420. Schedule.** From real Demo velocity.
+- [ ] **421. Amber Valley look.** Autumn trees and settlements.
+- [ ] **422. Valley geography.** Routes, mill, orchards.
+- [ ] **423. Forest transition.** Save both regions.
+- [ ] **424. Village.** KayKit Medieval and Furniture.
+- [ ] **425. Caravan.** Carts, crates, tracks.
+- [ ] **426. Mill.** Restoration and recipes.
+- [ ] **427. Processing.** Products and dishes.
+- [ ] **428. Old orchard.** Rare crops.
+- [ ] **429. Valley plants.** Sunleaf and approved crops.
+- [ ] **430. Materials.** More building.
+- [ ] **431. Q05 Missing Caravan.** Restore the route.
+- [ ] **432. Q06 Silent Mill.** Technology.
+- [ ] **433. Q07 Old Orchard.** Seeds.
+- [ ] **434. Q08 Stone Seal.** Stone.
+- [ ] **435. Q09 Last Camp.** Prepare for the north.
+- [ ] **436. Stone.** Defense, speed, seals.
+- [ ] **437. Stone guardian.** Slow strong attacks.
+- [ ] **438. Star night.** Magic materials.
+- [ ] **439. Fog night.** Encounters and finds.
+- [ ] **440. Valley dungeons.** Modular assets.
+- [ ] **441. Chapter records.** Miller, gardener, caravan, gate.
+- [ ] **442. Valley music.** Regional character.
+- [ ] **443. Valley playtest.** Cross-region progression.
+- [ ] **444. Winter valley.** Reuse HeatGrid, snow, ice.
+- [ ] **445. Northern look.** Mountains, lakes, shelters.
+- [ ] **446. Northern routes.** Distance between hearths.
+- [ ] **447. Thawing.** Local exploration.
+- [ ] **448. Blizzards.** Warnings, visibility, heat.
+- [ ] **449. Northern shelters.** Intermediate rest.
+- [ ] **450. Warm gear.** Slower cooling.
+- [ ] **451. Ember.** Thawing and cold bonuses.
+- [ ] **452. Frost mushrooms.** Crops and recipes.
+- [ ] **453. Northern sentry.** Fitting behavior.
+- [ ] **454. FrostMote.** Heat interaction.
+- [ ] **455. Frost night.** Cold and finds.
+- [ ] **456. First post.** Start of the keepers chain.
+- [ ] **457. Second and third posts.** Routes and infrastructure.
+- [ ] **458. Q10 Frozen Post.** Restore the shelter.
+- [ ] **459. Q11 Keeper's Round.** Link the waymarkers.
+- [ ] **460. Last sanctuary.** Main location.
+- [ ] **461. Q12 Last Road.** Story finale.
+- [ ] **462. Hero's origin.** Records and environment.
+- [ ] **463. Finale staging.** Light, music, ghosts.
+- [ ] **464. After the finale.** Both forms, free play.
+- [ ] **465. North playtest.** Cold, abilities, story.
+
+### Full systems and DLC
+
+- [ ] **466. Fatigue.** Extra need.
+- [ ] **467. Wetness.** Rain, clothing, cooling.
+- [ ] **468. Spoilage.** Batch shelf life.
+- [ ] **469. Preservation.** Drying and recipes.
+- [ ] **470. Hard.** Harsh economy.
+- [ ] **471. Merciless.** Maximum difficulty.
+- [ ] **472. Custom.** GDD §12.1 settings.
+- [ ] **473. Gear.** Better tools, weapons, clothing, lanterns, backpacks.
+- [ ] **474. Stations.** Only for new options.
+- [ ] **475. Hearths.** Base autonomy.
+- [ ] **476. Building.** Materials, furniture, decor.
+- [ ] **477. Farming.** Approved crops.
+- [ ] **478. Cooking.** Expedition dishes.
+- [ ] **479. Restored roads.** Convenient travel.
+- [ ] **480. Rare finds.** Repeatable events.
+- [ ] **481. Almanac.** Full content.
+- [ ] **482. Long-term goals.** Collections, base, challenges.
+- [ ] **483. Post-finale events.** Existing systems.
+- [ ] **484. Free play.** Without story progress.
+- [ ] **485. Long-term economy.** No chores, no useless resources.
+- [ ] **486. Content IDs.** Base and additional.
+- [ ] **487. Content catalog.** Register regions and configs.
+- [ ] **488. Optional packages.** Base never needs DLC.
+- [ ] **489. DLC availability.** Ownership, install, compatibility.
+- [ ] **490. DLC saves.** Keep absent-content data.
+- [ ] **491. Unavailable region.** Safe exit without overwriting.
+- [ ] **492. DLC delivery.** App ID, depots, packages doc.
+- [ ] **493. DLC compatibility.** Additions never break a world.
+- [ ] **494. Extension test.** New region and items without core changes.
+- [ ] **495. DLC plans.** Roots Below, Sleeping Canopy, Frozen Sea, Land of Fire; nothing before release.
+
+### Performance, testing and release
+
+- [ ] **496. Targets.** Minimum hardware and resolution.
+- [ ] **497. CPU profiling.** Logic, AI, UI, world.
+- [ ] **498. GPU profiling.** Light, shadows, water, particles.
+- [ ] **499. Memory.** Scenes, textures, models, audio.
+- [ ] **500. Update.** Optimize measured hot paths.
+- [ ] **501. Object searches.** Frequent `FindObjectsByType` (AU-022).
+- [ ] **502. Combat.** Allocations and extra checks.
+- [ ] **503. Resources and plants.** Batched updates.
+- [ ] **504. HeatGrid.** Cost of large areas.
+- [ ] **505. Lighting.** Dynamic shadows and sources.
+- [ ] **506. Materials.** SRP Batcher and instancing.
+- [ ] **507. Environment.** LOD, culling, density.
+- [ ] **508. Particles.** Limit excess.
+- [ ] **509. Audio.** Voices and import.
+- [ ] **510. UI Toolkit.** Do not update unchanged elements.
+- [ ] **511. Scene loading.** Async and transitions.
+- [ ] **512. Saves.** Large worlds without hitches.
+- [ ] **513. Leaks.** Menu, regions, loads.
+- [ ] **514. Soak test.** Several game days.
+- [ ] **515. Large base.** Buildings, containers, plants, light.
+- [ ] **516. Weak hardware.** Not only RTX 5070 Ti.
+- [ ] **517. Steam Deck.** If possible.
+- [ ] **518. Performance report.** Before and after.
+- [ ] **519. Test plan.** Systems and interactions.
+- [ ] **520. EditMode.** Inventory, formulas, crafting, time, progress.
+- [ ] **521. PlayMode.** Objects, forms, scenes, UI, saves.
+- [ ] **522. Recipes.** Cost, unlock, results.
+- [ ] **523. Items.** Icons, descriptions, use.
+- [ ] **524. Buildings.** Place, dismantle, rooms.
+- [ ] **525. Plants.** Growth, harvest, seeds.
+- [ ] **526. Enemies.** Navigation, attacks, death, rewards.
+- [ ] **527. Quests.** Stages, rewards, repeat interactions.
+- [ ] **528. Dungeons.** Entry, exit, puzzles.
+- [ ] **529. Night events.** Schedule and repeats.
+- [ ] **530. Weather.** Needs, plants, visibility.
+- [ ] **531. Spirit aspects.** Abilities and switching.
+- [ ] **532. Difficulty.** Each preset is completable.
+- [ ] **533. Custom.** Conflicting combinations.
+- [ ] **534. Region transitions.** Inventory, time, form, state.
+- [ ] **535. Load during transformation.** No repeat rewards.
+- [ ] **536. Death during quests.** Progress kept.
+- [ ] **537. Building near POI.** Never blocks story.
+- [ ] **538. Demo → Full test.** Various stages and bases.
+- [ ] **539. Incompatible saves.** Message, original intact.
+- [ ] **540. Offline.** Launch and local saves.
+- [ ] **541. Cloud and overlay.** Real App IDs.
+- [ ] **542. Localization.** RU, EN, UK.
+- [ ] **543. Accessibility.** Readability and controls.
+- [ ] **544. Full playthrough.** Without the dev menu.
+- [ ] **545. After the finale.** Home, farm, night.
+- [ ] **546. External Full test.** New players.
+- [ ] **547. Critical bugs.** Fix without scope growth.
+- [ ] **548. Regression.** Recheck after fixes.
+- [ ] **549. First five minutes.** Build interest.
+- [ ] **550. First transformation.** A memorable moment.
+- [ ] **551. First night discovery.** Teach the unique mechanic.
+- [ ] **552. First bridge.** Emotional reward.
+- [ ] **553. Home.** Comfort and personalization.
+- [ ] **554. Regions.** Own atmosphere.
+- [ ] **555. Story moments.** Staging without long dialogue.
+- [ ] **556. Finale.** Closure and climax.
+- [ ] **557. Visual artifacts.** Clipping, flicker, materials.
+- [ ] **558. Audio artifacts.** Clicks, repeats, levels.
+- [ ] **559. Temporary UI.** Remove debug panels.
+- [ ] **560. Placeholders.** Replace unfinished elements.
+- [ ] **561. Texts.** Terms, grammar, translations.
+- [ ] **562. Icons.** Readable and accurate.
+- [ ] **563. Credits.** Authors and licenses.
+- [ ] **564. Achievements.** Story, exploration, building.
+- [ ] **565. Achievement grants.** Load and offline.
+- [ ] **566. Steam Cloud.** Final paths and conflicts.
+- [ ] **567. Release depot.** No test content.
+- [ ] **568. Beta branch.** Final testing.
+- [ ] **569. Release candidate.** Frozen code and content.
+- [ ] **570. RC contents.** Regions, quests, items, licenses.
+- [ ] **571. Debug tools.** Excluded from public builds.
+- [ ] **572. Versioning.** Version, commit, build report.
+- [ ] **573. Final trailer.** Real gameplay.
+- [ ] **574. Screenshots.** Best real scenes.
+- [ ] **575. Description.** Actual features.
+- [ ] **576. Steam art.** Current requirements.
+- [ ] **577. Localized pages.** EN, RU, UK.
+- [ ] **578. Price.** Market and owner decision.
+- [ ] **579. Demo/Full differences.** Clear description.
+- [ ] **580. Demo update.** Fixes and compatibility.
+- [ ] **581. FAQ.** Controls, difficulty, saves, performance.
+- [ ] **582. Bug reports.** Version, log, description.
+- [ ] **583. Known issues.** Significant limits.
+- [ ] **584. Support.** Saves, cloud, settings.
+- [ ] **585. Rollback.** Previous stable build.
+- [ ] **586. Steamworks forms.** Questionnaires, licenses, declarations.
+- [ ] **587. Steam review.** Submit after owner approval.
+- [ ] **588. Install from Steam.** Check the real build.
+- [ ] **589. Final RC playthrough.** Start to finale.
+- [ ] **590. Feature freeze.** Fixes only.
+- [ ] **591. Release announcement.** Description and trailer.
+- [ ] **592. First patch.** Critical fix process.
+- [ ] **593. Owner approval.** Quality and store readiness.
+- [ ] **594. Release The Forgotten Roads.** Publish the approved version.
 
 <a id="level-design-tasks"></a>
 
-## Level Design — LD-003–LD-132
+## Level design — LD
 
-Это детализация соответствующих R/D/F и master-task ID, а не новые независимые обязательства. Проверять актуальный репозиторий и фактическую сцену; до R06 — только аудит и P0. Demo начинается после решения R06/D00, Full — после F00, DLC — только по решению владельца. Все незакрытые задачи требуют актуальной проверки, а не статуса по умолчанию.
+Details R/D/F and master tasks. Check the real scene first; before R06 only audit and P0. Demo starts after R06/D00,
+Full after F00, DLC only by owner decision. Ranges: 006–024 P0, 025–085 Demo, 086–118 Full valley and north,
+119–128 integration and release, 129–132 Later.
 
-### Аудит и P0
+### P0
 
-- [x] **LD-003. Инвентаризация POI.** Сопоставить дома, мост, плиту, тайник, след и переходы с Bible, не менять ID ради названий. **Статус: DONE 2026-12-21 — статическое сопоставление в GDD §19; геометрия, коллизии и переходы в runtime не проверялись.**
-- [x] **LD-004. Инвентаризация ассетов.** Проверить локальные KayKit/Quaternius, материалы, анимации, коллайдеры и лицензии; записать пригодное и недостающее. **Статус: DONE 2026-12-21 — статический аудит в GDD §19; визуальная оценка и runtime-проверка коллизий не проводились, неподтверждённые лицензии остаются исключёнными.**
-- [x] **LD-005. Игровые контракты.** Проверить формы, sanctuary, QuestLog, QuestRestoreSite, сейвы, BuildController и SceneFlow; отметить реальные зависимости. **Статус: DONE 2026-12-21 — статическая карта контрактов и зависимостей в GDD §19; runtime и integration tests не запускались, порядок advance/spend в `QuestRestoreSite` записан как риск.**
-- [ ] **LD-006. Снимок исходного состояния.** Сохранить реальные скриншоты и список git-изменений, не копируя сцены и не трогая наработки. **Статус: BLOCKED 2026-12-21 — Unity Pipeline server проекта недоступен; реальные кадры и снимок списка изменений не сохранены.**
-- [ ] **LD-007. Метрики.** Измерить скорость форм, капсулу, шаг, камеру, взаимодействие и время суток; заменить гипотетические величины фактическими. **Статус: BLOCKED 2026-12-21 — измерения требуют Unity runtime; Pipeline server проекта недоступен.**
-- [x] **LD-008. Соответствие blockout.** Наложить P0-схему на текущую геометрию, выбрать локальные изменения или сохранение сцены и записать риски. **Статус: DONE 2026-12-21 — статическое координатное сопоставление и решение сохранить текущие позиции записаны в GDD §18/§19; сцена не менялась, визуальная/runtime-проверка не проводилась.**
-- [x] **LD-009. Границы P0.** Закрытый мост нельзя обойти обеими формами; нет невидимых ловушек.
-- [x] **LD-010. Стартовая композиция.** Повозка, дорога и крыша читаются из камеры; игрок сразу управляет и не появляется в коллизии.
-- [x] **LD-011. Развилка.** Путь к дому и обычным ресурсам читается, декор не перекрывает тропу.
-- [ ] **LD-012. Дом.** Доступны дверь, очаг, sanctuary footprint и рабочие стороны без зависимости от визуального света. **Статус: BLOCKED 2026-12-21 — acceptance требует проверки доступности дома в Unity runtime; Pipeline server проекта недоступен.**
-- [ ] **LD-013. Форма у границы дома.** Проверить ночь, выход, возврат, угасание, ручную смену и рассвет; нет дребезга.
-- [ ] **LD-014. Стартовые ресурсы.** До моста гарантированы минимум 6 wood/4 stone и отдельный набор очага при необходимости. **Статус: BLOCKED 2026-12-21 — статически подтверждены 6 wood/4 stone и бесплатное первое зажигание очага; обязательная ручная проверка первой игровой петли требует Unity Pipeline.**
-- [x] **LD-015. Берег и мост.** Два читаемых состояния, blocker до ремонта, механизм на ближней стороне, дальний берег виден заранее.
-- [ ] **LD-016. Плита и тайник.** Плита доступна; след и материальный тайник совпадают по месту; деталь не выдаётся до Remember. **Статус: BLOCKED 2026-12-22 — статически подтверждены размещение у плиты и гейт `remembered`; физическая доступность плиты требует Unity runtime, Pipeline endpoint проекта недоступен.**
-- [ ] **LD-017. Путь отголоска.** Переиспользовать EchoWalker; проверить коллизии и 15–30 s постановки; метка остаётся, escort необязателен.
-- [ ] **LD-018. Читаемость ночи.** Проверить кадры обычной камеры на 720p/1080p без звука и bloom; призрак и след различимы на камне.
-- [ ] **LD-019. Пропуск ночи.** Пропустить событие, ночь и загрузку; сюжет повторяется, прогресс не сбрасывается.
-- [ ] **LD-020. Ремонт Q01.** Транзакция списывает 3 wood + 2 stone + bridge_part по правилам и открывает проход один раз; отказ ничего не тратит.
-- [ ] **LD-021. Другой берег.** Добавить доступный кадр/находку без Full-контента; обе формы проходят после ремонта.
-- [ ] **LD-022. P0 сейвы.** До следа, после Remember, детали и ремонта; смерть/full inventory/reload не дублируют награды и не блокируют путь.
-- [ ] **LD-023. P0 standalone.** Пройти без Dev Menu от старта до берега, измерить время, сохранить кадры и лог.
-- [ ] **LD-024. R06.** Внешний плейтест, понимание формы/следа и одна итерация улучшения; не расширять scope заранее.
+- [ ] **LD-007. Metrics.** Measure form speeds, capsule, step, camera, interaction, day length. PARTIAL: authored values
+  inspected; calibrated movement and step verification remain (AU-010).
+- [ ] **LD-012. House.** Door, hearth, sanctuary footprint and work sides reachable regardless of visual light. PARTIAL:
+  hearth and form transition checked; work sides and lighting-independent access remain (AU-010).
+- [ ] **LD-013. Form at the boundary.** Night, exit, return, dying fire, manual change, dawn; no flicker.
+- [ ] **LD-014. Start resources.** At least 6 wood and 4 stone before the bridge, plus hearth supplies if needed. OPEN:
+  static totals pass; the physical gathering route remains to be verified (AU-010).
+- [ ] **LD-016. Slab and cache.** Slab reachable, trace and cache co-located, no part before Remember. OPEN: static checks
+  pass; physical access and the in-play Remember gate remain to be verified (AU-010).
+- [ ] **LD-017. Echo path.** Reuse EchoWalker; check collisions and 15–30 s staging; the mark stays, no escort required.
+- [ ] **LD-018. Night readability.** Normal-camera frames at 720p/1080p without sound and bloom; ghost and trace visible on stone.
+- [ ] **LD-019. Skipped night.** Skip event, night and load; story repeats, progress kept.
+- [ ] **LD-020. Q01 repair.** Spends 3 wood + 2 stone + bridge_part and opens once; a refusal spends nothing.
+- [ ] **LD-021. Far bank.** A reachable view or find without Full content; both forms cross after repair.
+- [ ] **LD-022. P0 saves.** Before trace, after Remember, with part, after repair; death, full inventory and reload never duplicate or block.
+- [ ] **LD-023. P0 standalone.** Start to far bank without dev menu; time, frames, log.
+- [ ] **LD-024. R06.** External playtest and one improvement iteration.
 
-### Demo: география, дом, POI и события
+### Demo: geography, home, POI, events
 
-- [ ] **LD-025. Габарит леса.** Сравнить P0 с кандидатом 320×192 m и выбрать масштаб по скорости/плотности.
-- [ ] **LD-026. Граф доступности.** Связать дом, мост, сад, подвал, веху и выход; обязательный путь не требует Q02/Q04.
-- [ ] **LD-027. Река и границы.** При расширении проверить блокеры, обходы обеих сторон и края до ремонта.
-- [ ] **LD-028. Основная дорога.** Авторские повороты и видимость объектов; измерить путь до выхода (цель 60–120 s чистого движения).
-- [ ] **LD-029. Боковые тропы.** Западная ягодная поляна и восточная петля сад–подвал–веха; ветки возвращают на путь или дают награду.
-- [ ] **LD-030. Площадки POI.** Сопоставить Bible с реальными сценами и входами, не создавать пустые площадки.
-- [ ] **LD-031. Места базы.** Западный двор и кандидат восточной базы не пересекаются с дорогой, ресурсами, входами и квестами.
-- [ ] **LD-032. Переходы.** Безопасные anchors и граница Demo/Full без прямой ссылки Demo на Full scene.
-- [ ] **LD-033. Слои авторинга.** Использовать текущую структуру сцен; разнести геометрию, POI, ресурсы, patrol, декор и anchors.
-- [x] **LD-034. Стабильные ID мест.** Сопоставить существующие, определить только необходимые новые, проверить дубликаты. **Статус: DONE 2026-12-21 — статический аудит 18 уникальных candidate ID; runtime POI ID не найдены, новые не нужны до реализации локаций; результат в GDD §19.**
-- [ ] **LD-035. Запрет генерации.** Не блокировать дороги, входы, квестовые точки, берега, базу и ресурсы.
-- [ ] **LD-036. Seed.** Сохранять авторскую географию и версию генерации; проверить 10 seed автоматизированно и выбранные вручную.
-- [ ] **LD-037. Blockout-карта.** Скриншот сверху, легенда, реальные POI/расстояния/проходы/gates; утвердить до art pass.
-- [ ] **LD-038. Ресурсные группы.** Ветки, камни, ягоды и волокно размещены группами с гарантированным минимумом.
-- [ ] **LD-039. Возобновляемый запас.** Устойчивые дерево/еда/семена до и после моста; низкий урожай/reload не исчерпывает сюжетный минимум.
-- [ ] **LD-040. Двор дома.** Места под верстак, сундук и грядку; рабочие стороны доступны из камеры.
-- [ ] **LD-041. Интерьер.** Очаг, кровать/отдых, стол и готовая мебель; проверить крышу и двери.
-- [ ] **LD-042. Ягодная поляна.** LF04: открытая композиция, 2–3 группы кустов и короткая дорога домой; проверить пищу.
-- [ ] **LD-043. Первая грядка.** Реальный рост/сбор, сохранение стадии, full inventory и возврат семян.
-- [ ] **LD-044. Ограничения строительства.** Нельзя блокировать мост, дорогу, дверь, anchors и гарантированные ресурсы; отказ без списания.
-- [ ] **LD-045. Несколько убежищ.** При готовом D06 вторая база использует своё sanctuary, не старый единственный очаг.
-- [ ] **LD-046. Отдых и сейв.** Открытый костёр не удерживает Human; отдых/ручной сейв и безопасность двери следуют правилам.
-- [ ] **LD-047. Домашний цикл.** Три дня с ремеслом, готовкой и фермой; измерить рутину топлива.
-- [ ] **LD-048. Лунный сад: геометрия.** Ограда, растения, серебристые бутоны и два подхода; обязательный сбор не закрыт.
-- [ ] **LD-049. Лунный сад: ночь.** Подключить E02 к существующему расписанию; гарантировать окно, Spirit marks, семена сохраняются утром.
-- [ ] **LD-050. Лунный сад: награда.** Human собирает/сажает для Q02; full inventory не теряет предмет, семена устойчивы.
-- [ ] **LD-051. Лунная реликвия/Verdant.** После D04 добавить настоящий unlock; базовый Ember проходит Q02/Q03.
-- [ ] **LD-052. Подвал: объём.** Выбрать нишу/малую сцену; при риске SceneFlow отложить без блокировки Demo.
-- [ ] **LD-053. Подвал: дверь и след.** Q04/E03, ночная метка и дневной ключ; тайник не заперт за дверью.
-- [ ] **LD-054. Подвал: награда.** Один сундук/чертёж, согласованный с D01; не менять текст без решения.
-- [ ] **LD-055. Подвал: переход.** При отдельной сцене проверить вход/выход, рассвет, смерть и reload обеих форм.
-- [ ] **LD-056. Веха: композиция.** Три штриха и арка узнаются издали, рабочая сторона свободна.
-- [ ] **LD-057. Веха: Q03.** Ночная память и дневной ремонт дают постоянную отметку; материалы доступны без Q02/Q04.
-- [ ] **LD-058. Завершение главы.** Показать законченную историю и свободную жизнь, не блокировать управление и не раскрыть Full.
-- [ ] **LD-059. Восточный вид.** Добавлять привал только при полезной плотности; пустую ветку сокращать.
-- [ ] **LD-060. Истории окружения.** Готовые предметы/записки из Narrative доступны опционально, без новых диалогов.
-- [ ] **LD-061. Карта и журнал.** Открытые POI и одна цель; тайник не раскрыт заранее, дорога читается при hints Off.
-- [ ] **LD-062. Патруль на развилке.** E05 с читаемым замахом, leash и обходом через ягоды, не у стартовой двери.
-- [ ] **LD-063. Патруль восточной части.** Безопасный путь к саду/вехе; обязательный POI не запирается врагом.
-- [ ] **LD-064. Блуждающая тень.** Только при подтверждённой D08 потребности; обход вместо отдельного сложного AI.
-- [ ] **LD-065. Придорожный тайник.** Условный E06, небольшая награда/cooldown; reload не повторяет выдачу.
-- [ ] **LD-066. Ночные предвестники.** Обычная, echo и moon nights различимы у дома и дороги без обязательного звука.
-- [ ] **LD-067. Погодная читаемость.** Реальные профили ясно/дождь/туман не блокируют дороги, следы и двери.
-- [ ] **LD-068. Настройки Off.** Отключённые враги/погода/случайные ночи/голод не блокируют Q01–Q03 и семена.
+- [ ] **LD-025. Forest size.** Compare P0 with a 320×192 m candidate by speed and density.
+- [ ] **LD-026. Reachability graph.** House, bridge, garden, cellar, waymarker, exit; mandatory path needs no Q02/Q04.
+- [ ] **LD-027. River and edges.** Blockers, both-side bypasses and edges before repair.
+- [ ] **LD-028. Main road.** Authored turns and sightlines; 60–120 s of pure walking to the exit.
+- [ ] **LD-029. Side paths.** West berry clearing and east garden–cellar–waymarker loop; branches return or reward.
+- [ ] **LD-030. POI pads.** Match the Bible to real scenes and entrances; no empty pads.
+- [ ] **LD-031. Base sites.** West yard and east candidate clear of road, resources, entrances, quests.
+- [ ] **LD-032. Transitions.** Safe anchors; Demo never references a Full scene.
+- [ ] **LD-033. Authoring layers.** Separate geometry, POI, resources, patrols, decor, anchors in the current structure.
+- [ ] **LD-035. Generation exclusions.** Roads, entrances, quest points, banks, base and resources stay clear.
+- [ ] **LD-036. Seed.** Keep authored geography and generation version; 10 seeds automated plus hand-picked.
+- [ ] **LD-037. Blockout map.** Top view with legend, POI, distances, gates; approve before the art pass.
+- [ ] **LD-038. Resource groups.** Branches, stones, berries, fibre grouped with a guaranteed minimum.
+- [ ] **LD-039. Renewable stock.** Wood, food, seeds before and after the bridge; bad yields never exhaust the story minimum.
+- [ ] **LD-040. Home yard.** Workbench, chest and bed spots; work sides reachable in view.
+- [ ] **LD-041. Interior.** Hearth, bed, table, ready furniture; check roof and doors.
+- [ ] **LD-042. Berry clearing.** LF04: open composition, 2–3 bush groups, short way home.
+- [ ] **LD-043. First garden bed.** Growth, harvest, saved stage, full inventory, seed return.
+- [ ] **LD-044. Build limits.** Bridge, road, door, anchors, guaranteed resources cannot be blocked; refusal spends nothing.
+- [ ] **LD-045. Several shelters.** With D06 the second base uses its own sanctuary.
+- [ ] **LD-046. Rest and save.** A campfire does not keep Human; rest, manual save and door safety follow rules.
+- [ ] **LD-047. Home loop.** Three days of crafting, cooking, farming; measure fuel chores.
+- [ ] **LD-048. Moon garden geometry.** Fence, plants, silver buds, two approaches; mandatory harvest open.
+- [ ] **LD-049. Moon garden night.** E02 on the existing schedule, guaranteed window, spirit marks, seeds persist.
+- [ ] **LD-050. Moon garden reward.** Human collects and plants for Q02; full inventory keeps items.
+- [ ] **LD-051. Moon relic and Verdant.** Real unlock after D04; base Ember completes Q02/Q03.
+- [ ] **LD-052. Cellar volume.** Niche or small scene; defer if SceneFlow is risky, without blocking Demo.
+- [ ] **LD-053. Cellar door and trace.** Q04/E03 night mark and day key; the cache is not locked behind the door.
+- [ ] **LD-054. Cellar reward.** One chest or blueprint agreed with D01.
+- [ ] **LD-055. Cellar transition.** If separate scene: entry, exit, dawn, death, reload in both forms.
+- [ ] **LD-056. Waymarker composition.** Three strokes and an arch readable from afar, work side free.
+- [ ] **LD-057. Waymarker Q03.** Night memory and day repair leave a permanent mark; materials without Q02/Q04.
+- [ ] **LD-058. Chapter end.** Show the finished story and free life; no control lock, no Full reveal.
+- [ ] **LD-059. East view.** Add a camp only if it helps density; shorten an empty branch.
+- [ ] **LD-060. Environment stories.** Optional ready items and notes from Narrative, no new dialogue.
+- [ ] **LD-061. Map and journal.** Discovered POI and one objective; cache hidden; road readable with hints off.
+- [ ] **LD-062. Fork patrol.** E05 with readable swing, leash, berry bypass, away from the start door.
+- [ ] **LD-063. East patrol.** Safe path to garden and waymarker; no POI locked by an enemy.
+- [ ] **LD-064. Wandering shadow.** Only if D08 proves the need.
+- [ ] **LD-065. Roadside cache.** Conditional E06, small reward and cooldown; reload never regrants.
+- [ ] **LD-066. Night omens.** Ordinary, echo and moon nights distinguishable without required sound.
+- [ ] **LD-067. Weather readability.** Clear, rain, fog never hide roads, traces, doors.
+- [ ] **LD-068. Settings off.** Enemies, weather, random nights, hunger off do not block Q01–Q03 or seeds.
 
-### Demo: арт, звук и приёмка
+### Demo: art, sound, acceptance
 
-- [ ] **LD-069. Кадр леса.** День, ночь, дом и след из реальной камеры; выбрать палитру/масштаб по ArtLab.
-- [ ] **LD-070. Композиции леса.** Переиспользуемые рощи, руины и привалы; разные силуэты, без равномерной сетки.
-- [ ] **LD-071. Дорога и вода.** Различимые материалы дороги/тропы/берега/моста; shader не заменяет коллизии.
-- [ ] **LD-072. Видимость персонажа.** Проверить деревья, стены, крышу и occlusion; не скрывать всё сразу.
-- [ ] **LD-073. Освещение POI.** Тёплый дом, читаемый след, узнаваемая веха на минимальных эффектах и 720p.
-- [ ] **LD-074. Звуковые зоны.** Лес/дом/вода/руины используют существующий AudioService без перезапуска трека.
-- [ ] **LD-075. Музыкальные акценты.** Превращение, след, мост и глава используют лицензированные локальные звуки/треки.
-- [ ] **LD-076. Локализация окружения.** Существующие ключи RU/EN/UK; новые строки только при необходимости.
-- [ ] **LD-077. Визуальная приёмка.** Кадры день/ночь, clipping, пустоты и двери; согласовать с владельцем.
-- [ ] **LD-078. Состояние региона.** Сохранение моста, следов, ресурсов, построек, растений, дверей и контейнеров без дублирования POI.
-- [ ] **LD-079. Граница Demo.** После Q03 выход объясняет ограничение, не загружает Full; обратный путь есть, таймера нет.
-- [ ] **LD-080. Состав Demo.** Build Profile/scenes/Resources не содержат Full-only регионы, строки и тестовые сцены.
-- [ ] **LD-081. Импортный контракт.** Стабильные forest IDs, seed и generation version; подготовить копию сейва для теста.
-- [ ] **LD-082. Свободная жизнь.** После Q03 пройти 3–10 дней, построить базу/ферму и пропускать ночи без принудительного Full.
-- [ ] **LD-083. Прогон карты.** Проверить применимые LD-Q01–08, Q12–14, Q17, Q19–22; записать результаты.
-- [ ] **LD-084. Плейтест Demo.** Сюжет и домашний стиль; измерить время, открытия, путаницу и пустые переходы.
-- [ ] **LD-085. Сборка/Steam материалы.** Standalone и реальные кадры/карта; review/публикация только по решению владельца.
+- [ ] **LD-069. Forest frame.** Day, night, house, trace from the real camera; palette and scale per ArtLab.
+- [ ] **LD-070. Forest compositions.** Reusable groves, ruins, camps; varied silhouettes, no grid.
+- [ ] **LD-071. Road and water.** Distinct road, path, bank, bridge materials; collisions stay separate from shaders.
+- [ ] **LD-072. Character visibility.** Trees, walls, roof, occlusion.
+- [ ] **LD-073. POI lighting.** Warm house, readable trace, recognizable waymarker at minimum effects, 720p.
+- [ ] **LD-074. Sound zones.** Forest, house, water, ruins via AudioService without restarting tracks.
+- [ ] **LD-075. Musical accents.** Licensed local cues for transformation, trace, bridge, chapter.
+- [ ] **LD-076. Environment localization.** Existing RU/EN/UK keys; new lines only if needed.
+- [ ] **LD-077. Visual acceptance.** Day/night frames, clipping, voids, doors; owner agrees.
+- [ ] **LD-078. Region state.** Bridge, traces, resources, buildings, plants, doors, containers saved without duplicate POI.
+- [ ] **LD-079. Demo boundary.** After Q03 the exit explains the limit, loads nothing Full, allows return, no timer.
+- [ ] **LD-080. Demo contents.** Profiles, scenes, Resources hold no Full regions, strings or test scenes.
+- [ ] **LD-081. Import contract.** Stable forest IDs, seed, generation version; test save copy.
+- [ ] **LD-082. Free life.** 3–10 days after Q03 with base and farm, skipping nights.
+- [ ] **LD-083. Map run.** Applicable LD-Q01–08, Q12–14, Q17, Q19–22.
+- [ ] **LD-084. Demo playtest.** Story and home styles; time, discoveries, confusion, empty walks.
+- [ ] **LD-085. Build and Steam material.** Standalone, real frames and map; publish only by owner decision.
 
-### Full: долина, север и выпуск
+### Full: valley, north, release
 
-- [ ] **LD-086. Объём долины.** По Demo утвердить габарит и POI; адаптировать кандидат 360×240 m к реальной скорости.
-- [ ] **LD-087. Blockout двух трактов.** Развилка, мельница, защищённый тракт и поселение образуют петлю после двух ремонтов.
-- [ ] **LD-088. Переход лес–долина.** Двунаправленные anchors, общие часы/инвентарь и сохранение старой базы.
-- [ ] **LD-089. Развилка каравана.** Две дороги и метки доступны с ближней стороны; E07 не требует обеих за ночь.
-- [ ] **LD-090. Q05 длинный тракт.** Ремонт, укрытие и обратный путь возможны без Q06/Q07/Q08.
-- [ ] **LD-091. Мельница.** Колесо, вода, мешки, рабочее место; деталь доступна до своего gate.
-- [ ] **LD-092. Q06 короткий путь.** След/тайник/ремонт/переработка дают пользу, но не обязательность; без двойной награды Q05.
-- [ ] **LD-093. Маршруты.** Измерить длины/время/риски; обе ветки осмысленны при enemies Off.
-- [ ] **LD-094. Поселение.** Несколько фасадов, один функциональный интерьер и двор/ферма; без симуляции жителей.
-- [ ] **LD-095. Старый сад Q07.** Деревья, след и запас семян; солнцелист возобновляем и не обязателен для севера.
-- [ ] **LD-096. Каменная печать Q08.** Три близкие метки, дневной ремонт, ночная активация; Stone один раз, без боя при enemies Off.
-- [ ] **LD-097. Каменный страж.** Необязательная встреча у печати при готовом AI, есть обход/отступление.
-- [ ] **LD-098. Последний привал Q09.** Лагерь, завал, карта и северный путь; доступен после любого тракта, без Stone/редкой культуры.
-- [ ] **LD-099. Звёздные/туманные находки.** Только утверждённые события; одна награда, доступные точки.
-- [ ] **LD-100. Подземная мастерская.** Малый условный интерьер с существующей наградой и безопасным выходом; DEFERRED при отсутствии пользы.
-- [ ] **LD-101. Арт/звук долины.** Золотые деревья, колесо, поля, крыши, музыка и вода из лицензированных моделей.
-- [ ] **LD-102. Приёмка долины.** Q05 обе ветки, Q09 без optional quests, возврат, сейвы, формы и ферма; применимые LD-Q09–10.
-- [ ] **LD-103. Зимняя сцена.** Проверить Valley_P0, HeatGrid, снег/лёд; переиспользовать совместимое и сохранить старые сейвы.
-- [ ] **LD-104. Blockout севера.** Вход, три поста, отдельное святилище; измерить длину и видимость.
-- [ ] **LD-105. Тепловой бюджет.** Реальная скорость, расход, метель, усталость и влажность; проверить запас и обратный путь.
-- [ ] **LD-106. Вход и возврат.** Защищённый anchor, вид на пост, доступное топливо и выход из тупика.
-- [ ] **LD-107. Первый пост Q10.** Очаг, крыша, гарантированный запас и checkpoint по правилам; проход при cold Off.
-- [ ] **LD-108. Средний пост.** Веха, укрытие, развилка и события только при готовности; не запирать дорогу.
-- [ ] **LD-109. Третий пост.** Веха и вид на святилище; отделить от финального Q12.
-- [ ] **LD-110. Q11 память.** Три метки в разные ночи с сохраняемым множеством; смерть/рассвет/reload не сбрасывают.
-- [ ] **LD-111. Q11 ремонт и связь.** Дневной ремонт открывает постоянный путь; короткая тропа только если полезна.
-- [ ] **LD-112. Ледяная ниша.** Необязательная находка Ember/Stone с локальным эффектом; DEFERRED при отсутствии пользы.
-- [ ] **LD-113. Северные ресурсы.** Использовать фактические definitions, гарантировать минимум вне необязательной печати.
-- [ ] **LD-114. Метель и навигация.** Вехи видны, есть прогноз/безопасное окно; проверить пресеты и cold Off.
-- [ ] **LD-115. Северные враги.** Дозорный/FrostMote не появляются в укрытии или обязательном проходе.
-- [ ] **LD-116. Святилище Q12.** Память, дневной ремонт, ночная активация и рассвет; без обязательного босса.
-- [ ] **LD-117. Финальная постановка.** Отголоски уходят по дороге; финал сохраняется, даже если игрок ушёл; награда одна.
-- [ ] **LD-118. Приёмка севера.** Q10–Q12 без Stone/Verdant, метель/Off, возврат, сейвы и реальные измерения.
-- [ ] **LD-119. Сквозная карта мира.** Проверить переходы, дороги, POI и маркеры; нет ложных обещаний и спойлеров.
-- [ ] **LD-120. Demo → Full.** Импортировать копии Q01–Q03 с базой/фермой; исходник, IDs и позиции сохранены.
-- [ ] **LD-121. Миграция географии.** Посещённый регион не перемешивается; неизвестные IDs не удаляются молча.
-- [ ] **LD-122. Настройки и формы.** Пройти применимые сложности; сюжет доступен при угрозах Off.
-- [ ] **LD-123. Жизнь после финала.** Вернуться в регионы и развивать базы; освобождённые путники не повторяют прежний цикл.
-- [ ] **LD-124. Производительность региона.** Профилировать CPU/GPU, память, переходы, базу и эффекты; оптимизировать измеренное.
-- [ ] **LD-125. Пространственная регрессия.** Выполнить применимые LD-Q01–Q22 и записать результаты/блокеры.
-- [ ] **LD-126. Внешний плейтест Full.** Прохождение без Dev Menu, понятность маршрутов и желание вернуться.
-- [ ] **LD-127. Финальный арт-аудит.** Проверить палитры, двери, коллизии, следы, локализацию и звук; убрать placeholder в релизном составе.
-- [ ] **LD-128. Release Candidate.** Установка, сцены, сейвы, Demo/Full, Dev Tools и реальные Steam материалы; публикация только с одобрением.
-- [ ] **LD-129. Контракт региона.** Новый region/content ID добавляется без переписывания базовых квестов; не строить гипотетическую систему.
-- [ ] **LD-130. Недоступный контент.** Fallback, сохранность сейва и отсутствие обязательной DLC-зависимости.
-- [ ] **LD-131. Точки расширения.** Roots Below, Sleeping Canopy, Frozen Sea и Land of Fire только как кандидаты, без рекламных ворот.
-- [ ] **LD-132. Решение о DLC.** Только после фактических продаж/отзывов и оценки затрат; выбрать один отдельный план.
-
-Контрольные диапазоны: LD-003–008 аудит; 009–024 P0; 025–085 Demo; 086–118 Full-долина/север; 119–128 интеграция/QA/release; 129–132 Later. Они детализируют master backlog и не добавляют обязательств поверх него.
+- [ ] **LD-086. Valley size.** Approve from Demo; adapt the 360×240 m candidate to real speed.
+- [ ] **LD-087. Two-road blockout.** Fork, mill, sheltered road, settlement form a loop after two repairs.
+- [ ] **LD-088. Forest–valley transition.** Two-way anchors, shared clock and inventory, old base kept.
+- [ ] **LD-089. Caravan fork.** Both roads marked from the near side; E07 needs no two in one night.
+- [ ] **LD-090. Q05 long road.** Repair, shelter, return without Q06–Q08.
+- [ ] **LD-091. Mill.** Wheel, water, sacks, workspace; part reachable before its gate.
+- [ ] **LD-092. Q06 shortcut.** Useful, not mandatory; no double Q05 reward.
+- [ ] **LD-093. Routes.** Measure length, time, risk; both meaningful with enemies off.
+- [ ] **LD-094. Settlement.** A few facades, one working interior, yard and farm; no villager simulation.
+- [ ] **LD-095. Old orchard Q07.** Trees, trace, seed stock; sunleaf renewable and not required up north.
+- [ ] **LD-096. Stone seal Q08.** Three marks, day repair, night activation; Stone once, no combat with enemies off.
+- [ ] **LD-097. Stone guardian.** Optional encounter with bypass, if AI is ready.
+- [ ] **LD-098. Last camp Q09.** Camp, rubble, map, north path; reachable by either road, no Stone or rare crop.
+- [ ] **LD-099. Star and fog finds.** Approved events only; one reward, reachable.
+- [ ] **LD-100. Underground workshop.** Small optional interior with a safe exit; defer if useless.
+- [ ] **LD-101. Valley art and sound.** Golden trees, wheel, fields, roofs, music and water from licensed assets.
+- [ ] **LD-102. Valley acceptance.** Q05 both branches, Q09 without optionals, return, saves, forms, farm; LD-Q09–10.
+- [ ] **LD-103. Winter scene.** Check Valley_P0, HeatGrid, snow, ice; reuse and keep old saves.
+- [ ] **LD-104. North blockout.** Entrance, three posts, separate sanctuary; measure length and visibility.
+- [ ] **LD-105. Heat budget.** Speed, drain, blizzard, fatigue, wetness; margin and way back.
+- [ ] **LD-106. Entry and return.** Sheltered anchor, view of the post, fuel, way out of dead ends.
+- [ ] **LD-107. First post Q10.** Hearth, roof, stock, checkpoint; passable with cold off.
+- [ ] **LD-108. Middle post.** Waymarker, shelter, fork, events only when ready; road never locked.
+- [ ] **LD-109. Third post.** Waymarker and sanctuary view, separate from Q12.
+- [ ] **LD-110. Q11 memory.** Three marks on different nights as a saved set; death, dawn, reload keep it.
+- [ ] **LD-111. Q11 repair.** Day repair opens a permanent way; shortcut only if useful.
+- [ ] **LD-112. Ice niche.** Optional Ember/Stone find; defer if useless.
+- [ ] **LD-113. Northern resources.** Real definitions, minimum outside the optional seal.
+- [ ] **LD-114. Blizzard navigation.** Waymarkers visible, forecast or safe window; presets and cold off.
+- [ ] **LD-115. Northern enemies.** Never spawn in shelter or mandatory passage.
+- [ ] **LD-116. Sanctuary Q12.** Memory, day repair, night activation, dawn; no mandatory boss.
+- [ ] **LD-117. Finale staging.** Echoes leave down the road; saved even if the player left; one reward.
+- [ ] **LD-118. North acceptance.** Q10–Q12 without Stone or Verdant, blizzard and off, return, saves, measurements.
+- [ ] **LD-119. World map pass.** Transitions, roads, POI, markers; no false promises or spoilers.
+- [ ] **LD-120. Demo → Full.** Import Q01–Q03 copies with base and farm; source, IDs, positions kept.
+- [ ] **LD-121. Geography migration.** Visited regions never reshuffle; unknown IDs not dropped silently.
+- [ ] **LD-122. Settings and forms.** Applicable difficulties; story reachable with threats off.
+- [ ] **LD-123. Life after finale.** Return to regions and grow bases; freed travellers do not repeat.
+- [ ] **LD-124. Region performance.** CPU, GPU, memory, transitions, base, effects.
+- [ ] **LD-125. Spatial regression.** Applicable LD-Q01–Q22 with blockers.
+- [ ] **LD-126. External Full playtest.** No dev menu; route clarity and wish to return.
+- [ ] **LD-127. Final art audit.** Palettes, doors, collisions, traces, localization, sound; no placeholders.
+- [ ] **LD-128. Release candidate.** Install, scenes, saves, Demo/Full, dev tools, Steam material; publish only with approval.
+- [ ] **LD-129. Region contract.** New region and content IDs without rewriting base quests.
+- [ ] **LD-130. Unavailable content.** Fallback, save safety, no mandatory DLC dependency.
+- [ ] **LD-131. Extension points.** Roots Below, Sleeping Canopy, Frozen Sea, Land of Fire as candidates only.
+- [ ] **LD-132. DLC decision.** After real sales and feedback; pick one plan.
 
 <a id="ui-ux-tasks"></a>
 
-## UI/UX — UI-001–UI-158
+## UI/UX — UI
 
-UI-ID ссылаются на screen IDs S01–S43 и соответствующие parent tasks R/D/F. Это детализация ROADMAP, не независимая очередь. Выполнять UI вместе с механиками, переиспользовать UI Toolkit, VContainer и существующие RD/Ember services; проверять реальные UXML/USS, scenes, packages и текущие отчёты. Не менять Unity, GUID, стабильные IDs, save paths или bindings ради косметики; не делать mock вместо интеграции. DONE только после критериев и evidence, иначе PARTIAL/BLOCKED/DEFERRED/NOT STARTED; проверки отдельно PASS/FAIL/NOT TESTED.
+Details screens S01–S43 and R/D/F. Build UI with its mechanic; use UI Toolkit and existing services; check real UXML/USS
+and scenes. No Unity, GUID, stable ID, save path or binding changes for cosmetics; no mocks in place of integration.
+DONE needs evidence. Ranges: 049–062 inventory, 063–082 crafting and home, 083–096 journal and map, 097–120 worlds and
+settings, 121–132 localization and accessibility, 133–140 Demo, 141–152 Full, 153–158 regression.
 
-### Аудит и P0
+### Open P0 and HUD
 
-- [x] **UI-001 (S01–43).** Сверить UI с GDD/Bibles/Narrative и перечислить UXML/USS/UIDocument/PanelSettings/presenters/scenes/tests. Acceptance: таблица screen→asset/code→status→gap, без дубликатов. **Статус: DONE 2026-12-21 — статическая матрица и реестр в GDD §19; runtime/visual-проверки не заявляются.**
-- [ ] **UI-002 (S02,S06).** Проверить RD.Menus, SettingsPage, MainMenu, DI и ISceneFlow. Acceptance: меню запускается, реальные API/версии/точки расширения задокументированы. **Статус: BLOCKED 2026-12-21 — статическая связка подтверждена, но модуль RD Menus не подключён в `Assets/UnityTemplates/Modules/Presentation/Menus`, а Unity Pipeline проекта недоступен для восстановления ссылки и запуска меню.**
-- [ ] **UI-003 (S13–18).** Проверить RoadsHud/GameHud и authored UXML. Acceptance: нет missing element/null reference в проверенных сценах, Valley legacy сохранён. **Статус: BLOCKED 2026-12-21 — статические связи GameHud/RoadsHud с UXML подтверждены; runtime-проверка сцен на null reference невозможна, Unity Pipeline server проекта недоступен.**
-- [x] **UI-004 (S13,S14).** Текущие bindings: Dodge = Left Shift, Pulse = Space. Проверить Tab/I и полный prompt-аудит. Acceptance: P0 использует фактические bindings; новые не назначены молча.
-- [x] **UI-005 (S15,S31).** Проверить QuestPresenter, one-time flags, story captions и ReadingTime. Acceptance: goal/warnings верны при reload, captions off не скрывают обязательную информацию.
-- [x] **UI-006 (S13).** Проверить форму, HP, фазу, топливо и pulse день/ночь. Acceptance: HUD соответствует модели и не дублирует FormDirector.
-- [x] **UI-007 (S13,S28).** Проверить sanctuary exit, dead hearth, grace cancel и dawn. Acceptance: warning синхронен модели, без ложного countdown.
-- [x] **UI-008 (S14).** Проверить prompt/progress Q01: след, тайник, ремонт и отказ. Acceptance: следующее действие ясно, full bag не показывает успех.
-- [x] **UI-009 (S16,S17).** Проверить pause/save/load, ошибки и повторные нажатия. Acceptance: нет двойного сейва, зависания busy или порчи исходных файлов.
-- [x] **UI-010 (S13–16).** Проверить ввод при открытом bag/pause, буфер и focus. Acceptance: нет действия после клика UI/закрытия.
-- [x] **UI-011 (S13–17).** Прогнать Q01 RU/EN/UK, 720p/1080p и записать кадры; не ставить PASS без Unity.
-- [ ] **UI-012 (S13–17).** Плейтест R06: понимание формы, очага, следа и возвращения; выбрать одну проблему D00, не начинать массовый редизайн.
+- [ ] **UI-012 (S13–17).** R06 playtest on form, hearth, trace and return; pick one D00 problem, no mass redesign. BLOCKED: external players.
+- [ ] **UI-040 (S13).** Food, damage and danger effects with symbol and text, no constant blinking.
 
-### Design system, ввод и feedback
+### Inventory, crafting, home, journal
 
-- [x] **UI-013 (S01–43).** Утвердить токены/сетку/шрифты по Bible §1 на реальных кадрах, включая день/ночь.
-- [x] **UI-014 (S01–43).** Выбрать существующий UI asset catalog и минимальную Runtime/UI структуру; сохранить GUID/scenes.
-- [x] **UI-015 (S01–43).** Общие USS tokens/base/components; единый источник цветов/отступов.
-- [x] **UI-016 (S01–43).** Проверить font assets, fallback и лицензии Alegreya Sans/Cormorant SC; RU/EN/UK, ҐЄІЇ и цифры без missing glyphs.
-- [x] **UI-017 (S01–43).** Настроить PanelSettings/user scale; проверить 720p–4K, 80–150%, одно применение scale и scroll.
-- [x] **UI-018 (S01–43).** Шаблоны button/tabs/list/modal/status/progress/tooltip со всеми интерактивными состояниями.
-- [x] **UI-019 (S18–22).** Один item-slot/detail template для bag/hotbar/chest без дублирования модели.
-- [x] **UI-020 (S01–43).** Набор glyphs и правила иконок; проверить читаемость действий/форм/погоды и лицензии.
-- [x] **UI-021 (S18–29).** Воспроизводимый icon render реальных моделей: одинаковые камера/свет/прозрачность/stable ID; читаемость 40px.
-- [x] **UI-022 (S01–43).** Screen shell/back stack на существующей навигации; modal закрывается первым, focus возвращается.
-- [x] **UI-023 (S01–43).** Развести app/session/context presenters и симметричный bind/unbind; нет ссылок на прежнюю GameSession.
-- [x] **UI-024 (S01–43).** UI command-result/availability поверх сервисов: причина запрета и реальный результат без сравнения текста.
-- [x] **UI-025 (S01–43).** Async busy/cancellation/stale response; двойной клик не повторяет операцию, уничтоженный экран не получает callback.
-- [x] **UI-026 (S01–43).** Focus styles, keyboard navigation и modal focus trap; проверить Tab/Enter/Esc/scroll/restore focus.
-- [x] **UI-027 (S01–43).** Reduced motion и короткие transitions/SFX через RD.Audio; ввод не ждёт fade, motion off не меняет gameplay.
-- [x] **UI-028 (S43).** UI Lab на существующих средствах: реальные UXML/USS и mock snapshots отдельно; Lab исключён из релиза.
-- [x] **UI-029 (S13–43).** Арбитраж режимов ввода поверх EmberInput/PauseService для gameplay/UI/build/modal/loading.
-- [x] **UI-030 (S13–43).** Правила Esc/Back, pointer capture и очистка buffered presses; отмена drag/preview/modal не вызывает gameplay action.
-- [x] **UI-031 (S13–43).** Согласовать time policy для inventory/map/station с PauseService и опасностью.
-- [x] **UI-032 (S13,S14).** Реальные display bindings в prompts/help; rebind меняет подсказки, без hardcoded E/Space.
-- [x] **UI-033 (S13).** HUD layout с safe margins и compact вариантом; мир не перекрыт.
-- [x] **UI-034 (S13).** HP/needs stat widgets; выключенные потребности скрыты, тепло только по применимости.
-- [x] **UI-035 (S13).** Фаза, день и прогресс из WorldClock; нет отдельного UI clock.
-- [x] **UI-036 (S13).** Human/Spirit и aspect indicator с icon+text; экипировка не исчезает при смене формы.
-- [x] **UI-037 (S13,S28).** Sanctuary/fuel/grace indicator: раздельная защита формы и safe rest, фактическое remaining.
-- [x] **UI-038 (S13,S35).** Текущая погода и известный предвестник, без скрытого RNG/Full-only погоды в Demo.
-- [x] **UI-039 (S13,S36).** Cooldown/readiness pulse/echo/dodge по готовности; реальные binding/time, без выдуманной stamina.
-- [ ] **UI-040 (S13).** Эффекты еды, урона и опасности с символом/текстом без постоянного мигания.
-- [x] **UI-041 (S14).** Context prompt/progress: один основной/альтернативный, пропадает при потере цели, offscreen fallback.
-- [x] **UI-042 (S15).** Разделить warning, quest/loot toast и story; критическое важнее, input не блокируется.
-- [x] **UI-043 (S15).** Группировать loot/denial; суммировать только фактическое получение, без спама/ложного успеха.
-- [x] **UI-044 (S15).** Короткие реплики, one-time flags и reading settings; опасность ставит паузу, reload не повторяет.
-- [x] **UI-045 (S15).** Contextual tutorial/help; подсказки по месту, повторное чтение не сбрасывает прогресс.
-- [x] **UI-046 (S13–15).** Реальный HUD кадр/UI profiler и change-driven updates; приложить измерения и UX-T09–15.
-- [x] **UI-047 (S37).** Экран смерти/возвращения при готовых death/respawn/drop; один respawn, фактические потери, Cozy без потерь.
+- [ ] **UI-049 (S18).** Categories, filters, selection; filtering moves nothing, selection survives refresh.
+- [ ] **UI-050 (S18, S22).** Tooltip and detail from real properties, forms, refusal reasons.
+- [ ] **UI-051 (S18).** Drag ghost and drop validation through Inventory; no change before commit; swap, merge, move.
+- [ ] **UI-052 (S18, S22).** Cancel drag on Esc, death, form, scene, pointer loss without loss or duplication.
+- [ ] **UI-053 (S22).** Split dialog, 1..count-1; cancel changes nothing.
+- [ ] **UI-054 (S22).** Use and drop; protected keys never lost; the world gets the spent stack.
+- [ ] **UI-055 (S18).** Sorting only with model support; hotbar and equipment keep assignments.
+- [ ] **UI-056 (S19).** Equipment screen with real slots and comparison; safe backpack removal.
+- [ ] **UI-057 (S20).** Hotbar from real bindings, counts, cooldowns; form change keeps slots.
+- [ ] **UI-058 (S21).** Shared container screen over two real inventories.
+- [ ] **UI-059 (S21, S22).** Quick transfer and take all if supported; full bag shows the remainder.
+- [ ] **UI-060 (S21).** Q01 cache uses shared feedback without replacing the quest grant.
+- [ ] **UI-061 (S18–22).** Keyboard alternative for move, split, equip, use, transfer.
+- [ ] **UI-062 (S18–22).** End-to-end inventory, equipment, container save/load/death tests.
+- [ ] **UI-063 (S23).** Shared recipe screen and station filter; unknown recipes unspoiled.
+- [ ] **UI-064 (S23).** Recipe detail from definitions, with disabled reason.
+- [ ] **UI-065 (S23).** Craft command, busy state, real result; no partial spend.
+- [ ] **UI-066 (S23).** Batch quantity only if supported; service validates the maximum.
+- [ ] **UI-067 (S24).** Pot reuses the recipe screen with real effects and time.
+- [ ] **UI-068 (S23, S24).** Form change, leaving or station removal ends the operation and closes the UI.
+- [ ] **UI-069 (S28).** Hearth fuel, refuel, ignite from the model; several hearths distinct.
+- [ ] **UI-070 (S28).** Form, rest, return point from capability; open door does not confuse.
+- [ ] **UI-071 (S29).** Seed choice for an empty bed; cancel spends nothing.
+- [ ] **UI-072 (S29).** Growth stage and pause reason from the model, no fake countdown.
+- [ ] **UI-073 (S29).** Harvest and lunar conditions; full bag keeps the crop.
+- [ ] **UI-074 (S30).** Ember/Verdant cards, later Stone; real bonuses, locked hidden.
+- [ ] **UI-075 (S30).** Aspect choice at the hearth without resetting HP or cooldowns.
+- [ ] **UI-076 (S25).** Building catalog with categories, icons, footprint.
+- [ ] **UI-077 (S26).** Preview rotate/confirm/cancel on real bindings, no attack.
+- [ ] **UI-078 (S26).** Placement reason by symbol, text and color; invalid spends nothing.
+- [ ] **UI-079 (S26).** Form change, death, UI or transition cancel the preview cleanly.
+- [ ] **UI-080 (S27).** Door, furniture, building actions only when available.
+- [ ] **UI-081 (S27).** Dismantle confirmation with real consequences for container, roof, hearth, passage.
+- [ ] **UI-082 (S23–30).** End-to-end home loop and UX-T20–23.
+- [ ] **UI-083 (S31).** Move night/dawn transitions out of QuestPresenter into gameplay; Q01 tests pass.
+- [ ] **UI-084 (S31).** Active and completed quests by stable ID and stage, no spoilers.
+- [ ] **UI-085 (S31).** Track one objective without changing QuestLog.
+- [ ] **UI-086 (S31).** Missed-night hint; the quest does not fail.
+- [ ] **UI-087 (S32).** Read notes and long texts by keyboard; rereading grants nothing.
+- [ ] **UI-088 (S32).** Narrative 0.6.1 key mapping for Q01–Q04 without duplicate strings.
+- [ ] **UI-089 (S33).** Forest map from authored geography (LD 0.6.3).
+- [ ] **UI-090 (S33).** World XZ → map rect and player position without aspect distortion.
+- [ ] **UI-091 (S33).** Discovery, home, road, bridge states; cache hidden until remembered.
+- [ ] **UI-092 (S33).** Pan, zoom, reset, legend, POI list with keyboard access, no fast travel.
+- [ ] **UI-093 (S33).** User and tracked markers when ready, saved per region.
+- [ ] **UI-094 (S34).** Almanac of discovered plants, creatures, relics, places.
+- [ ] **UI-095 (S35).** Calendar and forecast from clock and night-event state.
+- [ ] **UI-096 (S31–35).** Journal, map, navigation, localization; UX-T15/26/34, Q01–Q04, hints off.
 
-### Инвентарь, ремесло, дом и журнал
+### Worlds, settings, localization, accessibility
 
-- [x] **UI-048 (S18).** Сетка Inventory.SlotCount/stable item IDs; нет фиксированной вместимости, есть empty/full states.
-- [ ] **UI-049 (S18).** Категории/фильтры/selection; фильтр не перемещает вещи, selection переживает обновление.
-- [ ] **UI-050 (S18,S22).** Tooltip/detail из фактических свойств, формы и причины запрета.
-- [ ] **UI-051 (S18).** Drag ghost/drop validation через Inventory; данные неизменны до commit, проверить swap/merge/move.
-- [ ] **UI-052 (S18,S22).** Отмена drag при Esc/death/form/scene/pointer loss без потери/дублирования.
-- [ ] **UI-053 (S22).** Split dialog/quantity 1..count-1; cancel ничего не меняет.
-- [ ] **UI-054 (S22).** Use/drop предмета; защищённые keys не теряются, мир получает фактически списанный стек.
-- [ ] **UI-055 (S18).** Сортировка только при поддержке модели; hotbar/equipment сохраняют назначения.
-- [ ] **UI-056 (S19).** Equipment screen с фактическими slots/comparison; без выдуманных stats, снятие рюкзака безопасно.
-- [ ] **UI-057 (S20).** Hotbar/назначения из реальных bindings/count/cooldown; смена формы не меняет slots.
-- [ ] **UI-058 (S21).** Общий экран контейнера/сундука с двумя реальными inventory models и contextual availability.
-- [ ] **UI-059 (S21,S22).** Quick transfer/take all только при поддержке; full bag и остаток показаны корректно.
-- [ ] **UI-060 (S21).** Q01 cache на общей обратной связи без замены quest grant; уникальная деталь выдаётся однажды.
-- [ ] **UI-061 (S18–22).** Keyboard alternative для drag & drop: move/split/equip/use/transfer без мыши.
-- [ ] **UI-062 (S18–22).** Сквозные inventory/equipment/container save/load/death тесты; реальные количества и ссылки совпадают.
-- [ ] **UI-063 (S23).** Общий рецептный экран и фильтр станции; каталог, неизвестные рецепты не спойлерят.
-- [ ] **UI-064 (S23).** Detail рецепта из definitions: ингредиенты/output/условия/место и причина disabled, без hardcoded чисел.
-- [ ] **UI-065 (S23).** Craft command/busy/actual result; нехватка места/ресурсов не списывает частично.
-- [ ] **UI-066 (S23).** Quantity/batch только при поддержке; максимум проверяет сервис.
-- [ ] **UI-067 (S24).** Котелок использует общий рецептный экран, реальные food effects и время.
-- [ ] **UI-068 (S23,S24).** Смена формы/выход/удаление станции безопасно завершает или отменяет операцию и закрывает UI.
-- [ ] **UI-069 (S28).** Очаг: топливо, refuel/ignite из модели; различать несколько очагов.
-- [ ] **UI-070 (S28).** Форма, отдых и return point из capability; открытая дверь не путает правила.
-- [ ] **UI-071 (S29).** Выбор семян пустой грядки; только доступные, cancel без списания.
-- [ ] **UI-072 (S29).** Стадии роста и причина паузы из Plant model, без ложного countdown.
-- [ ] **UI-073 (S29).** Сбор/lunar conditions; full bag не уничтожает урожай, moonleaf сохраняется на рассвете.
-- [ ] **UI-074 (S30).** Карточки Ember/Verdant, позже Stone; реальные бонусы/ограничения, locked aspects скрыты.
-- [ ] **UI-075 (S30).** Aspect choice у очага без сброса HP/cooldown; VFX только после успеха.
-- [ ] **UI-076 (S25).** Строительный каталог с доступными постройками, категориями, иконками и footprint.
-- [ ] **UI-077 (S26).** Preview controls rotate/confirm/cancel по фактическим bindings, без обычной атаки.
-- [ ] **UI-078 (S26).** Placement validator показывает причину символом/текстом/цветом, invalid placement не тратит ресурс.
-- [ ] **UI-079 (S26).** Смена формы, смерть, UI и переход отменяют preview без зависшего ghost/поздней установки.
-- [ ] **UI-080 (S27).** Door/furniture/building actions только по доступным действиям; IDs/content сохранены, без фиктивной durability.
-- [ ] **UI-081 (S27).** Подтверждение dismantle с фактическими последствиями; проверить контейнер, крышу, очаг и проход до commit.
-- [ ] **UI-082 (S23–30).** Сквозной домашний цикл: craft/cook/bed/night/build/save-load; UX-T20–23.
-- [ ] **UI-083 (S31).** Отделить QuestPresenter от gameplay-переходов; Gameplay отвечает за ночь/рассвет, Q01 tests проходят.
-- [ ] **UI-084 (S31).** Активные/completed quests со stable IDs/stages без будущих спойлеров.
-- [ ] **UI-085 (S31).** Отслеживание одной цели без изменения QuestLog.
-- [ ] **UI-086 (S31).** Время/форма/подсказка пропущенной ночи; квест не fail при пропуске.
-- [ ] **UI-087 (S32).** Чтение записок и длинных текстов с keyboard navigation; повтор не даёт награду.
-- [ ] **UI-088 (S32).** Narrative 0.6.1 по key mapping; Q01–Q04 текущего этапа без дублирования локализации.
-- [ ] **UI-089 (S33).** Карта леса по авторской географии LD 0.6.3, с реальными границами.
-- [ ] **UI-090 (S33).** World XZ→map rect и player position; углы/центр/POI совпадают, aspect не искажает.
-- [ ] **UI-091 (S33).** Discovery/home/roads/bridge states; тайник скрыт до remembered, после ремонта путь открыт.
-- [ ] **UI-092 (S33).** Pan/zoom/reset/legend/POI list с clamp и keyboard access, без fake fast travel.
-- [ ] **UI-093 (S33).** User/tracked markers только при готовности; сохранение по региону, questMarkers влияет только на квесты.
-- [ ] **UI-094 (S34).** Almanac открытых растений/существ/реликвий/мест по discovery flags, без обязательных убийств.
-- [ ] **UI-095 (S35).** Calendar/forecast из WorldClock/NightEvent state, без выдуманных сезонов.
-- [ ] **UI-096 (S31–35).** Журнал/карта/navigation/localization и применимые UX-T15/26/34, Q01–Q04, hints off.
+- [ ] **UI-097 (S02).** Main menu with real background: Continue/Worlds/New/Settings/Credits/Quit, legacy dev-only, version shown.
+- [ ] **UI-098 (S03).** World list and metadata with stable IDs and empty/loading/ready/error states.
+- [ ] **UI-099 (S03).** Select and load a compatible world; no duplicate on double click.
+- [ ] **UI-100 (S03, S17).** Missing, corrupt, newer-schema recovery; source kept, Retry/Back clear.
+- [ ] **UI-101 (S03, S42).** Safe world deletion with name confirmation and visible errors.
+- [ ] **UI-102 (S04).** World creation: name, seed, preset, validation, one operation, draft kept on error.
+- [ ] **UI-103 (S05).** WorldRules schema and capability filter; Full/Later hidden.
+- [ ] **UI-104 (S05).** Survival settings from the model.
+- [ ] **UI-105 (S05).** World and weather settings; seed read-only after creation.
+- [ ] **UI-106 (S05).** Combat and farming settings.
+- [ ] **UI-107 (S05).** Save and assistance settings for supported keys only.
+- [ ] **UI-108 (S05).** Custom draft, preset diff, apply, cancel, reset.
+- [ ] **UI-109 (S05, S13).** Changing rules updates HUD without heals or repeated dawn.
+- [ ] **UI-110 (S06).** One SettingsPage from menu and pause; dirty draft apply/discard; app vs world settings.
+- [ ] **UI-111 (S07).** Display, quality, FPS, VSync; FPS disabled with VSync.
+- [ ] **UI-112 (S07, S42).** Screen mode confirmation with timeout rollback.
+- [ ] **UI-113 (S08).** Master/Music/Ambient/SFX with live preview and cancel.
+- [ ] **UI-114 (S09).** Rebind with capture, cancel, conflict, swap, reset; persists (check against master 035).
+- [ ] **UI-115 (S10).** Language and accessibility: scale, contrast, motion, flashes, captions, reading time.
+- [ ] **UI-116 (S16).** Pause shell and nested back; no buffered attack.
+- [ ] **UI-117 (S17).** Manual save and save-and-exit; refusal reason, stay paused on error.
+- [ ] **UI-118 (S17).** Load status and UI reset after restore.
+- [ ] **UI-119 (S12).** Loading screen with real or indeterminate progress.
+- [ ] **UI-120 (S01, S11, S42).** Boot failure, credits, errors and confirm with fallback and licenses.
+- [ ] **UI-121.** Map Narrative keys to the EmberText catalog without duplicates.
+- [ ] **UI-122.** Named tokens vs `string.Format`; validate placeholders in RU/EN/UK.
+- [ ] **UI-123.** Validator for missing keys and glyphs; fallback is not a translation.
+- [ ] **UI-124.** Open windows update on language change without restart or focus loss.
+- [ ] **UI-125.** Long strings, numbers, units, names, escaping; +30–50% pseudo-locale.
+- [ ] **UI-126.** 720p to 4K, 16:10 and 21:9, scale 80–150%.
+- [ ] **UI-127.** Contrast without sound or color; reduced motion.
+- [ ] **UI-128.** Keyboard only across all mandatory screens.
+- [ ] **UI-129.** Gamepad navigation if accepted, else DEFERRED.
+- [ ] **UI-130.** Visual audit of glyphs, hover, focus, disabled, empty states.
+- [ ] **UI-131.** UI profiling over repeated open/close; no callback or tree build-up.
+- [ ] **UI-132.** External Demo UX playtest and blocking fixes.
 
-### Миры, настройки, доступность и релиз
+### Demo, Full, regression
 
-- [ ] **UI-097 (S02).** Главное меню с реальным фоном: Continue/Worlds/New/Settings/Credits/Quit; legacy только dev, версия видна.
-- [ ] **UI-098 (S03).** Worlds list/metadata через RoadsSaves со stable IDs и empty/loading/ready/error без чтения всех сейвов каждый кадр.
-- [ ] **UI-099 (S03).** Выбор/загрузка совместимого мира; Continue выбирает последний допустимый, повторный клик не дублирует.
-- [ ] **UI-100 (S03,S17).** Missing/corrupt/newer schema/recovery; исходник сохранён, backup проверен, Retry/Back понятны.
-- [ ] **UI-101 (S03,S42).** Безопасное удаление конкретного мира с подтверждением имени и видимой ошибкой.
-- [ ] **UI-102 (S04).** Создание мира: имя/seed/Cozy/Standard, validation/stable ID/одна операция, draft при ошибке.
-- [ ] **UI-103 (S05).** WorldRules schema/capability filter; ranges/presets из модели, Full/Later скрыты.
-- [ ] **UI-104 (S05).** Survival Demo settings; hunger/fuel rates из модели, disabled values сохраняются.
-- [ ] **UI-105 (S05).** World & Weather settings; duration/weather/fog/nights, seed read-only после создания.
-- [ ] **UI-106 (S05).** Combat/Farming; EnemyEnabled, resourceYield/cropGrowth из schema.
-- [ ] **UI-107 (S05).** Saves/Assistance для поддержанных ключей; permadeath скрыт, manual save только по решению.
-- [ ] **UI-108 (S05).** Custom draft/preset diff/apply/cancel/reset; нет изменений до commit, deferred rules объяснены.
-- [ ] **UI-109 (S05,S13).** Отключение механик и изменение правил мира; HUD обновлён, нет лечения/repeated dawn, сюжет доступен.
-- [ ] **UI-110 (S06).** Одна SettingsPage из меню и паузы; dirty draft/apply/discard/stay, app и world settings разделены.
-- [ ] **UI-111 (S07).** Реальные display/quality/FPS/VSync settings; FPS disabled при VSync по контракту.
-- [ ] **UI-112 (S07,S42).** Подтверждение режима экрана с timeout/rollback; сохраняется только подтверждённый режим.
-- [ ] **UI-113 (S08).** Master/Music/Ambient/SFX категории через RD.Audio; live preview/cancel восстанавливает прежнее.
-- [ ] **UI-114 (S09).** Actions/rebind с capture/cancel/conflict/swap/reset; overrides переживают запуск.
-- [ ] **UI-115 (S10).** Язык/accessibility: RU/EN/UK, scale, contrast, reduced motion, flashes, captions и reading time.
-- [ ] **UI-116 (S16).** Pause shell и возврат из вложенных экранов; время/focus/Esc/back корректны, нет buffered attack.
-- [ ] **UI-117 (S17).** Manual save/save-and-exit по правилам; понятная причина отказа, ошибка оставляет игрока в паузе.
-- [ ] **UI-118 (S17).** Load/recovery status и UI reset после restore; нет старого drag/toast/preview/repeated intro.
-- [ ] **UI-119 (S12).** Loading screen/scene transition с реальным progress или indeterminate; ввод после restore.
-- [ ] **UI-120 (S01,S11,S42).** Boot failure, credits, errors/confirm с fallback, лицензиями и безопасным Back.
-- [ ] **UI-121 (S01–43).** Mapping Narrative keys→EmberText catalog; IDs сохраняются, дублей нет.
-- [ ] **UI-122 (S01–43).** Решить named tokens vs string.Format; importer/adapter проверяет placeholders/braces RU/EN/UK.
-- [ ] **UI-123 (S01–43).** Валидатор локализации/glyphs/missing keys; fallback не считать переводом.
-- [ ] **UI-124 (S01–43).** Обновление открытых окон при смене языка без перезапуска, gameplay command или потери focus.
-- [ ] **UI-125 (S01–43).** Длинные строки, числа, единицы, имена миров и escaping; +30–50% псевдолокаль без обрезки действий.
-- [ ] **UI-126 (S01–43).** Проверить 720p/1080p/1440p/4K, aspect 16:10/21:9 и scale 80–150%; кнопки/scroll доступны.
-- [ ] **UI-127 (S01–43).** Контраст без звука/цвета; critical signals имеют текст/символ, reduced motion работает.
-- [ ] **UI-128 (S01–43).** Keyboard-only все обязательные экраны, modal/back/focus/tooltip/transfer доступны.
-- [ ] **UI-129 (S01–43).** Gamepad navigation при принятом решении либо DEFERRED; без ложного Steam Deck claim.
-- [ ] **UI-130 (S01–43).** Визуальный аудит glyphs/hover/focus/disabled/empty states, без placeholder/неподдержанных кнопок.
-- [ ] **UI-131 (S01–43).** UI profiler и повторные открытия/закрытия; CPU/GC, нет накопления callbacks/trees.
-- [ ] **UI-132 (S01–43).** Внешний Demo UX плейтест, наблюдения и исправление блокирующих проблем.
-- [ ] **UI-133 (S02,S04,S05).** EditionConfig в общих меню/catalogs; Demo показывает только доступные функции/presets.
-- [ ] **UI-134 (S33,S34).** Физический состав Demo без Full spoilers; build report/catalog/scenes, не только скрытые кнопки.
-- [ ] **UI-135 (S38).** Завершение Demo после Q03, не Q01; «Остаться в лесу», свободная жизнь без таймера.
-- [ ] **UI-136 (S38).** Контекстное объяснение границы региона; при повторном входе нет навязчивого fullscreen.
-- [ ] **UI-137 (S02,S38).** Steam page action с проверенным URL/App ID, явным нажатием и fallback без Steam.
-- [ ] **UI-138 (S03,S17).** Раздельные Demo saves/metadata; Valley/Full не перезаписываются, load/recovery работают.
-- [ ] **UI-139 (S43).** Исключить dev menu, UI Lab и тестовые данные из release; проверить standalone build.
-- [ ] **UI-140 (S01–43).** Чистая система/Steam branch при доступе; применимые UX-T01–30, логи и owner blockers.
-- [ ] **UI-141 (S05,S13).** Hard/Merciless и северные потребности; только реализованные schema keys, правильный HUD/snapshots.
-- [ ] **UI-142 (S18,S19,S24).** Full food/equipment/stations из модели, без копий экранов.
-- [ ] **UI-143 (S29,S30).** Full crops и Stone из definitions.
-- [ ] **UI-144 (S31–35).** Карты долины/севера, Q05–Q12, journal/almanac; границы, discovery, локализация, no spoilers.
-- [ ] **UI-145 (S35,S36).** Full weather/blizzard/night/threat; настоящие эффекты и читаемые предупреждения.
-- [ ] **UI-146 (S37).** Full death/return по WorldRules: реальные потери, safe fallback, один respawn.
-- [ ] **UI-147 (S39).** Q12 finale/continue/credits; обе формы остаются, финал не повторяется при load.
-- [ ] **UI-148 (S40).** Поиск совместимых Demo worlds и import preview; нет overwrite/reverse import.
-- [ ] **UI-149 (S40).** Import command/error handling; новый Full ID, Demo source unchanged, UX-T31.
-- [ ] **UI-150 (S17).** Реальные Steam Cloud conflicts при готовности; безопасный выбор, без самодельного cloud.
-- [ ] **UI-151 (S41).** Missing-content/incompatibility; сейв не уничтожается, DLC Later без магазина/рекламных дверей.
-- [ ] **UI-152 (S01–43).** Проверить общие UI-компоненты с Full catalog без копирования MainMenu/HUD; base game без DLC.
-- [ ] **UI-153 (S01–43).** Сопоставить S01–43 с реальной реализацией/edition; неготовое скрыть или BLOCKED.
-- [ ] **UI-154 (S01–43).** Прогнать применимые UX-T01–36 и автоматические тесты; записать статус, команду, лог, кадр и build version.
-- [ ] **UI-155 (S01–43).** Ошибки, повторные клики, смена сцен и async cancellation без stuck busy/stale state/дубликатов.
-- [ ] **UI-156 (S01–43).** Все языки и scale в Release Candidate; нет missing keys/обрезаний/неподтверждённых лицензий.
-- [ ] **UI-157 (S01–43).** Standalone/Steam/offline/saves/Demo→Full; реальные App IDs от владельца, без ложных claims.
-- [ ] **UI-158 (S01–43).** Финальный UI/UX report с кадрами игры, измерениями, блокерами и следующим шагом.
-
-UI контрольные диапазоны: UI-001–012 P0 audit; 013–028 design system; 029–047 input/HUD; 048–062 inventory; 063–082 crafting/home; 083–096 journal/map; 097–120 worlds/settings; 121–132 localization/accessibility; 133–140 Demo; 141–152 Full; 153–158 regression. Всего 158 задач. Тестировать по мере разработки, а не только перед релизом; Full/Later не блокируют P0.
+- [ ] **UI-133 (S02, S04, S05).** EditionConfig in menus and catalogs.
+- [ ] **UI-134 (S33, S34).** Demo physically holds no Full spoilers.
+- [ ] **UI-135 (S38).** Demo end after Q03 with "stay in the forest", no timer.
+- [ ] **UI-136 (S38).** Region boundary explanation, not repeated fullscreen.
+- [ ] **UI-137 (S02, S38).** Store action with verified URL/App ID, explicit press, fallback.
+- [ ] **UI-138 (S03, S17).** Separate Demo saves; Valley and Full not overwritten.
+- [ ] **UI-139 (S43).** Dev menu, UI Lab, test data excluded from release.
+- [ ] **UI-140.** Clean system and Steam branch; UX-T01–30, logs, owner blockers.
+- [ ] **UI-141 (S05, S13).** Hard/Merciless and northern needs, implemented keys only.
+- [ ] **UI-142 (S18, S19, S24).** Full food, equipment, stations without screen copies.
+- [ ] **UI-143 (S29, S30).** Full crops and Stone from definitions.
+- [ ] **UI-144 (S31–35).** Valley and north maps, Q05–Q12, journal, almanac.
+- [ ] **UI-145 (S35, S36).** Full weather, blizzard, night, threat warnings.
+- [ ] **UI-146 (S37).** Full death and return per WorldRules.
+- [ ] **UI-147 (S39).** Q12 finale and credits, not replayed on load.
+- [ ] **UI-148 (S40).** Find compatible Demo worlds and preview import.
+- [ ] **UI-149 (S40).** Import with errors handled; Demo source unchanged (UX-T31).
+- [ ] **UI-150 (S17).** Real Steam Cloud conflicts, no custom cloud.
+- [ ] **UI-151 (S41).** Missing content and incompatibility; save kept.
+- [ ] **UI-152.** Shared components with the Full catalog, no HUD copies.
+- [ ] **UI-153.** Map S01–43 to implementation and edition; hide or BLOCK unready.
+- [ ] **UI-154.** UX-T01–36 and automated tests with status, log, frame, build.
+- [ ] **UI-155.** Errors, double clicks, scene changes, async cancellation.
+- [ ] **UI-156.** All languages and scales in the release candidate.
+- [ ] **UI-157.** Standalone, Steam, offline, saves, Demo→Full.
+- [ ] **UI-158.** Final UI/UX report with frames, measurements, blockers.

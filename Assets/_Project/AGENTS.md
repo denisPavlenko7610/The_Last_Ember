@@ -1,6 +1,6 @@
 # Game-owned assets
 
-Follow the sibling `Planet_IO/Assets/_Project` layout and keep the required root folders from the ROADMAP. Add lower-level
+Follow the sibling `Planet_IO/Assets/_Project` layout and keep the root folders listed below. Add lower-level
 folders as the corresponding work arrives.
 
 - `Runtime` contains runtime code. `Editor` contains import, validation, generation and capture tools. `Tests` holds

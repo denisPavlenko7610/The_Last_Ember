@@ -7816,10 +7816,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 628718f514d997a4aad2683b88a99e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastEmber.Bootstrap::LastEmber.Bootstrap.GameLifetimeScope
-  parentReference:
-    TypeName: LastEmber.Bootstrap.ApplicationLifetimeScope
-  autoRun: 1
-  autoInjectGameObjects: []
+  _autoBuild: 1
+  _parent: {fileID: 0}
+  _parentType: 
+  _injectHierarchy: 1
   _tuning: {fileID: 11400000, guid: 8c194afa70b333340aee496060c5bb6b, type: 2}
 --- !u!4 &273941342
 Transform:
@@ -7833,7 +7833,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1199111106}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &276269198
@@ -34935,14 +34936,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1199111105}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 10, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 550963761}
   - {fileID: 1975495984}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 273941342}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1199111107
 MonoBehaviour:
@@ -35628,7 +35629,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -61708,7 +61709,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -67353,7 +67354,6 @@ SceneRoots:
   - {fileID: 1516853718}
   - {fileID: 2002983784}
   - {fileID: 1491942748}
-  - {fileID: 1199111106}
   - {fileID: 1026028209}
   - {fileID: 32254472}
   - {fileID: 706821209}

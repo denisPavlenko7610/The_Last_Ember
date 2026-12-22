@@ -52,7 +52,8 @@ namespace LastEmber.Tests.EditMode
 			Assert.That(action.ClassListContains("ui-glyph--action"), Is.True);
 			Assert.That(form.ClassListContains("ui-glyph--form"), Is.True);
 			Assert.That(weather.ClassListContains("ui-glyph--weather"), Is.True);
-			string glyphStyles = File.ReadAllText(Path.Combine(Application.dataPath, "_Project", "UI", "Shared", "Glyphs.uss"));
+			string glyphStyles = File.ReadAllText(Path.Combine(Application.dataPath, "_Project", "UI", "Shared", "Glyphs.uss"))
+				.Replace("\r\n", "\n");
 			Assert.That(glyphStyles, Does.Contain(".ui-glyph--action {\n    width: 40px;\n    height: 40px;"));
 			Assert.That(glyphStyles, Does.Contain(".ui-glyph--form {\n    width: 32px;\n    height: 32px;"));
 			Assert.That(glyphStyles, Does.Contain(".ui-glyph--weather {\n    width: 24px;\n    height: 24px;"));

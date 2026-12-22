@@ -1253,7 +1253,7 @@ random events disabled.
   05
   catalog only lines of the current stage are imported; Demo/Full and spoilers do not get into the table (a test checks
   this).
-  Mapping of old and new IDs — [N00](../Narrative/N00_LOCALIZATION_AUDIT.md).
+  Mapping of old and new IDs — N00 (`Docs/Narrative/N00_LOCALIZATION_AUDIT.md`, removed; see git history).
 - 2026-12-06, R04. A quest is data: `QuestDefinition` (`.asset`: ID, title key, completion key, stages with a goal key
   and
   a dawn hint key). State is `QuestLog` (ID → stage number) in `GameSession`; a stage only moves forward and
@@ -1567,13 +1567,25 @@ random events disabled.
 - 2026-12-21, LD-034. Keep candidate POI IDs separate from runtime identities. Promote a candidate ID only when its
   location is authored and needs stable persistence or lookup; reuse it only if it still identifies that location. Keep
   quest, item, resource-placement and scene IDs in their own namespaces, and validate POI uniqueness when content is added.
+- 2026-12-22, AU-006 / master 341. Roads writes schema 2 to formalize persisted loot bags. Schema 1 migrates to schema 2
+  before validation: a missing `Loot` field becomes empty, while existing loot data is preserved. Unknown schema versions,
+  other regions and different world seeds remain incompatible; migrations never rewrite region or world seed. RD.Save
+  remains the typed snapshot storage adapter; schema transformations stay Roads-specific.
+- 2026-12-22, AU-007 / master 342. Preserve structurally valid quest save entries even when their IDs are absent from
+  current content; retain their IDs and stages unchanged. A quest rename requires an explicit schema migration that maps
+  the old ID to the new ID. Resource-placement IDs are strict references: each saved ID must match a scene-authored node
+  in the active region. Removed or renamed nodes reject the save with the offending ID; retain matching content or add an
+  explicit migration, and never infer identity from position or display name.
+- 2026-12-22, scene DI / AU-010. Keep `RoadsSaves` and `ValleySaves` scene-scoped (`Lifetime.Scoped`), because their
+  constructors depend on the scene's `PlayerController` and world session. Singleton registration violates that scope
+  dependency and prevents `GameLifetimeScope` from building. Keep the existing root hierarchy; the scope injects scene
+  roots after it builds.
 
 ## 19. P0 status
 
-The last recorded run is Content 0.6.2 C00–C02 within R04–R06, 6 December 2026 (the last block below the table):
-the bridge bypass is closed, the full loop and saves of all its stages are verified; then entering Roads from the menu
-and the playtest build. R06 is waiting for
-external players.
+The content baseline remains Content 0.6.2 C00–C02 within R04–R06, 6 December 2026; subsequent audit and test runs are
+recorded in the dated entries below. The bridge bypass, full loop and saves of its stages were verified then. R06 remains
+waiting for external players.
 
 | Area              | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -1721,7 +1733,7 @@ workaround as in R02); real keyboard input — NOT TESTED.
 **2026-12-06 — N00–N02, R04, R05: texts, Q01 "The Lost Crossing", Roads saves.** PASS against R04/R05 §20 acceptance in
 Editor Play Mode (the same input-focus workaround as in R02/R03); real input, sound and build — NOT TESTED.
 
-- N00: [localization audit](../Narrative/N00_LOCALIZATION_AUDIT.md) — the 469-key catalog is valid; only what R03–R04
+- N00: localization audit (`Docs/Narrative/N00_LOCALIZATION_AUDIT.md`, removed; see git history) — the 469-key catalog is valid; only what R03–R04
   needs
   was imported, a 195-key table; the list of connected, new, removed and unconnected keys is in the file.
 - Changed. Core: `QuestDefinition.cs`, `QuestLog.cs` (new: `QuestLog`, `QuestEntry`, `OnceFlags`, `ReadingTime`);
@@ -1970,7 +1982,7 @@ external playtest — BLOCKED.
   remain below unchanged. `RoadsSaves.HasSave` / `ContinueRequested`; with `ContinueRequested`, `RoadsHud` loads
   the slot at scene start (without `story.awake` — one-time flags come from the save); "Load save" in pause is active
   only when
-  a save exists. Strings `menu.roads.continue/play` (en/ru/uk) — [N00](../Narrative/N00_LOCALIZATION_AUDIT.md).
+  a save exists. Strings `menu.roads.continue/play` (en/ru/uk) — N00 (`Docs/Narrative/N00_LOCALIZATION_AUDIT.md`, removed; see git history).
   `ShelterHearth`: E/F at the hearth only when `Sanctuary.PlayerInside`.
 - Found in the build: from behind the house wall (outside by the back wall) E lit the hearth — focus is taken by a
   sphere without regard to walls.
@@ -4526,6 +4538,177 @@ teleport, `WorldClock.Restore`, `Sanctuary.Restore`, the private `TryPulse`/`Try
 
 - `RoadsQuestBuilder` places `QuestCache` on the slab and moves `QuestTrace` to `SlabPosition`; the current serialized `Roads_P0` scene contains both components. `QuestTrace` advances Q01 from `available` to `remembered`, while `QuestCache` is configured with `_openStage: 1` and only grants `bridge_part` at that stage. Thus the scene/code statically enforce the requested shared location and no pre-Remember reward.
 - Evidence: `RoadsQuestBuilder.cs`, `Roads_P0.unity`, `QuestTrace.cs`, `QuestCache.cs`, and `Q01_LostCrossing.asset`; Level Design Bible §4.1 requires the slab approach to be reachable from land. The user's current Unity CLI results report `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` as `STATUS_NO_INSTANCES`, with this project's Pipeline endpoint unreachable in `unity pipeline editors`; actual approach/accessibility could not be verified. No scene/code changes or Unity tests were made. Resume LD-016 after this project's Pipeline reconnects.
+
+**2026-12-22 — AU-001, Roads loot bags in saves.** PASS for the save → die → load acceptance.
+
+- `RoadsSaves` now snapshots loot-bag IDs, positions and stacks; validates the bag count, unique IDs, world bounds and ordinary stacks; stages restored bags before applying the snapshot; and retires the previous active bags. Missing `Loot` is treated as empty for existing schema-v1 saves; the schema version did not change. No §18 design decision was made.
+- Unity `7000.0.0b2`, Pipeline `1.2.0`. `unity recompile --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 0 with no compile errors. Warnings remain, including static-state cleanup and obsolete-API warnings; they are outside AU-001.
+- Regression evidence: `unity command test run --mode playmode --filter PlayerDodgePlayModeTests.RoadsSaveRestoresPreDeathInventoryAndLootWithoutDuplicates --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json`, followed by `unity command test status --id c6cfb54808fc42f2b547af028844c66c`, passed 1/1 after the fix; before it, the same test expected one restored bag and found two. The full `unity command test run --mode playmode --async-tests true` and `test status --id febdf77af21c42c88e46fe53c18b52e9` passed 30/30.
+- Full `unity command test run --mode editor --async-tests true` / `test status --id e42cb7844d434c9b81d140c8af5e3500`: 175/176 passed. The unrelated `UIIconGlyphsTests.ReviewUxmlReferencesEveryGlyphAndUsesTheBibleSizes` fails at line 56 because the assertion expects LF while `Glyphs.uss` is CRLF in the working tree; `git ls-files --eol` reports `i/lf w/crlf` for both clean files. This was not changed. The final Console query returned zero errors; the Editor was ready, stopped, and its scene was clean.
+
+**2026-12-22 — AU-002, Quest repair order.** PASS for spend-before-advance acceptance.
+
+- `QuestRestoreSite.Interact` now spends the cost before advancing the quest, so a failed spend returns without changing the stage. Regression `RestoreSpendsBeforeAdvancingQuest` failed before the fix (`test status --id 1c72795ccfb142bc8643243c3d611168`: expected `Succeeded`, got `NoChange`) and passed afterward. No §18 design decision was made.
+- Unity `7000.0.0b2`. `unity recompile --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 0 with no compile errors; static-cleanup and obsolete-API warnings remain. The targeted `unity command test run --mode editor --filter QuestRulesTests.RestoreSpendsBeforeAdvancingQuest --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json`, status `d8f952262f7d4e22b0449a2e2f4499ec`, passed 1/1. `unity command test run --mode editor --filter QuestRulesTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json`, status `df24a05f80c4415fb9b37c8b918c8e07`, passed 8/8.
+- `unity command console get --since 338 --level error --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned 0 errors; Console status counted 76 warnings. The full EditMode suite was not rerun; its previous unrelated line-ending failure is documented above.
+
+**2026-12-22 — AU-003, world bounds in saves.** PASS for authored-bound validation in both regions.
+
+- `WorldTuning.RegionBounds` is the game-owned X/Z rectangle used by both save validators; `EmberTuning` and `ContentValidator` reject non-finite or non-positive bounds. `RoadsSaves` no longer uses the ±60 constant, and `ValleySaves` no longer treats the heat grid as its save boundary. The asset builder initializes bounds only when creating a `WorldTuning` asset. The serialized `WorldTuning_Roads.asset` stores `Rect(-48, -48, 96, 96)` and `WorldTuning_P0.asset` stores `Rect(0, 0, 64, 64)`. RD.Save already provides typed snapshot storage; region validation remains game-owned. No §18 decision or scene geometry change was made; LD-025 stays open, and the 320×192 bounds case is only a regression fixture, not an implemented or approved map.
+- Reproduction with the former Roads `±60` guard: `unity command test run --mode editor --filter SaveWorldBoundsTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id 477183724ea84b7c9cd61e8abbfb1546` failed 1/2 because Roads rejected `(300, 180)` for the authored `(0, 0, 320, 192)` rectangle. After restoring `WorldTuning.RegionBounds`, the same test filter / status `--id 5c0bebf0a1764c3bafa34f4bd1b1177a` passed 2/2; Valley accepts `63.9` and rejects `64`. `unity command test run --mode editor --filter ContentValidatorTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id 6ac36a979a314b618be7a6b346b7bd4d` passed 5/5.
+- Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0`. `unity recompile --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 0 with no compile errors; existing static-cleanup and obsolete-API warnings remain. Full PlayMode `unity command test run --mode playmode --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id d41d8e2672aa491495c24f927932d512` passed 30/30.
+- Full EditMode `unity command test run --mode editor --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id 61c5e3f09e584e57abb1b66528874596`: 178/179 passed. The sole unrelated failure is `UIIconGlyphsTests.ReviewUxmlReferencesEveryGlyphAndUsesTheBibleSizes` at line 56; `git ls-files --eol` reports `i/lf w/crlf` for both clean `Glyphs.uss` and its test, so this was not changed. Final `unity command console status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `unity command console get --since 176 --since-session 48da9402cbfb4a898d5cd3ff7ef91997 --level error --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` reported 0 Console errors and no compilation failure.
+
+**2026-12-22 — AU-004, static continue flags.** PASS for stale-flag reset with Domain Reload disabled.
+
+- `RoadsSaves` and `ValleySaves` now clear `ContinueRequested` from `RuntimeInitializeOnLoadMethod(SubsystemRegistration)`, which runs when entering Play Mode even when Domain Reload is disabled. No §18 design decision was made.
+- `unity command test run --mode editor --filter ContinueRequestLifecycleTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json`: before the fix, status `a2703ba6273147bdba5d4de50fe1e425` failed 2/2 because both reset callbacks were absent; after the fix, status `e901c9cf20854bc2903df34356b7d862` passed 2/2. Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0`; `unity recompile --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` completed without compile errors; existing static-cleanup and obsolete-API warnings remain.
+- Runtime reproduction used the Editor's existing `enterPlayModeOptionsEnabled=true` and `enterPlayModeOptions=DisableDomainReload` with its active unsaved scene. Set both flags true using `unity command script eval`, then ran `unity command editor.playmode start`; individual flag reads were true before the fix and false after it. Play Mode was stopped afterward and the scene remained clean.
+- The Play Mode probe also emitted repeated `NullReferenceException`s from `MenuSoundscape.Update` at `Assets/_Project/Runtime/Bootstrap/MenuSoundscape.cs:49` (`unity command console get --since 427 --level error --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json`; 405 ground-truth Console errors). This component was not changed and the issue remains open; compilation is not failing.
+
+**2026-12-22 — AU-006 / master 341, Roads save schema migration.** PASS for v1 compatibility.
+
+- `RoadsSaves` now writes schema 2 and migrates known schema-v1 snapshots before validation. The migration defaults only a missing `Loot` array and preserves a v1 `Loot` payload if present. Unknown versions still fail, and the existing region/world-seed validation is unchanged. The migration is game-specific; the linked `RD.Save` module remains responsible for typed snapshot storage.
+- Reproduction: `unity command test run --mode editor --filter RoadsSaveMigrationTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id 39ca240510d845759094a1d6e76990f0` failed 3/3 before the migration because no migration method existed. Afterward the same filter / `test status --id 09bca1170d694b79aaa90d4ef91aa0fd` passed 3/3, covering the v1 fixture, saved-state preservation, existing loot preservation and unknown-version rejection.
+- Existing runtime regression: `unity command test run --mode playmode --filter PlayerDodgePlayModeTests.RoadsSaveRestoresPreDeathInventoryAndLootWithoutDuplicates --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id 7444aed9445e4bec883cd1c6229ced91` passed 1/1. Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0`; `unity recompile --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 0 with no compile errors; existing static-member cleanup and obsolete-API warnings remain.
+- Console cursor `1403`, session `48da9402cbfb4a898d5cd3ff7ef91997`: `unity command console get --since 1403 --since-session 48da9402cbfb4a898d5cd3ff7ef91997 --level error --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned no new errors; final `console status` reported `compilationFailed=false` and 0 ground-truth errors. The older `MenuSoundscape.Update` errors remain in the accumulated Console history, unchanged.
+
+**2026-12-22 — AU-007 / master 342, legacy quest and resource IDs.** PASS for retaining unknown quest IDs and rejecting unknown resource placements.
+
+- `RoadsSaves` and `ValleySaves` now validate each saved resource placement against the scene's exact `PlacementId`; missing, blank or renamed IDs fail with a message naming the ID and requiring matching content or an explicit migration. Structurally valid quest ID/stage entries remain opaque and are not filtered against current quest definitions. `QuestLog` and the Roads JSON snapshot preserve them unchanged. `RD.Save` validates detached data before applying it, retries the backup when the primary is rejected, and leaves gameplay state untouched if loading fails; the HUD reports a localized load failure and logs the detailed ID. The save recovery path preserves the rejected primary and does not overwrite a slot when neither copy is valid.
+- Decision recorded in §18: quest renames require explicit schema migration; resource IDs are strict scene references, never matched by position or display name. No reusable save module change was needed: `RD.Save` remains the typed snapshot storage adapter, while this compatibility rule is game-specific.
+- Reproduction: `unity command test run --mode editor --filter SaveIdCompatibilityTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` with `RequireKnownResourcePlacement` temporarily bypassed / `test status --id d578536226874cbea7e3cc4419353fe5` failed 1/2 because the unknown placement ID was accepted. After restoring the guard, the same run / status `d7819932f12549d9b96d50a7d4502055` passed 2/2, including known-ID acceptance. `unity command test run --mode editor --filter QuestIdCompatibilityTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / status `7feba073068a4f1d826a4deb4423f91e` passed 1/1 through `RoadsSnapshot` JSON serialization.
+- Regression checks: `unity command test run --mode editor --filter SaveWorldBoundsTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / status `1102fe7c1ab44948b5f96373a7e00bd4` passed 2/2; the same command with filter `RoadsSaveMigrationTests` / status `34e71def271d45fabbf835be044bbf44` passed 3/3. `unity command test run --mode playmode --filter PlayerDodgePlayModeTests.RoadsSaveRestoresPreDeathInventoryAndLootWithoutDuplicates --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / status `d319a55e78554f348545def1c12652e9` passed 1/1. Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0`; final `unity command script recompile` / `script recompile_status --id 84c11700fa23457ca16ba15b1d6c0c3e` completed with no errors.
+- `unity command test run --mode editor --filter SaveSlotRecoveryTests --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id aa29f3664c5b43369a2dc732709e4966` passed 2/2: rejected primary preservation with a valid backup, and no file changes when no valid copy exists.
+- Final Console cursor `2209`, session `48da9402cbfb4a898d5cd3ff7ef91997`: `unity command console get --since 1576 --since-session 48da9402cbfb4a898d5cd3ff7ef91997 --level error --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned no new errors; `unity command console status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` reported `compilationFailed=false`, 0 ground-truth errors and 87 warnings. No Play Mode was left running. `git diff --check` and `git diff --cached --check` passed; existing LF-to-CRLF notices remain.
+
+**2026-12-22 — AU-008, full test run on the current tree.** COMPLETED; both suites ran through the Unity Pipeline, with one EditMode test failure recorded below.
+
+- Unity `7000.0.0b2`, Pipeline `1.2.0`, Unity CLI `1.4.0`. Full EditMode: `unity command test run --mode editor --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id 025a7f8647cd424fb0b1a480173ea696`: 186/187 passed, 1 failed, 0 skipped or inconclusive. The sole failure is `UIIconGlyphsTests.ReviewUxmlReferencesEveryGlyphAndUsesTheBibleSizes` (`UIIconGlyphsTests.cs:56`); the exact CSS substring assertion failed although the rendered output shows the `.ui-glyph--action` selector and 40px dimensions. This matches the already documented UI line-ending-sensitive test issue; UI files were not changed.
+- Full PlayMode: `unity command test run --mode playmode --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id ad7c0db49e4f4b17a92c2b5e74b97320`: 30/30 passed, 0 failed, skipped or inconclusive.
+- Initial Console cursor `2209`, session `48da9402cbfb4a898d5cd3ff7ef91997`; final cursor `2213` in the same session. `unity command console get --since 2209 --since-session 48da9402cbfb4a898d5cd3ff7ef91997 --level warn --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned no new entries. Final `console status` reported `compilationFailed=false`, 0 ground-truth errors and 0 ground-truth warnings; accumulated historical counts were 798 errors, 91 warnings and 75 logs. Editor returned ready, scene clean and Play Mode stopped.
+
+**2026-12-22 — AU-009, obsolete-API warnings.** PASS for project-controlled code.
+
+- A forced Unity `7000.0.0b2` / Pipeline `1.2.0` compile found an obsolete `FindObjectsByType` sorting overload in `Assets/_Project/Tests/PlayMode/PlayerDodgePlayModeTests.cs`. Replaced it with the current no-sort overload, preserving the active-object search and scene filter. `unity command script recompile --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned compile operation `727f9fc09c3641cd9cb5633b0e9ce409`; `unity command script recompile_status --id 727f9fc09c3641cd9cb5633b0e9ce409 --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` completed with `failed=false`, `errors=[]` and `compilationFailed=false`.
+- After recompilation, the obsolete API query returned no `CS0618` warnings from `Assets/_Project`. Remaining obsolete warnings came from ignored `Assets/RD/DependencyInjection` source and Unity package-cache code; they are outside tracked game sources. UAL static-lifecycle analyzer warnings remain separate from obsolete-API warnings.
+- `unity command test run --mode playmode --filter PlayerDodgePlayModeTests.RoadsSaveRestoresPreDeathInventoryAndLootWithoutDuplicates --async-tests true --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id aed4daea701548e8b24ee29f458e36b1 --detail summary` passed 1/1. Final Console cursor `2387`, session `48da9402cbfb4a898d5cd3ff7ef91997`: 0 ground-truth errors, 0 warnings, `compilationFailed=false`; Play Mode stopped.
+
+**2026-12-22 — AU-010, Unity Editor retry batch. PARTIAL; keep open.**
+
+- Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0`. In one Editor session the Boot → MainMenu → Roads/Valley route
+  was exercised. `unity command script run --file AgentScripts\\AU010MenuChecks.cs --entry
+  AU010MenuChecks.InspectAndCycle --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` returned
+  `sceneFlow=True`, `settingsRegistered=True`, `mainMenuRegistered=True`, `controls=True`, `settingsOpened=True`,
+  `backHandled=True` and `mainVisible=True` (UI-002 PASS). Both `RoadsHud` and `GameHud` loaded with their authored
+  `VisualElement` fields and required services present; Tab opened the inventory panel in each scene (UI-003 PASS).
+- LD-006 PASS: the baseline includes the current `git status --short` change list and real Game View captures, without
+  copying scenes: [Roads inventory](../../Artifacts/AU010_RoadsInventory_20261222_2026.png) and
+  [Valley inventory](../../Artifacts/AU010_ValleyInventory_Focused.png).
+- `ItemDefinition` currently exposes only `Id`, `NameKey`, `Category` and `MaxStack`; `InventoryPanelPresenter` binds
+  localized item name and quantity only. Master 051 remains open for authored icon/description data and presentation;
+  no UI/data redesign was made in this verification pass.
+- LD-007 is partial: authored values inspected were movement speed `4.00 m/s`, capsule `0.80 × 0.60 m`, camera
+  orthographic size `6.50`, interaction distance `1.80 m`, day/night `360/240 s`; movement was responsive, but a
+  calibrated speed and step test was not completed (`Rigidbody`/`CapsuleCollider`, no `CharacterController.stepOffset`).
+  LD-012 is partial: the hearth lit and the night form transition worked from the sanctuary; work sides and
+  lighting-independent access remain unverified. The physical resource-gather and slab/cache paths for LD-014/LD-016
+  were not completed. 046 and these LD checks remain open; AU-010 is not closed.
+- Runtime review found `RoadsSaves`/`ValleySaves` registered as singletons despite depending on scene-scoped player
+  services; changing them to `Lifetime.Scoped` allowed both game scopes and HUDs to build without changing scene
+  hierarchy. This is recorded as an implementation/lifetime decision in §18.
+- Final `unity command console status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` at
+  cursor `192684`, session `48da9402cbfb4a898d5cd3ff7ef91997`: `compilationFailed=false`, 0 ground-truth errors and 0
+  warnings. `git diff --check` passed; `git diff --cached --check` reports trailing spaces in Unity-generated blank
+  `.meta` fields and serialized `_parentType` fields; these generated values were not hand-edited.
+
+**2026-12-22 — AU-011 / AU-012, save validation and quest operations. PASS.**
+
+- Added `RoadsSaveValidationTests`: corrupt primary with valid backup restores the backup and preserves the rejected
+  primary; two corrupt copies remain untouched; wrong region and seed are rejected; an older, shorter resource list is
+  accepted. `unity command test run --mode editor --filter RoadsSaveValidationTests --async-tests true
+  --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id
+  1d587f59fd2a4b859425047ec0a6aba0 --detail failures` passed 5/5.
+- Added `QuestOperationTests`: a full bag does not consume the cache reward and repeated use cannot duplicate it;
+  restore shortfall and repeated failure leave stage/materials unchanged, while success spends once; `QuestPresenter`
+  opens at night, shows the dawn notice and resyncs after load without replay. The targeted run / `test status --id
+  acf7ecbf38a742e29313e8c71d2682fe --detail failures` passed 3/3.
+- Regression checks: `QuestRulesTests` / status `c2fc6a1c64924d55b333627c36c0f0bc` passed 8/8;
+  `RoadsSaveMigrationTests` / status `ebf1bd8d5158442abebfaaa9c76fecec` passed 3/3. Full PlayMode / status
+  `88dfe377396140fbb8b30ab5ddff5141` passed 30/30. Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0`;
+  `unity command script recompile` returned `up_to_date`.
+- No gameplay-mechanics change was made; the scene-lifetime decision is recorded in §18. AU-011 and AU-012 were removed
+  from the open task list after their criteria passed; AU-010 remains open for the listed physical checks and master 051.
+
+**2026-12-22 — AU-013, `BuildController` tests. PASS.**
+
+- Added `Assets/_Project/Tests/PlayMode/BuildControllerAcceptancePlayModeTests.cs`: covers out-of-bounds, distance,
+  blocker and valid placement checks; restores the inventory cost when prefab instantiation throws; cancels an active
+  preview on pause and on a change to Spirit. No runtime behavior or scene assets changed.
+- Targeted `unity command test run --mode playmode --filter BuildControllerAcceptancePlayModeTests --async-tests true
+  --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id
+  b7bf38a3a3e64b5c82c5628e41e24926 --detail failures`: 4/4 passed. Full PlayMode run / `test status --id
+  50c90b58569a4e35bb2357628ba8ddb3 --detail summary`: 34/34 passed; the initial CLI request exceeded 120 seconds,
+  then the running operation was recovered and polled to completion.
+- Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0`. `script recompile` lost its response during domain reload
+  (`EDITOR_CONNECTION_LOST`); the project Editor subsequently returned `ready`, `isCompiling=false`, outside Safe Mode.
+  Final Console cursor `193088`, session `48da9402cbfb4a898d5cd3ff7ef91997`: compilation failed=false, 0 current
+  errors, 16 current warnings; no new warning/error entries since cursor `193084`.
+- No §18 design decision was needed. AU-010 remains open for 046, 051 and LD-007/012/014/016; AU-005 remains blocked by
+  UI-119/UI-120.
+
+**2026-12-22 — AU-014, full-loop PlayMode test. PASS.**
+
+- Added `Assets/_Project/Tests/PlayMode/RoadsFullLoopPlayModeTests.cs` and its Unity meta file; the PlayMode test assembly
+  now references the Bootstrap and DI assemblies. The test drives the authored `Roads_P0` quest through public
+  `Permit`/`Interact` calls: start the quest by day, read the trace as Spirit at night, open the cache at dawn, gather
+  materials, repair the bridge, save, change a resource node, then load and confirm the saved state returns. Its save
+  slot is isolated in a unique project `Temp` folder and cleaned up after the test; no runtime behavior or scene asset
+  changed.
+- `unity command script recompile --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --timeout 180
+  --format json` / `script recompile_status --id ae115501a8ea4341be365587b27973f8`: completed, `failed=false`.
+  Targeted `unity command test run --mode playmode --filter RoadsFullLoopPlayModeTests --async-tests true
+  --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` / `test status --id
+  b638eede8ee04540965146d2daddf3ba --detail failures`: 1/1 passed. Full PlayMode / status
+  `f3874caff1704f9591ba2eb044657408 --detail summary`: 35/35 passed.
+- Unity `7000.0.0b2`, Pipeline `1.2.0`, CLI `1.4.0` (`self-update --check` confirms `1.4.0` is current). Console
+  session `48da9402cbfb4a898d5cd3ff7ef91997`, cursor `193917`: 0 current errors, 1 current warning; no new error entries
+  since cursor `193826`. Warning entries during compilation/test included UAL/package/API notices and two Unity Entities
+  scene-unload warnings during `Roads_P0` teardown; no gameplay errors were reported.
+- `git diff --check` passed with the existing `Docs/Tasks.md` LF-to-CRLF notice. `git diff --cached --check` remains
+  nonzero for trailing whitespace in pre-existing staged Unity `.meta` and scene YAML files; these files were not edited.
+- No §18 design decision was needed. AU-015 remains open for the required focused Player build and physical input pass.
+
+**2026-12-23 — AU-017, `PlayerController` split. PASS.**
+
+- Extracted movement/dodge, combat/pulse, interaction and death behavior into `PlayerMovementController`,
+  `PlayerCombatController`, `PlayerInteractionController` and `PlayerDeathController`; `PlayerController` is now 353
+  lines, with one type per file and no `partial`. Public entry points used by build and save code were retained.
+- Updated the HUD tests to seed `FocusPrompt` through the nested interaction controller; before the fixture update, the
+  193/195 EditMode run failed because both HUD tests still set the removed `PlayerController` backing field. The glyph
+  style test now normalizes CRLF before checking the unchanged CSS sizes. Runtime behavior and scenes were not changed.
+- Unity `7000.0.0b2`, CLI `1.4.0` (`unity self-update --check --format json` confirms current). From the project root,
+  `unity test "C:\_DiskE\Projects\Unity\The Last Ember" --mode EditMode --output Logs\AU017-EditMode.xml --timeout 900 --format json`
+  passed 195/195; the same command with `--mode PlayMode --output Logs\AU017-PlayMode.xml` passed 35/35. The targeted
+  `unity test "C:\_DiskE\Projects\Unity\The Last Ember" --mode EditMode --filter UIComponentTemplatesTests --output Logs\AU017-UIComponentTemplates.xml --timeout 900 --format json`
+  passed 24/24. Both full test runs compiled the current assemblies.
+  `unity status --project-path "C:\_DiskE\Projects\Unity\The Last Ember" --format json` returned
+  `STATUS_NO_INSTANCES`, so verification used the CLI batch Editor runner; generated NUnit reports were removed after
+  recording the results.
+- No §18 design decision was needed. AU-015 remains open for its focused Player build and physical input pass.
+
+**2026-12-22 — AU-023, UnityTemplates reuse audit. PASS.**
+
+- Scanned `UnityTemplates/Assets/UnityTemplates/Documentation/ModulesCatalog.md` and read the module READMEs for
+  `ScreenNavigation`, `Notifications`, `Save`, `Audio` and `Interactable`, including their listed dependencies. Compared
+  them with `UiScreenStack`, `HudMessageQueue`, `SaveSlotRecovery`, `MusicScheduler` and `InteractionSelector`.
+- No module was linked: `ScreenNavigation` does not provide the current UI Toolkit focus restoration, modal key routing
+  or pointer-capture handling; `Notifications` does not preserve the game-specific item-receipt aggregation and denial
+  feedback; `Save` does not preserve rejected-primary files while promoting a valid backup; `Audio` explicitly excludes
+  music scheduling; `Interactable` uses a forward-ray/hold contract instead of the game's overlap and pointer-priority
+  selection. The existing game-owned systems remain the better fit; `UnityTemplates.txt` was left unchanged.
+- Documentation-only audit; no runtime or asset changes and no Unity tests required. No §18 design decision was needed;
+  AU-023 was removed from the open task list after the comparisons were recorded here.
 
 ## 20. P0 task queue
 

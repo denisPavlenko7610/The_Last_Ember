@@ -46,18 +46,21 @@ namespace LastEmber.Tests.EditMode
 		{
 			var tuning = ScriptableObject.CreateInstance<InventoryTuning>();
 			var player = ScriptableObject.CreateInstance<PlayerTuning>();
+			var world = ScriptableObject.CreateInstance<WorldTuning>();
 			try
 			{
 				tuning.Slots = 0;
 				tuning.DeathDropFraction = 1.5f;
+				world.RegionBounds = new Rect(0f, 0f, float.PositiveInfinity, 64f);
 				player.SpeedMps = float.PositiveInfinity;
 				player.HumanAccelerationMps2 = 0f;
 				player.DodgeDurationSeconds = 0f;
-				ContentValidationReport report = ContentValidator.ValidateAssets(new ScriptableObject[] { tuning, player });
+				ContentValidationReport report = ContentValidator.ValidateAssets(new ScriptableObject[] { tuning, player, world });
 
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("Slots and MaxStack must be positive")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("ItemCatalog is required")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("DeathDropFraction must be between 0 and 1")));
+				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("RegionBounds must have finite coordinates")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("must be a finite number")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("HumanAccelerationMps2 must be positive")));
 				Assert.IsTrue(report.Issues.Any(issue => issue.Contains("DodgeDurationSeconds must be positive")));
@@ -66,6 +69,7 @@ namespace LastEmber.Tests.EditMode
 			{
 				UnityEngine.Object.DestroyImmediate(tuning);
 				UnityEngine.Object.DestroyImmediate(player);
+				UnityEngine.Object.DestroyImmediate(world);
 			}
 		}
 

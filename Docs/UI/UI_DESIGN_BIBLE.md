@@ -479,7 +479,7 @@ Assets/_Project/
 | Core | модели, правила, стабильные ID, расчёты, валидация |
 | Application / Gameplay | use cases, взаимодействия, операции инвентаря/крафта/строительства/сейвов, часы, квесты |
 | Infrastructure | RD.Save, RD.Localization, RD.Audio, Steam/platform, файлы |
-| Bootstrap | VContainer composition, app/session scopes, ссылки на UIDocument и assets |
+| Bootstrap | RD.DependencyInjection composition, app/session scopes, ссылки на UIDocument и assets |
 | UI | read-only представление, выбор, focus, команды, визуальная обратная связь |
 
 App scope: настройки, локализация, platform, меню при необходимости; session scope: HUD и presenters с состоянием мира; scene/context: конкретный контейнер/станция/грядка. Не держать ссылку на уничтоженный GameSession в app singleton. OnEnable/OnDisable или явный Bind/Unbind — симметрично, не подписываться каждый Open. CancellationToken на async, проверка session/world/request generation после await. Main thread для VisualElement. Не хранить authoritative game state в `userData`, label.text, selected index или USS class. UI может хранить draft, focus, filter, выбранный ID и scroll position. Сохранение предпочтений отдельно от игрового прогресса. При смене локали обновить все открытые окна, формат чисел, tooltip, ошибки, не вызывать gameplay операции повторно.
