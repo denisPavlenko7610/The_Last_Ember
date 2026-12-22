@@ -4517,6 +4517,16 @@ teleport, `WorldClock.Restore`, `Sanctuary.Restore`, the private `TryPulse`/`Try
   EditMode 176/176, PlayMode 29/29. No manual Game view or physical-input check.
 - ROADMAP 050 (atomic inventory operations): the tests listed in the 2026-12-21 entry now compile and pass.
 
+**2026-12-22 — next-task queue check (ROADMAP 051).** BLOCKED; no eligible open task with verifiable acceptance was identified.
+
+- `unity self-update --check --format json` reported Unity CLI `1.4.0`, current. `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` exited 12 with `STATUS_NO_INSTANCES`. `unity pipeline editors --format json` listed the project's Editor process and Pipeline `1.2.0`, but its endpoint was unreachable (`isReachable=false`, `safeMode=null`). No Unity test or runtime check was run.
+- ROADMAP 051 remains incomplete: `InventoryPanelPresenter` still lacks the authored icon/description path recorded above. The next available P0/UI/LD checks require the project runtime/Pipeline; R01 needs owner review and R06 needs external players. Demo/Full items remain behind their documented gates. No code, scenes or assets changed. Resume when this project's Pipeline endpoint is reachable or required human/external input is available.
+
+**2026-12-22 — LD-016 attempt.** BLOCKED; static checks pass for shared placement and quest gating, but physical access remains NOT TESTED.
+
+- `RoadsQuestBuilder` places `QuestCache` on the slab and moves `QuestTrace` to `SlabPosition`; the current serialized `Roads_P0` scene contains both components. `QuestTrace` advances Q01 from `available` to `remembered`, while `QuestCache` is configured with `_openStage: 1` and only grants `bridge_part` at that stage. Thus the scene/code statically enforce the requested shared location and no pre-Remember reward.
+- Evidence: `RoadsQuestBuilder.cs`, `Roads_P0.unity`, `QuestTrace.cs`, `QuestCache.cs`, and `Q01_LostCrossing.asset`; Level Design Bible §4.1 requires the slab approach to be reachable from land. The user's current Unity CLI results report `unity status --project-path "C:\\_DiskE\\Projects\\Unity\\The Last Ember" --format json` as `STATUS_NO_INSTANCES`, with this project's Pipeline endpoint unreachable in `unity pipeline editors`; actual approach/accessibility could not be verified. No scene/code changes or Unity tests were made. Resume LD-016 after this project's Pipeline reconnects.
+
 ## 20. P0 task queue
 
 The approved P0 queue, current status, acceptance criteria and verification instructions are maintained in the single
